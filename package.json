@@ -1,0 +1,12 @@
+{
+  "name": "meme-pk-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local static & LAN WebSocket server for Meme Doi Khang (personal offline play)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
