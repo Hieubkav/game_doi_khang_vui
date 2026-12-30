@@ -69,7 +69,8 @@ const mvOf = (c, k) => { const b = MV[k]; if (!c.q || !b.dmg || b.air || k === '
 const SCALE = [1]; for (let i = 1; i < 16; i++) SCALE.push(SCALE[i - 1] * .89);
 const STAGE = 1000, G = .55;
 
-const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, dj:0, jk:0, ut:0, drunk:0, revived:0, revT:0 });
+const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, dj:0, jk:0, ut:0, drunk:0, revived:0, revT:0, lastSp:'', spam:0, spamT:0, tired:0, spamMul:1 });
+const SPAM_MV = new Set(['sp', 'spu', 'spd', 'spa', 'up', 'sj']);
 const world = (a, b, view = 640) => ({ t:0, stop:0, dark:0, f:[mk(a, STAGE/2 - 85, 1), mk(b, STAGE/2 + 85, -1)], pr:[], ev:[], time:99 * 60, over:false, view });
 const ev = (w, t, o = {}) => w.ev.push({ t, ...o });
 const idx = (w, f) => w.f.indexOf(f);
@@ -110,11 +111,16 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
   const broken = D.ch > 0; D.ch = 0;
   const counter = (D.mv || broken) && !hurtNow;
   D.combo++; if (D.fall) D.jug++;
-  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, D.combo - 1)])) * (counter ? 1.2 : 1) * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1); // pow: trùm đánh đau hơn
+  const smul = o.ult ? 1 : (o.smul ?? A.spamMul ?? 1);
+  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, D.combo - 1)])) * smul * (counter ? 1.2 : 1) * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1); // pow: trùm đánh đau hơn
   D.hp = Math.max(0, D.hp - dmg); D.cdmg += dmg;
+  if (!o.ult && !o.proj && !m.sp && !SPAM_MV.has(A.mv) && A.spam > 0) {
+    A.spam = Math.max(0, A.spam - 1);
+    if (A.spam === 0) { A.lastSp = ''; A.spamT = 0; A.spamMul = 1; }
+  }
   // Nội tại Chúa Giê-su: Phục Sinh ("3 NGÀY SAU...") — 1 lần/hiệp!
   if (D.c.id === 'jesus' && D.hp <= 0 && !D.revived) {
-    D.revived = 1; D.hp = 1; D.revT = 66; D.inv = 88; D.mv = null; D.stun = 0; D.bs = 0; D.fall = false; D.down = 0; D.y = 0; D.vy = 0; D.vx = 0; D.drunk = 0; D.ch = 0; D.sh = 0; D.combo = 0;
+    D.revived = 1; D.hp = 1; D.revT = 66; D.inv = 88; D.mv = null; D.stun = 0; D.bs = 0; D.fall = false; D.down = 0; D.y = 0; D.vy = 0; D.vx = 0; D.drunk = 0; D.ch = 0; D.sh = 0; D.combo = 0; D.tired = 0; D.spam = 0; D.spamT = 0; D.lastSp = ''; D.spamMul = 1;
     w.stop = 10; ev(w, 'jesus_tomb', { x:D.x, who:idx(w, D) });
     return 1;
   }
@@ -134,7 +140,33 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
 }
 
 // nap: Hamster phun xong phải nhét hạt lại vô má, 100 khung (1,7 giây) kể từ lúc phun mới phun tiếp được
-function start(w, A, k) { A.mv = k; A.t = 0; A.did = 0; A.duck = !!MV[k].duck; if (k === 'sp' && A.c.id === 'ham') A.nap = w.t + 100; if (k === 'spa') A.airSp = 1; ev(w, 'move', { k, who:idx(w, A) }); }
+// Chống spam chiêu trùng (Stale Move / Quá Tải): lặp 1 chiêu đặc biệt/hất/quét liên tiếp trong 4 giây sẽ giảm sát thương (-25% -> -55%) và lần 4 bị Mệt 1.5s! Đổi chiêu khác hoặc nối đòn thường thì reset ngay.
+function start(w, A, k) {
+  if (isUlt(k)) {
+    A.spam = 0; A.lastSp = ''; A.spamT = 0; A.spamMul = 1;
+  } else if (SPAM_MV.has(k)) {
+    if (A.lastSp === k && A.spamT > 0) {
+      A.spam++; A.spamT = 240;
+      if (A.spam >= 4) {
+        A.tired = 90; A.spam = 0; A.lastSp = ''; A.spamT = 0; A.spamMul = 1;
+        A.mv = null; A.duck = false; A.ch = 0; A.vx = 0; A.q = [];
+        ev(w, 'exhausted', { x:A.x, y:A.y, who:idx(w, A) });
+        return false;
+      }
+      A.spamMul = A.spam === 3 ? .45 : .75;
+      ev(w, 'spam_warn', { x:A.x, y:A.y - 112, lv:A.spam - 1, who:idx(w, A) });
+    } else {
+      A.lastSp = k; A.spam = 1; A.spamT = 240; A.spamMul = 1;
+    }
+  } else {
+    A.spamMul = 1;
+  }
+  A.mv = k; A.t = 0; A.did = 0; A.duck = !!MV[k].duck;
+  if (k === 'sp' && A.c.id === 'ham') A.nap = w.t + 100;
+  if (k === 'spa') A.airSp = 1;
+  ev(w, 'move', { k, who:idx(w, A) });
+  return true;
+}
 const seq = (A, w, a, b, n) => { const q = A.tok, y = q.at(-1), x = q.at(-2); return x && y && x.k === a && y.k === b && w.t - x.t < n; };
 
 // ↓ rồi → trong 28 khung, cho phép bấm hơi lố tay (giữ song song với nút U chuẩn BVN!)
@@ -184,7 +216,7 @@ function doJump(w, A, raw, cancel = false) {
 function burst(w, A, D) {
   A.rage = Math.max(0, A.rage - BURST);
   const dir = Math.sign(D.x - A.x) || A.face;
-  A.y = Math.min(A.y, -1); A.vx = -dir * 7.8; A.vy = -3.8; A.fall = false; A.stun = 0; A.bs = 0; A.down = 0; A.mv = null; A.duck = false; A.bounce = 0; A.gd = 0; A.ch = 0; A.sh = 0;
+  A.y = Math.min(A.y, -1); A.vx = -dir * 7.8; A.vy = -3.8; A.fall = false; A.stun = 0; A.bs = 0; A.down = 0; A.mv = null; A.duck = false; A.bounce = 0; A.gd = 0; A.ch = 0; A.sh = 0; A.tired = 0; A.spam = 0; A.spamT = 0; A.lastSp = ''; A.spamMul = 1;
   A.inv = 22; A.shCd = 28; A.face = dir;
   for (const p of w.pr) if (p.o === D && !MUA(p) && Math.abs(p.x - A.x) < 230) p.life = 0;
   if (D.hp > 0 && Math.abs(D.x - A.x) < 250 && Math.abs(D.y - A.y) < 170) {
@@ -400,7 +432,7 @@ function act(w, A, D, e) {
     }
     else if (A.c.id === 'ly') { // xua tay: dội ngược gạch và tim, đẩy lùi người đứng gần
       if (t === 9) ev(w, 'palm', { x:A.x + A.face * 58, y:-72 });
-      if (t >= 5 && t <= 22) for (const p of w.pr) if (p.o === D && !MUA(p) && !p.did && (p.x - A.x) * A.face > -20 && (p.x - A.x) * A.face < 92) { p.o = A; p.d = A.face; p.n = 0; p.vx = A.face * 8; p.y = -76; p.vy = p.g ? -1.6 : 0; p.life = 120; ev(w, 'parry', { x:p.x, y:p.y, who:idx(w, A) }); }
+      if (t >= 5 && t <= 22) for (const p of w.pr) if (p.o === D && !MUA(p) && !p.did && (p.x - A.x) * A.face > -20 && (p.x - A.x) * A.face < 92) { p.o = A; p.d = A.face; p.n = 0; p.smul = 1; p.vx = A.face * 8; p.y = -76; p.vy = p.g ? -1.6 : 0; p.life = 120; ev(w, 'parry', { x:p.x, y:p.y, who:idx(w, A) }); }
       if (!A.did && t >= 9 && t <= 14 && dx > -14 && dx < 100 && -74 > D.y - bodyH(D) - 10 && -74 < D.y + 14) A.did = land(w, A, D, { dmg:8, stun:24, kb:11, big:1, sp:1, hy:-74 });
     }
     else if (A.c.id === 'u') { if (t === 14) { w.pr.push({ k:'banh', o:A, x:A.x + A.face * 44, y:-58, vx:A.face * 5, vy:-3, g:.3, r:14, life:130, m:{ dmg:8, stun:24, kb:4, big:1, sp:1 } }); ev(w, 'throw'); } } // bánh cá nảy trên sàn
@@ -801,7 +833,7 @@ function act(w, A, D, e) {
 }
 function fire(w, A, c) {
   A.ch = 0;
-  start(w, A, c);
+  if (!start(w, A, c)) return;
   if (isUlt(c)) { A.rage = 0; A.vx = 0; A.ut = 0; w.stop = 62; w.dark = 62; ev(w, 'ult', { who:idx(w, A), k:c }); }
 }
 
@@ -840,10 +872,12 @@ function stepF(w, A, D, raw) {
   if (A.q.some(z => z.k === 'x')) e.x = true;
   if (A.jk > 0) { A.jk--; e.k = true; }
   if (A.inv > 0) A.inv--; if (A.rec > 0) A.rec--; if (A.shCd > 0) A.shCd--; if (A.gd > 0 && !A.bs) A.gd = Math.max(0, A.gd - .22);
+  if (A.spamT > 0 && --A.spamT === 0) { A.spam = 0; A.lastSp = ''; A.spamMul = 1; }
+  if (A.tired > 0) A.tired--;
   if (A.up && !A.stun) A.up = 0;
   const alive = A.hp > 0 && !w.over, was = A.mv;
 
-  // Nổ Tung Tách Hai Bên (Burst - nút O): tốn 1/3 cây nộ (33.3%), dùng được cả khi đang bị đánh chay, choáng, hất tung hay đang đỡ để đẩy văng 2 bên tách ra!
+  // Nổ Tung Tách Hai Bên (Burst - nút O): tốn 1/3 cây nộ (33.3%), dùng được cả khi đang bị đánh chay, choáng, hất tung, đang mệt hay đang đỡ để đẩy văng 2 bên tách ra!
   if (alive && e.w && A.rage >= BURST && A.shCd <= 0 && A.down <= 0 && !isUlt(A.mv)) {
     burst(w, A, D); A.q = []; return;
   }
@@ -859,9 +893,23 @@ function stepF(w, A, D, raw) {
   }
   else if (A.stun > 0 || A.fall) { A.ch = 0; if (A.stun > 0) A.stun--; }
   else if (A.bs > 0) { A.ch = 0; A.bs--; }
-  else if (A.mv) { A.ch = 0; act(w, A, D, e); }
+  else if (A.mv) {
+    A.ch = 0;
+    const mk0 = A.mv, prLen = w.pr.length;
+    act(w, A, D, e);
+    for (let pi = prLen; pi < w.pr.length; pi++) if (w.pr[pi].smul == null) w.pr[pi].smul = isUlt(mk0) ? 1 : (A.spamMul || 1);
+  }
   else if (alive) {
-    if (e.g && A.shCd <= 0 && (A.y === 0 || !A.airSh) && !A.rec) { A.ch = 0; shunpo(w, A, false); A.q = A.q.filter(z => z.k !== 'g'); }
+    if (A.tired > 0) { // Đang Mệt do spam trùng 1 chiêu quá đà: không tung chiêu/nhảy/vận nộ được, di chuyển chậm 45%, nhưng VẪN ĐỠ (giữ lùi / S) & Nổ Tách [O] được!
+      A.ch = 0; A.q = [];
+      if (A.y === 0) {
+        A.combo = 0; A.face = D.x >= A.x ? 1 : -1; A.duck = !!raw.d;
+        const dir = (raw.r ? 1 : 0) - (raw.l ? 1 : 0), fw = dir * A.face;
+        const v = A.duck || A.rec > 0 ? 0 : dir * (fw > 0 ? A.c.spd : A.c.back) * .45;
+        A.vx += (v - A.vx) * .4; if (dir && !A.duck) A.walk += .07 * fw;
+      }
+    }
+    else if (e.g && A.shCd <= 0 && (A.y === 0 || !A.airSh) && !A.rec) { A.ch = 0; shunpo(w, A, false); A.q = A.q.filter(z => z.k !== 'g'); }
     else if (A.y === 0) {
       A.combo = 0; A.face = D.x >= A.x ? 1 : -1;
       const c = A.rec > 0 ? null : command(w, A, e);
@@ -923,7 +971,7 @@ function step(w, i0, i1) {
     if (p.k === 'nuocruou') { p.n++; if (p.n === 14) ev(w, 'jesus_wine', { x:p.x, y:p.y }); }
     if ((p.k === 'brick' || p.k === 'tien' || p.k === 'gao' || p.k === 'thung' || p.k === 'hoi' || p.k === 'gay_roi' || p.k === 'sach_roi' || p.k === 'tg_roi' || p.k === 'sen_roi' || p.k === 'kpi_roi' || p.k === 'nuocruou' || p.k === 'banhmi' || p.k === 'canuong') && p.y > -8) { p.life = 0; ev(w, 'crack', { x:p.x, k:p.k }); continue; }
     if (!p.did && Math.abs(D.x - p.x) < p.r + 24 && p.y + p.r > D.y - bodyH(D) && p.y - p.r < D.y) {
-      const r = land(w, p.o, D, p.m, { proj:1, ult:MUA(p), dir:p.k === 'dep' ? p.d : Math.sign(p.vx), y:p.y });
+      const r = land(w, p.o, D, p.m, { proj:1, ult:MUA(p), dir:p.k === 'dep' ? p.d : Math.sign(p.vx), y:p.y, smul:MUA(p) ? 1 : (p.smul ?? 1) });
       if (r) {
         p.did = 1;
         if (r === 1 && p.k === 'nuocruou' && D.hp > 0) { D.drunk = 150; ev(w, 'drunk', { x:D.x, y:D.y - 96, who:idx(w, D) }); }
@@ -995,6 +1043,7 @@ function pose(w, f) { // dáng cần vẽ
   }
   if (f.mv) return MV[f.mv].f.find(([n]) => f.t <= n)[1];
   if (w.over && w.win === idx(w, f)) return 'win'; if (f.y < 0) return 'jump'; if (f.duck) return 'crouch';
+  if (f.tired > 0) return w.t % 24 < 12 ? 'crouch' : 'idle';
   if (f.dash > 0) return 'dash'; if (Math.abs(f.vx) > .8) return 'walk'; return 'idle';
 }
 
@@ -1009,11 +1058,12 @@ function bot(lv, rnd = Math.random) {
     const out = o => { const r = {}; for (const k in o) r[k === 'F' ? F : k === 'B' ? B : k] = o[k]; return r; };
     // Máy vừa/gắt biết dùng Nổ Tách [O] (1/3 cây nộ) khi ăn combo dài >= 4 hit!
     if ((A.stun || A.fall) && A.combo >= 4 && lv > 0 && A.rage >= BURST && rnd() < (lv === 2 ? .09 : .04)) { q = [[2, { w:1 }]]; }
+    else if (A.tired > 0) { q = []; return out(d < 150 ? { B:1 } : {}); }
     else if (A.stun || A.fall || A.down) q = [];
     if (!q.length && wait-- <= 0) {
       wait = rnd() * T | 0; const r = rnd();
       const shot = w.pr.some(p => p.o === D && Math.abs(p.x - A.x) < 150), dmv = D.mv && MV[D.mv];
-      const ball = [[2, { s:1 }], [16, {}]];
+      const ball = A.spam >= 2 && A.lastSp === 'sp' ? [[10, { F:1 }], ...tap('p', 8)] : [[2, { s:1 }], [16, {}]];
       if ((shot || (dmv && d < 125) || isUlt(D.mv)) && rnd() < grd) q = dodge && shot && !isUlt(D.mv) ? ball : isUlt(D.mv) || !shot || rnd() < .6 ? [[isUlt(D.mv) ? 38 : 14, { B:1, ...(dmv?.lv === 'low' ? { d:1 } : {}) }]] : [[2, { g:1, F:1 }], [10, {}]];
       else if (A.rage >= 100 && r < aggr * .62 && d < (wk || A.c.id === 'mao' || A.c.id === 'jesus' || A.c.id === 'hcm' ? 320 : 240)) {
         const uPick = rnd();
@@ -1056,4 +1106,4 @@ function bot(lv, rnd = Math.random) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(720, 260 + n * 40), pow:Math.min(1.8, 1 + n * .06), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt };
 
-const BAN = 'hcm-bvn-9';
+const BAN = 'hcm-bvn-10';

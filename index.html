@@ -364,6 +364,7 @@ const LIST = [
   ['Vận chiêu tăng nộ (giữ phím, bị đánh là phá ngay!)', ['c']],
   ['Nổ Tung Tách Hai Bên (tốn 1/3 nộ, cắt combo đánh chay!)', ['w']],
   ['Đỡ đòn (kiểu BVN hoặc game thùng)', ['giữ S/↓', '/', 'giữ lùi']],
+  ['Chống spam chiêu trùng (lặp 1 chiêu 4 lần sẽ bị Mệt 1.5s, đổi chiêu là hết!)', ['Đổi chiêu']],
   ['Tuyệt chiêu 1 — Tất Sát (100% Nộ)', ['x']],
   ['Tuyệt chiêu 2 — Trên trời (100% Nộ)', ['W/↑', '+', 'x']],
   ['Tuyệt chiêu 3 — Mặt đất (100% Nộ)', ['S/↓', '+', 'x']],
@@ -563,6 +564,8 @@ function handle(e) {
     case 'haha': for (let i = 0; i < e.n; i++) { const f = 620 - i % 3 * 90; tone(f, f * .72, .09, .1, i * (e.n > 3 ? .13 : .1), 'square'); } break;
     case 'heart': [784, 988, 1175].forEach((f, i) => tone(f, f, .07, .08, i * .05)); break;
     case 'burst': dust(e.x, 14); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:195, col:e.id === 'hcm' ? '#ffd21f' : '#80e8ff' }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:16, r:130, col:e.id === 'hcm' ? '#ff4b2e' : '#ffffff' }); fx.push({ k:'smoke', x:e.x, y:e.y, t:0, life:22, col:'#fff5ba' }); fx.push({ k:'pop', s:'NỔ TÁCH!', x:e.x, y:e.y - 66, t:0, life:34, col:'#80e8ff' }); shake = Math.max(shake, 11); flash = 6; noise(.28, 1100, .82); tone(260, 52, .3, .18, 0, 'sawtooth'); tone(740, 1480, .14, .1, .03, 'triangle'); break;
+    case 'spam_warn': fx.push({ k:'pop', s:e.lv >= 2 ? 'SPAM VỪA THÔI! -55%' : 'NHÀM! -25%', x:e.x, y:e.y - (e.lv >= 2 ? 10 : 0), t:0, life:e.lv >= 2 ? 42 : 34, col:e.lv >= 2 ? '#ff4b2e' : '#ff9d3b' }); tone(e.lv >= 2 ? 420 : 360, e.lv >= 2 ? 210 : 290, e.lv >= 2 ? .14 : .09, e.lv >= 2 ? .09 : .06, 0, e.lv >= 2 ? 'sawtooth' : 'triangle'); break;
+    case 'exhausted': fx.push({ k:'smoke', x:e.x, y:(e.y || 0) - 64, t:0, life:28, col:'#f2f2f2' }); fx.push({ k:'pop', s:'MỆT RỒI! ĐỔI CHIÊU ĐÊ!', x:e.x, y:(e.y || 0) - 128, t:0, life:56, col:'#d68cff' }); shake = Math.max(shake, 5); tone(320, 110, .35, .12, 0, 'triangle'); noise(.22, 1200, .28); break;
     case 'ki': fx.push({ k:'ring', x:e.x, y:-20, t:0, life:16, r:62, col:e.id === 'hcm' ? '#ffd21f' : '#80e8ff' }); for (let i = 0; i < 4; i++) fx.push({ k:'p', x:e.x + (Math.random() - .5) * 56, y:-8 - Math.random() * 44, vx:0, vy:-3.2 - Math.random() * 2, t:0, life:20, col:e.id === 'hcm' ? '#ffd21f' : '#9fd0ff' }); tone(180, 360, .18, .055, 0, 'sine'); tone(360, 540, .16, .03, .03, 'triangle'); break;
     case 'hcm_29': fx.push({ k:'ring', x:e.x, y:-78, t:0, life:12, r:44, col:'#ffd21f' }); tone(392 + (e.n % 7) * 75, 620 + (e.n % 5) * 85, .09, .09, 0, 'triangle'); noise(.04, 3400, .18); break;
     case 'hcm_sp': fx.push({ k:'ring', x:e.x, y:-70, t:0, life:14, r:52, col:'#ffd21f' }); [523, 659, 784].forEach((f, i) => tone(f, f, .08, .07, i * .03, 'triangle')); break;
@@ -896,6 +899,26 @@ function drunkFg(f, x, y) { // Bong bóng rượu vang + biển XỈN! A↔D l�
   }
   c.globalAlpha = 1;
   txt('XỈN! A↔D', x + Math.sin(T * .22) * 6, y - 134, 13, '#ff9ccb', 'center', INK);
+  c.restore();
+}
+function tiredFg(f, x, y) { // Hiệu ứng bốc khói + mồ hôi khi spam quá tải (3/3) hoặc đang Mệt!
+  c.save();
+  if (f.tired > 0) {
+    for (let i = 0; i < 3; i++) {
+      const q = (T * .06 + i / 3) % 1;
+      c.globalAlpha = (1 - q) * .85; c.fillStyle = '#f2eef8'; c.strokeStyle = INK; c.lineWidth = 1.8;
+      c.beginPath(); c.arc(x + Math.sin(T * .14 + i * 2.2) * 22, y - 104 - q * 44, 5 + q * 9, 0, 7); c.fill(); c.stroke();
+    }
+    c.globalAlpha = 1;
+    const sy = y - 110 + (T % 28) * .65;
+    c.fillStyle = '#7fd8ff'; c.strokeStyle = INK; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(x + f.face * 26, sy - 9); c.lineTo(x + f.face * 26 + 5, sy); c.arc(x + f.face * 26, sy, 5, 0, Math.PI); c.closePath(); c.fill(); c.stroke();
+    txt('HỘC HỘC…', x, y - 136 - (f.drunk > 0 ? 16 : 0), 12.5, T % 12 < 6 ? '#d68cff' : '#fff', 'center', INK);
+  } else if (f.spam >= 3) {
+    const sy = y - 112 + (T % 24) * .55;
+    c.fillStyle = '#ff9d3b'; c.strokeStyle = INK; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(x + f.face * 26, sy - 8); c.lineTo(x + f.face * 26 + 4.5, sy); c.arc(x + f.face * 26, sy, 4.5, 0, Math.PI); c.closePath(); c.fill(); c.stroke();
+  }
   c.restore();
 }
 function jesusCheekFg(f, x, y) { // Chìa Má Bên Kia: hào quang lấp lánh quanh má!
@@ -1409,6 +1432,7 @@ function paint() {
     if (f.c.id === 'jesus' && f.mv === 'ultd') jesusSupperFg(f, f.x + ox, gy);
     if (f.revT > 0) jesusTombFg(f, f.x + ox, gy);
     if (f.drunk > 0) drunkFg(f, f.x + ox, gy + f.y);
+    if (f.tired > 0 || f.spam >= 3) tiredFg(f, f.x + ox, gy + f.y);
     if (f.c.id === 'hcm' && (f.mv === 'spu' || f.mv === 'spa')) { DWH.src ||= 'art/do-hcm.webp'; dwh(0, f.x + ox, gy + f.y + 4, 88, T * .14, f.face); }
     if (f.c.id === 'hcm' && f.mv === 'up' && f.t >= 4 && f.t <= 18) { DWH.src ||= 'art/do-hcm.webp'; dwh(2, f.x + ox + f.face * 34, gy + f.y - 76, 98, -1.1 + f.t * .12, f.face); }
     if (f.c.id === 'wukong' && (f.mv === 'spu' || f.mv === 'spa')) dwk(1, f.x + ox, gy + f.y + 4, 104, Math.sin(T * .35) * .08, f.face);
@@ -1450,6 +1474,22 @@ function hud() {
     // thanh nộ 3 vạch (1/3: Nổ Tách [O] · 100%: 3 Tuyệt chiêu [I / W+I / S+I] · giữ Space: Vận nộ)
     const rw = Math.min(182, W * .38) | 0, rx = i ? W - m - rw : m, ry = H - 16, full = f.rage >= 100, burstOk = f.rage >= BURST; c.fillStyle = INK; c.fillRect(rx - 3, ry - 3, rw + 6, 14); c.fillStyle = '#4b2b27'; c.fillRect(rx, ry, rw, 8); const z = rw * f.rage / 100 | 0; c.fillStyle = full ? (T % 10 < 5 ? '#fff' : '#ff4b2e') : burstOk ? '#ffba26' : '#d87a1f'; c.fillRect(i ? rx + rw - z : rx, ry, z, 8); c.fillStyle = INK; for (const p of [1 / 3, 2 / 3]) c.fillRect(rx + rw * (i ? 1 - p : p) | 0, ry, 2, 8);
     if (!i || cfg.kind === 'two' || W > 500) txt(full ? 'ĐẦY NỘ! [I/W+I/S+I]' : burstOk ? 'NỔ TÁCH [O]' : f.ch ? 'ĐANG VẬN NỘ…' : 'Nộ [SPACE]', i ? W - m : m, ry - 6, 11, full ? '#ffd21f' : burstOk ? '#80e8ff' : '#fff', i ? 'right' : 'left');
+    // Thanh Quá Tải / Mệt Chiêu Trùng (chỉ hiện khi spam >= 2 hoặc đang Mệt để HUD luôn thoáng đẹp!)
+    if (f.tired > 0 || f.spam >= 2) {
+      const sw = Math.min(132, rw) | 0, sx = i ? W - m - sw : m, sy = ry - 27;
+      c.fillStyle = INK; c.fillRect(sx - 2, sy - 2, sw + 4, 9); c.fillStyle = '#2d1c28'; c.fillRect(sx, sy, sw, 5);
+      if (f.tired > 0) {
+        const fw = Math.ceil(sw * f.tired / 90);
+        c.fillStyle = T % 10 < 5 ? '#d68cff' : '#ff4b2e'; c.fillRect(i ? sx + sw - fw : sx, sy, fw, 5);
+        txt(`ĐANG MỆT… ${(f.tired / 60).toFixed(1)}s`, i ? W - m : m, sy - 4, 10.5, '#d68cff', i ? 'right' : 'left');
+      } else {
+        const fw = Math.ceil(sw * Math.min(3, f.spam) / 3);
+        c.fillStyle = f.spam >= 3 ? (T % 8 < 4 ? '#ff4b2e' : '#ffd21f') : '#ff9d3b';
+        c.fillRect(i ? sx + sw - fw : sx, sy, fw, 5);
+        c.fillStyle = INK; for (const p of [1 / 3, 2 / 3]) c.fillRect(sx + sw * p | 0, sy, 2, 5);
+        txt(f.spam >= 3 ? 'QUÁ TẢI 3/3! ĐỔI CHIÊU!' : 'NHÀM 2/3 (-25%)', i ? W - m : m, sy - 4, 10.5, f.spam >= 3 ? '#ff4b2e' : '#ff9d3b', i ? 'right' : 'left');
+      }
+    }
     if (f.gd > 12) { const gw = Math.min(84, bw * .4) | 0, gx = i ? x : x + bw - gw; c.fillStyle = INK; c.fillRect(gx - 1, 28, gw + 2, 5); c.fillStyle = f.gd > 70 ? '#ff4b2e' : '#80e8ff'; c.fillRect(gx, 29, gw * f.gd / 100 | 0, 3); }
     const q = cb[i];
     if (q && q.n >= 1 && q.t < (q.n === 1 ? 52 : 88)) drawCombo(q, i, m);
@@ -1605,8 +1645,8 @@ function drawDebug(ox, gy) {
   // Bảng Frame Data trực tiếp góc trên giữa (dưới đồng hồ)
   const [A, B] = w.f;
   const dist = Math.round(Math.abs(B.x - A.x));
-  const s1 = `P1 ${A.c.id} | mv:${A.mv || 'idle'}(${A.t}) | y:${Math.round(A.y)} dj:${A.dj} | inv:${A.inv} gd:${Math.round(A.gd)} | dx:${dist}`;
-  const s2 = `P2 ${B.c.id} | mv:${B.mv || 'idle'}(${B.t}) | stun:${B.stun} fall:${B.fall ? 1 : 0} jug:${B.jug} | cb:${B.combo} dmg:${Math.round(B.cdmg)}`;
+  const s1 = `P1 ${A.c.id} | mv:${A.mv || 'idle'}(${A.t}) | y:${Math.round(A.y)} dj:${A.dj} | inv:${A.inv} gd:${Math.round(A.gd)} | sp:${A.spam} tr:${A.tired} | dx:${dist}`;
+  const s2 = `P2 ${B.c.id} | mv:${B.mv || 'idle'}(${B.t}) | stun:${B.stun} fall:${B.fall ? 1 : 0} jug:${B.jug} | cb:${B.combo} dmg:${Math.round(B.cdmg)} | sp:${B.spam} tr:${B.tired}`;
   c.setTransform(R, 0, 0, R, 0, 0);
   c.fillStyle = 'rgba(12,10,16,.78)'; c.fillRect(6, 52, W - 12, 30);
   c.font = '700 10px monospace'; c.textAlign = 'left';
@@ -1682,6 +1722,7 @@ $('gbody').onclick = e => {
     else if (k === 'near' && w) {
       if (cfg.kind !== 'train') { setGuideOpen(false); return; }
       w.f[0].x = Math.max(80, Math.min(STAGE - 160, w.f[1].x - 76)); w.f[0].y = 0; w.f[0].vy = 0; w.f[0].face = 1;
+      w.f[0].spam = 0; w.f[0].spamT = 0; w.f[0].tired = 0; w.f[0].lastSp = ''; w.f[0].spamMul = 1;
       w.f[1].hp = w.f[1].c.hp; w.f[1].y = 0; w.f[1].vy = 0; w.f[1].stun = 0; w.f[1].down = 0; w.f[1].fall = false;
       toast('Đã kéo sát bao cát (dx = 76px)!');
     }
