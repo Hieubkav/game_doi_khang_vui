@@ -72,7 +72,7 @@ const mvOf = (c, k) => { const b = MV[k]; if (!c.q || !b.dmg || b.air || k === '
 const SCALE = [1]; for (let i = 1; i < 16; i++) SCALE.push(SCALE[i - 1] * .89);
 const STAGE = 1000, G = .55;
 
-const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, dj:0, jk:0, ut:0, drunk:0, revived:0, revT:0, lastSp:'', spam:0, spamT:0, tired:0, spamMul:1, kmCd:0, oil:0, kmSlow:0, pullWind:0, qinAura:0, qinAuraT:0, qinSpdT:0, qinBg:0, qinBgT:0 });
+const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, dj:0, jk:0, ut:0, drunk:0, revived:0, revT:0, lastSp:'', spam:0, spamT:0, tired:0, spamMul:1, kmCd:0, oil:0, kmSlow:0, pullWind:0, qinAura:0, qinAuraT:0, qinSpdT:0, qinBg:0, qinBgT:0, ultArm:0 });
 const SPAM_MV = new Set(['sp', 'spu', 'spd', 'spa', 'up', 'sj']);
 const world = (a, b, view = 640) => ({ t:0, stop:0, dark:0, f:[mk(a, STAGE/2 - 85, 1), mk(b, STAGE/2 + 85, -1)], pr:[], traps:[], trapSeq:0, ev:[], time:300 * 60, over:false, view });
 const KM_MAX_TRAPS = 5;
@@ -188,26 +188,33 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
     if (!o.proj && !m.air) A.vx = -dir * 1.6;
     w.stop = 4; ev(w, 'block', { x:D.x - dir * 26, y:D.y - 72 }); return 2;
   }
-  const hurtNow = D.stun > 0 || D.fall; if (!hurtNow) { D.combo = 0; D.cdmg = 0; D.jug = 0; D.bounce = 0; D.bounced = 0; }
+  const ultArm = isUlt(D.mv) && D.ultArm; // 35% Siêu Giáp Chiêu Cuối: KHÔNG THỂ PHÁ CHIÊU cho mọi tướng!
+  const hurtNow = D.stun > 0 || D.fall; if (!hurtNow && !ultArm) { D.combo = 0; D.cdmg = 0; D.jug = 0; D.bounce = 0; D.bounced = 0; }
   const broken = D.ch > 0; D.ch = 0;
-  const counter = (D.mv || broken) && !hurtNow;
-  D.combo++; if (D.fall) D.jug++;
+  const counter = (D.mv || broken) && !hurtNow && !ultArm;
+  if (!ultArm) { D.combo++; if (D.fall) D.jug++; }
   const smul = o.ult ? 1 : (o.smul ?? A.spamMul ?? 1);
-  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, D.combo - 1)])) * smul * (counter ? 1.2 : 1) * (A.c.dm || 1) * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1); // dm: cân bằng dame từng tướng, pow: trùm đánh đau hơn
-  D.hp = Math.max(0, D.hp - dmg); D.cdmg += dmg;
+  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, Math.max(0, D.combo - 1))])) * smul * (counter ? 1.2 : 1) * (A.c.dm || 1) * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1) * (ultArm ? .5 : 1); // dm: cân bằng dame từng tướng, pow: trùm đánh đau hơn, ultArm: giảm 50% sát thương & không ngắt chiêu cuối
+  D.hp = Math.max(0, D.hp - dmg); if (!ultArm) D.cdmg += dmg;
   if (!o.ult && !o.proj && !m.sp && !SPAM_MV.has(A.mv) && A.spam > 0) {
     A.spam = Math.max(0, A.spam - 1);
     if (A.spam === 0) { A.lastSp = ''; A.spamT = 0; A.spamMul = 1; }
   }
   // Nội tại Chúa Giê-su: Phục Sinh ("3 NGÀY SAU...") — 1 lần/hiệp!
   if (D.c.id === 'jesus' && D.hp <= 0 && !D.revived) {
-    D.revived = 1; D.hp = 1; D.revT = 66; D.inv = 88; D.mv = null; D.stun = 0; D.bs = 0; D.fall = false; D.down = 0; D.y = 0; D.vy = 0; D.vx = 0; D.drunk = 0; D.ch = 0; D.sh = 0; D.combo = 0; D.tired = 0; D.spam = 0; D.spamT = 0; D.lastSp = ''; D.spamMul = 1;
+    D.revived = 1; D.hp = 1; D.revT = 66; D.inv = 88; D.mv = null; D.ultArm = 0; D.stun = 0; D.bs = 0; D.fall = false; D.down = 0; D.y = 0; D.vy = 0; D.vx = 0; D.drunk = 0; D.ch = 0; D.sh = 0; D.combo = 0; D.tired = 0; D.spam = 0; D.spamT = 0; D.lastSp = ''; D.spamMul = 1;
     w.stop = 10; ev(w, 'jesus_tomb', { x:D.x, who:idx(w, D) });
     return 1;
   }
   if (!o.ult) A.rage = Math.min(100, A.rage + dmg * .85);
   D.rage = Math.min(100, D.rage + dmg * .82); // ăn đòn tích nộ hợp lý với mốc máu x2 & Nổ Tách [O] (1/6 cây nộ)
-  D.up = 0; D.mv = null; D.dash = 0; D.sh = 0; D.gd = 0; D.stun = o.ult ? Math.max(m.stun, 46) : m.stun; D.vx = dir * m.kb;
+  if (ultArm && D.hp > 0) {
+    // Siêu Giáp Chiêu Cuối: hứng đòn KHÔNG bị ngắt chiêu, KHÔNG bị choáng/đẩy văng!
+    w.stop = 3;
+    ev(w, 'ult_armor_hit', { x:D.x - dir * 14, y:Math.min(D.y - 30, o.y ?? A.y + (m.hy || -70)), who:idx(w, D) });
+    return 1;
+  }
+  D.up = 0; D.mv = null; D.ultArm = 0; D.dash = 0; D.sh = 0; D.gd = 0; D.stun = o.ult ? Math.max(m.stun, 46) : m.stun; D.vx = dir * m.kb;
   if (m.slam && (D.y < -10 || D.fall) && D.hp > 0) {
     D.fall = true; D.vy = 11.5; D.vx = dir * 2.2; if (!D.bounced) D.bounce = 1;
   } else if (m.lift || D.fall || D.y < 0 || D.hp <= 0) {
@@ -225,22 +232,31 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
 function start(w, A, k) {
   if (isUlt(k)) {
     A.spam = 0; A.lastSp = ''; A.spamT = 0; A.spamMul = 1;
-  } else if (SPAM_MV.has(k)) {
-    if (A.lastSp === k && A.spamT > 0) {
-      A.spam++; A.spamT = 240;
-      if (A.spam >= 4) {
-        A.tired = 90; A.spam = 0; A.lastSp = ''; A.spamT = 0; A.spamMul = 1;
-        A.mv = null; A.duck = false; A.ch = 0; A.vx = 0; A.q = [];
-        ev(w, 'exhausted', { x:A.x, y:A.y, who:idx(w, A) });
-        return false;
-      }
-      A.spamMul = A.spam === 3 ? .45 : .75;
-      ev(w, 'spam_warn', { x:A.x, y:A.y - 112, lv:A.spam - 1, who:idx(w, A) });
-    } else {
-      A.lastSp = k; A.spam = 1; A.spamT = 240; A.spamMul = 1;
-    }
+    // 35% tỉ lệ Siêu Giáp Chiêu Cuối (không thể phá) cho MỌI TƯỚNG — dùng hash xác định để 100% đồng bộ Online!
+    const opp = w.f[0] === A ? w.f[1] : w.f[0];
+    w.ultSeq = (w.ultSeq || 0) + 1;
+    const roll = (((w.t * 2654435761) ^ ((A.x * 13 | 0) * 2246822519) ^ ((opp.x * 17 | 0) * 3266489917) ^ ((A.hp * 7 | 0) * 668265263) ^ (w.ultSeq * 374761393)) >>> 0) % 100;
+    A.ultArm = roll < 35 ? 1 : 0;
+    if (A.ultArm) ev(w, 'ult_armor_on', { x:A.x, y:A.y - 96, who:idx(w, A) });
   } else {
-    A.spamMul = 1;
+    A.ultArm = 0;
+    if (SPAM_MV.has(k)) {
+      if (A.lastSp === k && A.spamT > 0) {
+        A.spam++; A.spamT = 240;
+        if (A.spam >= 4) {
+          A.tired = 90; A.spam = 0; A.lastSp = ''; A.spamT = 0; A.spamMul = 1;
+          A.mv = null; A.duck = false; A.ch = 0; A.vx = 0; A.q = [];
+          ev(w, 'exhausted', { x:A.x, y:A.y, who:idx(w, A) });
+          return false;
+        }
+        A.spamMul = A.spam === 3 ? .45 : .75;
+        ev(w, 'spam_warn', { x:A.x, y:A.y - 112, lv:A.spam - 1, who:idx(w, A) });
+      } else {
+        A.lastSp = k; A.spam = 1; A.spamT = 240; A.spamMul = 1;
+      }
+    } else {
+      A.spamMul = 1;
+    }
   }
   A.mv = k; A.t = 0; A.did = 0; A.duck = !!MV[k].duck;
   if (k === 'sp' && A.c.id === 'ham') A.nap = w.t + 100;
@@ -308,8 +324,12 @@ function burst(w, A, D) {
   A.inv = 22; A.shCd = 28; A.face = dir;
   for (const p of w.pr) if (p.o === D && !MUA(p) && Math.abs(p.x - A.x) < 230) p.life = 0;
   if (D.hp > 0 && Math.abs(D.x - A.x) < 250 && Math.abs(D.y - A.y) < 170) {
-    if (!isUlt(D.mv) || D.did !== 1) D.mv = null;
-    D.vx = dir * 14; D.vy = -7.2; D.y = Math.min(D.y, -1); D.fall = true; D.stun = 24; D.bs = 0; D.ch = 0; D.sh = 0; D.combo = 0; D.inv = Math.max(D.inv, 14);
+    if (isUlt(D.mv) && D.ultArm) {
+      ev(w, 'ult_armor_hit', { x:D.x, y:D.y - 72, who:idx(w, D) });
+    } else {
+      if (!isUlt(D.mv) || D.did !== 1) D.mv = null;
+      D.vx = dir * 14; D.vy = -7.2; D.y = Math.min(D.y, -1); D.fall = true; D.stun = 24; D.bs = 0; D.ch = 0; D.sh = 0; D.combo = 0; D.inv = Math.max(D.inv, 14);
+    }
   }
   w.stop = 8;
   ev(w, 'burst', { x:A.x, y:A.y - 60, who:idx(w, A), id:A.c.id });
@@ -1201,7 +1221,7 @@ function stepF(w, A, D, raw) {
     if (--A.revT === 0) {
       A.hp = Math.round(A.c.hp * .25); A.rage = Math.min(100, A.rage + 25); A.inv = 36;
       const dir = Math.sign(D.x - A.x) || A.face;
-      if (D.hp > 0 && Math.abs(D.x - A.x) < 230) { D.vx = dir * 13; D.vy = -7.2; D.y = Math.min(D.y, -1); D.fall = true; D.stun = 26; D.mv = null; }
+      if (D.hp > 0 && Math.abs(D.x - A.x) < 230 && !(isUlt(D.mv) && D.ultArm)) { D.vx = dir * 13; D.vy = -7.2; D.y = Math.min(D.y, -1); D.fall = true; D.stun = 26; D.mv = null; }
       w.stop = 10; ev(w, 'jesus_revive', { x:A.x, who:idx(w, A) });
     }
     return;
@@ -1214,6 +1234,7 @@ function stepF(w, A, D, raw) {
   if (A.q.some(z => z.k === 'g')) e.g = true;
   if (A.q.some(z => z.k === 'x')) e.x = true;
   if (A.jk > 0) { A.jk--; e.k = true; }
+  if (!isUlt(A.mv)) A.ultArm = 0;
   if (A.inv > 0) A.inv--; if (A.rec > 0) A.rec--; if (A.shCd > 0) A.shCd--; if (A.kmCd > 0) A.kmCd--; if (A.oil > 0) A.oil--; if (A.kmSlow > 0) A.kmSlow--; if (A.qinSpdT > 0) A.qinSpdT--; if (A.qinBgT > 0 && --A.qinBgT === 0) A.qinBg = 0; if (A.qinAuraT > 0 && !isUlt(A.mv) && --A.qinAuraT === 0) { A.qinAura = 0; ev(w, 'qin_aura_end', { x:A.x, who:idx(w, A) }); } if (A.gd > 0 && !A.bs) A.gd = Math.max(0, A.gd - .22);
   if (A.spamT > 0 && --A.spamT === 0) { A.spam = 0; A.lastSp = ''; A.spamMul = 1; }
   if (A.tired > 0) A.tired--;
@@ -1660,4 +1681,4 @@ function bot(lv, rnd = Math.random, show = false) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(1200, 480 + n * 65), pow:Math.min(1.65, 1 + n * .05), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt, placeTrap, addQinAura };
 
-const BAN = 'hcm-bvn-19';
+const BAN = 'hcm-bvn-20';
