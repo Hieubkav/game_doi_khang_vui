@@ -212,7 +212,7 @@ const sharp = m => { if (!m || m.big) return; m.big = new Image(); m.big.onload 
 const SRC = { xanh:['mat-xanh', '#ffb27a'], do:['anh-do', '#9db8ff'], meo:['meo-choi', '#ffc9a8'], cam:['meo-cam', '#a9c4ff'], ca:['meo-ca', '#ffc4d6'], ly:['hai-ly', '#b9a8ff'], u:['meo-u', '#a9d4ff'], vang:['tho-vang', '#a8f0c0'], hong:['tho-hong', '#a9c4ff'], cho:['cho', '#ffc4d6'], gau:['gau', '#ffd9a8'], vit:['vit', '#ffe08a'], rach:['cho-rach', '#a9c4ff'], que:['que', '#a9d4ff'], ech:['ech-xanh', '#ffc4a0'], chill:['chill', '#b4c0ff'], ham:['hamster', '#a9d4ff'], ngua:['ngua', '#a9c4ff'], tu:['meo-ba-tu', '#a9c4ff'], wukong:['ton-ngo-khong', '#a9d4ff'], mao:['mao-trach-dong', '#9ec4ff'], jesus:['chua-gie-su', '#a8d6ff'], hcm:['ho-chi-minh', '#a8d6ff'], khongminh:['gia-cat-luong', '#ffb9a0'] };
 const SH = {}, ALT = {}, WAIT = {}, THE = new Image(); THE.onload = () => thumbs(); THE.src = 'art/the.webp';
 function need(id) { // tải bộ hình của một nhân vật, giữ tối đa bốn bộ
-  if (!DWK.src) DWK.src = 'art/do-ngo-khong.webp'; if (id === 'mao' && !DWM.src) DWM.src = 'art/do-mao.webp'; if (id === 'jesus') { if (!DWJ.src) DWJ.src = 'art/do-gie-su.webp'; if (!DWJ2.src) DWJ2.src = 'art/do-gie-su-2.webp'; if (!DWJF.src) DWJF.src = 'art/do-gie-su-fat.webp'; loadJesusSfx(); } if (id === 'hcm' && !DWH.src) DWH.src = 'art/do-hcm.webp'; if (id === 'khongminh') { if (!DKM.src) DKM.src = 'art/do-khong-minh.webp'; if (!DKM2.src) DKM2.src = 'art/do-khong-minh-2.webp'; } if (id === 'que' && !DAU.src) DAU.src = 'art/que-dau.webp'; if (id === 'tu') DBT.src ||= 'art/do-ba-tu.webp'; if (id === 'ngua' && !DNG.src) DNG.src = 'art/do-ngua.webp'; if (id === 'ham' && !DHA.src) DHA.src = 'art/do-hamster.webp'; if (id === 'rach' && !DOX.src) DOX.src = 'art/do-xom.webp'; if (!DCH.src && ['xanh', 'do', 'ly', 'u', 'vang', 'vit'].includes(id)) DCH.src = 'art/do-chieu.webp';
+  if (!DWK.src) DWK.src = 'art/do-ngo-khong.webp'; if (id === 'mao' && !DWM.src) DWM.src = 'art/do-mao.webp'; if (id === 'jesus') { if (!DWJ.src) DWJ.src = 'art/do-gie-su.webp'; if (!DWJ2.src) DWJ2.src = 'art/do-gie-su-2.webp'; if (!DWJF.src) DWJF.src = 'art/do-gie-su-fat.webp'; loadJesusSfx(); } if (id === 'hcm' && !DWH.src) DWH.src = 'art/do-hcm.webp'; if (id === 'khongminh') { if (!DKM.src) DKM.src = 'art/do-khong-minh.webp'; if (!DKM2.src) DKM2.src = 'art/do-khong-minh-2.webp'; loadKmSfx(); } if (id === 'que' && !DAU.src) DAU.src = 'art/que-dau.webp'; if (id === 'tu') DBT.src ||= 'art/do-ba-tu.webp'; if (id === 'ngua' && !DNG.src) DNG.src = 'art/do-ngua.webp'; if (id === 'ham' && !DHA.src) DHA.src = 'art/do-hamster.webp'; if (id === 'rach' && !DOX.src) DOX.src = 'art/do-xom.webp'; if (!DCH.src && ['xanh', 'do', 'ly', 'u', 'vang', 'vit'].includes(id)) DCH.src = 'art/do-chieu.webp';
   if (SH[id] || WAIT[id]) return; const i = WAIT[id] = new Image();
   i.onload = async () => { let b = i; try { b = await createImageBitmap(i); } catch {} SH[id] = b; delete WAIT[id]; const keep = cfg.c.map(k => CHARS[k]?.id); for (const k of Object.keys(SH)) if (Object.keys(SH).length > 4 && k !== id && !keep.includes(k)) { SH[k].close?.(); delete SH[k]; delete ALT[k]; } if (scr === 'select') cards(); };
   i.src = `art/${SRC[id][0]}.webp`;
@@ -257,11 +257,13 @@ function spr(g, id, n, x, y, face, o = {}) {
 /* ---------- Âm thanh 8 bit, SFX thật nén siêu nhẹ (WebAudio Zero-Lag) & Giọng nói ---------- */
 let ac = null, noiseBuf = null, muted = store.get('mute', false), voiceOn = store.get('voice', true);
 const JESUS_SFX = ['bell','chant','hallelujah','hallelujah_fat','harp','splash','thunder','v_buffet','v_cheek','v_fat_baptize','v_fatality','v_gate','v_karma','v_quote','v_revive','v_supper','v_tomb','v_var','v_water','v_wine'];
+const KM_SFX = ['drum','fire','gong','guqin','guqin_short','wind','v_ambush','v_bagua','v_bush','v_chibi','v_emptycity','v_fire','v_grass','v_lantern','v_lose','v_shameless','v_win','v_wind'];
 const SFX_RAW = {}, SFX_BUF = {}, SFX_WAIT = {};
-let curVoiceSrc = null, curVoiceGain = null, curVoicePrio = 0, sfxWarmed = false;
+let curVoiceSrc = null, curVoiceGain = null, curVoicePrio = 0, sfxWarmed = false, kmSfxWarmed = false;
 function fetchSfx(k) {
   if (SFX_BUF[k] || SFX_RAW[k] || SFX_WAIT[k]) return SFX_WAIT[k];
-  return SFX_WAIT[k] = fetch(`sfx/jesus/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(ab => {
+  const path = k.includes('/') ? `sfx/${k}.mp3` : `sfx/jesus/${k}.mp3`;
+  return SFX_WAIT[k] = fetch(path).then(r => r.ok ? r.arrayBuffer() : null).then(ab => {
     delete SFX_WAIT[k];
     if (!ab) return null;
     SFX_RAW[k] = ab;
@@ -279,6 +281,12 @@ function loadJesusSfx() {
   sfxWarmed = true;
   for (const k of JESUS_SFX) fetchSfx(k);
 }
+function loadKmSfx() {
+  if (kmSfxWarmed) return;
+  kmSfxWarmed = true;
+  for (const k of KM_SFX) fetchSfx('khongminh/' + k);
+}
+const playKm = (k, vol = .85, isVoice = false, prio = 1) => playSfx('khongminh/' + k, vol, isVoice, prio);
 // prio: 1=chiêu thường (KHÔNG cắt ngang câu đang nói), 2=Tuyệt chiêu/Phản đòn, 3=Phục sinh, 4=Fatality
 function playSfx(k, vol = .85, isVoice = false, prio = 1) {
   if (muted || (isVoice && !voiceOn)) return;
@@ -634,20 +642,20 @@ function handle(e) {
     case 'earth_ult': flash = 6; shake = Math.max(shake, 8); noise(.24, 650, .65); tone(150, 50, .28, .15, 0, 'sawtooth'); break;
     case 'earth_hit': dust(e.x, 10); fx.push({ k:'ebeam', x:e.x, y:0, t:0, life:34, w:72 }); fx.push({ k:'ring', x:e.x, y:-14, t:0, life:24, r:92, col:'#ff9d3b' }); shake = Math.max(shake, 7); noise(.14, 900, .5); tone(210, 75, .14, .11, 0, 'sawtooth'); break;
     case 'earth_boom': dust(e.x, 18); fx.push({ k:'ebeam', x:e.x, y:0, t:0, life:52, w:152 }); fx.push({ k:'ring', x:e.x, y:-24, t:0, life:38, r:195, col:'#ff9d3b' }); fx.push({ k:'ring', x:e.x, y:-24, t:0, life:30, r:145, col:'#ffd21f' }); shake = Math.max(shake, 15); flash = 8; noise(.42, 750, .9); tone(140, 32, .45, .17, 0, 'sawtooth'); break;
-    case 'km_place': dust(e.x, 6); fx.push({ k:'ring', x:e.x, y:e.y - 16, t:0, life:16, r:52, col:e.k === 'lantern' ? '#ff9d3b' : e.k === 'bush' ? '#7ee878' : '#ffd21f' }); tone(e.k === 'lantern' ? 523 : 330, e.k === 'lantern' ? 659 : 440, .12, .07, 0, 'triangle'); break;
-    case 'km_wind': fx.push({ k:'kmwind', x:e.x, face:e.face, pull:e.pull, t:0, life:26 }); shake = Math.max(shake, 4); noise(.24, 1500, .42); tone(e.pull ? 620 : 280, e.pull ? 260 : 780, .24, .09, 0, 'sine'); break;
-    case 'km_ambush': dust(e.x, 12); fx.push({ k:'kmambush', x:e.x, dir:e.dir, t:0, life:34 }); fx.push({ k:'ring', x:e.x, y:-40, t:0, life:22, r:88, col:'#ffd21f' }); fx.push({ k:'pop', s:'PHỤC KÍCH!', x:e.x, y:-112, t:0, life:34, col:'#ffd21f' }); shake = Math.max(shake, 9); flash = 4; noise(.18, 2200, .6); [523, 659, 880].forEach((f, i) => tone(f, f * .8, .08, .1, i * .035, 'square')); break;
-    case 'km_fire': dust(e.x, 12); fx.push({ k:'kmfire', x:e.x, big:0, t:0, life:36 }); fx.push({ k:'ring', x:e.x, y:-34, t:0, life:24, r:96, col:'#ff5a2a' }); if (e.chain > 0) fx.push({ k:'pop', s:`CHÁY LAN x${e.chain + 1}!`, x:e.x, y:-120, t:0, life:34, col:'#ff9d3b' }); shake = Math.max(shake, 9); flash = 4; noise(.24, 950, .65); tone(220, 62, .24, .14, 0, 'sawtooth'); break;
-    case 'km_bush_fire': dust(e.x, 16); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:42 }); fx.push({ k:'kmambush', x:e.x, dir:1, t:0, life:28 }); fx.push({ k:'ring', x:e.x, y:-42, t:0, life:28, r:125, col:'#ff4b2e' }); fx.push({ k:'pop', s:'HỎA CÔNG PHỤC BINH!', x:e.x, y:-128, t:0, life:38, col:'#ffd21f' }); shake = Math.max(shake, 12); flash = 6; noise(.3, 850, .8); tone(180, 48, .3, .16, 0, 'sawtooth'); break;
-    case 'km_lantern_boom': fx.push({ k:'kmfire', x:e.x, y:e.y, big:0, t:0, life:30 }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:86, col:'#ff9d3b' }); shake = Math.max(shake, 8); flash = 4; noise(.2, 1100, .58); tone(280, 72, .2, .12, 0, 'sawtooth'); break;
-    case 'km_bagua': flash = 6; shake = Math.max(shake, 7); [293.7, 329.6, 392, 440, 587.3].forEach((f, i) => tone(f, f, .24, .07, i * .07, 'triangle')); break;
-    case 'km_bagua_boom': dust(e.x, 18); fx.push({ k:'ring', x:e.x, y:-58, t:0, life:34, r:185, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-58, t:0, life:26, r:130, col:'#66f0ff' }); shake = Math.max(shake, 14); flash = 7; noise(.38, 950, .85); tone(160, 38, .38, .15, 0, 'sawtooth'); break;
-    case 'km_emptycity': flash = 5; [587.3, 440, 392, 329.6, 293.7, 440].forEach((f, i) => tone(f, f * .995, .45, .07, i * .16, 'triangle')); break;
-    case 'km_guqin_wave': fx.push({ k:'ring', x:e.x, y:-66, t:0, life:32, r:210, col:'#80e8ff' }); [440, 523.3, 659.3].forEach((f, i) => tone(f, f * .99, .32, .065, i * .08, 'triangle')); break;
-    case 'km_chibi': flash = 7; shake = Math.max(shake, 9); noise(.45, 700, .65); [146.8, 196, 220, 293.7].forEach((f, i) => tone(f, f, .26, .09, i * .08, 'sawtooth')); break;
-    case 'km_chibi_wave': fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:40 }); fx.push({ k:'ring', x:e.x, y:-26, t:0, life:24, r:115, col:'#ff5a2a' }); shake = Math.max(shake, 8); noise(.18, 900, .55); break;
-    case 'km_chibi_trap': dust(e.x, 14); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:48 }); fx.push({ k:'ring', x:e.x, y:-40, t:0, life:30, r:155, col:'#ffd21f' }); shake = Math.max(shake, 13); flash = 6; noise(.28, 800, .82); tone(165, 42, .28, .15, 0, 'sawtooth'); break;
-    case 'km_chibi_boom': dust(e.x, 22); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:56 }); fx.push({ k:'ring', x:e.x, y:-48, t:0, life:38, r:210, col:'#ff4b2e' }); shake = Math.max(shake, 16); flash = 9; noise(.45, 750, .92); tone(135, 32, .45, .17, 0, 'sawtooth'); break;
+    case 'km_place': dust(e.x, 6); fx.push({ k:'ring', x:e.x, y:e.y - 16, t:0, life:16, r:52, col:e.k === 'lantern' ? '#ff9d3b' : e.k === 'bush' ? '#7ee878' : '#ffd21f' }); playKm('guqin_short', .55); playKm(e.k === 'lantern' ? 'v_lantern' : e.k === 'bush' ? 'v_bush' : 'v_grass', .95, true, 1); break;
+    case 'km_wind': fx.push({ k:'kmwind', x:e.x, face:e.face, pull:e.pull, t:0, life:26 }); shake = Math.max(shake, 4); playKm('wind', .92); playKm('v_wind', .95, true, 1); break;
+    case 'km_ambush': dust(e.x, 12); fx.push({ k:'kmambush', x:e.x, dir:e.dir, t:0, life:34 }); fx.push({ k:'ring', x:e.x, y:-40, t:0, life:22, r:88, col:'#ffd21f' }); fx.push({ k:'pop', s:'PHỤC KÍCH!', x:e.x, y:-112, t:0, life:34, col:'#ffd21f' }); shake = Math.max(shake, 9); flash = 4; playKm('drum', .75); playKm('v_ambush', 1, true, 2); break;
+    case 'km_fire': dust(e.x, 12); fx.push({ k:'kmfire', x:e.x, big:0, t:0, life:36 }); fx.push({ k:'ring', x:e.x, y:-34, t:0, life:24, r:96, col:'#ff5a2a' }); if (e.chain > 0) fx.push({ k:'pop', s:`CHÁY LAN x${e.chain + 1}!`, x:e.x, y:-120, t:0, life:34, col:'#ff9d3b' }); shake = Math.max(shake, 9); flash = 4; playKm('fire', .92); playKm('v_fire', 1, true, 2); break;
+    case 'km_bush_fire': dust(e.x, 16); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:42 }); fx.push({ k:'kmambush', x:e.x, dir:1, t:0, life:28 }); fx.push({ k:'ring', x:e.x, y:-42, t:0, life:28, r:125, col:'#ff4b2e' }); fx.push({ k:'pop', s:'HỎA CÔNG PHỤC BINH!', x:e.x, y:-128, t:0, life:38, col:'#ffd21f' }); shake = Math.max(shake, 12); flash = 6; playKm('fire', .95); playKm('gong', .7); playKm('v_fire', 1, true, 2); break;
+    case 'km_lantern_boom': fx.push({ k:'kmfire', x:e.x, y:e.y, big:0, t:0, life:30 }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:86, col:'#ff9d3b' }); shake = Math.max(shake, 8); flash = 4; playKm('fire', .85); break;
+    case 'km_bagua': flash = 6; shake = Math.max(shake, 7); playKm('gong', .9); playKm('v_bagua', 1, true, 2); break;
+    case 'km_bagua_boom': dust(e.x, 18); fx.push({ k:'ring', x:e.x, y:-58, t:0, life:34, r:185, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-58, t:0, life:26, r:130, col:'#66f0ff' }); shake = Math.max(shake, 14); flash = 7; playKm('gong', .95); playKm('drum', .82); break;
+    case 'km_emptycity': flash = 5; playKm('guqin', .9); playKm('v_emptycity', 1, true, 2); break;
+    case 'km_guqin_wave': fx.push({ k:'ring', x:e.x, y:-66, t:0, life:32, r:210, col:'#80e8ff' }); playKm('guqin_short', .82); break;
+    case 'km_chibi': flash = 7; shake = Math.max(shake, 9); playKm('drum', .92); playKm('wind', .8); playKm('v_chibi', 1, true, 2); break;
+    case 'km_chibi_wave': fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:40 }); fx.push({ k:'ring', x:e.x, y:-26, t:0, life:24, r:115, col:'#ff5a2a' }); shake = Math.max(shake, 8); playKm('fire', .72); break;
+    case 'km_chibi_trap': dust(e.x, 14); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:48 }); fx.push({ k:'ring', x:e.x, y:-40, t:0, life:30, r:155, col:'#ffd21f' }); shake = Math.max(shake, 13); flash = 6; playKm('fire', .95); playKm('gong', .78); break;
+    case 'km_chibi_boom': dust(e.x, 22); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:56 }); fx.push({ k:'ring', x:e.x, y:-48, t:0, life:38, r:210, col:'#ff4b2e' }); shake = Math.max(shake, 16); flash = 9; playKm('gong', .95); playKm('fire', .95); break;
     case 'ult': { ult = { who:e.who, k:e.k || 'ult', t:0 }; flash = 8; tone(110, 880, .5, .12, 0, 'sawtooth'); tone(880, 1760, .25, .08, .4); const fc = w.f[e.who]?.c; if (fc?.id !== 'jesus' && fc?.id !== 'khongminh') { const line = fc?.id === 'hcm' ? (ult.k === 'ultu' ? 'Five teachings!' : ult.k === 'ultd' ? 'Set sail!' : 'Independence!') : fc?.id === 'mao' ? (ult.k === 'ultu' ? 'Big poster!' : ult.k === 'ultd' ? 'World record!' : 'Red sun!') : (ult.k === 'ultu' ? 'Sky breaker!' : ult.k === 'ultd' ? 'Earthquake!' : 'Finish!'); speak(line, { rate:.94, pitch:fc?.id === 'hcm' ? .88 : 1.02, prio:2 }); } } break;
     case 'wail': shake = 8; for (let i = 0; i < 6; i++) tone(560 + i % 2 * 120, 430, .2, .11, i * .19, 'sawtooth'); break;
     case 'call': [392, 392, 587].forEach((f, i) => tone(f, f, .11, .1, i * .13)); break;
@@ -681,40 +689,32 @@ function startFatality(who, isTrain = false) {
     fatChord([146.8, 220, 261.6, 349.2], 5.4, .036, 'triangle');
   } else if (A.c.id === 'khongminh') {
     DKM.src ||= 'art/do-khong-minh.webp'; DKM2.src ||= 'art/do-khong-minh-2.webp';
-    fatChord([146.8, 220, 293.7, 329.6], 7.0, .038, 'triangle'); // Hợp âm Ngũ Cung cổ cầm Không Thành Kế
-    [587.3, 523.3, 440, 392, 329.6].forEach((f, i) => tone(f, f * .99, .55, .07, i * .26, 'triangle'));
+    loadKmSfx();
+    playKm('guqin', .9); playKm('v_emptycity', 1, true, 4);
   }
 }
 function tickFatality() {
   const f = fat, t = ++f.t, A = w.f[f.who], D = w.f[f.vic];
   if (f.bolt > 0) f.bolt--;
   if (f.id === 'khongminh') {
-    // Hồi 1 (0.0 – 6.5s · t=0..390): Đêm sương Không Thành Kế + Đàn Cổ Cầm ngũ cung du dương làm địch run sợ!
-    if (t < 380 && t % 52 === 0) {
-      const notes = [293.7, 329.6, 392, 440, 523.3, 587.3, 440, 392];
-      const nf = notes[(t / 52 | 0) % notes.length];
-      tone(nf, nf * .992, .65, .075, 0, 'triangle');
-      tone(nf / 2, nf / 2, .55, .04, 0, 'sine');
-      fx.push({ k:'ring', x:A.x, y:-68, t:0, life:38, r:175, col:'#80e8ff' });
-    }
-    // Hồi 2 (6.5 – 14.0s · t=390..840): Trống trận Xích Bích nổi lên -> Đổi nền Biển Lửa rực cháy -> Gió Đông thổi chiến thuyền lửa & lính phục binh ập tới!
+    // Hồi 1 (0.0 – 6.5s · t=0..390): Nhạc Cổ Cầm thật + Không Thành Kế làm địch run sợ!
+    if (t < 380 && t % 62 === 0) fx.push({ k:'ring', x:A.x, y:-68, t:0, life:38, r:175, col:'#80e8ff' });
+    // Hồi 2 (6.5 – 14.0s · t=390..840): Chiêng đồng + Trống trận thật + Câu thoại Tam Quốc 1994 lồng tiếng kinh điển ("Mặt dày vô sỉ!") + Biển lửa Xích Bích!
     if (t === 390) {
       flash = 9; shake = 14;
-      fatChord([110, 164.8, 220, 261.6], 7.5, .044, 'sawtooth');
-      noise(.5, 650, .75);
+      playKm('gong', .95); playKm('drum', .92); playKm('v_shameless', 1, true, 4);
     }
-    if (t >= 410 && t <= 810 && t % 44 === 0) { // Tiếng trống trận dồn dập + rung chuyển mặt đất!
+    if (t === 590) { playKm('drum', .92); playKm('fire', .9); shake = 13; }
+    if (t === 740) { playKm('wind', .85); playKm('fire', .88); }
+    if (t >= 410 && t <= 810 && t % 48 === 0) {
       shake = Math.max(shake, 10);
-      tone(110, 42, .22, .16, 0, 'triangle');
-      noise(.14, 520, .55);
       fx.push({ k:'kmfire', x:D.x + (Math.random() - .5) * 140, big:1, t:0, life:38 });
     }
-    if (t === 560) { flash = 7; shake = 13; fx.push({ k:'kmambush', x:D.x - A.face * 48, dir:A.face, t:0, life:52 }); noise(.28, 1800, .65); }
-    // Hồi 3 (14.0 – 20.0s · t=840..1200): Đại trận Bát Quái bùng sáng + Địch gục ngã + Mưa đèn trời & lông ngỗng trắng!
+    if (t === 560) { flash = 7; shake = 13; fx.push({ k:'kmambush', x:D.x - A.face * 48, dir:A.face, t:0, life:52 }); }
+    // Hồi 3 (14.0 – 20.0s · t=840..1200): Chiêng đồng Bát Quái + "Mưu sự tại nhân, thành sự tại thiên..." + Mưa đèn trời & lông ngỗng!
     if (t === 840) {
       D.down = 999; flash = 9; shake = 18; dust(D.x, 22);
-      fatChord([130.8, 196, 261.6, 329.6, 392], 6.0, .046, 'triangle');
-      noise(.48, 700, .92); tone(140, 32, .45, .17, 0, 'sawtooth');
+      playKm('gong', .95); playKm('fire', .85); playKm('v_win', 1, true, 4);
     }
     if (t >= 860 && t <= 1175 && t % 20 === 0) {
       for (let i = 0; i < 6; i++) fx.push({ k:'jfeather', x:(A.x + D.x) / 2 + (Math.random() - .5) * 320, y:-40 - Math.random() * 170, vx:(Math.random() - .5) * 5, vy:-2 - Math.random() * 3.5, t:0, life:76, col:i % 2 ? '#fff' : '#ffd21f' });
@@ -829,7 +829,9 @@ function after() {
     const lq = loserCh && LOSE_QUOTE[loserCh.id] ? `${loserCh.name}: "${LOSE_QUOTE[loserCh.id][T % LOSE_QUOTE[loserCh.id].length]}"` : '';
     fin = { i, id, k, q:(QUOTE[id] || QUOTE[0])[T % (QUOTE[id] || QUOTE[0]).length], lq, t:0 };
     $('end').hidden = false;
-    [784, 784, 784, 1047, 932, 1047].forEach((f, n) => tone(f, f, .13, .1, n * .13));
+    if (loserCh?.id === 'khongminh') { playKm('guqin_short', .75); playKm('v_lose', 1, true, 3); }
+    else if (CHARS[id]?.id === 'khongminh') { playKm('gong', .7); playKm('v_win', 1, true, 3); }
+    else [784, 784, 784, 1047, 932, 1047].forEach((f, n) => tone(f, f, .13, .1, n * .13));
   } else { round++; newRound(); }
 }
 
