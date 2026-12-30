@@ -65,7 +65,7 @@ const gayL = t => t < 8 || t > 26 ? 0 : t <= 13 ? (t - 7) * 44 : t <= 19 ? 264 :
 const SPIN = [20, 32, 44, 56, 68, 80, 92];
 const LECH = [0, -34, 30, 0, 38, -26, 14, -38, 24, 0]; // Mưa tiền: cọc tiền thứ n rơi lệch bao nhiêu so với đối thủ
 const SONG = [14,14,13,12,11,10,8,6,4,2,0,-3,-5,-7,-9,-10,-12,-13,-14,-14,-14,-14,-13,-12,-11,-9,-7,-5,-3,-1,1,3,6,8,9,11,12,13,14,14,14,13,13,12,10,9,7,5,2,0,-2,-4,-6,-8,-10,-11,-13,-13,-14,-14,-14,-13,-12,-11,-10,-8,-6,-4,-2,1,3,5,7,9,10,12,13,14,14,14,14,13,12,11,9,7,5,3,1,-1,-4,-6,-8,-9,-11,-12,-13,-14,-14,-14,-13,-13]; // 14*cos(n*.16) làm tròn; ghi sẵn vì mỗi trình duyệt tính cos có thể lệch chút xíu
-const MUA = p => p.k === 'man' || p.k === 'tien' || p.k === 'gao' || p.k === 'cuoi' || p.k === 'hoi'; // vật bay thuộc tuyệt chiêu: không bị triệt tiêu, không dội được
+const MUA = p => p.k === 'man' || p.k === 'tien' || p.k === 'gao' || p.k === 'cuoi' || p.k === 'hoi' || p.k === 'km_sky_lantern'; // vật bay thuộc tuyệt chiêu: không bị triệt tiêu, không dội được
 const TUNE = {}; // bảng đòn đã chỉnh cho nhân vật có q, tính một lần
 const mvOf = (c, k) => { const b = MV[k]; if (!b.dmg || k === 'slap') return b; if (b.air) { if (c.id !== 'khongminh') return b; const t = TUNE[c.id] ||= {}; return t[k] ||= { ...b, dmg:b.dmg * .5 }; } if (!c.q) return b; const t = TUNE[c.id] ||= {}; return t[k] ||= { ...b, on:Math.max(3, b.on - c.q.f), off:b.off - c.q.f, end:b.end - c.q.f * 2, rx:b.rx * c.q.rx, dmg:b.dmg * c.q.dmg }; };
 // Nhân tay thay vì dùng luỹ thừa để mọi trình duyệt ra đúng một số (hai máy online phải tính giống hệt nhau)
@@ -946,12 +946,20 @@ function act(w, A, D, e) {
           land(w, A, D, { dmg:14, stun:46, kb:13, lift:11, big:1, sp:1 }, { ult:1, y:D.y - 66 });
         }
       }
-    } else if (A.c.id === 'khongminh') { // S+I: Tứ Luân Xa · Đại Hỏa Công Xích Bích — Ngồi Xe Lăn Gỗ Độ Lửa Turbo phóng drift xuyên sân + chiến thuyền lửa + ĐỐT NỔ MỌI ĐỒ (+14 DMG/món + ĐỐT 4s)!
+    } else if (A.c.id === 'khongminh') { // S+I: Tứ Luân Xa · Đại Hỏa Công Xích Bích — Xe Lăn Độ Lửa Turbo + 5 Đèn Khổng Minh rơi từ trời + Đốt nổ mọi đồ (+14/món) + CHÁY 10 GIÂY!
       if (t === 10) ev(w, 'km_chibi', { x:A.x, face:A.face, who:idx(w, A) });
       if (t >= 18 && t < 92) {
         A.inv = Math.max(A.inv, 2);
         A.vx = A.face * (A.did === 1 ? 8.2 : 13.4);
         if ((t - 18) % 16 === 0) ev(w, 'km_wheel', { x:A.x - A.face * 34, dir:-A.face });
+      }
+      // 5 Đèn Trời Khổng Minh rực lửa rơi từ trên trời xuống rải khắp sân đấu!
+      const SKY_T = [28, 42, 56, 70, 84];
+      const si = SKY_T.indexOf(t);
+      if (si >= 0) {
+        const offs = [-180, -90, 0, 90, 180];
+        const tx = Math.max(70, Math.min(STAGE - 70, D.x + offs[si] * A.face));
+        w.pr.push({ k:'km_sky_lantern', o:A, n:si, x:tx, y:-320, vx:A.face * .8, vy:5.4, g:.22, r:28, life:80, m:{ dmg:4.5, stun:28, kb:2.2, lift:6.2, big:1, sp:1 }, smul:1 });
       }
       if (t >= 22 && t <= 76 && (t - 22) % 18 === 0) {
         const n = (t - 22) / 18;
@@ -959,6 +967,7 @@ function act(w, A, D, e) {
         if (Math.abs(D.x - A.x) < 280 || (dx > -60 && dx < 520)) {
           dung(A, D);
           const z = land(w, A, D, { dmg:3.5, stun:34, kb:2.6, sp:1 }, { ult:1, y:D.y - 64 });
+          if (z === 1 && D.hp > 0) D.burn = Math.max(D.burn, 600); // Cháy Xích Bích 10 giây!
           if (z) A.did = z;
         }
       }
@@ -972,6 +981,7 @@ function act(w, A, D, e) {
         if (lit > 0 && D.hp > 0) {
           dung(A, D);
           const z = land(w, A, D, { dmg:lit * 14, stun:40, kb:4, lift:8, big:1, sp:1 }, { ult:1, y:D.y - 68 });
+          if (z === 1 && D.hp > 0) D.burn = Math.max(D.burn, 600);
           if (z) A.did = z;
         }
       }
@@ -980,7 +990,7 @@ function act(w, A, D, e) {
         if (A.did === 1 || Math.abs(D.x - A.x) < 420 || (dx > -80 && dx < 540)) {
           dung(A, D);
           const z = land(w, A, D, { dmg:8, stun:34, kb:12, lift:10, big:1, sp:1 }, { ult:1, y:D.y - 66 });
-          if (z === 1 && D.hp > 0) D.burn = Math.max(D.burn, 240); // Cháy Xích Bích: ĐỐT 4 giây!
+          if (z === 1 && D.hp > 0) D.burn = Math.max(D.burn, 600); // Để lại hiệu ứng CHÁY 10 giây (600 frames)!
         }
       }
     } else { // Toàn bộ nhân vật khác: Địa Chấn Cực Đại — 6 cột sóng địa chấn nổ liên hoàn dọc mặt đất!
@@ -1411,12 +1421,27 @@ function step(w, i0, i1) {
         }
       }
     }
+    if (p.k === 'km_sky_lantern' && p.y > -8) {
+      p.life = 0;
+      ev(w, 'km_lantern_boom', { x:p.x, y:-10, fromWind:true });
+      igniteAt(w, p.o, D, p.x, 145, 0);
+      if (!p.did && D.hp > 0 && Math.abs(D.x - p.x) < 68 && D.y > -90) {
+        const r = land(w, p.o, D, p.m, { proj:1, ult:1, y:-34 });
+        if (r === 1 && D.hp > 0) D.burn = Math.max(D.burn, 600);
+      }
+      continue;
+    }
     if ((p.k === 'brick' || p.k === 'tien' || p.k === 'gao' || p.k === 'thung' || p.k === 'hoi' || p.k === 'gay_roi' || p.k === 'sach_roi' || p.k === 'tg_roi' || p.k === 'sen_roi' || p.k === 'kpi_roi' || p.k === 'nuocruou' || p.k === 'banhmi' || p.k === 'canuong' || p.k === 'qmerc' || p.k === 'qsword') && p.y > -8) { p.life = 0; ev(w, 'crack', { x:p.x, k:p.k }); continue; }
     if (!p.did && Math.abs(D.x - p.x) < p.r + 24 && p.y + p.r > D.y - bodyH(D) && p.y - p.r < D.y) {
       const r = land(w, p.o, D, p.m, { proj:1, ult:MUA(p), dir:p.k === 'dep' ? p.d : Math.sign(p.vx), y:p.y, smul:MUA(p) ? 1 : (p.smul ?? 1) });
       if (r) {
         p.did = 1;
         if (r === 1 && p.k === 'km_spread' && D.hp > 0) D.burn = Math.max(D.burn, 180);
+        if (r === 1 && p.k === 'km_sky_lantern') {
+          ev(w, 'km_lantern_boom', { x:p.x, y:p.y, fromWind:true });
+          igniteAt(w, p.o, D, p.x, 145, 0);
+          if (D.hp > 0) D.burn = Math.max(D.burn, 600);
+        }
         if (r === 1 && p.k === 'nuocruou' && D.hp > 0) { D.drunk = 150; ev(w, 'drunk', { x:D.x, y:D.y - 96, who:idx(w, D) }); }
         if (r === 1 && p.k === 'batcom') { // Nồi Cơm Chung Công Xã: hút 12% nộ của địch chia đều cho tập thể!
           const steal = Math.min(12, D.rage);
@@ -1746,4 +1771,4 @@ function bot(lv, rnd = Math.random, show = false) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(1200, 480 + n * 65), pow:Math.min(1.65, 1 + n * .05), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt, placeTrap, addQinAura };
 
-const BAN = 'hcm-bvn-24';
+const BAN = 'hcm-bvn-25';

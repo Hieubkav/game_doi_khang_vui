@@ -270,7 +270,7 @@
       : id === 'jesus'
       ? { dmg:'~38.8 + Trói + XỈN 3.5s + -20% Nộ', rng:'Khống chế từ xa 480px', note:'Chúa đứng từ xa nâng Chén Thánh -> Bàn Tiệc Ly rơi trói địch vào ghế ăn tiệc -> Judas ôm túi chạy mất dép -> BILL 30$ đập mặt làm địch XỈN 3.5s (đảo phím) & mất 20% Nộ!' }
       : id === 'khongminh'
-      ? { dmg:'18 (+14/đồ) + 🔥 ĐỐT 4s', rng:'Xe Lăn Turbo xuyên sân', note:'Ngồi Xe Lăn Gỗ Tứ Luân Xa ĐỘ LỬA TURBO phóng drift xuyên toàn bộ sàn đấu kéo theo chiến thuyền lửa Xích Bích, đốt nổ mọi đồ trên sân (+14 DMG/món) & gắn ĐỐT 4s!' }
+      ? { dmg:'18 (+14/đồ) + 5 Đèn rơi + 🔥 CHÁY 10s', rng:'Xe Lăn Turbo + Mưa 5 Đèn Trời', note:'Ngồi Xe Lăn Gỗ ĐỘ LỬA TURBO phóng drift xuyên sân kéo theo chiến thuyền lửa & gọi 5 ĐÈN TRỜI KHỔNG MINH rơi rợp trời nổ lửa, đốt nổ mọi đồ (+14/món) & để lại hiệu ứng CHÁY 10 GIÂY!' }
       : id === 'qin'
       ? { dmg:'~40 (ủi sàn)', rng:'Đổi nền Địa Cung Thủy Ngân', note:'Đánh chìm sân đấu xuống Lăng Mộ Ngầm có Sông Thủy Ngân bạc chảy cuồn cuộn dưới sàn, lái Chiến Xa Đồng + Binh Mã Dũng kẹp nát địch!' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
