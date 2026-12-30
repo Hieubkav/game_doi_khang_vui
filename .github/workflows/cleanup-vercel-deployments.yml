@@ -1,0 +1,268 @@
+name: Cleanup Vercel Deployments
+
+on:
+  # Chạy sau khi Vercel hoàn tất deploy thành công
+  deployment_status:
+  # Quét định kỳ 03:00 sáng mỗi ngày (GMT+7 = 20:00 UTC)
+  schedule:
+    - cron: "0 20 * * *"
+  # Cho phép chạy thủ công trên tab Actions (có tùy chọn dry_run để xem trước)
+  workflow_dispatch:
+    inputs:
+      keep_count:
+        description: "Số deployment gần nhất muốn giữ lại"
+        required: false
+        default: "3"
+        type: string
+      dry_run:
+        description: "Chỉ liệt kê bản sẽ xóa, không xóa thật"
+        required: false
+        default: false
+        type: boolean
+
+permissions: {}
+
+concurrency:
+  group: cleanup-vercel-deployments
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Prune Old Vercel Deployments
+    runs-on: ubuntu-latest
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    timeout-minutes: 10
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Keep latest 3 deployments and delete older ones
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          KEEP_COUNT: ${{ inputs.keep_count || '3' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          node <<'EOF'
+          const fs = require("node:fs");
+
+          const TOKEN = (process.env.VERCEL_TOKEN || "").trim();
+          const PROJECT_ID = (process.env.VERCEL_PROJECT_ID || "").trim();
+          const TEAM_ID = (process.env.VERCEL_TEAM_ID || "").trim();
+          const KEEP_COUNT = Number.parseInt(process.env.KEEP_COUNT || "3", 10);
+          const DRY_RUN = process.env.DRY_RUN === "true";
+
+          if (!TOKEN || !PROJECT_ID) {
+            console.error(
+              "Thiếu secret bắt buộc: cần cấu hình VERCEL_TOKEN và VERCEL_PROJECT_ID trong GitHub Repository Secrets."
+            );
+            process.exit(1);
+          }
+
+          if (!Number.isInteger(KEEP_COUNT) || KEEP_COUNT < 1) {
+            console.error(`Giá trị KEEP_COUNT không hợp lệ: "${process.env.KEEP_COUNT}". Phải là số nguyên >= 1.`);
+            process.exit(1);
+          }
+
+          const API_BASE = "https://api.vercel.com";
+          const IN_PROGRESS_STATES = new Set(["BUILDING", "INITIALIZING", "QUEUED"]);
+
+          function buildUrl(path, query = {}) {
+            const url = new URL(`${API_BASE}${path}`);
+            for (const [key, value] of Object.entries(query)) {
+              if (value !== undefined && value !== null && value !== "") {
+                url.searchParams.set(key, String(value));
+              }
+            }
+            if (TEAM_ID) {
+              url.searchParams.set("teamId", TEAM_ID);
+            }
+            return url.toString();
+          }
+
+          async function vercelFetch(path, { method = "GET", query = {} } = {}) {
+            const response = await fetch(buildUrl(path, query), {
+              method,
+              headers: {
+                Authorization: `Bearer ${TOKEN}`,
+                "Content-Type": "application/json",
+              },
+            });
+
+            const text = await response.text();
+            let body = null;
+            if (text) {
+              try {
+                body = JSON.parse(text);
+              } catch {
+                body = text;
+              }
+            }
+            return { ok: response.ok, status: response.status, body };
+          }
+
+          async function getProtectedIds() {
+            const protectedIds = new Set();
+
+            // LOGIC: Luôn bảo vệ bản production đang live để tránh xóa nhầm nếu có >3 bản preview mới hơn
+            const projectRes = await vercelFetch(`/v9/projects/${encodeURIComponent(PROJECT_ID)}`);
+            if (projectRes.ok && projectRes.body) {
+              const liveProdId = projectRes.body?.targets?.production?.id;
+              if (liveProdId) protectedIds.add(liveProdId);
+            } else {
+              console.warn(`Không đọc được metadata project (HTTP ${projectRes.status}), dùng fallback production READY mới nhất.`);
+            }
+
+            const prodRes = await vercelFetch("/v6/deployments", {
+              query: {
+                projectId: PROJECT_ID,
+                target: "production",
+                state: "READY",
+                limit: 1,
+              },
+            });
+            if (prodRes.ok && Array.isArray(prodRes.body?.deployments) && prodRes.body.deployments[0]) {
+              const latestProdId = prodRes.body.deployments[0].uid || prodRes.body.deployments[0].id;
+              if (latestProdId) protectedIds.add(latestProdId);
+            }
+
+            return protectedIds;
+          }
+
+          async function listAllDeployments() {
+            const byId = new Map();
+            let until = undefined;
+            const MAX_PAGES = 50;
+
+            for (let page = 0; page < MAX_PAGES; page += 1) {
+              const res = await vercelFetch("/v6/deployments", {
+                query: {
+                  projectId: PROJECT_ID,
+                  limit: 100,
+                  until,
+                },
+              });
+
+              if (!res.ok) {
+                throw new Error(
+                  `Lỗi lấy danh sách deployments (HTTP ${res.status}): ${JSON.stringify(res.body)}`
+                );
+              }
+
+              const items = Array.isArray(res.body?.deployments) ? res.body.deployments : [];
+              for (const item of items) {
+                const uid = item.uid || item.id;
+                if (uid && !byId.has(uid)) {
+                  byId.set(uid, {
+                    uid,
+                    url: item.url || "",
+                    target: item.target || "preview",
+                    state: item.state || item.readyState || "UNKNOWN",
+                    createdAt: item.createdAt || item.created || 0,
+                  });
+                }
+              }
+
+              const nextCursor = res.body?.pagination?.next;
+              if (!nextCursor || items.length === 0 || nextCursor === until) {
+                break;
+              }
+              until = nextCursor;
+            }
+
+            return [...byId.values()].sort((a, b) => b.createdAt - a.createdAt);
+          }
+
+          function sleep(ms) {
+            return new Promise((resolve) => setTimeout(resolve, ms));
+          }
+
+          async function main() {
+            const [protectedIds, deployments] = await Promise.all([
+              getProtectedIds(),
+              listAllDeployments(),
+            ]);
+
+            console.log(`Tổng số deployments tìm thấy: ${deployments.length}`);
+            console.log(`Chế độ: ${DRY_RUN ? "DRY RUN (không xóa thật)" : "DELETE"} | Giữ lại: ${KEEP_COUNT} bản gần nhất`);
+
+            const kept = [];
+            const candidates = [];
+
+            for (const dep of deployments) {
+              const isProtected = protectedIds.has(dep.uid);
+              const isInProgress = IN_PROGRESS_STATES.has(dep.state);
+
+              if (kept.length < KEEP_COUNT || isProtected || isInProgress) {
+                kept.push({ ...dep, reason: isProtected ? "live-production" : isInProgress ? dep.state : "recent" });
+              } else {
+                candidates.push(dep);
+              }
+            }
+
+            console.log(`Giữ lại: ${kept.length} | Cần xóa: ${candidates.length}`);
+
+            let deletedCount = 0;
+            let skippedCount = 0;
+            let failedCount = 0;
+
+            for (const dep of candidates) {
+              const createdIso = dep.createdAt ? new Date(dep.createdAt).toISOString() : "unknown";
+              if (DRY_RUN) {
+                console.log(`[DRY-RUN] Sẽ xóa ${dep.uid} (${dep.target}, ${dep.state}, ${createdIso}) - ${dep.url}`);
+                continue;
+              }
+
+              const res = await vercelFetch(`/v13/deployments/${encodeURIComponent(dep.uid)}`, {
+                method: "DELETE",
+              });
+
+              if (res.ok) {
+                deletedCount += 1;
+                console.log(`[DELETED] ${dep.uid} (${dep.target}, ${dep.state}, ${createdIso})`);
+              } else if (res.status === 404) {
+                skippedCount += 1;
+                console.log(`[SKIPPED 404] ${dep.uid} đã bị xóa trước đó`);
+              } else {
+                failedCount += 1;
+                console.error(
+                  `[FAILED ${res.status}] ${dep.uid}: ${JSON.stringify(res.body)}`
+                );
+              }
+
+              // LOGIC: Giãn nhẹ request để tránh chạm rate limit của Vercel API
+              await sleep(150);
+            }
+
+            const summaryLines = [
+              "### Cleanup Vercel Deployments",
+              `- **Chế độ:** \`${DRY_RUN ? "DRY RUN" : "DELETE"}\``,
+              `- **Tổng deployments:** ${deployments.length}`,
+              `- **Giữ lại:** ${kept.length} (ngưỡng ${KEEP_COUNT} + bản đang live/building)`,
+              `- **Ứng viên xóa:** ${candidates.length}`,
+              ...(DRY_RUN
+                ? []
+                : [
+                    `- **Đã xóa:** ${deletedCount}`,
+                    `- **Bỏ qua (404):** ${skippedCount}`,
+                    `- **Lỗi:** ${failedCount}`,
+                  ]),
+            ];
+
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${summaryLines.join("\n")}\n`);
+            }
+
+            if (failedCount > 0) {
+              process.exit(1);
+            }
+          }
+
+          main().catch((error) => {
+            console.error(error);
+            process.exit(1);
+          });
+          EOF
