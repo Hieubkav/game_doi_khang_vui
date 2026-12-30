@@ -1139,9 +1139,47 @@ function hud() {
     const rw = Math.min(182, W * .38) | 0, rx = i ? W - m - rw : m, ry = H - 16, full = f.rage >= 100, burstOk = f.rage >= BURST; c.fillStyle = INK; c.fillRect(rx - 3, ry - 3, rw + 6, 14); c.fillStyle = '#4b2b27'; c.fillRect(rx, ry, rw, 8); const z = rw * f.rage / 100 | 0; c.fillStyle = full ? (T % 10 < 5 ? '#fff' : '#ff4b2e') : burstOk ? '#ffba26' : '#d87a1f'; c.fillRect(i ? rx + rw - z : rx, ry, z, 8); c.fillStyle = INK; for (const p of [1 / 3, 2 / 3]) c.fillRect(rx + rw * (i ? 1 - p : p) | 0, ry, 2, 8);
     if (!i || cfg.kind === 'two' || W > 500) txt(full ? 'ĐẦY NỘ! [I/W+I/S+I]' : burstOk ? 'NỔ TÁCH [O]' : f.ch ? 'ĐANG VẬN NỘ…' : 'Nộ [SPACE]', i ? W - m : m, ry - 6, 11, full ? '#ffd21f' : burstOk ? '#80e8ff' : '#fff', i ? 'right' : 'left');
     if (f.gd > 12) { const gw = Math.min(84, bw * .4) | 0, gx = i ? x : x + bw - gw; c.fillStyle = INK; c.fillRect(gx - 1, 28, gw + 2, 5); c.fillStyle = f.gd > 70 ? '#ff4b2e' : '#80e8ff'; c.fillRect(gx, 29, gw * f.gd / 100 | 0, 3); }
-    const q = cb[i]; if (q && q.n > 1 && q.t < 75) { const s = Math.max(1, 1.5 - q.t / 12), X = i ? W - m : m, al = i ? 'right' : 'left', rk = q.n >= 12 ? 'ĐẠI THÁNH!' : q.n >= 8 ? 'SIÊU COMBO!' : q.n >= 5 ? 'QUÁ GẮT!' : q.n >= 3 ? 'ĐẸP ĐÓ!' : ''; txt(`${q.n} HIT`, X, W < 500 ? 134 : 88, 26 * s, '#ffd21f', al, '#7d120e'); txt(`${Math.round(q.d)} máu${rk ? ' · ' + rk : ''}`, X, W < 500 ? 150 : 104, 11, rk ? '#80e8ff' : '#fff', al); } else if (q && q.c && q.t < 45) txt('PHẢN ĐÒN!', i ? W - m : m, W < 500 ? 130 : 84, 15, '#9fd0ff', i ? 'right' : 'left'); });
+    const q = cb[i];
+    if (q && q.n >= 1 && q.t < (q.n === 1 ? 52 : 88)) drawCombo(q, i, m);
+  });
   c.fillStyle = INK; c.fillRect(W / 2 - 21, 8, 42, 30); txt(cfg.kind === 'train' ? '∞' : Math.max(0, Math.ceil(w.time / 60)), W / 2, 32, 23, '#fff');
-  if (cfg.kind === 'train' && hist.length) hist.slice(-Math.min(12, W / 30 | 0)).forEach((k, i) => { const x = 22 + i * 25, y = 128; c.fillStyle = INK; c.fillRect(x - 11, y - 11, 22, 22); txt(({ l:'←', r:'→', u:'↑', d:'↓', p:isT() ? '●' : 'J', k:isT() ? '●' : 'K', g:isT() ? '»' : 'L', s:isT() ? '◆' : 'U', x:isT() ? '★' : 'I', w:isT() ? '◎' : 'O', c:'SP' })[k] || k, x, y + 5, 13, k === 'p' ? '#ff9d8a' : k === 'k' ? '#9fd0ff' : k === 'g' ? '#a8f0c0' : k === 's' ? '#ffd89a' : k === 'x' ? '#ffd21f' : k === 'w' ? '#80e8ff' : k === 'c' ? '#fff09a' : '#fff'); });
+  if (cfg.kind === 'train' && hist.length) hist.slice(-Math.min(12, W / 30 | 0)).forEach((k, i) => { const x = 22 + i * 25, y = 152; c.fillStyle = INK; c.fillRect(x - 11, y - 11, 22, 22); txt(({ l:'←', r:'→', u:'↑', d:'↓', p:isT() ? '●' : 'J', k:isT() ? '●' : 'K', g:isT() ? '»' : 'L', s:isT() ? '◆' : 'U', x:isT() ? '★' : 'I', w:isT() ? '◎' : 'O', c:'SP' })[k] || k, x, y + 5, 13, k === 'p' ? '#ff9d8a' : k === 'k' ? '#9fd0ff' : k === 'g' ? '#a8f0c0' : k === 's' ? '#ffd89a' : k === 'x' ? '#ffd21f' : k === 'w' ? '#80e8ff' : k === 'c' ? '#fff09a' : '#fff'); });
+}
+function drawCombo(q, i, m) {
+  const n = q.n, maxT = n === 1 ? 52 : 88, fade = q.t > maxT - 14 ? Math.max(0, (maxT - q.t) / 14) : 1;
+  const sc = Math.min(1, W / 540), tier = n >= 21 ? 4 : n >= 16 ? 3 : n >= 11 ? 2 : n >= 6 ? 1 : 0;
+  // Cỡ số leo thang rõ rệt theo bậc: 1-5 nhỏ gọn -> 6-10 to -> 11-15 cực to -> 16-20 khổng lồ -> 21+ đại thánh!
+  const baseSz = tier === 0 ? 21 + (n - 1) * 1.8 : tier === 1 ? 34 + (n - 6) * 1.5 : tier === 2 ? 44 + (n - 11) * 1.4 : tier === 3 ? 52 + (n - 16) * 1.2 : 60;
+  const pop = Math.max(1, (tier >= 2 ? 1.65 : tier === 1 ? 1.5 : 1.32) - q.t / (tier >= 2 ? 10 : 9));
+  const numSz = baseSz * pop * sc, hitSz = (12 + tier * 2.5) * sc;
+  const col = tier === 0 ? (n <= 2 ? '#fff8e4' : '#ffe36e') : tier === 1 ? '#ffd21f' : tier === 2 ? (q.t < 6 && T % 2 ? '#fff' : '#ff6a2b') : tier === 3 ? (T % 6 < 3 ? '#66f0ff' : '#ffd21f') : ['#ffd21f', '#ff3d24', '#80f0ff', '#fff'][T >> 2 & 3];
+  const stCol = tier >= 3 ? '#131a3a' : tier >= 1 ? '#7d120e' : INK;
+  const rk = n >= 21 ? 'ĐẠI THÁNH!!' : n >= 16 ? 'THẦN THÁNH!' : n >= 11 ? 'HỦY DIỆT!' : n >= 8 ? 'SIÊU COMBO!' : n >= 6 ? 'QUÁ GẮT!' : n >= 4 ? 'ĐẸP ĐÓ!' : '';
+  const jx = !calm && tier >= 1 && q.t < 7 ? (T % 2 ? 1 : -1) * (tier + 1.2) : 0;
+  const jy = !calm && tier >= 2 && q.t < 7 ? (T % 3 - 1) * tier : 0;
+  const X = (i ? W - m - 4 : m + 4) + jx, Y = (W < 500 ? 116 : 94) + tier * 5 * sc + jy, al = i ? 'right' : 'left', dir = i ? -1 : 1;
+  c.save(); c.globalAlpha = fade; c.translate(X, Y); c.rotate(dir * -(.025 + tier * .022));
+  // Dải nền chéo bùng nổ từ 6 HIT trở lên cho cực ngầu
+  if (tier >= 1) {
+    const bw = (98 + tier * 24) * sc, bh = (20 + tier * 6) * sc, bx = i ? -bw : 0;
+    c.fillStyle = tier >= 4 ? 'rgba(196,38,29,.88)' : tier === 3 ? 'rgba(26,58,138,.86)' : tier === 2 ? 'rgba(140,20,16,.84)' : 'rgba(26,15,13,.76)';
+    c.beginPath(); c.moveTo(bx + 6 * dir, -bh); c.lineTo(bx + bw + 6 * dir, -bh); c.lineTo(bx + bw - 6 * dir, 6); c.lineTo(bx - 6 * dir, 6); c.closePath(); c.fill();
+    c.fillStyle = col; c.fillRect(bx, 3, bw, tier >= 2 ? 3 : 2);
+  }
+  if (q.c && q.t < 48) txt('PHẢN ĐÒN!', 0, -numSz * .82 - 4, 12 * sc, '#80e8ff', al, INK);
+  const numStr = String(n), hitStr = n === 1 ? 'HIT' : 'HITS';
+  c.font = `${numSz}px ${FT}`; const nw = c.measureText(numStr).width;
+  c.font = `${hitSz}px ${FT}`; const hw = c.measureText(hitStr).width;
+  if (i) {
+    txt(hitStr, 0, -2, hitSz, tier >= 2 ? '#fff8e4' : '#ffd89a', 'right', INK);
+    txt(numStr, -(hw + 5 * sc), 0, numSz, col, 'right', stCol);
+  } else {
+    txt(numStr, 0, 0, numSz, col, 'left', stCol);
+    txt(hitStr, nw + 5 * sc, -2, hitSz, tier >= 2 ? '#fff8e4' : '#ffd89a', 'left', INK);
+  }
+  const sub = `${Math.round(q.d)} DMG${rk ? ' · ' + rk : ''}`;
+  txt(sub, 0, 15 * sc + tier * 1.5, (10.5 + Math.min(3, tier)) * sc, tier >= 3 ? '#fff' : rk ? '#80e8ff' : '#fff8e4', al, INK);
+  c.restore();
 }
 function win() { c.fillStyle = '#c4261d'; c.fillRect(0, 0, W, H); c.fillStyle = '#a81c15'; for (let i = -H; i < W; i += 36) { c.beginPath(); const o = (T * .6) % 36; c.moveTo(i + o, H); c.lineTo(i + o + 16, H); c.lineTo(i + o + 16 + H, 0); c.lineTo(i + o + H, 0); c.fill(); } const id = CHARS[fin.id].id, x = (W < 500 ? W / 2 : Math.min(W * .3, 170)) - Math.max(0, 1 - fin.t / 12) * 200; spr(c, id, FR[id].win, x, H * .5 + 145, 1, { s:id === 'xanh' ? 1.75 : 1.85, alt:alt(fin.k) }); const tx = W < 500 ? W / 2 : W * .68, ty = W < 500 ? H * .16 : H * .34, mw = W < 500 ? W * .92 : W * .56; txt(fin.title || (fin.i < 0 ? 'Hoà kèo!' : cfg.names[fin.k] + ' thắng!'), tx, ty, 32, '#ffd21f', 'center', '#7d120e', mw); c.font = '15px "Be Vietnam Pro",sans-serif'; const tw = Math.min(mw, c.measureText(fin.q).width + 28), by = ty + 20; c.fillStyle = INK; c.fillRect(tx - tw / 2 - 3, by - 3, tw + 6, 40); c.fillStyle = '#fff8e4'; c.fillRect(tx - tw / 2, by, tw, 34); c.fillStyle = INK; c.textAlign = 'center'; c.fillText(fin.q, tx, by + 22, tw - 10); }
 
@@ -1349,7 +1387,7 @@ const vt = () => { $('vbtn').textContent = voiceOn ? 'Voice EN: ON' : 'Voice EN:
 const K1 = { KeyA:'l', KeyD:'r', KeyW:'u', KeyS:'d', KeyJ:'p', KeyK:'k', KeyL:'g', KeyU:'s', KeyI:'x', KeyO:'w', Space:'c' }, K2 = { ArrowLeft:'l', ArrowRight:'r', ArrowUp:'u', ArrowDown:'d', Comma:'p', Period:'k', Slash:'g', Semicolon:'s', Quote:'x', BracketLeft:'w', Enter:'c', Numpad1:'p', Numpad2:'k', Numpad3:'g', Numpad4:'s', Numpad5:'x', Numpad6:'w', Numpad0:'c' };
 const held = [new Map(), new Map()]; // theo dõi từng phím vật lý đang giữ để bấm S + ↓ hay W + ↑ không bị triệt nhau!
 const press = (i, k, on) => { if (on && !inp[i][k]) { if (!i) demoQ = []; edge[i][k] = 1; lat[i][k] = 'pxsgw'.includes(k) ? 4 : 1; if (!i) { hist.push(k); if (hist.length > 24) hist.shift(); } } inp[i][k] = on; };
-const keyOf = code => { const a = K1[code], b = K2[code]; if (!a && !b) return null; return cfg.kind === 'two' ? (b ? [1, b] : [0, a]) : [0, a || b]; };
+const keyOf = code => { const a = K1[code], b = K2[code]; if (!a && !b) return null; if (cfg.kind === 'two') return b ? [1, b] : [0, a]; if (code === 'Quote') return null; return [0, a || b]; };
 addEventListener('keydown', e => {
   if (e.code === 'Escape' && !$('kmodal').hidden) { $('kmodal').hidden = true; return; }
   if (scr === 'fight' && e.code === 'Tab') { e.preventDefault(); if (!e.repeat) setGuideOpen(!guideOpen); return; }
