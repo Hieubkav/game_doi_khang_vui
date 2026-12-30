@@ -699,7 +699,8 @@ function handle(e) {
     case 'km_chibi_wave': fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:40 }); fx.push({ k:'ring', x:e.x, y:-26, t:0, life:24, r:115, col:'#ff5a2a' }); shake = Math.max(shake, 8); playKm('fire', .72); break;
     case 'km_chibi_trap': dust(e.x, 14); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:48 }); fx.push({ k:'ring', x:e.x, y:-40, t:0, life:30, r:155, col:'#ffd21f' }); shake = Math.max(shake, 13); flash = 6; playKm('fire', .95); playKm('gong', .78); break;
     case 'km_chibi_boom': dust(e.x, 22); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:56 }); fx.push({ k:'ring', x:e.x, y:-48, t:0, life:38, r:210, col:'#ff4b2e' }); shake = Math.max(shake, 16); flash = 9; playKm('gong', .95); playKm('fire', .95); break;
-    case 'qin_aura': fx.push({ k:'ring', x:e.x, y:-72, t:0, life:22, r:78 + e.lv * 18, col:e.lv >= 4 ? '#ff4b2e' : '#ffd21f' }); if (e.lv >= 4) { flash = 5; shake = Math.max(shake, 7); fx.push({ k:'pop', s:'MAX HẮC KIM CHÂN LONG!', x:e.x, y:-126, t:0, life:42, col:'#ffd21f' }); playQin('laugh_short', .92); } break;
+    case 'qin_aura': fx.push({ k:'ring', x:e.x, y:-72, t:0, life:22, r:78 + e.lv * 18, col:e.lv >= 4 ? '#ff4b2e' : '#ffd21f' }); if (e.lv >= 4) { flash = 5; shake = Math.max(shake, 7); fx.push({ k:'pop', s:'MAX HẮC KIM CHÂN LONG! (15s)', x:e.x, y:-126, t:0, life:42, col:'#ffd21f' }); playQin('laugh_short', .92); } break;
+    case 'qin_aura_end': fx.push({ k:'smoke', x:e.x, y:-74, t:0, life:22, col:'#ffe39a' }); fx.push({ k:'pop', s:'HẾT 15s THỰC THỂ!', x:e.x, y:-118, t:0, life:32, col:'#cfe8ff' }); break;
     case 'qin_sword': fx.push({ k:'ring', x:e.x, y:e.y || -72, t:0, life:16, r:58, col:'#ffd21f' }); playQin('sword_clash', .82); break;
     case 'qin_wall': dust(e.x, 16); fx.push({ k:'ring', x:e.x, y:-26, t:0, life:24, r:112, col:'#ffd21f' }); shake = Math.max(shake, 10); flash = 4; playQin('drum_slam', .9); playQin('v_laughwhat', .95, true, 1); break;
     case 'qin_wall_break': dust(e.x, 14); fx.push({ k:'ring', x:e.x, y:-40, t:0, life:20, r:92, col:'#ff9d3b' }); shake = Math.max(shake, 6); noise(.18, 900, .48); break;
@@ -1692,8 +1693,9 @@ function qinOrbitBg(f, x, gy, ox) { // ĐỔI NỀN SÂN ĐẤU NGAY CẢ KHI D�
       c.fillStyle = 'rgba(28,8,14,.28)'; c.fillRect(-20, -20, W + 40, H + 40);
     }
   }
-  // 2. Các THỰC THỂ BAY VÒNG VÒNG QUANH NỀN SÂN ĐẤU theo tầng Long Khí (1..4)!
-  const cx = W * .5, cy = H * .36;
+  // 2. Các THỰC THỂ BAY VÒNG VÒNG QUANH NỀN SÂN ĐẤU theo tầng Long Khí (1..4, tồn tại tối đa 15s, mờ dần 1.5s cuối)!
+  const cx = W * .5, cy = H * .36, fadeOut = (f.qinAuraT || 0) > 0 && f.qinAuraT < 90 ? f.qinAuraT / 90 : 1;
+  c.globalAlpha = fadeOut;
   if (lv >= 1) { // Tầng 1+: Kiếm Đồng Tần bay quỹ đạo bầu trời
     const ang = T * .036;
     const ex = cx + Math.cos(ang) * (W * .35), ey = cy + Math.sin(ang * 1.4) * (H * .18);
@@ -2271,9 +2273,9 @@ function hud() {
       const cdTxt = f.kmCd > 0 ? ` · Hồi ${(f.kmCd / 60).toFixed(1)}s` : ' · Sẵn sàng';
       txt(`⭐ TRẬN ĐỊA: ${cnt}/5${cdTxt}`, i ? W - m : m, 60, 10.5, cnt > 0 ? '#ffd21f' : '#80e8ff', i ? 'right' : 'left', INK);
     } else if (f.c.id === 'qin') {
-      const lv = f.qinAura || 0;
-      const sTxt = lv >= 4 ? '🐉 MAX HẮC KIM CHÂN LONG (4/4)!' : `⭐ LONG KHÍ BAY NỀN: ${lv}/4${f.qinSpdT > 0 ? ' · CUỒNG TỐC!' : ''}`;
-      txt(sTxt, i ? W - m : m, 60, 10.5, lv >= 4 ? '#ff4b2e' : lv >= 2 ? '#ffd21f' : '#ffe39a', i ? 'right' : 'left', INK);
+      const lv = f.qinAura || 0, sec = Math.ceil((f.qinAuraT || 0) / 60);
+      const sTxt = lv >= 4 ? `🐉 MAX RỒNG ĐEN (4/4 · ${sec}s)` : lv > 0 ? `⭐ THỰC THỂ BAY NỀN: ${lv}/4 · ${sec}s` : `⭐ THỰC THỂ: 0/4 (Xả Nộ +1 · 15s)${f.qinSpdT > 0 ? ' · CUỒNG TỐC!' : ''}`;
+      txt(sTxt, i ? W - m : m, 60, 10.5, lv >= 4 ? '#ff4b2e' : lv >= 1 ? '#ffd21f' : '#ffe39a', i ? 'right' : 'left', INK);
     }
     const q = cb[i];
     if (q && q.n >= 1 && q.t < (q.n === 1 ? 52 : 88)) drawCombo(q, i, m);
@@ -2535,11 +2537,11 @@ $('gbody').onclick = e => {
       wake();
       const A = w.f[0], D = w.f[1];
       A.face = D.x >= A.x ? 1 : -1;
-      A.qinAura = 4; A.qinBg = 1; A.qinBgT = 240; A.qinSpdT = 240;
+      A.qinAura = 4; A.qinAuraT = 900; A.qinBg = 1; A.qinBgT = 240; A.qinSpdT = 240;
       placeTrap(w, A, 'qwall', Math.max(70, Math.min(STAGE - 70, D.x + A.face * 64)), 0);
       placeTrap(w, A, 'qterra', A.x + A.face * 48, 0);
       playQin('laugh_cackle', .95);
-      toast('Đã bật MAX 4 Thực Thể Bay Nền (Rồng Đen · Ấn Ngọc · Kiếm Đồng · Thủy Ngân) + Vạn Lý Trường Thành!');
+      toast('Đã bật MAX 4 Thực Thể Bay Nền (tồn tại 15s) + Vạn Lý Trường Thành!');
     }
     else if (k === 'fat' && w && cfg.kind === 'train') { startFatality(0, true); }
     else if (k === 'link') {

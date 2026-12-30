@@ -28,7 +28,7 @@
     jesus:  { dmg:'8 + XỈN 2.5s', rng:'Nước → Rượu Vang', frm:'11/34f', note:'Ném ly nước lọc giữa đường hóa chai rượu vang đỏ: trúng địch làm XỈN (đảo ngược phím A↔D suốt 2.5 giây)!' },
     hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
     khongminh: { dmg:'2.5 (siêu bé)', rng:'Gió 310px · CD 1.2s', frm:'16/42f · Chậm', note:'Công tắc bàn cờ! Thổi đẩy địch (giữ lùi+U để HÚT NGƯỢC), phản đạn thường, và thổi Đèn Trời/Bụi Phục Binh lao vào địch kích nổ dây chuyền!' },
-    qin:    { dmg:'8.5 (+4.5 Vệ Kiếm)', rng:'Đại Kiếm + Phóng Kiếm Đồng', frm:'11/34f · Đổi nền', note:'Vung kiếm rạch nền Đại Điện Hắc Kim 1998, tích +1 Thực Thể Bay Nền và phóng Kiếm Đồng xuyên sân (từ tầng 2 bắn thêm Vệ Kiếm từ bầu trời)!' },
+    qin:    { dmg:'8.5 (+4.5 Vệ Kiếm)', rng:'Đại Kiếm + Phóng Kiếm Đồng', frm:'11/34f · Đổi nền', note:'Vung kiếm rạch nền Đại Điện Hắc Kim 1998 và phóng Kiếm Đồng xuyên sân (khi đang có Thực Thể Bay Nền sẽ bắn thêm Vệ Kiếm từ bầu trời)!' },
   };
 
   const SPU_INFO = {
@@ -57,7 +57,7 @@
     jesus:  { name:'Hóa 5 Bánh Mì 2 Cá', dmg:'10.4 (4 món)', rng:'Mưa Buffet · Nảy đất', frm:'6/9/12/15 · 24f', note:'Lơ lửng phát quà bánh mì & cá nướng rơi chéo rải thảm, miếng cuối đập nảy đất (Ground Bounce)!' },
     hcm:    { name:'Mưa Cánh Sen Vàng', dmg:'10.9 (3 bông)', rng:'3 bông chéo · Nảy đất', frm:'7/10/13 · 24f', note:'Lơ lửng thả 3 bông sen vàng liên tiếp, bông cuối đập nảy đất (Ground Bounce)!' },
     khongminh: { name:'Treo Đèn Trời Khổng Minh', dmg:'2 (7.5 khi nổ lửa)', rng:'Treo vĩnh viễn · CD 1.4s', frm:'14/30f · Chậm', note:'Treo Đèn Trời lửa lơ lửng MÃI trên không! Địch nhảy chạm sẽ bị đập rơi, hoặc bấm U Gió Đông thổi đèn rơi xuống châm cháy Bãi Cỏ & Bụi Phục Binh!' },
-    qin:    { name:'Uống Tiên Đan Thủy Ngân', dmg:'7.5 (Tự mất 5 HP)', rng:'+28 Nộ · +2 Thực Thể · Tốc +25%', frm:'9/28f · Nảy đất', note:'Tu Bầu Thủy Ngân cười điên 1998! Tự mất nhẹ 5 HP đổi lấy +28% Nộ, bật liền +2 Thực Thể Bay Nền, tăng tốc 4s và vẩy thủy ngân đập nảy đất!' },
+    qin:    { name:'Uống Tiên Đan Thủy Ngân', dmg:'7.5 (Tự mất 5 HP)', rng:'+28 Nộ · Tốc +25% (4s)', frm:'9/28f · Nảy đất', note:'Tu Bầu Thủy Ngân cười điên 1998! Tự mất nhẹ 5 HP đổi ngay +28% Nộ (để xả Tuyệt chiêu tích Thực Thể nhanh hơn), tăng tốc 4s và vẩy thủy ngân đập nảy đất!' },
     _def:   { name:'Không Trung Bổ Nhào', dmg:'8', rng:'Lao chéo 96px · Nảy đất', frm:'6–20/24f', note:'Lao thân chéo xuống mặt đất đập địch nảy lên để bồi thêm chiêu dưới đất.' },
   };
 
@@ -127,9 +127,9 @@
         },
         {
           name: 'Uống Tiên Đan Thủy Ngân → Vạn Kiếm Quy Tông',
-          tag: 'MAX Rồng · 100% Nộ',
+          tag: '+1 Thực Thể 15s · 100% Nộ',
           keys: ['K', 'Không+U', 'W/↑+I'],
-          note: 'Nhảy tu bình Thủy Ngân cười điên 1998 (+28 Nộ & +2 Thực Thể Bay Nền), đáp đất xả ngay W/↑+I Đại Điện Rồng Đen & 12 Kiếm Đồng!',
+          note: 'Nhảy tu bình Thủy Ngân cười điên 1998 (+28 Nộ & Cuồng Tốc), đáp đất xả ngay W/↑+I Đại Điện Rồng Đen để tích Thực Thể Bay Nền (15s)!',
           needRage: 75,
           seq: [[2, { k:1 }], [9, {}], [2, { s:1 }], [34, {}], [2, { u:1, x:1 }], [16, {}]],
         },
@@ -277,7 +277,7 @@
 
     const qText = ch.q ? (ch.q.f < 0 ? `Ra đòn chậm +${-ch.q.f}f · Tầm x${ch.q.rx} · DMG x${ch.q.dmg}` : `Ra đòn nhanh -${ch.q.f}f · Tầm x${ch.q.rx} · DMG x${ch.q.dmg}`) : 'Bộ khung chuẩn (1.0x)';
     const PASSIVES = {
-      qin:    '⭐ NỘI TẠI · THIÊN MỆNH THỦY HOÀNG: Mỗi chiêu U đổi bối cảnh nền tức thì & tích Long Khí (tối đa 4 tầng), triệu hồi 4 THỰC THỂ BAY VÒNG QUANH NỀN (Kiếm Đồng · Ấn Ngọc · Bầu Thủy Ngân · Hắc Kim Chân Long)! Đạt tầng 2+ phóng thêm Vệ Kiếm, tầng 4 Rồng Đen bay kín trời + cường hóa Tuyệt chiêu! Kèm giọng cười gốc phim 1998 & Fatality 20s.',
+      qin:    '⭐ NỘI TẠI · THIÊN MỆNH THỦY HOÀNG: Mỗi lần xả TUYỆT CHIÊU (I / W+I / S+I) tích +1 THỰC THỂ BAY VÒNG QUANH NỀN (tối đa 4: Kiếm Đồng → Ấn Ngọc → Bầu Thủy Ngân → Hắc Kim Chân Long), tồn tại tối đa 15 giây (xả thêm Ult sẽ làm mới 15s)! Khi có thực thể bay nền, chiêu U bắn thêm Vệ Kiếm từ trời & tầng 4 cường hóa Ult! Kèm giọng cười gốc phim 1998 & Fatality 20s.',
       khongminh: '⭐ NỘI TẠI · KỲ MÔN TRẬN ĐỊA: Tung chiêu chậm & dame tay siêu bé, nhưng bày được tối đa 5 ĐẠO CỤ LƯU VĨNH VIỄN trên bản đồ (Cỏ Khô · Bụi Phục Binh · Đèn Trời) tương tác nổ dây chuyền với Quạt Gió Đông & Tuyệt chiêu!',
       jesus:  '⭐ NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
       rach:   '⭐ NỘI TẠI · NGHÈO RÁCH: Dưới 30% máu kích ruồi bay quanh đầu và tăng +15% toàn bộ sát thương!',
