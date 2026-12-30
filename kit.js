@@ -75,7 +75,7 @@
     tu:     { dmg:'~35 (7 đợt)', rng:'Rơi thẳng đầu', note:'6 dấu hỏi rơi đúng vị trí địch + dấu hỏi khổng lồ cuối.' },
     wukong: { dmg:'~33.8 (7 hit)', rng:'360px + Rơi trời', note:'6 phân thân 72 Biến hội đồng rồi giáng Gậy Như Ý khổng lồ!' },
     mao:    { dmg:'~34.2 (8 hit)', rng:'Sóng sáng 310px', note:'Mặt Trời Đỏ chói lòa 7 đợt + đóng dấu -9,999,999 Social Credit!' },
-    jesus:  { dmg:'~34 (5 hit)', rng:'Khóa 360px · Sao kê', note:'Bật Bảng Sao Kê Tội Lỗi -> đóng dấu KHÔNG THỂ THA THỨ -> 3 búa vàng BỐP-BỐP-BỐP -> lông vũ & AMEN!' },
+    jesus:  { dmg:'~34 (7 hit)', rng:'Thánh Giá 360px', note:'Giáng Thánh Giá khổng lồ ghim địch, đóng liên hoàn 5 cây đinh vàng (2 tay, 2 chân, đinh chốt giữa) rồi nổ cột sáng cầu vồng AMEN!' },
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
   };
 
@@ -187,17 +187,24 @@
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
 
     const qText = ch.q ? `Ra đòn nhanh -${ch.q.f}f · Tầm x${ch.q.rx} · DMG x${ch.q.dmg}` : 'Bộ khung chuẩn (1.0x)';
-    const passive = id === 'rach'
-      ? 'Nội tại Nghèo Rách: Dưới 30% máu tăng +15% toàn bộ sát thương!'
-      : id === 'jesus'
-      ? 'Nội tại 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ 1 giây rồi nổ tung PHỤC SINH với 25% máu + 25% nộ! Kèm Fatality Rửa Tội & Tiễn Vong khi thắng trận!'
-      : id === 'ham'
-      ? 'Lưu ý: Phun hạt (U) hồi chiêu nhét má 1.7 giây (100 khung).'
-      : id === 'hcm'
-      ? 'Lưu ý: S/↓+U Hút Thuốc Lá Hồi +30 HP (CD 3.5s, bị đánh là ngắt chiêu).'
-      : id === 'mao'
-      ? 'Lưu ý: U Nồi Cơm Chung hút 12% nộ của địch chia đều cho bản thân.'
-      : '';
+    const PASSIVES = {
+      jesus:  '⭐ NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
+      rach:   '⭐ NỘI TẠI · NGHÈO RÁCH: Dưới 30% máu kích ruồi bay quanh đầu và tăng +15% toàn bộ sát thương!',
+      meo:    '⭐ NỘI TẠI · MẶT DÀY PHẢN ĐÒN: Đòn thường ra nhanh -2f; bấm U giơ mặt hứng trọn đòn/đạn miễn sát thương, +22% Nộ rồi tát trả cực đau!',
+      ly:     '⭐ NỘI TẠI · THÔI XIN ĐẤY: Bấm U xua tay dội ngược mọi đạn thường của đối thủ bay trả về nơi sản xuất!',
+      hcm:    '⭐ NỘI TẠI · BÌNH TĨNH HỒI SỨC: Chiêu S/↓+U Hút Thuốc Lá rít 3 hơi hồi tối đa +30 HP (hồi chiêu 3.5s, bị đánh sẽ ngắt chiêu).',
+      mao:    '⭐ NỘI TẠI · CHIA ĐỀU TẬP THỂ: Chiêu U Nồi Cơm Chung trúng đối thủ sẽ hút 12% Nộ chuyển sang cho bản thân!',
+      wukong: '⭐ NỘI TẠI · THÂN THỦ HẦU VƯƠNG: Đòn thường ra nhanh -2f, tầm đánh xa x1.12, sát thương x1.08 + Gậy Như Ý phá sạch đạn thường.',
+      ham:    '⭐ NỘI TẠI · MÁ ĐẦY HẠT: Bấm U phun 5 hạt hướng dương liên thanh, sau đó nhét hạt lại vô má (hồi chiêu 1.7s).',
+      tu:     '⭐ NỘI TẠI · ÚP THÙNG CHOÁNG LÂU: Quăng thùng giấy (U) trúng sẽ úp lên đầu làm địch choáng siêu lâu (38f) dễ mở combo!',
+      ngua:   '⭐ NỘI TẠI · HẤT TÓC QUÉT ĐẠN: Đòn thường nhanh -1f (+8% DMG) và chiêu U hất tóc chém rớt mọi đạn thường bay tới.',
+      ech:    '⭐ NỘI TẠI · ĐẤM KHÔNG KỊP NHÌN: Đòn thường nhanh -2f (+8% DMG) và chiêu U bất tử đầu chiêu đấm liên thanh 5 hit.',
+      cam:    '⭐ NỘI TẠI · NÉ ĐÒN MÓC HÀM: Đòn thường nhanh -2f (+8% DMG) và chiêu U cúi né bất tử (khung 2–15) trước khi móc hàm.',
+      chill:  '⭐ NỘI TẠI · KỆ ĐỜI XUYÊN ĐÒN: Chiêu U bất tử đi xuyên qua đòn đánh của đối thủ (khung 3–20) rồi hích vai đẩy văng.',
+    };
+    const passive = PASSIVES[id] || (ch.q
+      ? `⭐ NỘI TẠI · LẸ TAY HƠN NGƯỜI: Đòn thường ra nhanh hơn -${ch.q.f} khung, tầm đánh x${ch.q.rx}, sát thương x${ch.q.dmg}.`
+      : '⭐ NỘI TẠI · KHUNG ĐÒN CHUẨN: Chỉ số cân bằng (1.0x), dễ làm quen chuỗi combo hất tung & không chiến.');
 
     const groups = [
       {

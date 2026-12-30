@@ -714,23 +714,24 @@ function act(w, A, D, e) {
           land(w, A, D, { dmg:12.5, stun:34, kb:11, lift:10, big:1, sp:1 }, { ult:1, y:D.y - 72 });
         }
       }
-    } else if (A.c.id === 'jesus') { // Check Var Tội Lỗi & Đóng Đinh Bản Hài: sao kê tội lỗi -> KHÔNG THỂ THA THỨ -> 3 búa tạ vàng BỐP-BỐP-BỐP -> lông vũ & AMEN!
+    } else if (A.c.id === 'jesus') { // Tuyệt chiêu I: Đóng Đinh Thánh Giá Siêu Hiệu Ứng — Thánh Giá khổng lồ giáng trời -> 5 phát búa vàng đóng đinh liên hoàn (2 tay, 2 chân, đinh chốt giữa) -> cột sáng cầu vồng AMEN!
       if (t === 1) A.ultX = D.x;
       if (t === 10) { ev(w, 'jesus_ult', { x:A.x, who:idx(w, A) }); ev(w, 'jesus_var', { x:D.x, who:idx(w, A) }); }
       if (t === 22) {
         A.ultX = Math.max(76, Math.min(STAGE - 76, D.x));
         ev(w, 'cross_drop', { x:A.ultX });
         if (Math.abs(D.x - A.x) < 360) {
-          A.did = land(w, A, D, { dmg:4, stun:42, kb:0, sp:1 }, { ult:1, y:D.y - 72 });
+          A.did = land(w, A, D, { dmg:3, stun:42, kb:0, sp:1 }, { ult:1, y:D.y - 72 });
         }
       }
       if (A.did === 1) {
         A.inv = Math.max(A.inv, 2);
-        if (t >= 22 && t < 102 && D.hp > 0) { D.x = A.ultX; D.y = -46; D.vx = 0; D.vy = 0; D.fall = false; D.stun = 34; }
-        if (t === 42 || t === 60 || t === 78) {
-          const n = (t - 42) / 18;
-          ev(w, 'nail_hit', { x:A.ultX, n });
-          land(w, A, D, { dmg:5, stun:38, kb:0, big:1, sp:1 }, { ult:1, y:-106 + (n === 2 ? 48 : 0) });
+        if (t >= 22 && t < 102 && D.hp > 0) { D.x = A.ultX; D.y = -48; D.vx = 0; D.vy = 0; D.fall = false; D.stun = 34; }
+        const NAILS = [34, 46, 58, 70, 84];
+        const ni = NAILS.indexOf(t);
+        if (ni >= 0) {
+          ev(w, 'nail_hit', { x:A.ultX, n:ni });
+          land(w, A, D, { dmg:3.2, stun:38, kb:0, big:1, sp:1 }, { ult:1, y:ni < 2 ? -136 : ni < 4 ? -72 : -104 });
         }
         if (t === 102) {
           ev(w, 'jesus_boom', { x:A.ultX });
@@ -1106,4 +1107,4 @@ function bot(lv, rnd = Math.random) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(720, 260 + n * 40), pow:Math.min(1.8, 1 + n * .06), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt };
 
-const BAN = 'hcm-bvn-10';
+const BAN = 'hcm-bvn-11';
