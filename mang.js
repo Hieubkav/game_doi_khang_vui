@@ -1,8 +1,8 @@
 // Chơi online, không đụng DOM. Gói phím đi hai đường: emit (nhanh, có thể rơi hoặc bị cấm) và presence (chậm hơn, luôn tới).
 // Gói nào cũng chứa mọi phím chưa được xác nhận nên mất gói không sao.
-const BIT = 'lrudpkx';
-const enc = o => { let b = 0; for (let i = 0; i < 7; i++) { if (o[BIT[i]]) b |= 1 << i; if (o.E?.[BIT[i]]) b |= 128 << i; } return b; };
-const dec = b => { const o = { E:{} }; for (let i = 0; i < 7; i++) { if (b >> i & 1) o[BIT[i]] = 1; if (b >> i + 7 & 1) o.E[BIT[i]] = 1; } return o; };
+const BIT = 'lrudpkxsgwc';
+const enc = o => { let b = 0; for (let i = 0; i < 11; i++) { if (o[BIT[i]]) b |= 1 << i; if (o.E?.[BIT[i]]) b |= 2048 << i; } return b; };
+const dec = b => { const o = { E:{} }; for (let i = 0; i < 11; i++) { if (b >> i & 1) o[BIT[i]] = 1; if (b >> i + 11 & 1) o.E[BIT[i]] = 1; } return o; };
 
 /* Rollback: chạy ngay bằng phím của mình, đoán phím đối thủ; khi phím thật tới mà khác thì tua lại và tính lại. */
 function rollback(w, me, onEvent = () => {}, delay = 3, max = 26) {
@@ -10,7 +10,7 @@ function rollback(w, me, onEvent = () => {}, delay = 3, max = 26) {
   for (let i = 0; i < delay; i++) inp[me].push(0);
   const have = () => inp[op].length;
   function sim() {
-    saves[f] = structuredClone(w); const r = used[f] = inp[op][f] ?? ((inp[op].at(-1) || 0) & 127), a = dec(inp[me][f] || 0), b = dec(r), was = w.over;
+    saves[f] = structuredClone(w); const r = used[f] = inp[op][f] ?? ((inp[op].at(-1) || 0) & 2047), a = dec(inp[me][f] || 0), b = dec(r), was = w.over;
     step(w, me ? b : a, me ? a : b); if (!was && w.over) overF = f;
     for (const e of w.ev) { if (e.t === 'ko') continue; const key = e.t + (e.who ?? '') + (e.k || '') + (e.combo || ''); if (seen.some(s => s.key === key && Math.abs(s.f - f) < 7)) continue; seen.push({ key, f }); if (seen.length > 60) seen.shift(); onEvent(e); }
     w.ev.length = 0; f++;
@@ -25,7 +25,7 @@ function rollback(w, me, onEvent = () => {}, delay = 3, max = 26) {
       return { f:acked, i:inp[me].slice(acked, acked + 240), a:have(), d:ladv, c:sums[c] ? [c, sums[c]] : null }; },
     receive(p) {
       if (!p || !Array.isArray(p.i) || !Number.isInteger(p.f) || p.f < 0) return; let from = f; const h0 = have();
-      p.i.slice(0, 240).forEach((v, k) => { const n = p.f + k; if (n !== have() || !Number.isInteger(v) || v < 0 || v > 16383 || n > f + 600) return; inp[op].push(v); if (n < f && used[n] !== v) from = Math.min(from, n); });
+      p.i.slice(0, 240).forEach((v, k) => { const n = p.f + k; if (n !== have() || !Number.isInteger(v) || v < 0 || v > 4194303 || n > f + 600) return; inp[op].push(v); if (n < f && used[n] !== v) from = Math.min(from, n); });
       if (have() > h0) ladv = f - have();
       if (Number.isInteger(p.a)) acked = Math.max(acked, Math.min(p.a, inp[me].length)); if (Number.isFinite(p.d)) radv = p.d;
       if (Array.isArray(p.c) && sums[p.c[0]] !== undefined && sums[p.c[0]] !== p.c[1]) bad = true;

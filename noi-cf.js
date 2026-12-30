@@ -1,5 +1,9 @@
 // Thay cho phòng của Claude artifact: cùng các hàm (peers, presence, emit, on, join…) nhưng chạy qua WebSocket tới máy chủ của game.
 (() => {
+  const host = location.hostname;
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '::1' || host.endsWith('.local') || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+  const wsBase = typeof window.WS_BASE === 'string' && window.WS_BASE ? window.WS_BASE.replace(/\/+$/, '') : (isLocal ? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}` : '');
+  if (!wsBase) return;
   const ME = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join(''), rooms = new Map();
   function mk(name) {
     let ws, open = false, dead = false, mine = {}, dirty = false, snap = null, wait = 0, lui = 1500, full = false, ly = name === 'sanh' ? 'cho' : '', hen = 0; const others = new Map(), subs = {}, pf = new Set(), cf = new Set();
@@ -7,7 +11,7 @@
     const flush = () => { dirty = false; if (open) ws.send(JSON.stringify({ s:mine })); };
     const con = v => { open = v; cf.forEach(f => { try { f(v); } catch {} }); };
     function connect() {
-      clearTimeout(hen); if (dead || ly || ws && ws.readyState < 2) return; const s = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${name}?p=${ME}&b=1`);
+      clearTimeout(hen); if (dead || ly || ws && ws.readyState < 2) return; const s = ws = new WebSocket(`${wsBase}/ws/${name}?p=${ME}&b=1`);
       ws.onopen = () => { if (ws !== s) return; con(true); flush(); tell(); };
       ws.onmessage = ev => { if (ws !== s) return; let m; try { m = JSON.parse(ev.data); } catch { return; }
         if (m.e) return (subs[m.e[1]] || []).forEach(f => { try { f({ topic:m.e[1], data:m.e[2], peer:m.e[0], by:null, isMe:false, sameTab:false, kind:'viewer', guest:false }); } catch {} });

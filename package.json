@@ -4,7 +4,7 @@
   "private": true,
   "description": "Local static & LAN WebSocket server for Meme Doi Khang (personal offline play)",
   "scripts": {
-    "start": "node server.js"
+    "start": "node local-server.js"
   },
   "dependencies": {
     "ws": "^8.18.0"
