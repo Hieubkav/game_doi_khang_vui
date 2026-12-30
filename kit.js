@@ -25,14 +25,14 @@
     tu:     { dmg:'7.5', rng:'Úp thùng choáng 38f', frm:'14/34f', note:'Quăng thùng giấy, trúng sẽ úp lên đầu gây choáng siêu lâu (38f) dễ nối combo!' },
     wukong: { dmg:'9', rng:'Phóng gậy 288px', frm:'9–20/34f', note:'Phóng Gậy Như Ý cực xa, phá sạch đạn thường và hất nhẹ nối Shunpo!' },
     mao:    { dmg:'8.2', rng:'Tầm xa · Hút 12% nộ', frm:'11/34f', note:'Ném bát cơm công xã: trúng địch sẽ hút 12% nộ "chia đều tập thể"!' },
-    jesus:  { dmg:'8.5', rng:'Tầm xa · Bay thẳng', frm:'11/34f', note:'Phóng Thánh Giá Ánh Sáng bay nhanh, dễ hủy sang Shunpo áp sát.' },
+    jesus:  { dmg:'8 + XỈN 2.5s', rng:'Nước → Rượu Vang', frm:'11/34f', note:'Ném ly nước lọc giữa đường hóa chai rượu vang đỏ: trúng địch làm XỈN (đảo ngược phím A↔D suốt 2.5 giây)!' },
     hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
   };
 
   const SPU_INFO = {
     wukong: { name:'Cân Đẩu Vân Phi Kích', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Cưỡi mây lao chéo lên trời 3 hit, bấm K nhảy đôi theo nối Air Combo!' },
     mao:    { name:'Gõ Xoong Đuổi Chim Sẻ', dmg:'14.5 (4 hit)', rng:'110px + Đạn bồi', frm:'7/14 + 12/19f', note:'Gõ xoong hất tung + chim sẻ bay loạn + đàn châu chấu cắn bồi sát thương rất cao!' },
-    jesus:  { name:'Thăng Thiên Hất Tung', dmg:'10.6 (3 hit)', rng:'106px · Hất cao', frm:'7/13/19 · 25f', note:'Lao lên trời 3 đòn ánh sáng, bấm K để nhảy đôi đuổi theo.' },
+    jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ bị sét trời giáng + Chúa hồi +8 HP & +20% Nộ! Không ai đánh thì tự hất tung.' },
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };
@@ -40,7 +40,7 @@
   const SPD_INFO = {
     wukong: { name:'Gậy Như Ý Phá Giáp', dmg:'10.5', rng:'152px · Vỡ Giáp', frm:'12–18/30f', note:'Nện gậy tầm cực dài, đánh 1 phát vỡ giáp 100% và hất lên (K nhảy theo được!).' },
     mao:    { name:'Lò Thép Sân Sau', dmg:'10.5', rng:'146px · Vỡ Giáp', frm:'14–22/36f', note:'Dựng lò đất nện cục gang phế phẩm vỡ giáp 100%, hất tung nối K nhảy theo.' },
-    jesus:  { name:'Cột Sáng Thiên Đường', dmg:'10', rng:'142px · Vỡ Giáp', frm:'12–18/30f', note:'Giáng cột sáng phá vỡ hoàn toàn phòng thủ địch, hất tung nối combo.' },
+    jesus:  { name:'Đi Bộ Trên Mặt Nước', dmg:'10', rng:'Lướt sóng 146px · Vỡ Giáp', frm:'11–19/30f', note:'Trượt sóng ung dung trên mặt nước làm cá nhảy tung tóe, phá vỡ 100% giáp và hất tung nối K nhảy theo!' },
     hcm:    { name:'Hút Thuốc Lá Hồi Máu', dmg:'5 (hơi cuối)', rng:'Hồi +30 HP · CD 3.5s', frm:'12/26/40 · 48f', note:'Rít 3 hơi hồi tối đa +30 HP (bị đánh là ngắt chiêu!). Hơi thứ 3 nhả khói vỡ giáp gần.' },
     _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
   };
@@ -48,7 +48,7 @@
   const SPA_INFO = {
     wukong: { name:'Phi Gậy Chéo Đất', dmg:'8.5', rng:'Đạn chéo · Nảy đất', frm:'8/24f', note:'Lơ lửng phóng Gậy Như Ý chéo xuống, đập đối thủ nảy đất (Ground Bounce).' },
     mao:    { name:'Phóng Vệ Tinh +99999% KPI', dmg:'8.5', rng:'Tên lửa chéo · Nảy đất', frm:'8/24f', note:'Phóng tên lửa lúa chỉ tiêu ảo rơi chéo xuống, đập nảy đất cực an toàn.' },
-    jesus:  { name:'Thánh Giá Giáng Trần', dmg:'8', rng:'Đạn chéo · Nảy đất', frm:'8/24f', note:'Phóng Thánh Giá chéo xuống từ trên không, gây nảy đất nối combo.' },
+    jesus:  { name:'Hóa 5 Bánh Mì 2 Cá', dmg:'10.4 (4 món)', rng:'Mưa Buffet · Nảy đất', frm:'6/9/12/15 · 24f', note:'Lơ lửng phát quà bánh mì & cá nướng rơi chéo rải thảm, miếng cuối đập nảy đất (Ground Bounce)!' },
     hcm:    { name:'Mưa Cánh Sen Vàng', dmg:'10.9 (3 bông)', rng:'3 bông chéo · Nảy đất', frm:'7/10/13 · 24f', note:'Lơ lửng thả 3 bông sen vàng liên tiếp, bông cuối đập nảy đất (Ground Bounce)!' },
     _def:   { name:'Không Trung Bổ Nhào', dmg:'8', rng:'Lao chéo 96px · Nảy đất', frm:'6–20/24f', note:'Lao thân chéo xuống mặt đất đập địch nảy lên để bồi thêm chiêu dưới đất.' },
   };
@@ -75,7 +75,7 @@
     tu:     { dmg:'~35 (7 đợt)', rng:'Rơi thẳng đầu', note:'6 dấu hỏi rơi đúng vị trí địch + dấu hỏi khổng lồ cuối.' },
     wukong: { dmg:'~33.8 (7 hit)', rng:'360px + Rơi trời', note:'6 phân thân 72 Biến hội đồng rồi giáng Gậy Như Ý khổng lồ!' },
     mao:    { dmg:'~34.2 (8 hit)', rng:'Sóng sáng 310px', note:'Mặt Trời Đỏ chói lòa 7 đợt + đóng dấu -9,999,999 Social Credit!' },
-    jesus:  { dmg:'~31.5 (5 hit)', rng:'Khóa 340px', note:'Trói vào Thánh Giá, gõ 3 phát búa vàng BỐP-BỐP-BỐP + cột sáng thiên đường!' },
+    jesus:  { dmg:'~34 (5 hit)', rng:'Khóa 360px · Sao kê', note:'Bật Bảng Sao Kê Tội Lỗi -> đóng dấu KHÔNG THỂ THA THỨ -> 3 búa vàng BỐP-BỐP-BỐP -> lông vũ & AMEN!' },
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
   };
 
@@ -173,6 +173,8 @@
       ? { dmg:'~35.8 (5 bảng)', rng:'Khóa theo địch', note:'5 Điều Bác Hồ Dạy lần lượt giáng từ trên trời xuống đè địch, bảng 5 nổ Sao Vàng!' }
       : id === 'mao'
       ? { dmg:'~35 (5 khối)', rng:'Khóa theo địch', note:'Dán Đại Tự Báo & giáng 4 khối Phá Tứ Cựu liên hoàn từ trên trời!' }
+      : id === 'jesus'
+      ? { dmg:'~31.5 (5 hit)', rng:'Cổng Thiên Đường 380px', note:'Hút địch bay lên mây xét duyệt ở Cổng Thiên Đường -> báo ❌ RỚT HỒ SƠ -> đạp chiếc ủng vàng rơi sầm nổ cầu vồng!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
 
     const ultdName = ch.ultd || 'Địa Chấn Cực Đại';
@@ -180,11 +182,15 @@
       ? { dmg:'~44+ (ủi sàn)', rng:'Tàu Bến Nhà Rồng', note:'Còi tàu 1911 vang lên, lái tàu viễn dương rẽ sóng ủi xuyên sân rồi bùng nổ Sao Vàng!' }
       : id === 'mao'
       ? { dmg:'~44+ (ủi sàn)', rng:'Bơi ngửa tốc 12.2', note:'Bơi ngửa vượt sông Trường Giang 15km/65 phút ủi xuyên toàn bộ sàn đấu!' }
+      : id === 'jesus'
+      ? { dmg:'~36–39 (ủi sàn)', rng:'Bàn Tiệc 12 Môn Đồ', note:'Dựng nguyên Bữa Tiệc Ly đầy bánh mì rượu vang & 12 môn đồ cổ vũ ủi xuyên sàn đấu + nổ cầu vồng 7 sắc!' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
 
     const qText = ch.q ? `Ra đòn nhanh -${ch.q.f}f · Tầm x${ch.q.rx} · DMG x${ch.q.dmg}` : 'Bộ khung chuẩn (1.0x)';
     const passive = id === 'rach'
       ? 'Nội tại Nghèo Rách: Dưới 30% máu tăng +15% toàn bộ sát thương!'
+      : id === 'jesus'
+      ? 'Nội tại 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ 1 giây rồi nổ tung PHỤC SINH với 25% máu + 25% nộ! Kèm Fatality Rửa Tội & Tiễn Vong khi thắng trận!'
       : id === 'ham'
       ? 'Lưu ý: Phun hạt (U) hồi chiêu nhét má 1.7 giây (100 khung).'
       : id === 'hcm'
