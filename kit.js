@@ -270,7 +270,7 @@
       : id === 'jesus'
       ? { dmg:'~38.8 + Trói + XỈN 3.5s + -20% Nộ', rng:'Khống chế từ xa 480px', note:'Chúa đứng từ xa nâng Chén Thánh -> Bàn Tiệc Ly rơi trói địch vào ghế ăn tiệc -> Judas ôm túi chạy mất dép -> BILL 30$ đập mặt làm địch XỈN 3.5s (đảo phím) & mất 20% Nộ!' }
       : id === 'khongminh'
-      ? { dmg:'18 (+14 / mỗi đồ nổ!)', rng:'Chiến thuyền toàn sân', note:'Chiến thuyền lửa Xích Bích quét sân và ĐỐT NỔ MỌI ĐỒ đang lưu trên bản đồ (+14 DMG mỗi món, tối đa 5 đồ ≈ 88 DMG gốc)!' }
+      ? { dmg:'18 (+14/đồ) + 🔥 ĐỐT 4s', rng:'Xe Lăn Turbo xuyên sân', note:'Ngồi Xe Lăn Gỗ Tứ Luân Xa ĐỘ LỬA TURBO phóng drift xuyên toàn bộ sàn đấu kéo theo chiến thuyền lửa Xích Bích, đốt nổ mọi đồ trên sân (+14 DMG/món) & gắn ĐỐT 4s!' }
       : id === 'qin'
       ? { dmg:'~40 (ủi sàn)', rng:'Đổi nền Địa Cung Thủy Ngân', note:'Đánh chìm sân đấu xuống Lăng Mộ Ngầm có Sông Thủy Ngân bạc chảy cuồn cuộn dưới sàn, lái Chiến Xa Đồng + Binh Mã Dũng kẹp nát địch!' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
@@ -279,7 +279,7 @@
     const qText = ch.q ? `${dmText} · ${ch.q.f < 0 ? `Ra đòn chậm +${-ch.q.f}f` : `Ra đòn nhanh -${ch.q.f}f`} · Tầm x${ch.q.rx}` : `${dmText} · Khung đòn chuẩn`;
     const PASSIVES = {
       qin:    '⭐ NỘI TẠI · THIÊN MỆNH THỦY HOÀNG: Mỗi lần xả TUYỆT CHIÊU (I / W+I / S+I) tích +1 THỰC THỂ BAY VÒNG QUANH NỀN (tối đa 4: Kiếm Đồng → Ấn Ngọc → Bầu Thủy Ngân → Hắc Kim Chân Long), tồn tại tối đa 15 giây (xả thêm Ult sẽ làm mới 15s)! Khi có thực thể bay nền, chiêu U bắn thêm Vệ Kiếm từ trời & tầng 4 cường hóa Ult! Kèm giọng cười gốc phim 1998 & Fatality 20s.',
-      khongminh: '⭐ NỘI TẠI · KỲ MÔN TRẬN ĐỊA: Đòn phím J giảm nửa sát thương, nhưng bày tối đa 5 ĐẠO CỤ LƯU VĨNH VIỄN (Cỏ→Đốt, Phục Binh→Hất tung+Chậm, Đèn→Đốt+Hất). Bấm U Quạt Sóng Âm đẩy x2 và KÍCH NỔ LAN CẢ MAP nhân dame x1→x5 theo số đồ!',
+      khongminh: '⭐ NỘI TẠI · TỨ LUÂN XA & KỲ MÔN TRẬN ĐỊA: Lướt (L), chạy nhanh & S+J đều ngồi XE LĂN GỖ drift cực mượt (đòn J giảm ½ dame), bày tối đa 5 đạo cụ vĩnh viễn (Cỏ→Đốt, Phục Binh→Hất+Chậm, Đèn→Đốt+Hất). Bấm U sóng âm đẩy x2 & kích nổ lan cả map x1→x5!',
       jesus:  '⭐ NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
       rach:   '⭐ NỘI TẠI · NGHÈO RÁCH: Dưới 30% máu kích ruồi bay quanh đầu và tăng +15% toàn bộ sát thương!',
       meo:    '⭐ NỘI TẠI · MẶT DÀY PHẢN ĐÒN: Đòn thường ra nhanh -2f; bấm U giơ mặt hứng trọn đòn/đạn miễn sát thương, +22% Nộ rồi tát trả cực đau!',
