@@ -25,7 +25,7 @@ const CHARS = [
   { id:'mao', name:'Mao Trạch Đông', hp:432, spd:2.8, back:2.4, dm:.96, sp:'Nồi Cơm Chung', ult:'Mặt Trời Đỏ (-9999 Credit)', ultu:'Đấu Tố Đại Tự Báo', ultd:'Bơi Trường Giang (15km/65p)', q:{ f:1, rx:1.05, dmg:1.06 } },
   { id:'jesus', name:'Chúa Giê-su', hp:356, spd:2.9, back:2.5, dm:.84, sp:'Biến Nước Thành Rượu', ult:'Đóng Đinh Thánh Giá Khổng Lồ', ultu:'Cổng Thiên Đường: Rớt Hồ Sơ', ultd:'Bữa Tiệc Ly: Bill 30$!', q:{ f:1, rx:1.06, dmg:1.06 } },
   { id:'hcm', name:'Bác Hồ Chí Minh', hp:440, spd:2.9, back:2.5, dm:.78, sp:'Nói 29 thứ tiếng', ult:'Tuyên Ngôn Độc Lập', ultu:'5 Điều Bác Hồ Dạy', ultd:'Ra Đi Tìm Đường Cứu Nước', q:{ f:1, rx:1.06, dmg:1.06 } },
-  { id:'khongminh', name:'Gia Cát Lượng', hp:376, spd:2.35, back:2.0, dm:.85, sp:'Quạt Gió Đông', ult:'Bát Quái Trận Đồ', ultu:'Không Thành Kế', ultd:'Đại Hỏa Công Xích Bích', q:{ f:-1, rx:.96, dmg:.72 } },
+  { id:'khongminh', name:'Gia Cát Lượng', hp:376, spd:2.35, back:2.0, dm:.85, sp:'Quạt Gió Đông', ult:'Bát Quái Trận Đồ', ultu:'Không Thành Kế', ultd:'Đại Hỏa Công Xích Bích', q:{ f:-1, rx:.96, dmg:.36 } },
   { id:'qin', name:'Tần Thủy Hoàng', hp:436, spd:2.75, back:2.35, dm:.82, sp:'Tần Kiếm & Vệ Kiếm', ult:'Đốt Sách Chôn Nho', ultu:'Nhất Thống · Vạn Kiếm Quy Tông', ultd:'Lăng Mộ Thủy Ngân & Binh Mã Dũng', q:{ f:1, rx:1.06, dmg:1.04 } },
 ];
 // f: [đến khung, dáng]. on..off: khung gây sát thương. rx: tầm. hy: độ cao đòn. lv: low phải ngồi đỡ, high phải đứng đỡ.
@@ -67,12 +67,12 @@ const LECH = [0, -34, 30, 0, 38, -26, 14, -38, 24, 0]; // Mưa tiền: cọc ti�
 const SONG = [14,14,13,12,11,10,8,6,4,2,0,-3,-5,-7,-9,-10,-12,-13,-14,-14,-14,-14,-13,-12,-11,-9,-7,-5,-3,-1,1,3,6,8,9,11,12,13,14,14,14,13,13,12,10,9,7,5,2,0,-2,-4,-6,-8,-10,-11,-13,-13,-14,-14,-14,-13,-12,-11,-10,-8,-6,-4,-2,1,3,5,7,9,10,12,13,14,14,14,14,13,12,11,9,7,5,3,1,-1,-4,-6,-8,-9,-11,-12,-13,-14,-14,-14,-13,-13]; // 14*cos(n*.16) làm tròn; ghi sẵn vì mỗi trình duyệt tính cos có thể lệch chút xíu
 const MUA = p => p.k === 'man' || p.k === 'tien' || p.k === 'gao' || p.k === 'cuoi' || p.k === 'hoi'; // vật bay thuộc tuyệt chiêu: không bị triệt tiêu, không dội được
 const TUNE = {}; // bảng đòn đã chỉnh cho nhân vật có q, tính một lần
-const mvOf = (c, k) => { const b = MV[k]; if (!c.q || !b.dmg || b.air || k === 'slap') return b; const t = TUNE[c.id] ||= {}; return t[k] ||= { ...b, on:Math.max(3, b.on - c.q.f), off:b.off - c.q.f, end:b.end - c.q.f * 2, rx:b.rx * c.q.rx, dmg:b.dmg * c.q.dmg }; };
+const mvOf = (c, k) => { const b = MV[k]; if (!b.dmg || k === 'slap') return b; if (b.air) { if (c.id !== 'khongminh') return b; const t = TUNE[c.id] ||= {}; return t[k] ||= { ...b, dmg:b.dmg * .5 }; } if (!c.q) return b; const t = TUNE[c.id] ||= {}; return t[k] ||= { ...b, on:Math.max(3, b.on - c.q.f), off:b.off - c.q.f, end:b.end - c.q.f * 2, rx:b.rx * c.q.rx, dmg:b.dmg * c.q.dmg }; };
 // Nhân tay thay vì dùng luỹ thừa để mọi trình duyệt ra đúng một số (hai máy online phải tính giống hệt nhau)
 const SCALE = [1]; for (let i = 1; i < 16; i++) SCALE.push(SCALE[i - 1] * .89);
 const STAGE = 1000, G = .55;
 
-const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, dj:0, jk:0, ut:0, drunk:0, revived:0, revT:0, lastSp:'', spam:0, spamT:0, tired:0, spamMul:1, kmCd:0, oil:0, kmSlow:0, pullWind:0, qinAura:0, qinAuraT:0, qinSpdT:0, qinBg:0, qinBgT:0, ultArm:0 });
+const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, dj:0, jk:0, ut:0, drunk:0, revived:0, revT:0, lastSp:'', spam:0, spamT:0, tired:0, spamMul:1, kmCd:0, oil:0, kmSlow:0, burn:0, shock:0, pullWind:0, qinAura:0, qinAuraT:0, qinSpdT:0, qinBg:0, qinBgT:0, ultArm:0 });
 const SPAM_MV = new Set(['sp', 'spu', 'spd', 'spa', 'up', 'sj']);
 const world = (a, b, view = 640) => ({ t:0, stop:0, dark:0, f:[mk(a, STAGE/2 - 85, 1), mk(b, STAGE/2 + 85, -1)], pr:[], traps:[], trapSeq:0, ev:[], time:300 * 60, over:false, view });
 const KM_MAX_TRAPS = 5;
@@ -102,7 +102,7 @@ function addQinAura(w, A, n = 0, bg = 0, bgT = 90) { // Chiêu U chỉ đổi n�
     ev(w, 'qin_aura', { x:A.x, lv:A.qinAura, who:idx(w, A) });
   }
 }
-function igniteAt(w, A, D, cx, rad = 160, depth = 0) { // Phản ứng dây chuyền: Lửa đốt Cỏ Khô & Bụi Phục Binh gần nhau nổ liên hoàn!
+function igniteAt(w, A, D, cx, rad = 160, depth = 0, mul = 1) { // Phản ứng dây chuyền: Lửa đốt Cỏ Khô (Đốt) & Bụi Phục Binh (Hất tung + Chậm) gần nhau nổ liên hoàn!
   if (depth > 5) return 0;
   let count = 0;
   for (const tr of w.traps) {
@@ -110,48 +110,58 @@ function igniteAt(w, A, D, cx, rad = 160, depth = 0) { // Phản ứng dây chuy
     if (Math.abs(tr.x - cx) > rad) continue;
     tr.alive = 0; count++;
     const isBush = tr.k === 'bush';
-    ev(w, isBush ? 'km_bush_fire' : 'km_fire', { x:tr.x, chain:depth });
-    if (D.hp > 0 && Math.abs(D.x - tr.x) < (isBush ? 90 : 78) && D.y > -126) {
-      land(w, A, D, { dmg:isBush ? 20 : 17, stun:isBush ? 34 : 28, kb:isBush ? 4.4 : 3.2, lift:isBush ? 8.8 : 7.4, big:1, sp:1 }, { proj:1, y:D.y - 58, smul:1 });
+    ev(w, isBush ? 'km_bush_fire' : 'km_fire', { x:tr.x, chain:depth, mul });
+    if (D.hp > 0 && Math.abs(D.x - tr.x) < (isBush ? 92 : 82) && D.y > -126) {
+      const hit = land(w, A, D, { dmg:(isBush ? 20 : 17) * mul, stun:isBush ? 36 : 30, kb:isBush ? 4.4 : 3.2, lift:isBush ? 13.5 : 7.8, big:1, sp:1 }, { proj:1, y:D.y - 58, smul:1 });
+      if (hit === 1 && D.hp > 0) {
+        if (isBush) D.kmSlow = Math.max(D.kmSlow, 210); // Bụi Phục Binh nổ: Hất tung cao + Làm chậm 3.5s!
+        else D.burn = Math.max(D.burn, 240); // Bãi Cỏ Khô nổ: Hiệu ứng ĐỐT 4s!
+      }
     }
-    count += igniteAt(w, A, D, tr.x, 175, depth + 1);
+    count += igniteAt(w, A, D, tr.x, 175, depth + 1, mul);
   }
   return count;
 }
-function spreadMapFire(w, A, originX) { // Quạt Gió Đông thổi nổ đồ -> Lửa cháy lan ra khắp cả bản đồ (trái + phải)!
+function spreadMapFire(w, A, originX, mul = 1) { // Quạt Gió Đông thổi nổ đồ -> Lửa cháy lan ra khắp cả bản đồ (trái + phải), nhân sát thương x1..x5 theo số đồ!
   if (w.kmSpreadAt === w.t) return;
   w.kmSpreadAt = w.t;
-  ev(w, 'km_map_spread', { x:originX, who:idx(w, A) });
+  ev(w, 'km_map_spread', { x:originX, who:idx(w, A), mul });
   for (const dir of [-1, 1]) {
-    w.pr.push({ k:'km_spread', o:A, x:originX, y:-26, vx:dir * 13, vy:0, g:0, r:38, life:86, d:dir, n:0, m:{ dmg:16, stun:30, kb:4.2, lift:7.4, big:1, sp:1 }, smul:1 });
+    w.pr.push({ k:'km_spread', o:A, x:originX, y:-26, vx:dir * 13, vy:0, g:0, r:38, life:86, d:dir, n:0, mul, m:{ dmg:16 * mul, stun:32, kb:4.6, lift:9.2, big:1, sp:1 }, smul:1 });
   }
 }
-function detonateTrap(w, tr, A, D, fromWind = false) { // Kích nổ 1 trong 2 loại bụi cỏ (Cỏ Khô Dầu Lửa hoặc Bụi Phục Binh) khi địch chạm hoặc Quạt thổi!
+function detonateTrap(w, tr, A, D, fromWind = false, mul = 1) { // Kích nổ 1 trong 2 loại bụi cỏ (Cỏ Khô -> Đốt 4s | Bụi Phục Binh -> Hất tung + Chậm 3.5s)
   if (!tr.alive) return;
   tr.alive = 0;
   const isBush = tr.k === 'bush';
   const dir = Math.sign(D.x - tr.x) || A.face;
   if (isBush) {
     ev(w, 'km_ambush', { x:tr.x, dir, who:idx(w, A) });
-    ev(w, 'km_bush_fire', { x:tr.x, chain:0 });
+    ev(w, 'km_bush_fire', { x:tr.x, chain:0, mul });
   } else {
-    ev(w, 'km_fire', { x:tr.x, chain:0 });
+    ev(w, 'km_fire', { x:tr.x, chain:0, mul });
   }
-  if (D.hp > 0 && Math.abs(D.x - tr.x) < (isBush ? 96 : 88) && D.y > -126) {
-    land(w, A, D, { dmg:isBush ? 20 : 17, stun:isBush ? 38 : 30, kb:isBush ? 4.4 : 3.4, lift:isBush ? 8.8 : 7.4, big:1, sp:1 }, { proj:1, dir, y:D.y - 58, smul:1 });
+  if (D.hp > 0 && Math.abs(D.x - tr.x) < (isBush ? 98 : 90) && D.y > -126) {
+    const hit = land(w, A, D, { dmg:(isBush ? 20 : 17) * mul, stun:isBush ? 38 : 30, kb:isBush ? 4.4 : 3.4, lift:isBush ? 13.8 : 7.8, big:1, sp:1 }, { proj:1, dir, y:D.y - 58, smul:1 });
+    if (hit === 1 && D.hp > 0) {
+      if (isBush) D.kmSlow = Math.max(D.kmSlow, 210);
+      else D.burn = Math.max(D.burn, 240);
+    }
   }
-  igniteAt(w, A, D, tr.x, 185, 1);
-  if (fromWind) spreadMapFire(w, A, tr.x);
+  igniteAt(w, A, D, tr.x, 185, 1, mul);
+  if (fromWind) spreadMapFire(w, A, tr.x, mul);
 }
-function detonateLantern(w, tr, A, D, fromWind = false) { // Đèn Trời nổ lửa + rơi xuống châm cháy toàn bộ Cỏ/Phục Binh bên dưới (nếu bị Quạt thổi sẽ lan khắp bản đồ!)
+function detonateLantern(w, tr, A, D, fromWind = false, mul = 1) { // Đèn Trời nổ lửa -> ĐỐT 3.5s + Hất tung + châm cháy toàn bộ Cỏ/Phục Binh bên dưới!
   if (!tr.alive) return;
   tr.alive = 0;
-  ev(w, 'km_lantern_boom', { x:tr.x, y:tr.y, fromWind });
-  if (D.hp > 0 && Math.hypot(D.x - tr.x, (D.y - 54) - tr.y) < 82) {
-    land(w, A, D, { dmg:fromWind ? 15 : 13, stun:28, kb:2.2, slam:1, lift:5.4, big:1, sp:1 }, { proj:1, y:tr.y, smul:1 });
+  const m = Math.max(mul, tr.windMul || 1);
+  ev(w, 'km_lantern_boom', { x:tr.x, y:tr.y, fromWind, mul:m });
+  if (D.hp > 0 && Math.hypot(D.x - tr.x, (D.y - 54) - tr.y) < 84) {
+    const hit = land(w, A, D, { dmg:(fromWind ? 15 : 13) * m, stun:30, kb:2.6, lift:10.5, big:1, sp:1 }, { proj:1, y:tr.y, smul:1 });
+    if (hit === 1 && D.hp > 0) D.burn = Math.max(D.burn, 210);
   }
-  igniteAt(w, A, D, tr.x, 165, 0);
-  if (fromWind) spreadMapFire(w, A, tr.x);
+  igniteAt(w, A, D, tr.x, 165, 0, m);
+  if (fromWind) spreadMapFire(w, A, tr.x, m);
 }
 const ev = (w, t, o = {}) => w.ev.push({ t, ...o });
 const idx = (w, f) => w.f.indexOf(f);
@@ -354,7 +364,7 @@ const het = (A, k, m) => { // bước kết thúc đòn
     if (k === 'spu' || k === 'spd') return 38;
     if (k === 'spa') return 30;
     if (k === 'ult' || k === 'ultd') return 124;
-    if (k === 'ultu') return 120;
+    if (k === 'ultu') return 144;
   }
   if (A.c.id === 'qin') {
     if (k === 'spu') return 28;
@@ -582,34 +592,36 @@ function act(w, A, D, e) {
     if (A.did && e.g && A.rage >= 15) { shunpo(w, A, true); return; }
   } else if (k === 'sp') {
     A.vx *= .7;
-    if (A.c.id === 'khongminh') { // U Gia Cát Lượng: Quạt Gió Đông (chậm, dame 2.5 siêu bé, nhưng là CÔNG TẮC bàn cờ đẩy/hút địch & thổi Đèn/Phục Binh kích nổ dây chuyền!)
+    if (A.c.id === 'khongminh') { // U Gia Cát Lượng: Quạt Gió Đông Sóng Âm (đẩy lùi x2!) + thổi kích nổ đồ -> nhân dame toàn bộ nổ x1..x5 theo số đồ & lan lửa khắp cả bản đồ!
       if (t === 1) A.pullWind = (A.face > 0 ? A.inp.l : A.inp.r) ? 1 : 0;
       if (t === 16) {
-        ev(w, 'km_wind', { x:A.x + A.face * 42, face:A.face, pull:A.pullWind, who:idx(w, A) });
+        ev(w, 'km_wind', { x:A.x + A.face * 42, face:A.face, pull:A.pullWind, sonic:1, who:idx(w, A) });
         // Thổi ngược đạn thường của đối thủ!
-        for (const p of w.pr) if (p.o === D && !MUA(p) && !p.did && (p.x - A.x) * A.face > -20 && (p.x - A.x) * A.face < 260) {
-          p.o = A; p.d = A.face; p.smul = 1; p.vx = A.face * Math.max(7.5, Math.abs(p.vx)); p.life = Math.max(p.life, 90);
+        for (const p of w.pr) if (p.o === D && !MUA(p) && !p.did && (p.x - A.x) * A.face > -20 && (p.x - A.x) * A.face < 280) {
+          p.o = A; p.d = A.face; p.smul = 1; p.vx = A.face * Math.max(8.5, Math.abs(p.vx)); p.life = Math.max(p.life, 90);
           ev(w, 'parry', { x:p.x, y:p.y, who:idx(w, A) });
         }
-        // Tương tác trực tiếp với đồ trận địa đang lưu trên sân! Quạt thổi trúng Bãi Cỏ/Bụi Phục Binh nổ ngay & lan lửa khắp CẢ BẢN ĐỒ; thổi Đèn Trời bay rơi nổ lan cả bản đồ!
-        for (const tr of w.traps) {
-          if (!tr.alive || tr.o !== A) continue;
+        // Đếm toàn bộ đồ trận địa của Khổng Minh trên sân để tính hệ số nổ x1 -> x5!
+        const allKmTraps = w.traps.filter(tr => tr.alive && tr.o === A && (tr.k === 'grass' || tr.k === 'bush' || tr.k === 'lantern'));
+        const mul = Math.min(5, Math.max(1, allKmTraps.length));
+        for (const tr of allKmTraps) {
+          if (!tr.alive) continue;
           const rel = (tr.x - A.x) * A.face;
           if (!A.pullWind) {
-            if (tr.k === 'lantern' && rel > -70 && rel < 460) { tr.vx = A.face * 7.8; tr.vy = 3.8; tr.g = .18; tr.blown = 1; }
-            else if ((tr.k === 'grass' || tr.k === 'bush') && rel > -70 && rel < 460) { detonateTrap(w, tr, A, D, true); }
+            if (tr.k === 'lantern' && rel > -70 && rel < 460) { tr.vx = A.face * 8.2; tr.vy = 3.8; tr.g = .18; tr.blown = 1; tr.windMul = mul; }
+            else if ((tr.k === 'grass' || tr.k === 'bush') && rel > -70 && rel < 460) { detonateTrap(w, tr, A, D, true, mul); }
           } else {
-            if (tr.k === 'lantern' && rel > 10 && rel < 420) { tr.vx = -A.face * 5.2; tr.vy = 3.2; tr.g = .15; tr.blown = 1; }
-            else if ((tr.k === 'grass' || tr.k === 'bush') && rel > 10 && rel < 420) { detonateTrap(w, tr, A, D, true); }
+            if (tr.k === 'lantern' && rel > 10 && rel < 420) { tr.vx = -A.face * 5.6; tr.vy = 3.2; tr.g = .15; tr.blown = 1; tr.windMul = mul; }
+            else if ((tr.k === 'grass' || tr.k === 'bush') && rel > 10 && rel < 420) { detonateTrap(w, tr, A, D, true, mul); }
           }
         }
-        // Thổi đẩy (hoặc giữ lùi + U để Hút Ngược) đối thủ vào bãi bẫy!
-        if (!A.did && dx > -16 && dx < 310) {
+        // Sóng âm Gió Đông đẩy lùi x2 (kb: 23!) hoặc giữ lùi + U để Hút Ngược cực mạnh vào bãi bẫy!
+        if (!A.did && dx > -16 && dx < 330) {
           if (A.pullWind) {
-            A.did = land(w, A, D, { dmg:2, stun:20, kb:0, sp:1, hy:-68 });
-            if (A.did === 1) D.vx = -A.face * 9.2;
+            A.did = land(w, A, D, { dmg:2, stun:22, kb:0, sp:1, hy:-68 });
+            if (A.did === 1) D.vx = -A.face * 15.5;
           } else {
-            A.did = land(w, A, D, { dmg:2.5, stun:22, kb:11.5, lift:2.4, sp:1, hy:-68 });
+            A.did = land(w, A, D, { dmg:2.5, stun:24, kb:23, lift:3.6, sp:1, hy:-68 });
           }
         }
       }
@@ -786,20 +798,25 @@ function act(w, A, D, e) {
           land(w, A, D, { dmg:16, stun:38, kb:12, lift:11, big:1, sp:1 }, { ult:1, y:D.y - 66 });
         }
       }
-    } else if (A.c.id === 'khongminh') { // W+I: Không Thành Kế — Dame trực tiếp siêu bé (6 DMG), làm địch hoang mang chậm 55% trong 4 giây + TỰ BÀY MIỄN PHÍ 3 ĐỒ (Cỏ + Phục Binh + Đèn Trời)!
+    } else if (A.c.id === 'khongminh') { // W+I: Không Thành Kế — Khổng Minh lên LẦU THÀNH CAO NGẤT gảy 6 đợt Cổ Cầm làm địch chậm 55% trong 4.5s + TỰ BÀY MIỄN PHÍ 3 ĐỒ (Cỏ + Phục Binh + Đèn Trời)!
       if (t === 10) ev(w, 'km_emptycity', { x:A.x, who:idx(w, A) });
-      if (t === 28 || t === 52) {
-        ev(w, 'km_guqin_wave', { x:A.x, n:t === 28 ? 0 : 1 });
-        D.kmSlow = 240;
-        if (Math.abs(D.x - A.x) < 420) {
-          const z = land(w, A, D, { dmg:3, stun:26, kb:7.5, sp:1 }, { ult:1, y:D.y - 68 });
+      if (t >= 10 && t < 22) { A.y = Math.max(-132, A.y - 12); A.vy = 0; A.inv = Math.max(A.inv, 2); }
+      else if (t >= 22 && t < 126) { A.y = -132; A.vy = 0; A.inv = Math.max(A.inv, 2); }
+      else if (t >= 126 && t < 138) { A.y = Math.min(0, A.y + 12); A.vy = 0; }
+      const WAVES = [22, 38, 54, 70, 86, 102];
+      const wi = WAVES.indexOf(t);
+      if (wi >= 0) {
+        ev(w, 'km_guqin_wave', { x:A.x, y:A.y - 54, n:wi });
+        D.kmSlow = 270;
+        if (Math.abs(D.x - A.x) < 480) {
+          const z = land(w, A, D, { dmg:2.2, stun:26, kb:7.8, sp:1 }, { ult:1, y:D.y - 68 });
           if (z) A.did = z;
         }
       }
-      if (t === 36) placeTrap(w, A, 'grass', A.x + A.face * 95, 0);
-      if (t === 58) placeTrap(w, A, 'bush', A.x + A.face * 172, 0);
-      if (t === 78) placeTrap(w, A, 'lantern', A.x + A.face * 126, -108);
-      if (t === 106) D.kmSlow = 240; // Đảm bảo địch bị chậm 55% trọn 4 giây sau khi kết thúc Không Thành Kế!
+      if (t === 34) placeTrap(w, A, 'grass', A.x + A.face * 95, 0);
+      if (t === 62) placeTrap(w, A, 'bush', A.x + A.face * 176, 0);
+      if (t === 90) placeTrap(w, A, 'lantern', A.x + A.face * 130, -108);
+      if (t === 126) D.kmSlow = 270; // Đảm bảo địch bị chậm 55% trọn 4.5 giây sau khi kết thúc Không Thành Kế!
     } else { // Toàn bộ nhân vật khác: Thiên Phá Tuyệt Kích — bay vọt lên trời giáng 5 tia năng lượng rồi lao xuống nổ tung!
       if (t === 1) A.ultX = D.x;
       if (t === 10) ev(w, 'sky_ult', { x:A.x, who:idx(w, A) });
@@ -1080,9 +1097,10 @@ function act(w, A, D, e) {
           land(w, A, D, { dmg:15 + bonus, stun:38, kb:12, lift:11, big:1, sp:1 }, { ult:1, y:D.y - 68 });
         }
       }
-    } else if (A.c.id === 'khongminh') { // I: Bát Quái Trận Đồ — Hút địch vào vòng Bát Quái (18 DMG gốc nếu sân trống) + TỰ ĐỘNG KÍCH NỔ TẤT CẢ ĐỒ TRÊN SÂN HỘI ĐỒNG (+13 DMG / món)!
+    } else if (A.c.id === 'khongminh') { // I: Bát Quái Trận Đồ — GỌI MƯA + SẤM CHỚP + Hút địch vào vòng Bát Quái + KÍCH NỔ TẤT CẢ ĐỒ HỘI ĐỒNG + ĐIỆN GIẬT 5 GIÂY!
       if (t === 1) A.ultX = Math.max(120, Math.min(STAGE - 120, D.x));
       if (t === 10) ev(w, 'km_bagua', { x:A.ultX, who:idx(w, A) });
+      if (t === 26 || t === 44 || t === 62) ev(w, 'km_thunder', { x:A.ultX + (t === 26 ? -84 : t === 44 ? 84 : 0), n:t === 26 ? 0 : t === 44 ? 1 : 2 });
       if (t >= 20 && t <= 68 && (t - 20) % 12 === 0 && Math.abs(D.x - A.ultX) < 320) {
         D.x += (A.ultX - D.x) * .36;
         dung(A, D);
@@ -1104,9 +1122,13 @@ function act(w, A, D, e) {
       }
       if (t === 94) {
         ev(w, 'km_bagua_boom', { x:A.ultX });
-        if (Math.abs(D.x - A.ultX) < 220) {
+        if (Math.abs(D.x - A.ultX) < 250) {
           dung(A, D);
-          land(w, A, D, { dmg:8, stun:34, kb:10, lift:10, big:1, sp:1 }, { ult:1, y:D.y - 68 });
+          const z = land(w, A, D, { dmg:8, stun:34, kb:10, lift:10, big:1, sp:1 }, { ult:1, y:D.y - 68 });
+          if (z === 1 && D.hp > 0) {
+            D.shock = 300; // ĐIỆN GIẬT 5 GIÂY (300 frames @ 60fps)!
+            ev(w, 'shock_apply', { x:D.x, y:D.y - 84, who:idx(w, D) });
+          }
         }
       }
     } else if (A.c.id === 'xanh') {
@@ -1244,7 +1266,23 @@ function stepF(w, A, D, raw) {
   if (A.q.some(z => z.k === 'x')) e.x = true;
   if (A.jk > 0) { A.jk--; e.k = true; }
   if (!isUlt(A.mv)) A.ultArm = 0;
-  if (A.inv > 0) A.inv--; if (A.rec > 0) A.rec--; if (A.shCd > 0) A.shCd--; if (A.kmCd > 0) A.kmCd--; if (A.oil > 0) A.oil--; if (A.kmSlow > 0) A.kmSlow--; if (A.qinSpdT > 0) A.qinSpdT--; if (A.qinBgT > 0 && --A.qinBgT === 0) A.qinBg = 0; if (A.qinAuraT > 0 && !isUlt(A.mv) && --A.qinAuraT === 0) { A.qinAura = 0; ev(w, 'qin_aura_end', { x:A.x, who:idx(w, A) }); } if (A.gd > 0 && !A.bs) A.gd = Math.max(0, A.gd - .22);
+  if (A.inv > 0) A.inv--; if (A.rec > 0) A.rec--; if (A.shCd > 0) A.shCd--; if (A.kmCd > 0) A.kmCd--; if (A.oil > 0) A.oil--; if (A.kmSlow > 0) A.kmSlow--;
+  if (A.burn > 0) {
+    A.burn--;
+    if (A.burn % 30 === 0 && A.hp > 1 && !w.over) {
+      A.hp = Math.max(1, A.hp - 2.2);
+      ev(w, 'burn_tick', { x:A.x, y:A.y - 54, who:idx(w, A) });
+    }
+  }
+  if (A.shock > 0) {
+    A.shock--;
+    if (A.shock % 50 === 25 && A.hp > 0 && !w.over && A.inv <= 0 && A.down <= 0) {
+      A.hp = Math.max(1, A.hp - 2.5);
+      ev(w, 'shock_tick', { x:A.x, y:A.y - 62, who:idx(w, A) });
+      if (!(isUlt(A.mv) && A.ultArm)) { A.stun = Math.max(A.stun, 12); A.vx *= .3; A.ch = 0; }
+    }
+  }
+  if (A.qinSpdT > 0) A.qinSpdT--; if (A.qinBgT > 0 && --A.qinBgT === 0) A.qinBg = 0; if (A.qinAuraT > 0 && !isUlt(A.mv) && --A.qinAuraT === 0) { A.qinAura = 0; ev(w, 'qin_aura_end', { x:A.x, who:idx(w, A) }); } if (A.gd > 0 && !A.bs) A.gd = Math.max(0, A.gd - .22);
   if (A.spamT > 0 && --A.spamT === 0) { A.spam = 0; A.lastSp = ''; A.spamMul = 1; }
   if (A.tired > 0) A.tired--;
   if (A.up && !A.stun) A.up = 0;
@@ -1313,7 +1351,7 @@ function stepF(w, A, D, raw) {
   if (A.mv && A.mv !== was) A.q = isUlt(A.mv) ? [] : A.q.slice(1);
   A.x += isUlt(A.mv) ? A.vx * .26 : A.vx;
   if (A.y < 0) A.jt = (A.jt || 0) + 1; else A.jt = 0;
-  if ((A.y < 0 || A.vy < 0) && A.sh <= 0 && !(A.c.id === 'wukong' && A.mv === 'ult' && A.t >= 70) && !(A.mv === 'ultu' && A.c.id !== 'hcm' && A.c.id !== 'mao' && A.c.id !== 'jesus' && A.c.id !== 'khongminh' && A.c.id !== 'qin' && A.t >= 12 && A.t < 88)) { A.y += A.vy; A.vy += G; }
+  if ((A.y < 0 || A.vy < 0) && A.sh <= 0 && !(A.c.id === 'wukong' && A.mv === 'ult' && A.t >= 70) && !(A.c.id === 'khongminh' && A.mv === 'ultu' && A.t >= 10 && A.t < 138) && !(A.mv === 'ultu' && A.c.id !== 'hcm' && A.c.id !== 'mao' && A.c.id !== 'jesus' && A.c.id !== 'khongminh' && A.c.id !== 'qin' && A.t >= 12 && A.t < 88)) { A.y += A.vy; A.vy += G; }
   if (A.y >= 0) {
     const f = A.fall;
     if (f && A.bounce && A.hp > 0) { // Ground Bounce (nảy đất từ Air S+J / Air U!)
@@ -1347,12 +1385,12 @@ function step(w, i0, i1) {
       p.n++;
       if (p.x <= 32 || p.x >= STAGE - 32) { p.life = 0; continue; }
       if (p.n % 6 === 1) ev(w, 'km_spread_fx', { x:p.x, n:p.n });
-      // Sóng lửa lan cả bản đồ chạm thêm đồ nào của Khổng Minh sẽ kích nổ liên hoàn món đó luôn!
+      // Sóng lửa lan cả bản đồ chạm thêm đồ nào của Khổng Minh sẽ kích nổ liên hoàn món đó luôn (giữ nguyên hệ số nhân x1..x5!)
       for (const tr of w.traps) {
         if (!tr.alive || tr.o !== p.o) continue;
         if (Math.abs(tr.x - p.x) < 52) {
-          if (tr.k === 'lantern') detonateLantern(w, tr, p.o, D, false);
-          else if (tr.k === 'grass' || tr.k === 'bush') detonateTrap(w, tr, p.o, D, false);
+          if (tr.k === 'lantern') detonateLantern(w, tr, p.o, D, false, p.mul || 1);
+          else if (tr.k === 'grass' || tr.k === 'bush') detonateTrap(w, tr, p.o, D, false, p.mul || 1);
         }
       }
     }
@@ -1361,6 +1399,7 @@ function step(w, i0, i1) {
       const r = land(w, p.o, D, p.m, { proj:1, ult:MUA(p), dir:p.k === 'dep' ? p.d : Math.sign(p.vx), y:p.y, smul:MUA(p) ? 1 : (p.smul ?? 1) });
       if (r) {
         p.did = 1;
+        if (r === 1 && p.k === 'km_spread' && D.hp > 0) D.burn = Math.max(D.burn, 180);
         if (r === 1 && p.k === 'nuocruou' && D.hp > 0) { D.drunk = 150; ev(w, 'drunk', { x:D.x, y:D.y - 96, who:idx(w, D) }); }
         if (r === 1 && p.k === 'batcom') { // Nồi Cơm Chung Công Xã: hút 12% nộ của địch chia đều cho tập thể!
           const steal = Math.min(12, D.rage);
@@ -1690,4 +1729,4 @@ function bot(lv, rnd = Math.random, show = false) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(1200, 480 + n * 65), pow:Math.min(1.65, 1 + n * .05), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt, placeTrap, addQinAura };
 
-const BAN = 'hcm-bvn-21';
+const BAN = 'hcm-bvn-22';
