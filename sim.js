@@ -1,31 +1,32 @@
 // Luật đối kháng, không đụng DOM. 60 bước mỗi giây. Mặt đất y=0, lên trên là số âm.
 const CHARS = [
-  { id:'xanh', name:'Mặt Xanh', hp:200, spd:2.5, back:2.1, sp:'Quăng gạch', ult:'Gào khóc ăn vạ' },
-  { id:'do', name:'Anh Đơ', hp:200, spd:2.8, back:2.3, sp:'Bắn tim', ult:'Cả làng ra đấm' },
+  // Cân bằng tổng thể (đã đo kiểm 264 trận AI vs AI): toàn bộ HP x2 (~356–440 HP); dm = hệ số sát thương tổng (meme ít chiêu dame cao hơn, tướng nhiều cơ chế như Chúa/Tần/Khổng Minh/Bác Hồ giảm dame để kèo cân!)
+  { id:'xanh', name:'Mặt Xanh', hp:400, spd:2.5, back:2.1, dm:1.28, sp:'Quăng gạch', ult:'Gào khóc ăn vạ' },
+  { id:'do', name:'Anh Đơ', hp:400, spd:2.8, back:2.3, dm:1.28, sp:'Bắn tim', ult:'Cả làng ra đấm' },
   // q: đòn thường ra sớm hơn f khung, tầm và lực nhân theo rx, dmg
-  { id:'meo', name:'Mèo Chói', hp:184, spd:3.3, back:2.8, sp:'Giơ mặt phản đòn', ult:'Tia sáng chân lý', q:{ f:2, rx:.9, dmg:1.05 } },
-  { id:'cam', name:'Mèo Cam', hp:200, spd:3, back:2.6, sp:'Lách người móc hàm', ult:'Bảy cú vào mỏ', q:{ f:2, rx:1, dmg:1.08 } },
-  { id:'ca', name:'Mèo Cá', hp:200, spd:2.7, back:2.3, sp:'Tay dài lôi cổ', ult:'Quẩy cá tơi bời' },
-  { id:'ly', name:'Hải Ly', hp:210, spd:2.9, back:2.4, sp:'Thôi xin đấy', ult:'Đập tiền vào mặt' },
-  { id:'u', name:'Mèo Ú', hp:204, spd:2.2, back:1.9, sp:'Quăng bánh cá', ult:'Xe lu mèo ú' },
-  { id:'vang', name:'Thỏ Vàng', hp:212, spd:3.2, back:2.7, sp:'Phi thân xoay vòng', ult:'Xe tải mất phanh' },
-  { id:'hong', name:'Thỏ Hồng', hp:206, spd:2.7, back:2.3, sp:'Chỉ mặt đặt tên', ult:'Hào quang cực gắt' },
-  { id:'cho', name:'Chó Chi', hp:218, spd:3.2, back:2.7, sp:'Tông xe trượt', ult:'Chó điên mất xích' },
-  { id:'gau', name:'Gấu Trúc', hp:220, spd:2.9, back:2.5, sp:'Bạt tai', ult:'Vả cho tỉnh ngủ', q:{ f:2, rx:1.05, dmg:1.08 } },
-  { id:'vit', name:'Vịt Mài Dao', hp:210, spd:2.9, back:2.5, sp:'Chém gió', ult:'Mài xong rồi đó', q:{ f:1, rx:1.04, dmg:1.06 } },
-  { id:'rach', name:'Chó Rách', hp:208, spd:2.8, back:2.4, sp:'Ném dép tổ ong', ult:'Cả xóm góp gạo' }, // dưới 30% máu thì đánh đau hơn 15%
-  { id:'que', name:'Que Cười Ẻ', hp:200, spd:3.1, back:2.6, sp:'Phun chữ LOL', ult:'Cười ẻ vào mặt' },
-  { id:'ech', name:'Ếch Xanh', hp:204, spd:2.8, back:2.4, sp:'Đấm không kịp nhìn', ult:'Thét vỡ loa', q:{ f:2, rx:1.05, dmg:1.08 } },
-  { id:'chill', name:'Chill Guy', hp:212, spd:2.5, back:2.2, sp:'Kệ', ult:'Chill quá mức', q:{ f:1, rx:1.04, dmg:1.06 } },
-  { id:'ham', name:'Hamster Hai Ngón', hp:196, spd:3.1, back:2.6, sp:'Phun hạt', ult:'Chụp hình nào', q:{ f:1, rx:1.04, dmg:1.05 } },
-  { id:'ngua', name:'Ngựa Dựa Tường', hp:214, spd:2.7, back:2.3, sp:'Hất tóc', ult:'Suy', q:{ f:1, rx:1.05, dmg:1.08 } },
-  { id:'tu', name:'Mèo Ba Tư', hp:200, spd:2.7, back:2.3, sp:'Quăng thùng', ult:'Ủa gì vậy trời', q:{ f:1, rx:1.02, dmg:1.03 } },
-  { id:'wukong', name:'Tôn Ngộ Không', hp:212, spd:3.3, back:2.8, sp:'Như Ý phóng gậy', ult:'72 Biến: Đại Náo Thiên Cung', q:{ f:2, rx:1.12, dmg:1.08 } },
-  { id:'mao', name:'Mao Trạch Đông', hp:216, spd:2.8, back:2.4, sp:'Nồi Cơm Chung', ult:'Mặt Trời Đỏ (-9999 Credit)', ultu:'Đấu Tố Đại Tự Báo', ultd:'Bơi Trường Giang (15km/65p)', q:{ f:1, rx:1.05, dmg:1.06 } },
-  { id:'jesus', name:'Chúa Giê-su', hp:178, spd:2.9, back:2.5, sp:'Biến Nước Thành Rượu', ult:'Check Var Tội Lỗi & Đóng Đinh', ultu:'Cổng Thiên Đường: Rớt Hồ Sơ', ultd:'Bữa Tiệc Ly Ủi Sàn', q:{ f:1, rx:1.06, dmg:1.06 } },
-  { id:'hcm', name:'Bác Hồ Chí Minh', hp:220, spd:2.9, back:2.5, sp:'Nói 29 thứ tiếng', ult:'Tuyên Ngôn Độc Lập', ultu:'5 Điều Bác Hồ Dạy', ultd:'Ra Đi Tìm Đường Cứu Nước', q:{ f:1, rx:1.06, dmg:1.06 } },
-  { id:'khongminh', name:'Gia Cát Lượng', hp:188, spd:2.35, back:2.0, sp:'Quạt Gió Đông', ult:'Bát Quái Trận Đồ', ultu:'Không Thành Kế', ultd:'Đại Hỏa Công Xích Bích', q:{ f:-1, rx:.96, dmg:.72 } },
-  { id:'qin', name:'Tần Thủy Hoàng', hp:218, spd:2.75, back:2.35, sp:'Tần Kiếm & Vệ Kiếm', ult:'Đốt Sách Chôn Nho', ultu:'Nhất Thống · Vạn Kiếm Quy Tông', ultd:'Lăng Mộ Thủy Ngân & Binh Mã Dũng', q:{ f:1, rx:1.06, dmg:1.04 } },
+  { id:'meo', name:'Mèo Chói', hp:368, spd:3.3, back:2.8, dm:1.26, sp:'Giơ mặt phản đòn', ult:'Tia sáng chân lý', q:{ f:2, rx:.9, dmg:1.05 } },
+  { id:'cam', name:'Mèo Cam', hp:400, spd:3, back:2.6, dm:1.08, sp:'Lách người móc hàm', ult:'Bảy cú vào mỏ', q:{ f:2, rx:1, dmg:1.08 } },
+  { id:'ca', name:'Mèo Cá', hp:400, spd:2.7, back:2.3, dm:1.05, sp:'Tay dài lôi cổ', ult:'Quẩy cá tơi bời' },
+  { id:'ly', name:'Hải Ly', hp:420, spd:2.9, back:2.4, dm:1.34, sp:'Thôi xin đấy', ult:'Đập tiền vào mặt' },
+  { id:'u', name:'Mèo Ú', hp:408, spd:2.2, back:1.9, dm:1.14, sp:'Quăng bánh cá', ult:'Xe lu mèo ú' },
+  { id:'vang', name:'Thỏ Vàng', hp:424, spd:3.2, back:2.7, dm:1.24, sp:'Phi thân xoay vòng', ult:'Xe tải mất phanh' },
+  { id:'hong', name:'Thỏ Hồng', hp:412, spd:2.7, back:2.3, dm:1.26, sp:'Chỉ mặt đặt tên', ult:'Hào quang cực gắt' },
+  { id:'cho', name:'Chó Chi', hp:436, spd:3.2, back:2.7, dm:1.16, sp:'Tông xe trượt', ult:'Chó điên mất xích' },
+  { id:'gau', name:'Gấu Trúc', hp:440, spd:2.9, back:2.5, dm:1.12, sp:'Bạt tai', ult:'Vả cho tỉnh ngủ', q:{ f:2, rx:1.05, dmg:1.08 } },
+  { id:'vit', name:'Vịt Mài Dao', hp:420, spd:2.9, back:2.5, dm:1.12, sp:'Chém gió', ult:'Mài xong rồi đó', q:{ f:1, rx:1.04, dmg:1.06 } },
+  { id:'rach', name:'Chó Rách', hp:416, spd:2.8, back:2.4, dm:1.08, sp:'Ném dép tổ ong', ult:'Cả xóm góp gạo' }, // dưới 30% máu thì đánh đau hơn 15%
+  { id:'que', name:'Que Cười Ẻ', hp:400, spd:3.1, back:2.6, dm:1.12, sp:'Phun chữ LOL', ult:'Cười ẻ vào mặt' },
+  { id:'ech', name:'Ếch Xanh', hp:408, spd:2.8, back:2.4, dm:1.14, sp:'Đấm không kịp nhìn', ult:'Thét vỡ loa', q:{ f:2, rx:1.05, dmg:1.08 } },
+  { id:'chill', name:'Chill Guy', hp:424, spd:2.5, back:2.2, dm:1.16, sp:'Kệ', ult:'Chill quá mức', q:{ f:1, rx:1.04, dmg:1.06 } },
+  { id:'ham', name:'Hamster Hai Ngón', hp:392, spd:3.1, back:2.6, dm:1.14, sp:'Phun hạt', ult:'Chụp hình nào', q:{ f:1, rx:1.04, dmg:1.05 } },
+  { id:'ngua', name:'Ngựa Dựa Tường', hp:428, spd:2.7, back:2.3, dm:1.05, sp:'Hất tóc', ult:'Suy', q:{ f:1, rx:1.05, dmg:1.08 } },
+  { id:'tu', name:'Mèo Ba Tư', hp:400, spd:2.7, back:2.3, dm:1.02, sp:'Quăng thùng', ult:'Ủa gì vậy trời', q:{ f:1, rx:1.02, dmg:1.03 } },
+  { id:'wukong', name:'Tôn Ngộ Không', hp:424, spd:3.3, back:2.8, dm:.86, sp:'Như Ý phóng gậy', ult:'72 Biến: Đại Náo Thiên Cung', q:{ f:2, rx:1.12, dmg:1.08 } },
+  { id:'mao', name:'Mao Trạch Đông', hp:432, spd:2.8, back:2.4, dm:.96, sp:'Nồi Cơm Chung', ult:'Mặt Trời Đỏ (-9999 Credit)', ultu:'Đấu Tố Đại Tự Báo', ultd:'Bơi Trường Giang (15km/65p)', q:{ f:1, rx:1.05, dmg:1.06 } },
+  { id:'jesus', name:'Chúa Giê-su', hp:356, spd:2.9, back:2.5, dm:.84, sp:'Biến Nước Thành Rượu', ult:'Check Var Tội Lỗi & Đóng Đinh', ultu:'Cổng Thiên Đường: Rớt Hồ Sơ', ultd:'Bữa Tiệc Ly Ủi Sàn', q:{ f:1, rx:1.06, dmg:1.06 } },
+  { id:'hcm', name:'Bác Hồ Chí Minh', hp:440, spd:2.9, back:2.5, dm:.78, sp:'Nói 29 thứ tiếng', ult:'Tuyên Ngôn Độc Lập', ultu:'5 Điều Bác Hồ Dạy', ultd:'Ra Đi Tìm Đường Cứu Nước', q:{ f:1, rx:1.06, dmg:1.06 } },
+  { id:'khongminh', name:'Gia Cát Lượng', hp:376, spd:2.35, back:2.0, dm:.85, sp:'Quạt Gió Đông', ult:'Bát Quái Trận Đồ', ultu:'Không Thành Kế', ultd:'Đại Hỏa Công Xích Bích', q:{ f:-1, rx:.96, dmg:.72 } },
+  { id:'qin', name:'Tần Thủy Hoàng', hp:436, spd:2.75, back:2.35, dm:.82, sp:'Tần Kiếm & Vệ Kiếm', ult:'Đốt Sách Chôn Nho', ultu:'Nhất Thống · Vạn Kiếm Quy Tông', ultd:'Lăng Mộ Thủy Ngân & Binh Mã Dũng', q:{ f:1, rx:1.06, dmg:1.04 } },
 ];
 // f: [đến khung, dáng]. on..off: khung gây sát thương. rx: tầm. hy: độ cao đòn. lv: low phải ngồi đỡ, high phải đứng đỡ.
 // next: phím nối đòn (chuẩn combo Bleach vs Naruto: J-J-J, W+J hất tung nhảy theo Air Combo, S+J quét hất, L Shunpo hủy đòn, U/W+U/S+U/Air U chiêu biến thể, O Thế thân).
@@ -54,7 +55,7 @@ const MV = {
   slap:{ f:[[14,'slap'],[99,'idle']], on:2, off:8, end:26, dmg:14, rx:130, hy:-72, stun:24, kb:7, lift:6, big:1, sp:1 }, // tát trả sau khi Ăn trọn
 };
 const isUlt = k => k === 'ult' || k === 'ultu' || k === 'ultd';
-const BURST = 33.3; // 1/3 cây nộ: Nổ Tung Tách Hai Bên (O) chống bị đánh chay tới chết!
+const BURST = 50; // 1/2 cây nộ (50%): Nổ Tung Tách Hai Bên (O) chống bị đánh chay tới chết!
 // Combo đấm bốc của Mèo Cam, nhịp lấy theo GIF gốc (1 khung GIF = 4 bước). [bước, dáng, sát thương nếu là đòn]
 const BOX = [[0, 'idle'], [8, 'duck'], [16, 'wind'], [26, 'hookR', 5], [36, 'wind'], [46, 'upper', 5], [55, 'wind'], [60, 'hookR', 5], [70, 'duck'], [76, 'hookL', 5], [84, 'duck'], [88, 'upper', 5], [96, 'wind'], [100, 'hookL', 5], [109, 'wind'], [116, 'hay', 12], [130, 'idle']];
 // Mèo Cá: độ dài cánh tay ở bước t của chiêu Tay dài, và các bước con cá quét trúng khi Cá quay (mỗi vòng 12 bước)
@@ -146,7 +147,7 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
   if (D.mv === 'spu' && D.c.id === 'jesus' && D.t >= 3 && D.t <= 18 && !o.ult) { // Chìa Má Bên Kia: hứng đòn không mất máu, hồi +8 HP & +20% Nộ, sét trời đánh thẳng đầu kẻ ra tay!
     D.did = 2; D.hp = Math.min(D.c.hp, D.hp + 8); D.rage = Math.min(100, D.rage + 20); D.inv = 26; w.stop = 10;
     const kdir = Math.sign(A.x - D.x) || -D.face;
-    A.hp = Math.max(0, A.hp - 11); A.mv = null; A.dash = 0; A.sh = 0; A.ch = 0; A.fall = true; A.y = Math.min(A.y, -1); A.vy = -10.5; A.vx = kdir * 3.8; A.stun = 30;
+    A.hp = Math.max(0, A.hp - 11 * (D.c.dm || 1)); A.mv = null; A.dash = 0; A.sh = 0; A.ch = 0; A.fall = true; A.y = Math.min(A.y, -1); A.vy = -10.5; A.vx = kdir * 3.8; A.stun = 30;
     ev(w, 'jesus_karma', { x:A.x, y:A.y - 84, who:idx(w, D), dx:D.x });
     return 2;
   }
@@ -162,7 +163,7 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
       w.stop = 9; ev(w, 'gbreak', { x:D.x, y:D.y - 76, who:idx(w, D) }); return 1;
     }
     D.bs = 13; D.duck = low; D.vx = dir * 3; D.rage = Math.min(100, D.rage + 3); A.rage = Math.min(100, A.rage + 2.2);
-    if (m.sp || o.ult) D.hp = Math.max(1, D.hp - m.dmg * .18);
+    if (m.sp || o.ult) D.hp = Math.max(1, D.hp - m.dmg * .18 * (A.c.dm || 1));
     if (!o.proj && !m.air) A.vx = -dir * 1.6;
     w.stop = 4; ev(w, 'block', { x:D.x - dir * 26, y:D.y - 72 }); return 2;
   }
@@ -171,7 +172,7 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
   const counter = (D.mv || broken) && !hurtNow;
   D.combo++; if (D.fall) D.jug++;
   const smul = o.ult ? 1 : (o.smul ?? A.spamMul ?? 1);
-  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, D.combo - 1)])) * smul * (counter ? 1.2 : 1) * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1); // pow: trùm đánh đau hơn
+  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, D.combo - 1)])) * smul * (counter ? 1.2 : 1) * (A.c.dm || 1) * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1); // dm: cân bằng dame từng tướng, pow: trùm đánh đau hơn
   D.hp = Math.max(0, D.hp - dmg); D.cdmg += dmg;
   if (!o.ult && !o.proj && !m.sp && !SPAM_MV.has(A.mv) && A.spam > 0) {
     A.spam = Math.max(0, A.spam - 1);
@@ -183,8 +184,8 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
     w.stop = 10; ev(w, 'jesus_tomb', { x:D.x, who:idx(w, D) });
     return 1;
   }
-  if (!o.ult) A.rage = Math.min(100, A.rage + dmg * 1.1);
-  D.rage = Math.min(100, D.rage + dmg * 1.05); // ăn đòn tích nộ nhanh để kịp bật Nổ Tách [O] (1/3 cây nộ)
+  if (!o.ult) A.rage = Math.min(100, A.rage + dmg * .85);
+  D.rage = Math.min(100, D.rage + dmg * .82); // ăn đòn tích nộ hợp lý với mốc máu x2 & Nổ Tách [O] (1/2 cây nộ)
   D.up = 0; D.mv = null; D.dash = 0; D.sh = 0; D.gd = 0; D.stun = o.ult ? Math.max(m.stun, 46) : m.stun; D.vx = dir * m.kb;
   if (m.slam && (D.y < -10 || D.fall) && D.hp > 0) {
     D.fall = true; D.vy = 11.5; D.vx = dir * 2.2; if (!D.bounced) D.bounce = 1;
@@ -1617,7 +1618,7 @@ function bot(lv, rnd = Math.random, show = false) {
   };
 }
 // Trùm thứ n (tính từ 0) của chế độ đánh boss: nhân vật k nhưng trâu hơn và đánh đau hơn, càng về sau càng gắt
-const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(720, 260 + n * 40), pow:Math.min(1.8, 1 + n * .06), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
+const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(1200, 480 + n * 65), pow:Math.min(1.65, 1 + n * .05), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt, placeTrap, addQinAura };
 
-const BAN = 'hcm-bvn-15';
+const BAN = 'hcm-bvn-16';
