@@ -123,27 +123,35 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 .pl .actrow{display:grid;grid-template-columns:1fr auto;gap:6px}.pl .actrow button{min-height:40px;padding:6px 8px;font-size:13.5px}
 .vsKitBtn{margin-top:12px;min-height:38px;padding:6px 12px;font-size:13.5px;background:var(--ink);color:var(--y)}
 @media(max-width:899px){#guide{position:fixed;inset:48px 8px 8px;width:auto;max-width:none;border:4px solid var(--ink);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.6)}#kbody .ggrid,#howKitBody .ggrid{grid-template-columns:1fr}}
-#pad{display:none;touch-action:none;user-select:none;-webkit-user-select:none;padding:12px max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));justify-content:space-between;align-items:center;background:var(--red);border-top:6px solid var(--ink)}
-#stickZone{padding:12px;margin:-12px;touch-action:none;flex:none;display:grid;place-items:center}
-#stick{width:148px;height:148px;border-radius:50%;background:radial-gradient(circle,rgba(46,24,20,.92),rgba(26,15,13,.88));border:4px solid rgba(255,210,31,.65);position:relative;touch-action:none;flex:none;box-shadow:inset 0 0 18px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.45)}
-#stick i{position:absolute;font:700 13px/1 sans-serif;color:rgba(255,248,228,.45);pointer-events:none;transition:color .08s,transform .08s}
+#pad{display:none;touch-action:none;user-select:none;-webkit-user-select:none;padding:10px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));justify-content:space-between;align-items:center;background:linear-gradient(180deg,#25171c,#140c10);border-top:4px solid var(--ink)}
+#stickZone{padding:14px;margin:-14px;touch-action:none;flex:none;display:grid;place-items:center}
+#stick{width:138px;height:138px;border-radius:50%;background:radial-gradient(circle,rgba(24,28,44,.52),rgba(10,12,22,.68));border:2.5px solid rgba(255,226,148,.48);position:relative;touch-action:none;flex:none;box-shadow:inset 0 0 22px rgba(0,0,0,.55),0 0 0 3px rgba(0,0,0,.35)}
+#stick i{position:absolute;font:700 11px/1 sans-serif;color:rgba(255,248,228,.35);pointer-events:none;transition:color .08s,transform .08s}
 #stick .du{top:8px;left:50%;transform:translateX(-50%)}#stick .dd{bottom:8px;left:50%;transform:translateX(-50%)}#stick .dl{left:9px;top:50%;transform:translateY(-50%)}#stick .dr{right:9px;top:50%;transform:translateY(-50%)}
-#stick i.on{color:var(--y);text-shadow:0 0 8px rgba(255,210,31,.9)}
-#nub{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd87a,#c97a28 65%,#55302a);border:4px solid var(--ink);pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.55)}
-/* Bố cục nút bấm cong theo vòng ngón cái phải (chuẩn game đối kháng mobile!) */
-#btns{display:grid;grid-template-columns:repeat(3,62px);grid-template-rows:44px 62px 62px;gap:8px;align-items:center;justify-items:center}
-#btns button{width:100%;height:100%;border-radius:16px;padding:0;font:800 12.5px/1.05 "Be Vietnam Pro",sans-serif;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-width:3px;box-shadow:0 4px 0 var(--ink),0 5px 12px rgba(0,0,0,.35);transition:transform .06s,filter .06s}
-#btns button small{font:700 9.5px/1 monospace;opacity:.75}
-#btns button.held{transform:translateY(3px) scale(.93)!important;box-shadow:0 1px 0 var(--ink)!important;filter:brightness(1.16)}
-#btns [data-k=c]{grid-column:1;grid-row:1;background:#fff09a;border-radius:14px}
-#btns [data-k=w]{grid-column:2;grid-row:1;background:#3a4a5e;color:#c9d8e8;border-radius:14px}
-#btns [data-k=x]{grid-column:3;grid-row:1;background:#5b2a25;color:#e8c9c3;border-radius:14px}
-#btns [data-k=g]{grid-column:1;grid-row:2;background:#a8f0c0;border-radius:50%;width:58px;height:58px}
-#btns [data-k=s]{grid-column:2;grid-row:2;background:#ffd89a;border-radius:50%;width:62px;height:62px}
-#btns [data-k=k]{grid-column:3;grid-row:2;background:#8cc5ff;border-radius:50%;width:62px;height:62px}
-#btns [data-k=p]{grid-column:2/span 2;grid-row:3;background:#ff8a73;border-radius:999px;height:60px;font-size:15px}
-#btns .rdy{background:var(--y)!important;color:var(--ink)!important;box-shadow:0 0 14px rgba(255,210,31,.85),0 4px 0 var(--ink)!important}
-#btns .kdy{background:#80e8ff!important;color:var(--ink)!important;box-shadow:0 0 12px rgba(128,232,255,.75),0 4px 0 var(--ink)!important}
+#stick i.on{color:var(--y);text-shadow:0 0 10px rgba(255,210,31,.95)}
+#nub{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff7dc,#e6b85c 52%,#7a4a1a);border:2.5px solid rgba(26,15,13,.9);pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.6),inset 0 2px 4px rgba(255,255,255,.55)}
+/* Cụm nút hình quạt 100% ICON chuẩn Liên Quân Mobile (không ghi chữ rườm rà!) */
+@keyframes ultPulse{0%,100%{box-shadow:0 0 14px rgba(255,210,31,.9),0 0 26px rgba(255,75,46,.65),0 3px 8px rgba(0,0,0,.6)}50%{box-shadow:0 0 22px rgba(255,230,90,1),0 0 36px rgba(255,75,46,.95),0 3px 8px rgba(0,0,0,.6)}}
+#btns{position:relative;width:210px;height:198px;flex:none}
+#btns button{position:absolute;min-height:0;padding:0;border-radius:50%;border:2.5px solid rgba(255,232,168,.72);color:#fff;touch-action:none;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.55),inset 0 2px 4px rgba(255,255,255,.32);transition:transform .06s,filter .06s;overflow:visible}
+#btns button svg{width:56%;height:56%;display:block;pointer-events:none;filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.65))}
+#btns button.held{transform:scale(.89)!important;filter:brightness(1.22)}
+/* Nút Đánh thường to nhất góc dưới phải (tâm quạt) */
+#btns [data-k=p]{width:74px;height:74px;right:2px;bottom:2px;background:radial-gradient(circle at 32% 28%,#ff8c66,#d62c1c 62%,#7c1008);border:3px solid #ffd87a;box-shadow:0 0 16px rgba(255,90,50,.45),0 5px 14px rgba(0,0,0,.6),inset 0 2px 6px rgba(255,255,255,.4)}
+#btns [data-k=p] svg{width:60%;height:60%}
+/* Vòng quạt kỹ năng chính: Lướt (trái) · Chiêu (chéo) · Nhảy đôi (trên) */
+#btns [data-k=g]{width:52px;height:52px;right:92px;bottom:8px;background:radial-gradient(circle at 32% 28%,#6ef5b8,#179c6e 65%,#0a4d38);border-color:#a8ffda}
+#btns [data-k=s]{width:56px;height:56px;right:84px;bottom:72px;background:radial-gradient(circle at 32% 28%,#ffe07a,#e67e17 65%,#7a3605);border-color:#ffea9f}
+#btns [data-k=k]{width:54px;height:54px;right:12px;bottom:92px;background:radial-gradient(circle at 32% 28%,#8cd4ff,#226ed6 65%,#0d306b);border-color:#bae6ff}
+/* Tuyệt chiêu Nộ (vị trí Chiêu 3 Ult trên cùng) + vòng nạp % nộ quanh viền */
+#btns [data-k=x]{--p:0%;--ring:#ffd21f;width:58px;height:58px;right:68px;bottom:138px;background:radial-gradient(circle at 32% 28%,#5e312e,#301616 70%,#1a0b0b);border-color:rgba(255,200,150,.35);color:rgba(255,220,200,.45)}
+/* 2 nút Phép bổ trợ nhỏ (Vận nộ & Nổ tách) phía ngoài bên trái */
+#btns [data-k=c]{width:44px;height:44px;right:158px;bottom:8px;background:radial-gradient(circle at 32% 28%,#fff0a6,#c7921a 68%,#614207);border-color:#fff2b3}
+#btns [data-k=w]{--p:0%;--ring:#6ce8ff;width:44px;height:44px;right:150px;bottom:64px;background:radial-gradient(circle at 32% 28%,#384d66,#1e2a3b 70%,#111824);border-color:rgba(160,220,255,.3);color:rgba(190,225,255,.45)}
+/* Vòng nạp tiến độ kiểu cooldown Liên Quân cho Nộ & Nổ tách */
+#btns [data-k=x]::before,#btns [data-k=w]::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--ring) var(--p),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));pointer-events:none}
+#btns .rdy{background:radial-gradient(circle at 32% 28%,#fff38a,#ff7b1c 58%,#b81810)!important;border-color:#fff4a8!important;color:#fff!important;animation:ultPulse 1.1s infinite ease-in-out}
+#btns .kdy{background:radial-gradient(circle at 32% 28%,#a8f6ff,#199ed6 62%,#0a4b75)!important;border-color:#c4faff!important;color:#fff!important;box-shadow:0 0 14px rgba(108,232,255,.85),0 4px 10px rgba(0,0,0,.55)!important}
 #rotTip{display:none;position:absolute;left:50%;top:52px;transform:translateX(-50%);z-index:5;background:rgba(26,15,13,.88);color:var(--y);border:2px solid var(--y);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;white-space:nowrap;align-items:center;gap:6px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #rotTip button{min-height:0;padding:1px 6px;font-size:11px;border-width:2px;box-shadow:none;background:var(--y);color:var(--ink)}
 #rotTip #rotX{background:transparent;color:#ffe6b3;border:0;padding:0 4px;font-size:14px}
@@ -153,10 +161,9 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 #fight,#fight canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#tools button,#end button,#rotTip button{touch-action:manipulation}
 .touch #pad{display:flex}body.eve #pad,.touch #fight:has(#tools.off) #pad,.touch #fight:has(#end:not([hidden])) #pad,.touch #fight:has(#tools.off) #rotTip,.touch #fight:has(#end:not([hidden])) #rotTip{display:none!important}
 @media(max-width:410px) and (orientation:portrait){
-  #pad{padding:10px max(8px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
-  #stick{width:124px;height:124px}#nub{width:52px;height:52px;margin:-26px}
-  #btns{grid-template-columns:repeat(3,54px);grid-template-rows:40px 54px 54px;gap:6px}
-  #btns [data-k=g]{width:50px;height:50px}#btns [data-k=s],#btns [data-k=k]{width:54px;height:54px}#btns [data-k=p]{height:52px;font-size:13.5px}
+  #pad{padding:8px max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+  #stick{width:120px;height:120px}#nub{width:48px;height:48px;margin:-24px}
+  #btns{transform:scale(.88);transform-origin:right bottom;margin-top:-22px;margin-left:-24px}
 }
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:var(--ink);border:3px solid var(--y);border-radius:8px;padding:12px 18px;font-weight:700;width:max-content;max-width:calc(100vw - 32px)}
 /* Tối ưu ĐIỆN THOẠI XOAY NGANG (Landscape Gaming Mode) đặt SAU @media(max-width:860px) để luôn thắng quy tắc dọc! */
@@ -168,13 +175,9 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
   .touch #tools button{min-height:24px;padding:2px 6px;font-size:10.5px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
   .touch #pad{position:absolute;inset:auto 0 0;padding:0 max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border:0;background:none;pointer-events:none;z-index:4;align-items:flex-end}
   .touch #pad>*{pointer-events:auto}
-  .touch #stick{width:130px;height:130px;background:radial-gradient(circle,rgba(36,18,16,.52),rgba(20,10,10,.44));border-color:rgba(255,210,31,.58)}
-  .touch #nub{width:54px;height:54px;margin:-27px;opacity:.92}
-  .touch #btns{grid-template-columns:repeat(3,58px);grid-template-rows:36px 54px 54px;gap:6px;opacity:.88}
-  .touch #btns [data-k=g]{width:50px;height:50px}
-  .touch #btns [data-k=s],.touch #btns [data-k=k]{width:54px;height:54px}
-  .touch #btns [data-k=p]{height:52px;font-size:14px}
-  .touch #btns button{font-size:11.5px;box-shadow:0 3px 0 rgba(26,15,13,.85)}
+  .touch #stick{width:128px;height:128px;background:radial-gradient(circle,rgba(20,24,40,.42),rgba(10,12,22,.54));border-color:rgba(255,226,148,.48)}
+  .touch #nub{width:52px;height:52px;margin:-26px;opacity:.92}
+  .touch #btns{opacity:.9;transform:scale(.94);transform-origin:right bottom}
   nav{padding:4px max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left));font-size:13px;gap:14px}nav a{padding:4px 0}
   #hero{min-height:100svh;padding:38px 16px 12px;align-content:center;gap:8px}#hero h1{font-size:clamp(28px,8vh,54px);-webkit-text-stroke:8px var(--dk)}#hero img,#hero .r{height:66%;width:auto;bottom:2%}#hero .l{left:2%;right:auto}#hero .r{right:2%;left:auto}#cta{width:min(320px,56vw);gap:6px}#cta .go{min-height:38px;font-size:16px;padding:6px 10px}#cta .two{gap:5px}#cta .two button{min-height:32px;padding:4px;font-size:12px}#me{padding:4px 6px 4px 10px;font-size:12.5px}#me input{min-height:30px;padding:4px 8px;font-size:12.5px}#stat{padding:4px 8px;font-size:12px}
   #select{grid-template-columns:minmax(0,.74fr) minmax(0,1.72fr) minmax(0,.74fr);gap:6px 10px;padding:6px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left))}
@@ -187,9 +190,8 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
   #bar{gap:8px}#bar .go{min-height:36px;font-size:16px;padding:4px 12px;box-shadow:0 2px 0 var(--ink)}#bar select{min-height:36px;font-size:12.5px;padding:4px 8px;width:110px;box-shadow:0 2px 0 var(--ink)}
 }
 @media(orientation:landscape) and (max-height:390px){
-  .touch #stick{width:116px;height:116px}.touch #nub{width:48px;height:48px;margin:-24px}
-  .touch #btns{grid-template-columns:repeat(3,52px);grid-template-rows:34px 50px 48px;gap:5px}
-  .touch #btns [data-k=g]{width:46px;height:46px}.touch #btns [data-k=s],.touch #btns [data-k=k]{width:50px;height:50px}.touch #btns [data-k=p]{height:46px}
+  .touch #stick{width:114px;height:114px}.touch #nub{width:46px;height:46px;margin:-23px}
+  .touch #btns{transform:scale(.82);transform-origin:right bottom}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i{animation:none}}
 </style>
@@ -249,7 +251,7 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
       <div id="gbody"></div>
     </aside>
   </div>
-  <div id="pad"><div id="stickZone"><div id="stick" aria-label="Cần điều khiển"><i class="du">▲</i><i class="dd">▼</i><i class="dl">◄</i><i class="dr">►</i><div id="nub"></div></div></div><div id="btns"><button data-k="c">Vận nộ<small>GIỮ</small></button><button data-k="w" id="bW">Tách<small>1/6 NỘ</small></button><button data-k="x" id="bX">Nộ<small>100%</small></button><button data-k="g">Lướt<small>TỐC BIẾN</small></button><button data-k="s">Chiêu<small>U</small></button><button data-k="k">Nhảy<small>x2</small></button><button data-k="p">ĐẤM<small>COMBO</small></button></div></div>
+  <div id="pad"><div id="stickZone"><div id="stick" aria-label="Cần điều khiển"><i class="du">▲</i><i class="dd">▼</i><i class="dl">◄</i><i class="dr">►</i><div id="nub"></div></div></div><div id="btns"><button data-k="c" aria-label="Vận nộ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4 3"/><path fill="currentColor" stroke="none" d="M12 5.5 13.9 10.1 18.5 12 13.9 13.9 12 18.5 10.1 13.9 5.5 12 10.1 10.1z"/></svg></button><button data-k="w" id="bW" aria-label="Nổ tách"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12H3m0 0 3-3m-3 3 3 3M15 12h6m0 0-3-3m3 3-3 3"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 3v3M12 18v3"/></svg></button><button data-k="x" id="bX" aria-label="Tuyệt chiêu Nộ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.8 2.2 4.6 13.4h6.2l-1.5 8.4 10.1-11.8h-6.1z"/></svg></button><button data-k="g" aria-label="Lướt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h7M2 12h11M5 7h6"/><path d="m14 6 6 6-6 6"/></svg></button><button data-k="s" aria-label="Chiêu thức"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2.2c.6 3.5-2.1 5.5-2.1 8.3 0 1.4 1 2.5 2.4 2.5 1.8 0 2.9-1.7 2.4-4.2 2.9 1.9 4.5 4.9 4.5 8 0 3.7-3.3 6.2-7.8 6.2S4.2 20.4 4.2 16.4c0-4.7 3.6-8.4 8.4-14.2z"/></svg></button><button data-k="k" aria-label="Nhảy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 6.5-6.5 6.5 6.5M5.5 19l6.5-6.5L18.5 19"/></svg></button><button data-k="p" aria-label="Đấm"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 3.2c-.8 0-1.5.5-1.7 1.3-.3-.6-.9-1-1.6-1-.8 0-1.5.5-1.7 1.2-.3-.5-.9-.9-1.6-.9-1 0-1.8.8-1.8 1.8v4.5l-.9-.8c-.8-.7-2-.6-2.7.2-.7.8-.6 2 .2 2.7l3.6 3.6c1.2 1.2 2.8 1.9 4.6 1.9h1.2c3.1 0 5.5-2.5 5.5-5.6V5.1c0-1.1-.8-1.9-1.9-1.9h-1.2zM6.2 18.8l2.2 2.2M3.5 14.2l2.1.6" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div></div>
 </section>
 <div id="kmodal" hidden><div id="kbox"><header><h3 id="kTitle">Bảng chiêu</h3><select id="kPick" aria-label="Chọn tướng"></select><button id="kClose">Đóng</button></header><div id="kbody"></div></div></div>
 <div id="toast" role="status" hidden></div>
@@ -2763,7 +2765,7 @@ for (const e of ['gesturestart', 'gesturechange', 'dblclick']) document.addEvent
 /* ---------- Nhịp chạy (ổn định 60fps, không dồn khung gây giật) ---------- */
 let last = performance.now(), acc = 0;
 function pump() { const n = performance.now(); const mul = cfg.kind === 'eve' && scr === 'fight' && !fat && !fin && vsT <= 0 ? eveSpd : 1; acc = Math.min(68 * mul, acc + (n - last) * mul); last = n; while (acc >= 16.6) { acc -= 16.667; if (hold) continue; T++; if (T % 60 === 0) treo(); netIn(); if (scr === 'fight' && w) { if (fin) fin.t++; else tick(); } netOut(); } }
-function loop() { requestAnimationFrame(loop); pump(); if (scr === 'fight') { const hideTools = vsT > 0 || !!fat; if (hideTools !== loop.vs) $('tools').classList.toggle('off', loop.vs = hideTools); draw(); if (w) { const r = w.f[cfg.side].rage, on = r >= 100, kw = r >= BURST; if (on !== loop.on) $('bX').classList.toggle('rdy', loop.on = on); if (kw !== loop.kw) $('bW').classList.toggle('kdy', loop.kw = kw); } } else if (scr === 'select' && T % 8 < 2) cards(); }
+function loop() { requestAnimationFrame(loop); pump(); if (scr === 'fight') { const hideTools = vsT > 0 || !!fat; if (hideTools !== loop.vs) $('tools').classList.toggle('off', loop.vs = hideTools); draw(); if (w) { const r = w.f[cfg.side].rage, on = r >= 100, kw = r >= BURST, rq = r | 0; if (on !== loop.on) $('bX').classList.toggle('rdy', loop.on = on); if (kw !== loop.kw) $('bW').classList.toggle('kdy', loop.kw = kw); if (rq !== loop.rq) { loop.rq = rq; $('bX').style.setProperty('--p', Math.min(100, r) + '%'); $('bW').style.setProperty('--p', Math.min(100, r / BURST * 100) + '%'); } } } else if (scr === 'select' && T % 8 < 2) cards(); }
 // Chỉ chạy worker nền khi đang đấu online (giảm tải CPU lúc chơi offline)
 try { const wk = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),32)']))); wk.onmessage = () => { if (cfg.kind === 'net' && performance.now() - last > 50) pump(); }; } catch {}
 requestAnimationFrame(loop); if (!routePath()) hash(); connect(); thumbs();
