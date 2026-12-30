@@ -257,7 +257,7 @@
       : id === 'jesus'
       ? { dmg:'~31.5 (5 hit)', rng:'Cổng Thiên Đường 380px', note:'Hút địch bay lên mây xét duyệt ở Cổng Thiên Đường -> báo ❌ RỚT HỒ SƠ -> đạp chiếc ủng vàng rơi sầm nổ cầu vồng!' }
       : id === 'khongminh'
-      ? { dmg:'~13.2 (6 đợt đàn) + Chậm 4.5s', rng:'Lầu Thành Cao · Bày 3 đồ', note:'Leo lên Lầu Thành Cổ cao ngất gảy 6 đợt Cổ Cầm (Quản Bình Hồ) làm địch chậm 55% suốt 4.5s và tự rải miễn phí Cỏ + Phục Binh + Đèn Trời!' }
+      ? { dmg:'~13.2 (6 đợt đẩy lùi) + Chậm 4.5s', rng:'Lầu Thành Cao · Bày FULL 5 đồ!', note:'Leo lên Lầu Thành Cổ cao ngất gảy 6 đợt Cổ Cầm ĐẨY LÙI ĐỊCH RA XA (kể cả khi đỡ!), làm chậm 55% suốt 4.5s và tự rải miễn phí FULL 5 ĐỒ (2 Cỏ + 2 Phục Binh + 1 Đèn Trời) sẵn sàng kích nổ x5!' }
       : id === 'qin'
       ? { dmg:'~38 (6 hit)', rng:'Đổi nền Đại Điện + Rồng Bay', note:'Đổi toàn nền sang Đại Điện Hắc Kim 1998 rực sấm chớp, Hắc Kim Chân Long bay vòng kín trời, phóng 12 Kiếm Đồng + Ấn Ngọc Truyền Quốc giáng trời!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };

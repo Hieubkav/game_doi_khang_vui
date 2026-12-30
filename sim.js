@@ -800,7 +800,7 @@ function act(w, A, D, e) {
           land(w, A, D, { dmg:16, stun:38, kb:12, lift:11, big:1, sp:1 }, { ult:1, y:D.y - 66 });
         }
       }
-    } else if (A.c.id === 'khongminh') { // W+I: Không Thành Kế — Khổng Minh lên LẦU THÀNH CAO NGẤT gảy 6 đợt Cổ Cầm làm địch chậm 55% trong 4.5s + TỰ BÀY MIỄN PHÍ 3 ĐỒ (Cỏ + Phục Binh + Đèn Trời)!
+    } else if (A.c.id === 'khongminh') { // W+I: Không Thành Kế — Khổng Minh lên LẦU THÀNH CAO NGẤT gảy 6 đợt Cổ Cầm ĐẨY LÙI ĐỊCH MẠNH + làm chậm 55% trong 4.5s + TỰ BÀY MIỄN PHÍ FULL 5 ĐỒ (2 Cỏ + 2 Phục Binh + 1 Đèn Trời)!
       if (t === 10) ev(w, 'km_emptycity', { x:A.x, who:idx(w, A) });
       if (t >= 10 && t < 22) { A.y = Math.max(-132, A.y - 12); A.vy = 0; A.inv = Math.max(A.inv, 2); }
       else if (t >= 22 && t < 126) { A.y = -132; A.vy = 0; A.inv = Math.max(A.inv, 2); }
@@ -810,14 +810,18 @@ function act(w, A, D, e) {
       if (wi >= 0) {
         ev(w, 'km_guqin_wave', { x:A.x, y:A.y - 54, n:wi });
         D.kmSlow = 270;
-        if (Math.abs(D.x - A.x) < 480) {
-          const z = land(w, A, D, { dmg:2.2, stun:26, kb:7.8, sp:1 }, { ult:1, y:D.y - 68 });
+        const pdir = Math.sign(D.x - A.x) || A.face;
+        if (Math.abs(D.x - A.x) < 620) {
+          const z = land(w, A, D, { dmg:2.2, stun:26, kb:16.5, lift:2.2, sp:1 }, { ult:1, dir:pdir, y:D.y - 68 });
+          if (z === 2 && D.hp > 0) D.vx = pdir * 11; // Kể cả ôm đỡ vẫn bị tiếng đàn Cổ Cầm đẩy lui ra xa!
           if (z) A.did = z;
         }
       }
-      if (t === 34) placeTrap(w, A, 'grass', A.x + A.face * 95, 0);
-      if (t === 62) placeTrap(w, A, 'bush', A.x + A.face * 176, 0);
-      if (t === 90) placeTrap(w, A, 'lantern', A.x + A.face * 130, -108);
+      if (t === 28) placeTrap(w, A, 'grass', A.x + A.face * 95, 0);
+      if (t === 46) placeTrap(w, A, 'bush', A.x + A.face * 175, 0);
+      if (t === 64) placeTrap(w, A, 'lantern', A.x + A.face * 135, -108);
+      if (t === 82) placeTrap(w, A, 'grass', A.x + A.face * 255, 0);
+      if (t === 100) placeTrap(w, A, 'bush', A.x + A.face * 335, 0);
       if (t === 126) D.kmSlow = 270; // Đảm bảo địch bị chậm 55% trọn 4.5 giây sau khi kết thúc Không Thành Kế!
     } else { // Toàn bộ nhân vật khác: Thiên Phá Tuyệt Kích — bay vọt lên trời giáng 5 tia năng lượng rồi lao xuống nổ tung!
       if (t === 1) A.ultX = D.x;
@@ -1742,4 +1746,4 @@ function bot(lv, rnd = Math.random, show = false) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(1200, 480 + n * 65), pow:Math.min(1.65, 1 + n * .05), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt, placeTrap, addQinAura };
 
-const BAN = 'hcm-bvn-23';
+const BAN = 'hcm-bvn-24';
