@@ -27,6 +27,7 @@
     mao:    { dmg:'8.2', rng:'Tầm xa · Hút 12% nộ', frm:'11/34f', note:'Ném bát cơm công xã: trúng địch sẽ hút 12% nộ "chia đều tập thể"!' },
     jesus:  { dmg:'8 + XỈN 2.5s', rng:'Nước → Rượu Vang', frm:'11/34f', note:'Ném ly nước lọc giữa đường hóa chai rượu vang đỏ: trúng địch làm XỈN (đảo ngược phím A↔D suốt 2.5 giây)!' },
     hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
+    khongminh: { dmg:'2.5 (siêu bé)', rng:'Gió 310px · CD 1.2s', frm:'16/42f · Chậm', note:'Công tắc bàn cờ! Thổi đẩy địch (giữ lùi+U để HÚT NGƯỢC), phản đạn thường, và thổi Đèn Trời/Bụi Phục Binh lao vào địch kích nổ dây chuyền!' },
   };
 
   const SPU_INFO = {
@@ -34,6 +35,7 @@
     mao:    { name:'Gõ Xoong Đuổi Chim Sẻ', dmg:'14.5 (4 hit)', rng:'110px + Đạn bồi', frm:'7/14 + 12/19f', note:'Gõ xoong hất tung + chim sẻ bay loạn + đàn châu chấu cắn bồi sát thương rất cao!' },
     jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ ăn sét trời kèm câu "MÀY THÌ BIẾT CÁI CHÚA GÌ?!" + Chúa hồi +8 HP & +20% Nộ!' },
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
+    khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (8 khi phục kích)', rng:'Lưu vĩnh viễn · CD 1.5s', frm:'18/38f · Chậm', note:'Cài bụi rậm lấp ló giáo mác lưu MÃI trên sân! Địch giẫm trúng hoặc bị gió thổi vào sẽ bị lính xổ ra chém trói chân 44f (cháy lửa nổ 10 DMG!).' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };
 
@@ -42,6 +44,7 @@
     mao:    { name:'Lò Thép Sân Sau', dmg:'10.5', rng:'146px · Vỡ Giáp', frm:'14–22/36f', note:'Dựng lò đất nện cục gang phế phẩm vỡ giáp 100%, hất tung nối K nhảy theo.' },
     jesus:  { name:'Đi Bộ Trên Mặt Nước', dmg:'10', rng:'Lướt sóng 146px · Vỡ Giáp', frm:'11–19/30f', note:'Trượt sóng ung dung trên mặt nước làm cá nhảy tung tóe, phá vỡ 100% giáp và hất tung nối K nhảy theo!' },
     hcm:    { name:'Hút Thuốc Lá Hồi Máu', dmg:'5 (hơi cuối)', rng:'Hồi +30 HP · CD 3.5s', frm:'12/26/40 · 48f', note:'Rít 3 hơi hồi tối đa +30 HP (bị đánh là ngắt chiêu!). Hơi thứ 3 nhả khói vỡ giáp gần.' },
+    khongminh: { name:'Rải Bãi Cỏ Khô & Dầu Lửa', dmg:'1 (8.5 khi bùng lửa)', rng:'Lưu vĩnh viễn · CD 1.4s', frm:'18/38f · Chậm', note:'Rải cỏ tẩm dầu lưu MÃI trên sàn làm địch đi chậm 35%! Chạm Đèn Trời/Lửa sẽ bùng cháy hất tung và LAN CHÁY dây chuyền toàn bộ Cỏ & Phục Binh gần đó!' },
     _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
   };
 
@@ -50,6 +53,7 @@
     mao:    { name:'Phóng Vệ Tinh +99999% KPI', dmg:'8.5', rng:'Tên lửa chéo · Nảy đất', frm:'8/24f', note:'Phóng tên lửa lúa chỉ tiêu ảo rơi chéo xuống, đập nảy đất cực an toàn.' },
     jesus:  { name:'Hóa 5 Bánh Mì 2 Cá', dmg:'10.4 (4 món)', rng:'Mưa Buffet · Nảy đất', frm:'6/9/12/15 · 24f', note:'Lơ lửng phát quà bánh mì & cá nướng rơi chéo rải thảm, miếng cuối đập nảy đất (Ground Bounce)!' },
     hcm:    { name:'Mưa Cánh Sen Vàng', dmg:'10.9 (3 bông)', rng:'3 bông chéo · Nảy đất', frm:'7/10/13 · 24f', note:'Lơ lửng thả 3 bông sen vàng liên tiếp, bông cuối đập nảy đất (Ground Bounce)!' },
+    khongminh: { name:'Treo Đèn Trời Khổng Minh', dmg:'2 (7.5 khi nổ lửa)', rng:'Treo vĩnh viễn · CD 1.4s', frm:'14/30f · Chậm', note:'Treo Đèn Trời lửa lơ lửng MÃI trên không! Địch nhảy chạm sẽ bị đập rơi, hoặc bấm U Gió Đông thổi đèn rơi xuống châm cháy Bãi Cỏ & Bụi Phục Binh!' },
     _def:   { name:'Không Trung Bổ Nhào', dmg:'8', rng:'Lao chéo 96px · Nảy đất', frm:'6–20/24f', note:'Lao thân chéo xuống mặt đất đập địch nảy lên để bồi thêm chiêu dưới đất.' },
   };
 
@@ -77,6 +81,7 @@
     mao:    { dmg:'~34.2 (8 hit)', rng:'Sóng sáng 310px', note:'Mặt Trời Đỏ chói lòa 7 đợt + đóng dấu -9,999,999 Social Credit!' },
     jesus:  { dmg:'~34 (7 hit)', rng:'Thánh Giá 360px', note:'Giáng Thánh Giá khổng lồ ghim địch, đóng liên hoàn 5 cây đinh vàng (2 tay, 2 chân, đinh chốt giữa) rồi nổ cột sáng cầu vồng AMEN!' },
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
+    khongminh: { dmg:'14 (+6.5 / mỗi đồ)', rng:'Hút Bát Quái 320px', note:'Đánh trần rất yếu (14 DMG) nhưng hút địch vào tâm vòng Bát Quái và KÍCH HOẠT TẤT CẢ Cỏ/Phục Binh/Đèn Trời trên sân hội đồng cùng lúc!' },
   };
 
   function buildCombos(ch) {
@@ -105,6 +110,41 @@
         seq: [[2, { d:1, p:1 }], [8, {}], ...tap('p', 6), [2, { u:1, s:1 }], [14, {}], [2, { k:1, F:1 }], [5, { F:1 }], [2, { s:1 }], [18, {}]],
       },
     ];
+
+    if (id === 'khongminh') {
+      return [
+        {
+          name: 'Liên Hoàn Hỏa Công (Cỏ → Đèn Trời → Gió Đông)',
+          tag: 'Dây chuyền · 0% Nộ',
+          keys: ['S/↓+U', 'K', 'Không+U', 'U'],
+          note: 'Rải Bãi Cỏ trước, nhảy treo Đèn Trời trên cao, chờ hồi chiêu rồi phẩy U Gió Đông thổi đèn rơi xuống đốt nổ cả bãi cỏ!',
+          seq: [[2, { d:1, s:1 }], [85, {}], [2, { k:1 }], [9, {}], [2, { s:1 }], [88, {}], [2, { s:1 }], [28, {}]],
+        },
+        {
+          name: 'Bày Phục Binh → Đẩy Gió Vào Tròng',
+          tag: 'Phục kích · 44f Choáng',
+          keys: ['W/↑+U', 'U'],
+          note: 'Cài Bụi Phục Binh lưu trên sân, sau đó phẩy U Gió Đông đẩy bụi trượt thẳng vào mặt địch kích lính phục kích trói chân 44f!',
+          seq: [[2, { u:1, s:1 }], [95, {}], [2, { s:1 }], [30, {}]],
+        },
+        {
+          name: 'Không Thành Kế → Đại Hỏa Công Xích Bích',
+          tag: 'Bày sẵn 3 đồ · 100% Nộ',
+          keys: ['W/↑+I', 'U'],
+          note: 'Bật Không Thành Kế làm địch chậm 55% và rải miễn phí 3 đồ (Cỏ + Phục Binh + Đèn Trời), xong phẩy U Gió Đông đốt nổ dây chuyền!',
+          needRage: 100,
+          seq: [[2, { u:1, x:1 }], [260, {}], [2, { s:1 }], [30, {}]],
+        },
+        {
+          name: 'Đại Hỏa Công Xích Bích (Đốt Toàn Sân)',
+          tag: 'Tất Sát · +7 DMG/đồ',
+          keys: ['S/↓+I'],
+          note: 'Bày càng nhiều đồ lưu trên sân trước khi xả S/↓+I, lửa Xích Bích nổ càng khủng (tối đa 5 đồ ≈ 49 DMG)!',
+          needRage: 100,
+          seq: [[2, { d:1, x:1 }], [16, {}]],
+        },
+      ];
+    }
 
     if (id === 'hcm') {
       list.push({
@@ -175,6 +215,8 @@
       ? { dmg:'~35 (5 khối)', rng:'Khóa theo địch', note:'Dán Đại Tự Báo & giáng 4 khối Phá Tứ Cựu liên hoàn từ trên trời!' }
       : id === 'jesus'
       ? { dmg:'~31.5 (5 hit)', rng:'Cổng Thiên Đường 380px', note:'Hút địch bay lên mây xét duyệt ở Cổng Thiên Đường -> báo ❌ RỚT HỒ SƠ -> đạp chiếc ủng vàng rơi sầm nổ cầu vồng!' }
+      : id === 'khongminh'
+      ? { dmg:'6 (làm chậm 55%)', rng:'Tự bày 3 đồ miễn phí', note:'Ngồi gảy Cổ Cầm làm địch hoang mang chậm 55% trong 4 giây và rải miễn phí 1 Cỏ + 1 Bụi Phục Binh + 1 Đèn Trời lên sân!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
 
     const ultdName = ch.ultd || 'Địa Chấn Cực Đại';
@@ -184,10 +226,13 @@
       ? { dmg:'~44+ (ủi sàn)', rng:'Bơi ngửa tốc 12.2', note:'Bơi ngửa vượt sông Trường Giang 15km/65 phút ủi xuyên toàn bộ sàn đấu!' }
       : id === 'jesus'
       ? { dmg:'~36–39 (ủi sàn)', rng:'Bàn Tiệc 12 Môn Đồ', note:'Dựng nguyên Bữa Tiệc Ly đầy bánh mì rượu vang & 12 môn đồ cổ vũ ủi xuyên sàn đấu + nổ cầu vồng 7 sắc!' }
+      : id === 'khongminh'
+      ? { dmg:'14 (+7 / mỗi đồ)', rng:'Chiến thuyền toàn sân', note:'Chiến thuyền lửa Xích Bích quét sân và ĐỐT NỔ MỌI ĐỒ đang lưu trên bản đồ (+7 DMG mỗi món, tối đa 5 đồ ≈ 49 DMG)!' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
 
-    const qText = ch.q ? `Ra đòn nhanh -${ch.q.f}f · Tầm x${ch.q.rx} · DMG x${ch.q.dmg}` : 'Bộ khung chuẩn (1.0x)';
+    const qText = ch.q ? (ch.q.f < 0 ? `Ra đòn chậm +${-ch.q.f}f · Tầm x${ch.q.rx} · DMG x${ch.q.dmg}` : `Ra đòn nhanh -${ch.q.f}f · Tầm x${ch.q.rx} · DMG x${ch.q.dmg}`) : 'Bộ khung chuẩn (1.0x)';
     const PASSIVES = {
+      khongminh: '⭐ NỘI TẠI · KỲ MÔN TRẬN ĐỊA: Tung chiêu chậm & dame tay siêu bé, nhưng bày được tối đa 5 ĐẠO CỤ LƯU VĨNH VIỄN trên bản đồ (Cỏ Khô · Bụi Phục Binh · Đèn Trời) tương tác nổ dây chuyền với Quạt Gió Đông & Tuyệt chiêu!',
       jesus:  '⭐ NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
       rach:   '⭐ NỘI TẠI · NGHÈO RÁCH: Dưới 30% máu kích ruồi bay quanh đầu và tăng +15% toàn bộ sát thương!',
       meo:    '⭐ NỘI TẠI · MẶT DÀY PHẢN ĐÒN: Đòn thường ra nhanh -2f; bấm U giơ mặt hứng trọn đòn/đạn miễn sát thương, +22% Nộ rồi tát trả cực đau!',
@@ -210,10 +255,10 @@
       {
         title: 'Chiêu thức riêng (Phím U)',
         items: [
-          { id:'sp',  keys:['U'],          name:ch.sp,    dmg:sp.dmg,  rng:sp.rng,  frm:sp.frm, tag:'Chiêu riêng', note:sp.note, test:'sp' },
-          { id:'spu', keys:['W/↑', 'U'],   name:spu.name, dmg:spu.dmg, rng:spu.rng, frm:spu.frm, tag:'Hất tung · K nối', note:spu.note, test:'spu' },
-          { id:'spd', keys:['S/↓', 'U'],   name:spd.name, dmg:spd.dmg, rng:spd.rng, frm:spd.frm, tag:id === 'hcm' ? 'Hồi máu · Vỡ giáp' : 'Vỡ Giáp 100%', note:spd.note, test:'spd' },
-          { id:'spa', keys:['Không', 'U'], name:spa.name, dmg:spa.dmg, rng:spa.rng, frm:spa.frm, tag:'Nảy đất (Air)', note:spa.note, test:'spa' },
+          { id:'sp',  keys:['U'],          name:ch.sp,    dmg:sp.dmg,  rng:sp.rng,  frm:sp.frm, tag:id === 'khongminh' ? 'Công tắc · Đẩy/Hút' : 'Chiêu riêng', note:sp.note, test:'sp' },
+          { id:'spu', keys:['W/↑', 'U'],   name:spu.name, dmg:spu.dmg, rng:spu.rng, frm:spu.frm, tag:id === 'khongminh' ? 'Lưu vĩnh viễn · Phục kích' : 'Hất tung · K nối', note:spu.note, test:'spu' },
+          { id:'spd', keys:['S/↓', 'U'],   name:spd.name, dmg:spd.dmg, rng:spd.rng, frm:spd.frm, tag:id === 'khongminh' ? 'Lưu vĩnh viễn · Cháy lan' : id === 'hcm' ? 'Hồi máu · Vỡ giáp' : 'Vỡ Giáp 100%', note:spd.note, test:'spd' },
+          { id:'spa', keys:['Không', 'U'], name:spa.name, dmg:spa.dmg, rng:spa.rng, frm:spa.frm, tag:id === 'khongminh' ? 'Lưu vĩnh viễn · Châm lửa' : 'Nảy đất (Air)', note:spa.note, test:'spa' },
         ],
       },
       {
@@ -269,19 +314,20 @@
     }
   }
 
-  // Slug URL chuẩn /phong-tap/<slug> cho đủ 23 nhân vật (hỗ trợ thêm alias tên ngắn/không dấu)
+  // Slug URL chuẩn /phong-tap/<slug> cho đủ 24 nhân vật (hỗ trợ thêm alias tên ngắn/không dấu)
   const SLUGS = {
     xanh:'mat-xanh', do:'anh-do', meo:'meo-choi', cam:'meo-cam', ca:'meo-ca', ly:'hai-ly',
     u:'meo-u', vang:'tho-vang', hong:'tho-hong', cho:'cho-chi', gau:'gau-truc', vit:'vit-mai-dao',
     rach:'cho-rach', que:'que-cuoi-e', ech:'ech-xanh', chill:'chill-guy', ham:'hamster-hai-ngon',
     ngua:'ngua-dua-tuong', tu:'meo-ba-tu', wukong:'ton-ngo-khong', mao:'mao-trach-dong',
-    jesus:'chua-gie-su', hcm:'ho-chi-minh',
+    jesus:'chua-gie-su', hcm:'ho-chi-minh', khongminh:'gia-cat-luong',
   };
   const ALIASES = {
     'bac-ho-chi-minh':'hcm', 'bac-ho':'hcm', 'ho-chi-minh':'hcm',
     'ngo-khong':'wukong', 'te-thien':'wukong', 'sun-wukong':'wukong',
     'gie-su':'jesus', 'chua-jesus':'jesus',
     'mao-ze-dong':'mao', 'mao-zedong':'mao',
+    'khong-minh':'khongminh', 'zhuge-liang':'khongminh', 'gcl':'khongminh', 'luong':'khongminh',
     'hamster':'ham', 'ngua':'ngua', 'vit':'vit', 'gau':'gau', 'chill':'chill',
   };
   const normSlug = s => String(s || '').trim().toLowerCase()
