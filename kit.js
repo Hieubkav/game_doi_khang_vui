@@ -32,7 +32,7 @@
   const SPU_INFO = {
     wukong: { name:'Cân Đẩu Vân Phi Kích', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Cưỡi mây lao chéo lên trời 3 hit, bấm K nhảy đôi theo nối Air Combo!' },
     mao:    { name:'Gõ Xoong Đuổi Chim Sẻ', dmg:'14.5 (4 hit)', rng:'110px + Đạn bồi', frm:'7/14 + 12/19f', note:'Gõ xoong hất tung + chim sẻ bay loạn + đàn châu chấu cắn bồi sát thương rất cao!' },
-    jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ bị sét trời giáng + Chúa hồi +8 HP & +20% Nộ! Không ai đánh thì tự hất tung.' },
+    jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ ăn sét trời kèm câu "MÀY THÌ BIẾT CÁI CHÚA GÌ?!" + Chúa hồi +8 HP & +20% Nộ!' },
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };

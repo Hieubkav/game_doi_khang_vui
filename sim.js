@@ -77,7 +77,7 @@ const bodyH = D => D.duck || D.bs && D.inp.d ? 74 : 112;
 
 const ngheo = f => f.c.id === 'rach' && f.hp > 0 && f.hp < f.c.hp * .3; // Chó Rách: càng thảm càng đau
 function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
-  if (D.inv > 0 || D.down > 0 || D.hp <= 0 || (D.fall && D.jug >= 9 && !o.ult)) return 0;
+  if (D.inv > 0 || D.down > 0 || D.hp <= 0 || (D.fall && D.jug >= 11 && !o.ult)) return 0;
   if (D.mv === 'sp' && D.c.id === 'meo' && D.t >= 3 && D.t <= 21 && D.y === 0 && m.lv !== 'low' && !o.ult) { // Ăn trọn: nhận đòn không mất máu, được nộ, tát trả. Đòn thấp và tuyệt chiêu thì không ăn được
     D.rage = Math.min(100, D.rage + 22); D.inv = 18; w.stop = 10; ev(w, 'parry', { x:D.x, y:D.y - 80, who:idx(w, D) });
     if (o.proj) D.t = 26; else { D.face = Math.sign(A.x - D.x) || D.face; D.mv = 'slap'; D.t = 0; D.did = 0; }
@@ -229,12 +229,13 @@ function act(w, A, D, e) {
   const k = A.mv, m = mvOf(A.c, k), dx = (D.x - A.x) * A.face;
   if (isUlt(k)) {
     A.ut = (A.ut || 0) + 1;
-    if (A.ut % 2 === 0) { // Kéo dài thời gian toàn bộ tuyệt chiêu gấp đôi (2x) mượt 60fps cho cả 23 nhân vật!
+    if (A.ut % 4 !== 1) { // Kéo dài thời gian toàn bộ Tuyệt chiêu gấp đôi (x2 ~7-8s) cực đã mắt & vui nhộn; bị ngắt chiêu vẫn mất nộ như cũ!
       if (A.did === 1 && D.hp > 0) {
         A.inv = Math.max(A.inv, 2);
-        if (A.c.id === 'jesus' && k === 'ult' && A.t >= 22 && A.t < 102) { D.x = A.ultX; D.y = -46; D.vx = 0; D.vy = 0; D.fall = false; D.stun = Math.max(D.stun, 34); }
-        else if (A.c.id === 'jesus' && k === 'ultu' && A.t >= 20 && A.t < 66) { D.x = A.ultX; D.vx = 0; D.vy = 0; D.fall = false; D.stun = Math.max(D.stun, 34); }
-        else if ((A.c.id === 'vang' && k === 'ult' && A.t <= 92) || ((A.c.id === 'hcm' || A.c.id === 'mao' || A.c.id === 'jesus') && k === 'ultd' && A.t <= 92)) { D.x = Math.max(46, Math.min(STAGE - 46, D.x + (A.x + A.face * 88 - D.x) * .35)); D.vx = 0; }
+        D.stun = Math.max(D.stun, 34);
+        if (A.c.id === 'jesus' && k === 'ult' && A.t >= 22 && A.t < 102) { D.x = A.ultX; D.y = -46; D.vx = 0; D.vy = 0; D.fall = false; }
+        else if (A.c.id === 'jesus' && k === 'ultu' && A.t >= 20 && A.t < 66) { D.x = A.ultX; D.vx = 0; D.vy = 0; D.fall = false; }
+        else if ((A.c.id === 'vang' && k === 'ult' && A.t <= 92) || ((A.c.id === 'hcm' || A.c.id === 'mao' || A.c.id === 'jesus') && k === 'ultd' && A.t <= 92)) { D.x = Math.max(46, Math.min(STAGE - 46, D.x + (A.x + A.face * 88 - D.x) * .25)); D.vx = 0; }
       }
       return;
     }
@@ -499,10 +500,10 @@ function act(w, A, D, e) {
         }
         if (t === 66) {
           ev(w, 'jesus_reject', { x:A.ultX });
-          D.fall = true; D.vy = 16; D.vx = 0; D.stun = 42;
+          D.fall = true; D.vy = 6.2; D.vx = 0; D.stun = 48; D.down = 0;
         }
         if (t === 78) {
-          D.y = 0; D.vy = 0;
+          D.y = 0; D.vy = 0; D.down = 0; D.inv = 0;
           ev(w, 'jesus_gate_boom', { x:A.ultX });
           dung(A, D);
           land(w, A, D, { dmg:17, stun:36, kb:12, lift:11, big:1, sp:1 }, { ult:1, y:-40 });
@@ -888,7 +889,7 @@ function stepF(w, A, D, raw) {
     }
   } else A.ch = 0;
   if (A.mv && A.mv !== was) A.q = isUlt(A.mv) ? [] : A.q.slice(1);
-  A.x += isUlt(A.mv) ? A.vx * .52 : A.vx;
+  A.x += isUlt(A.mv) ? A.vx * .26 : A.vx;
   if (A.y < 0) A.jt = (A.jt || 0) + 1; else A.jt = 0;
   if ((A.y < 0 || A.vy < 0) && A.sh <= 0 && !(A.c.id === 'wukong' && A.mv === 'ult' && A.t >= 70) && !(A.mv === 'ultu' && A.c.id !== 'hcm' && A.c.id !== 'mao' && A.c.id !== 'jesus' && A.t >= 12 && A.t < 88)) { A.y += A.vy; A.vy += G; }
   if (A.y >= 0) {
@@ -1055,4 +1056,4 @@ function bot(lv, rnd = Math.random) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(720, 260 + n * 40), pow:Math.min(1.8, 1 + n * .06), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt };
 
-const BAN = 'hcm-bvn-8';
+const BAN = 'hcm-bvn-9';
