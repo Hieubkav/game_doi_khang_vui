@@ -118,19 +118,40 @@ function igniteAt(w, A, D, cx, rad = 160, depth = 0) { // Phản ứng dây chuy
   }
   return count;
 }
-function triggerAmbush(w, tr, A, D) { // Địch đạp trúng Bụi Phục Binh -> Lính phục kích xổ ra trói chân 44f!
-  tr.alive = 0;
-  const dir = Math.sign(D.x - tr.x) || A.face;
-  ev(w, 'km_ambush', { x:tr.x, dir, who:idx(w, A) });
-  land(w, A, D, { dmg:8, stun:44, kb:1.2, lift:5.2, big:1, sp:1 }, { proj:1, dir, y:D.y - 56, smul:1 });
+function spreadMapFire(w, A, originX) { // Quạt Gió Đông thổi nổ đồ -> Lửa cháy lan ra khắp cả bản đồ (trái + phải)!
+  if (w.kmSpreadAt === w.t) return;
+  w.kmSpreadAt = w.t;
+  ev(w, 'km_map_spread', { x:originX, who:idx(w, A) });
+  for (const dir of [-1, 1]) {
+    w.pr.push({ k:'km_spread', o:A, x:originX, y:-26, vx:dir * 13, vy:0, g:0, r:38, life:86, d:dir, n:0, m:{ dmg:16, stun:30, kb:4.2, lift:7.4, big:1, sp:1 }, smul:1 });
+  }
 }
-function detonateLantern(w, tr, A, D, fromWind = false) { // Đèn Trời nổ lửa + rơi xuống châm cháy toàn bộ Cỏ/Phục Binh bên dưới!
+function detonateTrap(w, tr, A, D, fromWind = false) { // Kích nổ 1 trong 2 loại bụi cỏ (Cỏ Khô Dầu Lửa hoặc Bụi Phục Binh) khi địch chạm hoặc Quạt thổi!
+  if (!tr.alive) return;
+  tr.alive = 0;
+  const isBush = tr.k === 'bush';
+  const dir = Math.sign(D.x - tr.x) || A.face;
+  if (isBush) {
+    ev(w, 'km_ambush', { x:tr.x, dir, who:idx(w, A) });
+    ev(w, 'km_bush_fire', { x:tr.x, chain:0 });
+  } else {
+    ev(w, 'km_fire', { x:tr.x, chain:0 });
+  }
+  if (D.hp > 0 && Math.abs(D.x - tr.x) < (isBush ? 96 : 88) && D.y > -126) {
+    land(w, A, D, { dmg:isBush ? 20 : 17, stun:isBush ? 38 : 30, kb:isBush ? 4.4 : 3.4, lift:isBush ? 8.8 : 7.4, big:1, sp:1 }, { proj:1, dir, y:D.y - 58, smul:1 });
+  }
+  igniteAt(w, A, D, tr.x, 185, 1);
+  if (fromWind) spreadMapFire(w, A, tr.x);
+}
+function detonateLantern(w, tr, A, D, fromWind = false) { // Đèn Trời nổ lửa + rơi xuống châm cháy toàn bộ Cỏ/Phục Binh bên dưới (nếu bị Quạt thổi sẽ lan khắp bản đồ!)
+  if (!tr.alive) return;
   tr.alive = 0;
   ev(w, 'km_lantern_boom', { x:tr.x, y:tr.y, fromWind });
-  if (D.hp > 0 && Math.hypot(D.x - tr.x, (D.y - 54) - tr.y) < 78) {
+  if (D.hp > 0 && Math.hypot(D.x - tr.x, (D.y - 54) - tr.y) < 82) {
     land(w, A, D, { dmg:fromWind ? 15 : 13, stun:28, kb:2.2, slam:1, lift:5.4, big:1, sp:1 }, { proj:1, y:tr.y, smul:1 });
   }
-  igniteAt(w, A, D, tr.x, 155, 0);
+  igniteAt(w, A, D, tr.x, 165, 0);
+  if (fromWind) spreadMapFire(w, A, tr.x);
 }
 const ev = (w, t, o = {}) => w.ev.push({ t, ...o });
 const idx = (w, f) => w.f.indexOf(f);
@@ -549,15 +570,16 @@ function act(w, A, D, e) {
           p.o = A; p.d = A.face; p.smul = 1; p.vx = A.face * Math.max(7.5, Math.abs(p.vx)); p.life = Math.max(p.life, 90);
           ev(w, 'parry', { x:p.x, y:p.y, who:idx(w, A) });
         }
-        // Tương tác trực tiếp với đồ trận địa đang lưu trên sân!
+        // Tương tác trực tiếp với đồ trận địa đang lưu trên sân! Quạt thổi trúng Bãi Cỏ/Bụi Phục Binh nổ ngay & lan lửa khắp CẢ BẢN ĐỒ; thổi Đèn Trời bay rơi nổ lan cả bản đồ!
         for (const tr of w.traps) {
           if (!tr.alive || tr.o !== A) continue;
           const rel = (tr.x - A.x) * A.face;
           if (!A.pullWind) {
             if (tr.k === 'lantern' && rel > -70 && rel < 460) { tr.vx = A.face * 7.8; tr.vy = 3.8; tr.g = .18; tr.blown = 1; }
-            else if (tr.k === 'bush' && rel > -50 && rel < 380) { tr.vx = A.face * 8.4; tr.blown = 1; }
+            else if ((tr.k === 'grass' || tr.k === 'bush') && rel > -70 && rel < 460) { detonateTrap(w, tr, A, D, true); }
           } else {
             if (tr.k === 'lantern' && rel > 10 && rel < 420) { tr.vx = -A.face * 5.2; tr.vy = 3.2; tr.g = .15; tr.blown = 1; }
+            else if ((tr.k === 'grass' || tr.k === 'bush') && rel > 10 && rel < 420) { detonateTrap(w, tr, A, D, true); }
           }
         }
         // Thổi đẩy (hoặc giữ lùi + U để Hút Ngược) đối thủ vào bãi bẫy!
@@ -1291,6 +1313,19 @@ function step(w, i0, i1) {
     if (p.k === 'banh' && p.y > -14) { p.y = -14; p.vy = -4.8; }
     if (p.k === 'dep') { const cu = p.vx * p.d; p.vx -= p.d * .19; if (cu > 0 && p.vx * p.d <= 0) { p.did = 0; p.n = 1; p.m = { ...p.m, dmg:4 }; } if (p.n && (p.x - p.o.x) * p.d < 14) { p.life = 0; continue; } } // tới đầu đường thì quay lại tay chủ
     if (p.k === 'nuocruou') { p.n++; if (p.n === 14) ev(w, 'jesus_wine', { x:p.x, y:p.y }); }
+    if (p.k === 'km_spread') {
+      p.n++;
+      if (p.x <= 32 || p.x >= STAGE - 32) { p.life = 0; continue; }
+      if (p.n % 6 === 1) ev(w, 'km_spread_fx', { x:p.x, n:p.n });
+      // Sóng lửa lan cả bản đồ chạm thêm đồ nào của Khổng Minh sẽ kích nổ liên hoàn món đó luôn!
+      for (const tr of w.traps) {
+        if (!tr.alive || tr.o !== p.o) continue;
+        if (Math.abs(tr.x - p.x) < 52) {
+          if (tr.k === 'lantern') detonateLantern(w, tr, p.o, D, false);
+          else if (tr.k === 'grass' || tr.k === 'bush') detonateTrap(w, tr, p.o, D, false);
+        }
+      }
+    }
     if ((p.k === 'brick' || p.k === 'tien' || p.k === 'gao' || p.k === 'thung' || p.k === 'hoi' || p.k === 'gay_roi' || p.k === 'sach_roi' || p.k === 'tg_roi' || p.k === 'sen_roi' || p.k === 'kpi_roi' || p.k === 'nuocruou' || p.k === 'banhmi' || p.k === 'canuong' || p.k === 'qmerc' || p.k === 'qsword') && p.y > -8) { p.life = 0; ev(w, 'crack', { x:p.x, k:p.k }); continue; }
     if (!p.did && Math.abs(D.x - p.x) < p.r + 24 && p.y + p.r > D.y - bodyH(D) && p.y - p.r < D.y) {
       const r = land(w, p.o, D, p.m, { proj:1, ult:MUA(p), dir:p.k === 'dep' ? p.d : Math.sign(p.vx), y:p.y, smul:MUA(p) ? 1 : (p.smul ?? 1) });
@@ -1303,11 +1338,11 @@ function step(w, i0, i1) {
           ev(w, 'mao_share', { x:D.x, y:D.y - 84, amt:Math.round(steal) });
         }
         if (r === 1 && p.k === 'thung' && D.hp > 0) { D.up = 1; ev(w, 'up', { x:D.x }); }
-        if (p.k !== 'man' && p.k !== 'dep') p.life = 0;
+        if (p.k !== 'man' && p.k !== 'dep' && p.k !== 'km_spread') p.life = 0;
       }
     }
   }
-  const sh = w.pr.filter(p => !MUA(p) && p.life > 0); // hai chiêu chạm nhau thì triệt tiêu
+  const sh = w.pr.filter(p => !MUA(p) && p.k !== 'km_spread' && p.life > 0); // hai chiêu chạm nhau thì triệt tiêu
   if (sh.length > 1 && sh[0].o !== sh[1].o && Math.abs(sh[0].x - sh[1].x) < 26 && Math.abs(sh[0].y - sh[1].y) < 40) { sh[0].life = sh[1].life = 0; ev(w, 'block', { x:sh[0].x, y:sh[0].y }); }
   w.pr = w.pr.filter(p => p.life > 0 && p.x > -260 && p.x < STAGE + 260);
   // Cập nhật đồ trận địa lưu vĩnh viễn trên sân (Cỏ Khô Dầu Lửa, Bụi Phục Binh, Đèn Trời Khổng Minh)!
@@ -1355,11 +1390,15 @@ function step(w, i0, i1) {
         const r = land(w, tr.o, D, { dmg:7.5, stun:26, kb:6.5, lift:4.2, big:1, sp:1 }, { proj:1, dir:tr.face, y:D.y - 54, smul:1 });
         if (r) { tr.hp--; if (tr.hp <= 0) tr.alive = 0; }
       }
-    } else if (tr.k === 'grass') {
-      if (Math.abs(D.x - tr.x) < 46 && D.y > -18) D.oil = Math.max(D.oil, 22);
-    } else if (tr.k === 'bush') {
-      if ((tr.t >= 20 || tr.blown) && D.inv <= 0 && D.down <= 0 && Math.abs(D.x - tr.x) < 48 && D.y > -58) {
-        triggerAmbush(w, tr, tr.o, D);
+    } else if (tr.k === 'grass') { // Bãi Cỏ Khô & Dầu Lửa: đối thủ chạm vào phát nổ lửa ngay + lan các bụi gần!
+      if ((tr.t >= 10 || tr.blown) && D.inv <= 0 && D.down <= 0 && Math.abs(D.x - tr.x) < 58 && D.y > -72) {
+        detonateTrap(w, tr, tr.o, D, !!tr.blown);
+      } else if (Math.abs(D.x - tr.x) < 50 && D.y > -22) {
+        D.oil = Math.max(D.oil, 22);
+      }
+    } else if (tr.k === 'bush') { // Bụi Phục Binh: đối thủ chạm vào phát nổ phục kích ngay + lan các bụi gần!
+      if ((tr.t >= 10 || tr.blown) && D.inv <= 0 && D.down <= 0 && Math.abs(D.x - tr.x) < 60 && D.y > -74) {
+        detonateTrap(w, tr, tr.o, D, !!tr.blown);
       }
     } else if (tr.k === 'lantern') {
       if (tr.blown && tr.y >= -10) {
@@ -1621,4 +1660,4 @@ function bot(lv, rnd = Math.random, show = false) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(1200, 480 + n * 65), pow:Math.min(1.65, 1 + n * .05), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt, placeTrap, addQinAura };
 
-const BAN = 'hcm-bvn-18';
+const BAN = 'hcm-bvn-19';

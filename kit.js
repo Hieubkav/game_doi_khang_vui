@@ -27,7 +27,7 @@
     mao:    { dmg:'8.2', rng:'Tầm xa · Hút 12% nộ', frm:'11/34f', note:'Ném bát cơm công xã: trúng địch sẽ hút 12% nộ "chia đều tập thể"!' },
     jesus:  { dmg:'8 + XỈN 2.5s', rng:'Nước → Rượu Vang', frm:'11/34f', note:'Ném ly nước lọc giữa đường hóa chai rượu vang đỏ: trúng địch làm XỈN (đảo ngược phím A↔D suốt 2.5 giây)!' },
     hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
-    khongminh: { dmg:'2.5 (siêu bé)', rng:'Gió 310px · CD 1.2s', frm:'16/42f · Chậm', note:'Công tắc bàn cờ! Thổi đẩy địch (giữ lùi+U để HÚT NGƯỢC), phản đạn thường, và thổi Đèn Trời/Bụi Phục Binh lao vào địch kích nổ dây chuyền!' },
+    khongminh: { dmg:'2.5 (Lan cả map 16!)', rng:'Gió 460px · CD 1.2s', frm:'16/42f · Chậm', note:'Công tắc bàn cờ! Thổi trúng Bãi Cỏ / Bụi Phục Binh / Đèn Trời sẽ KÍCH NỔ và THỔI LỬA LAN RA KHẮP CẢ BẢN ĐỒ (chạm đồ nào nổ tiếp đồ đó)!' },
     qin:    { dmg:'8.5 (+4.5 Vệ Kiếm)', rng:'Đại Kiếm + Phóng Kiếm Đồng', frm:'11/34f · Đổi nền', note:'Vung kiếm rạch nền Đại Điện Hắc Kim 1998 và phóng Kiếm Đồng xuyên sân (khi đang có Thực Thể Bay Nền sẽ bắn thêm Vệ Kiếm từ bầu trời)!' },
   };
 
@@ -36,7 +36,7 @@
     mao:    { name:'Gõ Xoong Đuổi Chim Sẻ', dmg:'14.5 (4 hit)', rng:'110px + Đạn bồi', frm:'7/14 + 12/19f', note:'Gõ xoong hất tung + chim sẻ bay loạn + đàn châu chấu cắn bồi sát thương rất cao!' },
     jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ ăn sét trời kèm câu "MÀY THÌ BIẾT CÁI CHÚA GÌ?!" + Chúa hồi +8 HP & +20% Nộ!' },
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
-    khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (8 phục kích · 20 khi cháy nổ!)', rng:'Lưu vĩnh viễn · CD 1.5s', frm:'18/38f · Chậm', note:'Cài bụi rậm lấp ló giáo mác lưu MÃI trên sân! Địch giẫm trúng hoặc bị gió thổi vào sẽ bị lính xổ ra chém trói chân 44f (châm lửa nổ siêu thốn 20 DMG!).' },
+    khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (20 khi địch chạm nổ!)', rng:'Lưu vĩnh viễn · CD 1.5s', frm:'18/38f · Chậm', note:'Cài bụi phục kích lưu MÃI trên sân! Địch chạm vào là PHÁT NỔ NGAY (20 DMG + phục kích + cháy lan bụi gần), hoặc bấm U Quạt Gió Đông thổi nổ lan khắp cả bản đồ!' },
     qin:    { name:'Binh Mã Dũng Xuất Chinh', dmg:'8.6 + Lính 7.5', rng:'Triệu hồi quân + Hất tung', frm:'8/15 · 28f · Đổi nền', note:'Đổi nền Địa Cung, hất tung nối K và triệu hồi Tượng Binh Mã Dũng cầm giáo hành quân đẩy lùi địch ép sát Trường Thành!' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };
@@ -46,7 +46,7 @@
     mao:    { name:'Lò Thép Sân Sau', dmg:'10.5', rng:'146px · Vỡ Giáp', frm:'14–22/36f', note:'Dựng lò đất nện cục gang phế phẩm vỡ giáp 100%, hất tung nối K nhảy theo.' },
     jesus:  { name:'Đi Bộ Trên Mặt Nước', dmg:'10', rng:'Lướt sóng 146px · Vỡ Giáp', frm:'11–19/30f', note:'Trượt sóng ung dung trên mặt nước làm cá nhảy tung tóe, phá vỡ 100% giáp và hất tung nối K nhảy theo!' },
     hcm:    { name:'Hút Thuốc Lá Hồi Máu', dmg:'5 (hơi cuối)', rng:'Hồi +30 HP · CD 3.5s', frm:'12/26/40 · 48f', note:'Rít 3 hơi hồi tối đa +30 HP (bị đánh là ngắt chiêu!). Hơi thứ 3 nhả khói vỡ giáp gần.' },
-    khongminh: { name:'Rải Bãi Cỏ Khô & Dầu Lửa', dmg:'1 (17 khi bùng nổ!)', rng:'Lưu vĩnh viễn · CD 1.4s', frm:'18/38f · Chậm', note:'Rải cỏ tẩm dầu lưu MÃI trên sàn làm địch đi chậm 35%! Chạm Đèn Trời/Lửa sẽ bùng nổ 17 DMG hất tung và LAN CHÁY dây chuyền toàn bộ Cỏ & Phục Binh gần đó!' },
+    khongminh: { name:'Rải Bãi Cỏ Khô & Dầu Lửa', dmg:'1 (17 khi địch chạm nổ!)', rng:'Lưu vĩnh viễn · CD 1.4s', frm:'18/38f · Chậm', note:'Rải bãi cỏ dầu lửa lưu MÃI trên sàn! Địch bước chạm vào là PHÁT NỔ LỬA NGAY (17 DMG + lan các bụi gần), hoặc bấm U Quạt Gió Đông thổi bùng lửa lan ra khắp cả bản đồ!' },
     qin:    { name:'Vạn Lý Trường Thành', dmg:'9.5 (Vỡ Giáp)', rng:'Dựng Tường 8s (3 HP)', frm:'13/34f · Đổi nền', note:'Đổi nền Phong Hỏa và dựng Tường Vạn Lý Trường Thành thật ngay trên sân: phá giáp 100%, chặn đường chạy & cản đạn đối thủ!' },
     _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
   };
