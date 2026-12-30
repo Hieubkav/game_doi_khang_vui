@@ -125,7 +125,7 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 #nub{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:var(--ink);border:4px solid #55302a;pointer-events:none}
 #btns{display:grid;grid-template-columns:repeat(3,64px);gap:8px}#btns button{height:58px;border-radius:16px;padding:0;font-size:13px;touch-action:none}#btns [data-k=p]{background:#ff8a73;border-radius:50%;height:64px}#btns [data-k=k]{background:#8cc5ff;border-radius:50%;height:64px}#btns [data-k=g]{background:#a8f0c0;border-radius:50%;height:64px}#btns [data-k=s]{background:#ffd89a;height:46px}#btns [data-k=x]{height:46px;background:#5b2a25;color:#e8c9c3}#btns [data-k=w]{height:46px;background:#3a4a5e;color:#c9d8e8}#btns [data-k=c]{grid-column:1/-1;height:38px;background:#fff09a}#btns .rdy{background:var(--y)!important;color:var(--ink)!important}#btns .kdy{background:#80e8ff!important;color:var(--ink)!important}
 #fight,#fight canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#tools button,#end button{touch-action:manipulation}
-.touch #pad{display:flex}
+.touch #pad{display:flex}body.eve #pad{display:none!important}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:var(--ink);border:3px solid var(--y);border-radius:8px;padding:12px 18px;font-weight:700;width:max-content;max-width:calc(100vw - 32px)}
 @media(orientation:landscape) and (max-height:520px){.touch #pad{position:absolute;inset:auto 0 0;padding:0 14px 32px;border:0;background:none;pointer-events:none;z-index:2}.touch #pad>*{pointer-events:auto;opacity:.8}#stick{width:128px;height:128px}#btns{grid-template-columns:repeat(3,56px);gap:6px}#btns button{height:50px;font-size:12px}#btns [data-k=s],#btns [data-k=x],#btns [data-k=w]{height:40px}.touch #fight:has(#end:not([hidden])) #pad{display:none}#hero{min-height:470px;padding-top:58px}#ros{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#maps button{height:44px}#mid{gap:8px}#select{gap:8px 14px;padding:8px 14px 12px}#select h2{font-size:24px}.pl canvas{min-height:80px}.pl div{padding:6px 10px 8px;gap:4px}.pl b{font-size:16px}#bar .go{min-height:48px;font-size:18px}}
 @media(max-width:860px){nav{gap:16px;padding:8px 16px;font-size:15px}#tin header{gap:8px;padding:10px}#tin header div{gap:0}#tin header a{font-size:12px;padding:12px 7px}#hero{min-height:min(100svh,860px);padding:76px 20px 24px}#hero h1{font-size:clamp(38px,12.2vw,100px)}#hero img,#hero .r{height:auto;bottom:min(330px,46%)}#hero .l{width:min(48vw,330px);right:auto;left:2px}#hero .r{width:min(37vw,260px);left:auto;right:4px}#vs{grid-template-columns:minmax(0,1fr)}#vs article,#vs article:nth-child(odd),#vs article:nth-child(even){padding:28px 20px;grid-template-columns:130px 1fr}#mapx ul{grid-template-columns:1fr 1fr}#mapx li{height:44vw}#how .in{grid-template-columns:minmax(0,1fr)}#apps .ds{grid-template-columns:minmax(0,1fr)}#apps article,#apps article:nth-child(n){min-height:0;padding:28px 20px 0;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:start}#apps .hinh{border-width:4px 4px 0;border-radius:16px 16px 0 0}}
@@ -142,7 +142,7 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
   <div id="cta">
     <button class="go" id="bFind">Tìm kèo online</button>
     <button class="go" id="bBot">Solo với máy</button>
-    <div class="two"><button id="bRoom">Rủ bạn solo</button><button id="bBoss">Đánh boss</button><button id="bTrain">Tập combo</button><button id="bTwo">2 người 1 phím</button></div>
+    <div class="two"><button id="bRoom">Rủ bạn solo</button><button id="bBoss">Đánh boss</button><button id="bTrain">Tập combo</button><button id="bTwo">2 người 1 phím</button><button id="bEve" style="grid-column:1/-1;background:var(--y);color:var(--ink)">🤖 Máy đấu Máy (EvE)</button></div>
     <label id="me">Tên bạn <input id="nick" maxlength="14" autocomplete="off"></label>
     <div id="stat">Đang nối mạng…</div>
   </div>
@@ -182,7 +182,7 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 
 <section class="scr" id="fight">
   <div id="arena">
-    <div id="stage"><canvas id="c" aria-label="Sàn đấu"></canvas><div id="tools"><button id="quit">Thoát</button><button id="gbtn" aria-pressed="false">Chiêu [Tab]</button><button id="mute" aria-pressed="false">Tắt tiếng</button><button id="vbtn" aria-pressed="true">Giọng nói: Bật</button></div><div id="end" hidden><button id="again">Tái đấu</button><button id="swap">Đổi meme / map</button><button id="back">Về sảnh</button></div></div>
+    <div id="stage"><canvas id="c" aria-label="Sàn đấu"></canvas><div id="tools"><button id="quit">Thoát</button><button id="spdBtn" hidden>Tốc độ: 1x</button><button id="rndBtn" hidden>🎲 Kèo mới</button><button id="gbtn" aria-pressed="false">Chiêu [Tab]</button><button id="mute" aria-pressed="false">Tắt tiếng</button><button id="vbtn" aria-pressed="true">Giọng nói: Bật</button></div><div id="end" hidden><button id="again">Tái đấu</button><button id="eveRnd" hidden>🎲 Kèo ngẫu nhiên</button><button id="swap">Đổi meme / map</button><button id="back">Về sảnh</button></div></div>
     <aside id="guide" hidden>
       <header><h3 id="gTitle">Bảng chiêu</h3><select id="gPick" aria-label="Đổi tướng nhanh" hidden></select><button id="gClose" title="Đóng (Tab)">✕</button></header>
       <div id="gbody"></div>
@@ -394,7 +394,7 @@ function speak(text, { rate = .96, pitch = 1, vol = .9, prio = 1 } = {}) {
 
 /* ---------- Trạng thái ---------- */
 // W, H là toạ độ trong game; R là số điểm ảnh thật cho mỗi đơn vị, để hình nét theo màn hình
-let W = 640, H = 360, R = 1, scr = 'home', T = 0, w = null, bots = [null, null], wins = [0, 0], round = 1, fx = [], shake = 0, msg = null, ghost = [], koT = 0, fin = null, camx = 500, cb = [null, null], ult = null, slow = 0, flash = 0, hist = [], show = [100, 100], vsT = 0, hold = false, boss = null, debugBox = false, dummyMode = 0, demoQ = [], moveBan = null, guideOpen = false, fat = null, revTestT = 0; // fat: Fatality, revTestT: đếm 15s thử nội tại Phục Sinh trong phòng tập
+let W = 640, H = 360, R = 1, scr = 'home', T = 0, w = null, bots = [null, null], wins = [0, 0], round = 1, fx = [], shake = 0, msg = null, ghost = [], koT = 0, fin = null, camx = 500, cb = [null, null], ult = null, slow = 0, flash = 0, hist = [], show = [100, 100], vsT = 0, hold = false, boss = null, debugBox = false, dummyMode = 0, demoQ = [], moveBan = null, guideOpen = false, fat = null, revTestT = 0, eveSpd = 1; // fat: Fatality, revTestT: đếm 15s thử nội tại Phục Sinh trong phòng tập, eveSpd: tốc độ xem EvE (1x / 1.5x / 2x)
 const FATALITIES = { jesus: 'Lễ Rửa Tội & Tiễn Lên Thiên Đường', khongminh: 'Không Thành Kế · Hỏa Công Xích Bích', qin: 'Nhất Thống Thiên Hạ · Lăng Mộ Trường Sinh' };
 // cfg: trận đang chọn. kind: bot, train, two, net. side: mình ở bên nào
 const mePick = () => { const k = store.get('me', 0) | 0; return k >= 0 && k < CHARS.length ? k : 0; }; // meme chọn lần trước
@@ -490,13 +490,28 @@ function netOut() { // gửi ngay sau khi tính khung, để phím vừa bấm �
 }
 
 /* ---------- Chọn meme và map ---------- */
-function home() { lob?.stop(); net = null; rb = null; fin = null; fat = null; revTestT = 0; w = null; demoQ = []; if (cfg.kind === 'net') cfg.kind = 'bot'; document.body.classList.remove('play'); document.title = 'Meme đối kháng'; try { if (location.hash || location.pathname !== '/') history.replaceState(null, '', '/'); } catch {} go('home'); netUI(); if (performance.now() - hoi > 20000) banMoi(); }
-function select() { act = cfg.kind === 'net' ? cfg.side : 0; go('select'); sharp(MAPS[cfg.m]); $('sPing').textContent = ''; fin = null; w = null; rb = null; $('end').hidden = true; if (cfg.kind !== 'net') { cfg.side = 0; cfg.c = cfg.c.map((v, i) => v < 0 ? 1 - cfg.c[1 - i] : v); cfg.names = cfg.kind === 'two' ? ['Người 1', 'Người 2'] : [nick(), cfg.kind === 'train' ? 'Bao cát' : cfg.kind === 'boss' ? 'Trùm đầu tiên' : 'Máy']; } if (boss) cfg.c[1] = boss.k0; boss = null; selUI(); }
+function home() { lob?.stop(); net = null; rb = null; fin = null; fat = null; revTestT = 0; w = null; demoQ = []; if (cfg.kind === 'net') cfg.kind = 'bot'; document.body.classList.remove('play', 'eve'); document.title = 'Meme đối kháng'; try { if (location.hash || location.pathname !== '/') history.replaceState(null, '', '/'); } catch {} go('home'); netUI(); if (performance.now() - hoi > 20000) banMoi(); }
+function select() {
+  act = cfg.kind === 'net' ? cfg.side : 0; go('select'); sharp(MAPS[cfg.m]); $('sPing').textContent = ''; fin = null; w = null; rb = null; $('end').hidden = true; document.body.classList.remove('eve');
+  if (cfg.kind !== 'net') {
+    cfg.side = 0; cfg.c = cfg.c.map((v, i) => v < 0 ? 1 - cfg.c[1 - i] : v);
+    if (cfg.kind === 'eve') {
+      if (cfg.c[0] === cfg.c[1]) cfg.c[1] = (cfg.c[0] + 1) % CHARS.length;
+      $('lv').value = '2'; // EvE mặc định Máy Gắt · Biểu Diễn để đánh cực thông minh & tung đủ chiêu!
+      cfg.names = [CHARS[cfg.c[0]].name + ' [AI]', CHARS[cfg.c[1]].name + ' [AI]'];
+    } else {
+      cfg.names = cfg.kind === 'two' ? ['Người 1', 'Người 2'] : [nick(), cfg.kind === 'train' ? 'Bao cát' : cfg.kind === 'boss' ? 'Trùm đầu tiên' : 'Máy'];
+    }
+  }
+  if (boss) cfg.c[1] = boss.k0; boss = null; selUI();
+}
 let act = 0; // bên đang chọn meme
-const tagOf = i => cfg.kind === 'net' ? (i === cfg.side ? 'Bạn' : 'Đối thủ') : cfg.kind === 'two' ? 'P' + (i + 1) : i ? (cfg.kind === 'train' ? 'Bao cát' : cfg.kind === 'boss' ? 'Trùm đầu' : 'Máy') : 'Bạn';
+const tagOf = i => cfg.kind === 'net' ? (i === cfg.side ? 'Bạn' : 'Đối thủ') : cfg.kind === 'eve' ? 'AI ' + (i + 1) : cfg.kind === 'two' ? 'P' + (i + 1) : i ? (cfg.kind === 'train' ? 'Bao cát' : cfg.kind === 'boss' ? 'Trùm đầu' : 'Máy') : 'Bạn';
 
 function selUI() {
   const N = cfg.kind === 'net'; if (N) act = cfg.side;
+  if (cfg.kind === 'eve') cfg.names = [CHARS[cfg.c[0]].name + ' [AI]', CHARS[cfg.c[1]].name + ' [AI]'];
+  document.querySelector('#select h2').textContent = cfg.kind === 'eve' ? 'Chọn 2 Máy Đấu Nhau (EvE)' : 'Chọn meme & map';
   [0, 1].forEach(i => { const el = $('p' + i), mine = !N || i === cfg.side, ch = cfg.c[i], rd = N && (i === cfg.side ? net.rdy : net.or);
     el.innerHTML = `<canvas width="640" height="640" data-i="${i}"></canvas><div><b class="g"></b><small></small>${N ? (ch >= 0 ? `<button data-kit="${ch}">Xem chiêu</button>` : '') : `<div class="actrow"><button data-act="${i}" aria-pressed="${act === i}">${act === i ? 'Đang chọn' : 'Đổi meme'}</button><button data-kit="${ch}" title="Xem bộ chiêu &amp; combo">Chiêu</button></div>`}</div>`;
     el.classList.toggle('on', act === i && !rd); if (N) delete el.dataset.act; else el.dataset.act = i;
@@ -506,14 +521,14 @@ function selUI() {
   $('ros').innerHTML = CHARS.map((h, k) => { const a = cfg.c[0] === k, b = cfg.c[1] === k; return `<button data-c="${k}" class="${a ? 's0 ' : ''}${b ? 's1' : ''}" aria-pressed="${cfg.c[act] === k}" title="${h.sp}, ${h.ult.toLowerCase().replace(/\blol\b/, 'LOL')}" ${N && net.rdy ? 'disabled' : ''}><canvas width="288" height="240" data-f="${h.id}"></canvas><b>${h.name}</b>${a ? `<i class="t0">${tagOf(0)}</i>` : ''}${b ? `<i class="t1">${tagOf(1)}</i>` : ''}</button>`; }).join('') + `<button class="q" data-c="-1" ${N && net.rdy ? 'disabled' : ''}>?<b>Random</b></button>`;
   $('maps').innerHTML = MAPS.map((m, i) => `<button data-m="${i}" aria-pressed="${cfg.m === i}" style="background-image:url(art/map-${m.id}.webp)">${m.name}</button>`).join('') + `<button class="rd" data-m="4" aria-pressed="${cfg.m === 4}">Random</button>`;
   $('select').style.backgroundImage = `linear-gradient(rgba(19,26,58,.6),rgba(19,26,58,.6)),url(art/map-${MAPS[cfg.m % 4].id}.webp)`;
-  $('lv').hidden = cfg.kind !== 'bot'; $('sGo').textContent = N ? (net.rdy ? 'Chờ bên kia chốt…' : 'Sẵn sàng') : 'Chiến luôn!'; $('sGo').disabled = !!(N && net.rdy); thumbs(); cards();
+  $('lv').hidden = cfg.kind !== 'bot' && cfg.kind !== 'eve'; $('sGo').textContent = N ? (net.rdy ? 'Chờ bên kia chốt…' : 'Sẵn sàng') : cfg.kind === 'eve' ? 'Xem 2 Máy Chiến!' : 'Chiến luôn!'; $('sGo').disabled = !!(N && net.rdy); thumbs(); cards();
 }
 // Mặt trong lưới chọn và hình ở trang chủ: vẽ một lần từ ảnh nhỏ. Ô thứ n của art/the.webp rộng 400: mặt 288x240 ở trên, hình 400x400 ở dưới.
 function thumbs() { if (!THE.naturalWidth) return; document.querySelectorAll('canvas[data-f],canvas[data-v]').forEach(k => { const v = k.dataset.v, n = CHARS.findIndex(h => h.id === (v || k.dataset.f)), g = k.getContext('2d'); g.clearRect(0, 0, k.width, k.height); if (v) g.drawImage(THE, n * 400, 240, 400, 400, 0, 2, 400, 400); else g.drawImage(THE, n * 400, 0, 288, 240, 0, 0, 288, 240); }); }
 function cards() { document.querySelectorAll('canvas[data-i]').forEach(k => { const i = +k.dataset.i, ch = cfg.c[i], g = k.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 320, 320); if (ch < 0) return; const rd = cfg.kind === 'net' && (i === cfg.side ? net?.rdy : net?.or); spr(g, CHARS[ch].id, rd ? FR[CHARS[ch].id].win : frame(CHARS[ch].id, 'idle', T + i * 30, 0), 160, 312, i ? -1 : 1, { s:320 / CELL, alt:i && cfg.c[0] === ch }); }); }
 $('select').onclick = e => { const b = e.target.closest('button') || e.target.closest('.pl[data-act]'); if (!b || b.disabled || net?.rdy && cfg.kind === 'net' && b.id !== 'sX' && !b.dataset.kit) return; wake();
   if (b.dataset.kit !== undefined) { openKitModal(+b.dataset.kit); return; }
-  if (b.dataset.act) { act = +b.dataset.act; tone(440, 560, .07, .07); selUI(); } else if (b.dataset.c) { const i = act, n = CHARS.length, k = +b.dataset.c < 0 ? (cfg.c[i] + 1 + (Math.random() * (n - 1) | 0)) % n : +b.dataset.c; cfg.c[i] = k; if (i === cfg.side) store.set('me', k); if (cfg.kind === 'two') act = 1 - i; tone(660, 880, .09, .08); selUI(); } else if (b.dataset.m) { cfg.m = +b.dataset.m; sharp(MAPS[cfg.m]); store.set('map', cfg.m); tone(520, 700, .08, .08); selUI(); }
+  if (b.dataset.act) { act = +b.dataset.act; tone(440, 560, .07, .07); selUI(); } else if (b.dataset.c) { const i = act, n = CHARS.length, k = +b.dataset.c < 0 ? (cfg.c[i] + 1 + (Math.random() * (n - 1) | 0)) % n : +b.dataset.c; cfg.c[i] = k; if (i === cfg.side) store.set('me', k); if (cfg.kind === 'two' || cfg.kind === 'eve') act = 1 - i; tone(660, 880, .09, .08); selUI(); } else if (b.dataset.m) { cfg.m = +b.dataset.m; sharp(MAPS[cfg.m]); store.set('map', cfg.m); tone(520, 700, .08, .08); selUI(); }
   else if (b.id === 'sX') home(); else if (b.id === 'sGo') { if (cfg.kind === 'net') { net.rdy = 1; net.v = guessW(); selUI(); } else { cfg.map = cfg.m === 4 ? Math.random() * 4 | 0 : cfg.m; start(); } } };
 
 /* ---------- Trận đấu ---------- */
@@ -521,7 +536,27 @@ function dims(r) { const a = r.width / Math.max(1, r.height); let x, y; if (a > 
 const guessW = () => dims({ width:innerWidth, height:innerHeight - (isT() && innerHeight > innerWidth ? 204 : 0) })[0];
 function size() { if (scr !== 'fight') return; [W, H] = dims($('stage').getBoundingClientRect()); const b = $('stage').getBoundingClientRect(); R = Math.max(1, Math.min(b.width * Math.min(devicePixelRatio || 1, 1.25), 1280) / W); cv.width = Math.round(W * R); cv.height = Math.round(H * R); if (w && cfg.kind !== 'net') w.view = W; }
 const ro = new ResizeObserver(size); ro.observe($('stage'));
-function start() { wake(); wins = [0, 0]; round = 1; fin = null; fat = null; revTestT = 0; demoQ = []; moveBan = null; for (const o of [inp, lat, edge]) { o[0] = {}; o[1] = {}; } bots = [null, cfg.kind === 'bot' ? bot(+$('lv').value) : null]; boss = cfg.kind === 'boss' ? { n:0, hp:null, k0:boss ? boss.k0 : cfg.c[1] } : null; go('fight'); $('swap').hidden = cfg.kind === 'net'; if (cfg.kind === 'train') syncLabUrl(cfg.c[0], false); setGuideOpen(cfg.kind === 'train' && innerWidth >= 900); amb.length = 0; size(); w = null; vsT = cfg.kind === 'train' ? 0 : 110; newRound(); [196, 262, 330, 392].forEach((f, i) => tone(f, f, .16, .1, i * .12, 'sawtooth')); }
+function start() {
+  wake(); wins = [0, 0]; round = 1; fin = null; fat = null; revTestT = 0; demoQ = []; moveBan = null;
+  for (const o of [inp, lat, edge]) { o[0] = {}; o[1] = {}; }
+  const isEve = cfg.kind === 'eve', lvNum = +$('lv').value;
+  if (isEve) cfg.names = [CHARS[cfg.c[0]].name + ' [AI]', CHARS[cfg.c[1]].name + ' [AI]'];
+  bots = isEve ? [bot(lvNum, Math.random, true), bot(lvNum, Math.random, true)] : [null, cfg.kind === 'bot' ? bot(lvNum) : null];
+  boss = cfg.kind === 'boss' ? { n:0, hp:null, k0:boss ? boss.k0 : cfg.c[1] } : null;
+  document.body.classList.toggle('eve', isEve);
+  $('spdBtn').hidden = $('rndBtn').hidden = $('eveRnd').hidden = !isEve;
+  $('spdBtn').textContent = `Tốc độ: ${eveSpd}x`;
+  go('fight'); $('swap').hidden = cfg.kind === 'net';
+  if (cfg.kind === 'train') syncLabUrl(cfg.c[0], false);
+  else if (isEve) { document.title = `EvE: ${CHARS[cfg.c[0]].name} vs ${CHARS[cfg.c[1]].name} · Meme đối kháng`; try { if (location.pathname !== '/may-dau-may') history.replaceState(null, '', '/may-dau-may'); } catch {} }
+  setGuideOpen(cfg.kind === 'train' && innerWidth >= 900); amb.length = 0; size(); w = null; vsT = cfg.kind === 'train' ? 0 : 110; newRound(); [196, 262, 330, 392].forEach((f, i) => tone(f, f, .16, .1, i * .12, 'sawtooth'));
+}
+function randomEveMatch() {
+  const n = CHARS.length, a = (Math.random() * n) | 0, b = (a + 1 + ((Math.random() * (n - 1)) | 0)) % n;
+  cfg.kind = 'eve'; cfg.c = [a, b]; cfg.map = (Math.random() * MAPS.length) | 0;
+  stopVoice(); start();
+  toast(`🤖 Kèo mới: ${CHARS[a].name} vs ${CHARS[b].name}!`);
+}
 function newRound() {
   const old = w && round > 1 ? (rb ? rb.end : w).f.map(f => f.rage) : null, C = cfg.c.map(i => CHARS[i]); if (boss) { cfg.c[1] = (boss.k0 + boss.n * 5) % CHARS.length; C[1] = trum(cfg.c[1], boss.n); bots[1] = bot(C[1].lv); cfg.names[1] = C[1].name; } // mỗi trùm là một meme khác, trâu và khôn dần
   w = world(C[0], C[1], cfg.kind === 'net' ? net.view : W); if (old) w.f.forEach((f, i) => f.rage = old[i]); if (boss) { w.time = 120 * 60; w.f[1].rage = 0; if (boss.hp != null) w.f[0].hp = boss.hp; }
@@ -2244,6 +2279,7 @@ function hud() {
     if (q && q.n >= 1 && q.t < (q.n === 1 ? 52 : 88)) drawCombo(q, i, m);
   });
   c.fillStyle = INK; c.fillRect(W / 2 - 21, 8, 42, 30); txt(cfg.kind === 'train' ? '∞' : Math.max(0, Math.ceil(w.time / 60)), W / 2, 32, 23, '#fff');
+  if (cfg.kind === 'eve') txt(`🤖 EvE · AI ${['GÀ', 'VỪA', 'GẮT'][+$('lv').value] || 'GẮT'}${eveSpd > 1 ? ' · ' + eveSpd + 'x' : ''}`, W / 2, H - 8, 11, '#ffd21f', 'center', INK);
   if (cfg.kind === 'train' && hist.length) hist.slice(-Math.min(12, W / 30 | 0)).forEach((k, i) => { const x = 22 + i * 25, y = 152; c.fillStyle = INK; c.fillRect(x - 11, y - 11, 22, 22); txt(({ l:'←', r:'→', u:'↑', d:'↓', p:isT() ? '●' : 'J', k:isT() ? '●' : 'K', g:isT() ? '»' : 'L', s:isT() ? '◆' : 'U', x:isT() ? '★' : 'I', w:isT() ? '◎' : 'O', c:'SP' })[k] || k, x, y + 5, 13, k === 'p' ? '#ff9d8a' : k === 'k' ? '#9fd0ff' : k === 'g' ? '#a8f0c0' : k === 's' ? '#ffd89a' : k === 'x' ? '#ffd21f' : k === 'w' ? '#80e8ff' : k === 'c' ? '#fff09a' : '#fff'); });
 }
 function drawCombo(q, i, m) {
@@ -2294,7 +2330,7 @@ function fmtKeys(arr, sep = '+') {
   return arr.map(k => `<span class="kp ${keyChipCls(k)}">${k}</span>`).join(`<span class="plu">${sep}</span>`);
 }
 function kitContentHtml(chIdx, { live = false, grid = false } = {}) {
-  const ch = CHARS[chIdx] || CHARS[0], kit = KIT.getKit(ch), canTest = live && cfg.kind !== 'net';
+  const ch = CHARS[chIdx] || CHARS[0], kit = KIT.getKit(ch), canTest = live && cfg.kind !== 'net' && cfg.kind !== 'eve';
   const s = kit.stats;
   let html = `<div class="gstats"><span class="hl">HP ${s.hp}</span><span>Tiến ${s.spd} / Lùi ${s.back}</span><span>${s.qText}</span></div>`;
   if (s.passive) html += `<div class="gpass">${s.passive}</div>`;
@@ -2350,7 +2386,7 @@ function setGuideOpen(on) {
   requestAnimationFrame(size);
 }
 function triggerDemo(seq, needRage, labelKeys, labelName, btn) {
-  if (!w || cfg.kind === 'net' || scr !== 'fight' || fin) return;
+  if (!w || cfg.kind === 'net' || cfg.kind === 'eve' || scr !== 'fight' || fin) return;
   wake();
   const A = w.f[0], D = w.f[1];
   if (cfg.kind === 'train' && needRage && A.rage < needRage) A.rage = Math.max(A.rage, needRage);
@@ -2446,6 +2482,7 @@ function enterLab(chIdx, pushUrl = true) {
   setGuideOpen(true);
 }
 function routePath() {
+  if (/^\/may-dau-may\/?$/.test(location.pathname)) { cfg.kind = 'eve'; select(); return true; }
   const m = /^\/phong-tap(?:\/([^/?#]+))?\/?$/.exec(location.pathname);
   if (!m) return false;
   const idx = m[1] ? KIT.findCharBySlug(decodeURIComponent(m[1])) : mePick();
@@ -2545,7 +2582,9 @@ $('mapl').innerHTML = MAPS.map(m => `<li style="background-image:url(art/map-${m
 const moves = () => $('moves').innerHTML = LIST.map(([n, k]) => `<tr><td>${n}</td><td>${k.map(q => q === '+' || q === '/' ? ` ${q} ` : `<kbd class="${q}">${(isT() ? TK : KEY)[q] || q}</kbd>`).join('')}</td></tr>`).join('');
 $('nick').value = store.get('nick', '') || ['Tay mơ', 'Báo thủ', 'Dân chơi', 'Gà chiến'][Math.random() * 4 | 0] + ' ' + (10 + Math.random() * 89 | 0); $('nick').onchange = () => store.set('nick', nick()); $('lv').value = String(store.get('lv', 0)); $('lv').onchange = e => store.set('lv', e.target.value);
 const local = k => () => { wake(); lob?.stop(); cfg.kind = k; select(); };
-$('bBot').onclick = $('wBot').onclick = local('bot'); $('bTrain').onclick = local('train'); $('bBoss').onclick = local('boss'); $('bTwo').onclick = local('two');
+$('bBot').onclick = $('wBot').onclick = local('bot'); $('bTrain').onclick = local('train'); $('bBoss').onclick = local('boss'); $('bTwo').onclick = local('two'); $('bEve').onclick = local('eve');
+$('spdBtn').onclick = e => { eveSpd = eveSpd === 1 ? 1.5 : eveSpd === 1.5 ? 2 : 1; $('spdBtn').textContent = `Tốc độ: ${eveSpd}x`; e.currentTarget.blur(); };
+$('rndBtn').onclick = $('eveRnd').onclick = e => { randomEveMatch(); e.currentTarget.blur(); };
 $('bFind').onclick = () => { wake(); wmode = 'find'; since = Date.now(); room?.chiem?.(); go('wait'); if (lob) lob.find(); waitUI(); };
 $('bRoom').onclick = () => { wake(); joinRoom(hex()); };
 $('wX').onclick = home; $('wJoin').onsubmit = e => { e.preventDefault(); const k = $('inCode').value.trim().toLowerCase(); if (!/^[a-z0-9]{5}$/.test(k)) return toast('Mã phòng phải đủ 5 ký tự (chữ hoặc số) nha.'); $('inCode').value = ''; joinRoom(k); };
@@ -2568,7 +2607,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape' && !$('kmodal').hidden) { $('kmodal').hidden = true; return; }
   if (scr === 'fight' && fat && fat.t > 60 && (e.code === 'Escape' || e.code === 'Space')) { e.preventDefault(); endFatality(); return; }
   if (scr === 'fight' && e.code === 'Tab') { e.preventDefault(); if (!e.repeat) setGuideOpen(!guideOpen); return; }
-  if (scr !== 'fight' || fin || e.metaKey || e.ctrlKey) return;
+  if (scr !== 'fight' || fin || cfg.kind === 'eve' || e.metaKey || e.ctrlKey) return;
   const m = keyOf(e.code); if (!m) return; e.preventDefault(); if (e.repeat) return; const [i, k] = m; let s = held[i].get(k); if (!s) held[i].set(k, s = new Set()); const was = s.size > 0; s.add(e.code); if (!was) press(i, k, true);
 });
 addEventListener('keyup', e => { const m = keyOf(e.code); if (!m) return; const [i, k] = m, s = held[i].get(k); if (s) { s.delete(e.code); if (s.size === 0) press(i, k, false); } else press(i, k, false); });
@@ -2585,7 +2624,7 @@ for (const e of ['gesturestart', 'gesturechange', 'dblclick']) document.addEvent
 
 /* ---------- Nhịp chạy (ổn định 60fps, không dồn khung gây giật) ---------- */
 let last = performance.now(), acc = 0;
-function pump() { const n = performance.now(); acc = Math.min(68, acc + n - last); last = n; while (acc >= 16.6) { acc -= 16.667; if (hold) continue; T++; if (T % 60 === 0) treo(); netIn(); if (scr === 'fight' && w) { if (fin) fin.t++; else tick(); } netOut(); } }
+function pump() { const n = performance.now(); const mul = cfg.kind === 'eve' && scr === 'fight' && !fat && !fin && vsT <= 0 ? eveSpd : 1; acc = Math.min(68 * mul, acc + (n - last) * mul); last = n; while (acc >= 16.6) { acc -= 16.667; if (hold) continue; T++; if (T % 60 === 0) treo(); netIn(); if (scr === 'fight' && w) { if (fin) fin.t++; else tick(); } netOut(); } }
 function loop() { requestAnimationFrame(loop); pump(); if (scr === 'fight') { const hideTools = vsT > 0 || !!fat; if (hideTools !== loop.vs) $('tools').classList.toggle('off', loop.vs = hideTools); draw(); if (w) { const r = w.f[cfg.side].rage, on = r >= 100, kw = r >= BURST; if (on !== loop.on) $('bX').classList.toggle('rdy', loop.on = on); if (kw !== loop.kw) $('bW').classList.toggle('kdy', loop.kw = kw); } } else if (scr === 'select' && T % 8 < 2) cards(); }
 // Chỉ chạy worker nền khi đang đấu online (giảm tải CPU lúc chơi offline)
 try { const wk = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),32)']))); wk.onmessage = () => { if (cfg.kind === 'net' && performance.now() - last > 50) pump(); }; } catch {}

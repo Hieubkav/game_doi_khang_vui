@@ -5,6 +5,7 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "rewrites": [
+    { "source": "/may-dau-may", "destination": "/index.html" },
     { "source": "/phong-tap", "destination": "/index.html" },
     { "source": "/phong-tap/:slug", "destination": "/index.html" }
   ]

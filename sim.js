@@ -1430,79 +1430,192 @@ function pose(w, f) { // dáng cần vẽ
   if (f.dash > 0) return 'dash'; if (Math.abs(f.vx) > .8) return 'walk'; return 'idle';
 }
 
-// Máy: xếp hàng một chuỗi phím như người chơi. lv 0 dễ, 1 vừa, 2 khó (biết đánh combo BVN, Shunpo, Thế Thân!)
-function bot(lv, rnd = Math.random) {
-  let q = [], wait = 0; const T = [24, 12, 5][lv], aggr = [.42, .72, .92][lv], grd = [.18, .5, .78][lv];
-  const tap = (k, n = 8, o = {}) => [[2, { ...o, [k]:1 }], [n, { ...o }]];
-  return (w, me) => {
-    const A = w.f[me], D = w.f[1 - me], F = A.face > 0 ? 'r' : 'l', B = A.face > 0 ? 'l' : 'r', d = Math.abs(D.x - A.x);
-    const cat = A.c.id === 'meo', wk = A.c.id === 'wukong';
-    const dodge = cat || A.c.id === 'cam' || A.c.id === 'ly' || A.c.id === 'chill' || A.c.id === 'ngua', near = dodge || ['vang', 'hong', 'cho', 'gau', 'ech', 'chill', 'ngua', 'wukong'].includes(A.c.id);
-    const out = o => { const r = {}; for (const k in o) r[k === 'F' ? F : k === 'B' ? B : k] = o[k]; return r; };
-    // Máy vừa/gắt biết dùng Nổ Tách [O] (1/3 cây nộ) khi ăn combo dài >= 4 hit!
-    if ((A.stun || A.fall) && A.combo >= 4 && lv > 0 && A.rage >= BURST && rnd() < (lv === 2 ? .09 : .04)) { q = [[2, { w:1 }]]; }
-    else if (A.tired > 0) { q = []; return out(d < 150 ? { B:1 } : {}); }
-    else if (A.stun || A.fall || A.down) q = [];
-    if (!q.length && wait-- <= 0) {
-      wait = rnd() * T | 0; const r = rnd();
-      const shot = w.pr.some(p => p.o === D && Math.abs(p.x - A.x) < 150), dmv = D.mv && MV[D.mv];
-      const ball = A.spam >= 2 && A.lastSp === 'sp' ? [[10, { F:1 }], ...tap('p', 8)] : [[2, { s:1 }], [16, {}]];
-      if ((shot || (dmv && d < 125) || isUlt(D.mv)) && rnd() < grd) q = dodge && shot && !isUlt(D.mv) ? ball : isUlt(D.mv) || !shot || rnd() < .6 ? [[isUlt(D.mv) ? 38 : 14, { B:1, ...(dmv?.lv === 'low' ? { d:1 } : {}) }]] : [[2, { g:1, F:1 }], [10, {}]];
-      else if (A.rage >= 100 && r < aggr * .62 && d < (wk || A.c.id === 'mao' || A.c.id === 'jesus' || A.c.id === 'hcm' ? 320 : 240)) {
-        const uPick = rnd();
-        q = uPick < .45 ? [[2, { x:1 }], [10, {}]] : uPick < .73 ? [[2, { u:1, x:1 }], [10, {}]] : [[2, { d:1, x:1 }], [10, {}]];
-      }
-      else if (A.c.id === 'qin' && !shot && r < aggr * .42) {
-        const hasWall = w.traps.some(tr => tr.o === A && tr.alive && tr.k === 'qwall');
-        if (!hasWall && d > 110 && d < 230) q = [[2, { d:1, s:1 }], [20, {}]];
-        else if ((A.qinAura || 0) < 2 && A.hp > 60 && d > 160) q = [[2, { k:1 }], [9, {}], [2, { s:1 }], [18, {}]];
-        else if (d > 100 && d < 220) q = [[2, { u:1, s:1 }], [18, {}]];
-        else q = ball;
-      }
-      else if (A.c.id === 'khongminh' && A.kmCd <= 0 && !shot && r < aggr * .55) {
-        const myT = w.traps.filter(tr => tr.o === A && tr.alive);
-        const hasG = myT.some(tr => tr.k === 'grass'), hasB = myT.some(tr => tr.k === 'bush'), hasL = myT.some(tr => tr.k === 'lantern');
-        if (!hasG && d > 90) q = [[2, { d:1, s:1 }], [20, {}]];
-        else if (!hasB && d > 95) q = [[2, { u:1, s:1 }], [20, {}]];
-        else if (!hasL && d > 110) q = [[2, { k:1 }], [10, {}], [2, { s:1 }], [18, {}]];
-        else if (myT.length >= 2 && d < 300) q = [[2, { s:1 }], [20, {}]];
-        else q = [[10, { B:1 }]];
-      }
-      else if (A.c.id === 'hcm' && A.hp < A.c.hp * .65 && d > 175 && !shot && w.t >= (A.healAt || 0) && r < .22) q = [[2, { d:1, s:1 }], [20, {}]]; // Bác Hồ rảnh thì hút thuốc lá hồi máu!
-      else if (d > 240 && !shot && A.rage < 85 && lv > 0 && r < .12) q = [[26, { c:1 }]]; // đứng xa an toàn thì tranh thủ vận nộ Space!
-      else if (D.bs > 0 && d < 130 && r < aggr * .5) q = [[2, { d:1, s:1 }], [18, {}]]; // S+U phá giáp khi thấy đối thủ đỡ!
-      else if (D.y < -30 && d < 100 && r < aggr) q = [[2, { u:1, s:1 }], [18, {}]];
-      else if (wk && d > 110 && d < 260 && r < aggr * .42) q = r < aggr * .22 ? [[2, { g:1, F:1 }], [6, {}], ...tap('p', 6), ...tap('p', 6), [2, { u:1, p:1 }], [16, {}]] : ball;
-      else if (A.c.id === 'ca' && d > 110 && d < 245 && !D.duck && r < aggr * .35) q = ball;
-      else if (A.c.id === 'ly' && d < 96 && r > 1 - aggr * .12) q = ball;
-      else if (A.c.id === 'vang' && d > 70 && d < 150 && !D.duck && r < aggr * .28) q = ball;
-      else if (A.c.id === 'hong' && d > 100 && d < 245 && r < aggr * .32) q = ball;
-      else if ((A.c.id === 'gau' || A.c.id === 'ech') && d > 40 && d < 104 && r < aggr * .4) q = ball;
-      else if (A.c.id === 'ngua' && d > 60 && d < 124 && r < aggr * .35) q = ball;
-      else if (A.c.id === 'cho' && d > 80 && d < 190 && r < aggr * .28) q = ball;
-      else if ((A.c.id === 'cam' || A.c.id === 'chill') && d > 80 && d < 150 && r < aggr * .3) q = ball;
-      else if (cat && d < 130 && !D.mv && r > 1 - grd * .2) q = ball;
-      else if (d < (cat ? 76 : wk ? 102 : 90) && r < aggr) {
-        const c = rnd();
-        if (c < .26 && lv) q = [...tap('p', 7), ...tap('p', 7), [2, { u:1, p:1 }], [7, {}], [2, { k:1 }], [8, {}], ...tap('p', 7), [2, { d:1, p:1 }], [16, {}]]; // BVN Air Launch combo (K nhảy theo)!
-        else if (c < .46) q = [...tap('p'), ...tap('p'), ...tap('p', 18)];
-        else if (c < .60) q = [[2, { d:1, p:1 }], [8, {}], ...tap('p', 7), [2, { u:1, p:1 }], [16, {}]];
-        else if (c < .74 && lv && !cat) q = [...tap('p', 7), ...tap('p', 5), [2, { s:1 }], [16, {}]];
-        else if (c < .86) q = [[2, { u:1, s:1 }], [20, {}]];
-        else if (c < .94) q = [[3, { d:1 }], [2, { d:1, p:1 }], [18, {}]];
-        else q = [...tap('p', 12)];
-      }
-      else if (d > 170 && r < aggr * .48) q = near ? (lv && rnd() < .55 ? [[2, { g:1, F:1 }], [8, {}]] : [[2, { F:1 }], [2, {}], [2, { F:1 }], [8, { F:1 }], [2, { p:1 }], [16, {}]]) : ball;
-      else if (d > 110 && d < 230 && r < aggr * .3) q = [[2, { g:1, F:1 }], [10, {}]];
-      else if (d < 190 && r < aggr * .38) q = [[3, { k:1, F:1 }], [12, { F:1 }], [2, { p:1 }], [12, {}]];
-      else if (cat && d < 100) q = [[4, { F:1 }]]; // tay ngắn nên phải áp sát thêm
-      else q = [[8 + rnd() * 14 | 0, rnd() < .74 ? { F:1 } : { B:1 }]];
+// Máy: xếp hàng một chuỗi phím như người chơi. lv 0 dễ, 1 vừa, 2 khó; show=true (EvE Máy đấu Máy): thông minh, tránh spam mệt, xoay vòng đủ 4 chiêu U + 3 Tuyệt chiêu I + Shunpo Cancel + Không chiến!
+function bot(lv, rnd = Math.random, show = false) {
+  let q = [], wait = 0, stale = 0, curTag = '', ultBag = [], spBag = [];
+  const T = show ? [14, 7, 3][lv] : [24, 12, 5][lv];
+  const aggr = show ? [.68, .86, .96][lv] : [.42, .72, .92][lv];
+  const grd = show ? [.26, .46, .62][lv] : [.18, .5, .78][lv];
+  const tap = (k, n = 7, o = {}) => [[2, { ...o, [k]:1 }], [n, { ...o }]];
+  const nextFrom = (bag, items) => {
+    if (!bag.length) {
+      bag.push(...items);
+      for (let i = bag.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [bag[i], bag[j]] = [bag[j], bag[i]]; }
     }
-    if (!q.length) return {}; const o = q[0][1]; if (--q[0][0] <= 0) q.shift(); return out(o);
+    return bag.pop();
+  };
+  const nextUlt = () => {
+    const u = nextFrom(ultBag, ['ult', 'ultu', 'ultd']);
+    return u === 'ultu' ? [[2, { u:1, x:1 }], [12, {}]] : u === 'ultd' ? [[2, { d:1, x:1 }], [12, {}]] : [[2, { x:1 }], [12, {}]];
+  };
+  const setQ = (seq, tag = '') => { q = seq; curTag = tag; };
+  return (w, me) => {
+    const A = w.f[me], D = w.f[1 - me], id = A.c.id;
+    const F = A.face > 0 ? 'r' : 'l', B = A.face > 0 ? 'l' : 'r', d = Math.abs(D.x - A.x);
+    const out = o => { const r = {}; for (const k in o) r[k === 'F' ? F : k === 'B' ? B : k] = o[k]; return r; };
+    const canRep = mv => !(A.spam >= 2 && A.lastSp === mv) && !(A.spam >= 3 && SPAM_MV.has(mv));
+    const shot = w.pr.some(p => p.o === D && Math.abs(p.x - A.x) < 165 && (p.x - A.x) * A.face > -25);
+    const dmv = D.mv && MV[D.mv];
+    const danger = shot || isUlt(D.mv) || (dmv && d < 128);
+
+    // Chống đứng nhìn nhau trong EvE: tăng bộ đếm nếu ở xa mà không có va chạm
+    if (d > 195 && !A.mv && !D.mv) stale++; else stale = Math.max(0, stale - 2);
+
+    // 1. Nổ Tách [O] cắt combo dài (>=5 hit trong EvE, >=4 hit bình thường) để không đốt hết nộ!
+    if ((A.stun || A.fall) && A.combo >= (show ? 5 : 4) && (lv > 0 || show) && A.rage >= BURST && rnd() < (show ? .055 : lv === 2 ? .09 : .04)) {
+      setQ([[2, { w:1 }]], 'burst');
+    } else if (A.tired > 0) {
+      setQ([], ''); return out(d < 155 ? { B:1 } : {});
+    } else if (A.stun || A.fall || A.down) {
+      setQ([], '');
+    } else if (curTag === 'ki' && (danger || d < 170 || A.rage >= 100)) {
+      // Đang vận nộ Space mà địch tấn công / áp sát / đã đầy nộ -> ngắt vận nộ ngay!
+      setQ([], ''); wait = 0;
+    }
+
+    if (!q.length && wait-- <= 0) {
+      wait = (rnd() * T) | 0;
+      const r = rnd();
+      const cat = id === 'meo', wk = id === 'wukong';
+      const parrySp = cat || id === 'ly' || id === 'ngua' || wk || id === 'khongminh';
+      const dodgeSp = parrySp || id === 'cam' || id === 'chill';
+      const near = dodgeSp || ['vang', 'hong', 'cho', 'gau', 'ech', 'qin', 'jesus', 'mao', 'hcm'].includes(id);
+      const enemyWall = w.traps.find(tr => tr.alive && tr.o === D && tr.k === 'qwall' && Math.abs(tr.x - A.x) < 118 && (tr.x - A.x) * A.face > 0);
+      const enemyBush = w.traps.find(tr => tr.alive && tr.o === D && tr.k === 'bush' && Math.abs(tr.x - A.x) < 96 && (tr.x - A.x) * A.face > 0);
+
+      // 2. Phản ứng phòng thủ / Phản đòn / Né đạn & bẫy thông minh
+      if (danger && rnd() < grd) {
+        if (isUlt(D.mv)) {
+          if (d < 120 && A.shCd <= 0 && rnd() < .42) setQ([[2, { g:1, F:1 }], [10, {}]], 'shunpo');
+          else setQ([[34, { B:1, ...(dmv?.lv === 'low' ? { d:1 } : {}) }]], 'guard');
+        } else if (shot) {
+          if (id === 'jesus' && canRep('spu') && rnd() < .62) setQ([[2, { u:1, s:1 }], [24, {}]], 'spu'); // Chúa Chìa Má phản sét!
+          else if (parrySp && canRep('sp') && !(id === 'khongminh' && A.kmCd > 0) && rnd() < .65) setQ([[2, { s:1 }], [18, {}]], 'sp');
+          else if (A.shCd <= 0 && rnd() < .42) setQ([[2, { g:1, F:1 }], [9, {}]], 'shunpo');
+          else if (canRep('spa') && rnd() < .45) setQ([[2, { k:1, F:1 }], [10, { F:1 }], [2, { s:1 }], [16, {}]], 'spa'); // Nhảy qua đạn tung Không Trung Kỹ!
+          else setQ([[14, { B:1 }]], 'guard');
+        } else if (dmv && d < 128) {
+          if (id === 'jesus' && canRep('spu') && rnd() < .52) setQ([[2, { u:1, s:1 }], [24, {}]], 'spu');
+          else if (cat && canRep('sp') && rnd() < .6) setQ([[2, { s:1 }], [18, {}]], 'sp');
+          else if (A.shCd <= 0 && rnd() < .35) setQ([[2, { g:1, F:1 }], [9, {}]], 'shunpo');
+          else setQ([[14, { B:1, ...(dmv.lv === 'low' ? { d:1 } : {}) }]], 'guard');
+        }
+      }
+      // 3. Né/vượt Tường Vạn Lý Trường Thành & Bụi Phục Binh (không cắm đầu đi ngu vào bẫy!)
+      else if ((enemyWall || enemyBush) && rnd() < .78) {
+        if (enemyWall && canRep('spd') && rnd() < .4) setQ([[2, { d:1, s:1 }], [20, {}]], 'spd');
+        else if (A.shCd <= 0 && rnd() < .42) setQ([[2, { g:1, F:1 }], [9, {}]], 'shunpo');
+        else setQ(canRep('spa') ? [[2, { k:1, F:1 }], [8, { F:1 }], [2, { k:1, F:1 }], [8, { F:1 }], [2, { s:1 }], [16, {}]] : [[2, { k:1, F:1 }], [8, { F:1 }], ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]], 'jumpover');
+      }
+      // 4. Đủ 100% Nộ -> Xoay vòng ĐỦ CẢ 3 TUYỆT CHIÊU (I / W+I / S+I) cực mãn nhãn!
+      else if (A.rage >= 100 && r < aggr * (show ? .78 : .64) && d < (['wukong', 'mao', 'jesus', 'hcm', 'qin', 'khongminh'].includes(id) ? 350 : 265)) {
+        if (id === 'khongminh') {
+          const myT = w.traps.filter(tr => tr.o === A && tr.alive && tr.k !== 'qwall' && tr.k !== 'qterra').length;
+          if (myT < 2) setQ([[2, { u:1, x:1 }], [12, {}]], 'ultu'); // Chưa có đồ -> bật Không Thành Kế rải miễn phí 3 đồ!
+          else setQ(rnd() < .55 ? [[2, { d:1, x:1 }], [12, {}]] : [[2, { x:1 }], [12, {}]], 'ult');
+        } else {
+          setQ(nextUlt(), 'ult');
+        }
+      }
+      // 5. Lối chơi riêng siêu thông minh cho từng tướng đặc biệt (luân phiên đủ 4 chiêu U!)
+      else if (id === 'qin' && r < aggr * (show ? .68 : .52)) {
+        const hasWall = w.traps.some(tr => tr.o === A && tr.alive && tr.k === 'qwall');
+        const hasTerra = w.traps.some(tr => tr.o === A && tr.alive && tr.k === 'qterra');
+        if ((A.qinAura || 0) < 4 && A.hp > 58 && d > 125 && canRep('spa') && rnd() < .46) {
+          setQ([[2, { k:1 }], [9, {}], [2, { s:1 }], [20, {}]], 'spa'); // Nhảy tu Tiên Đan Thủy Ngân lên MAX 4 Rồng Đen!
+        } else if (!hasWall && d > 90 && d < 245 && canRep('spd') && rnd() < .62) {
+          setQ([[2, { d:1, s:1 }], [22, {}]], 'spd'); // Dựng Vạn Lý Trường Thành!
+        } else if (!hasTerra && d > 85 && d < 260 && canRep('spu') && rnd() < .62) {
+          setQ([[2, { u:1, s:1 }], [20, {}]], 'spu'); // Triệu hồi Binh Mã Dũng!
+        } else if (d > 105 && canRep('sp')) {
+          setQ([[2, { s:1 }], [18, {}]], 'sp'); // Phóng Kiếm Đồng + Vệ Kiếm trên nền!
+        } else if (d > 130) {
+          setQ([[2, { g:1, F:1 }], [8, {}], ...tap('p', 6), ...tap('p', 6), [2, { u:1, p:1 }], [14, {}]], 'rush');
+        }
+      }
+      else if (id === 'khongminh' && A.kmCd <= 0 && r < aggr * (show ? .72 : .58)) {
+        const myT = w.traps.filter(tr => tr.o === A && tr.alive && tr.k !== 'qwall' && tr.k !== 'qterra');
+        const hasG = myT.some(tr => tr.k === 'grass'), hasB = myT.some(tr => tr.k === 'bush'), hasL = myT.some(tr => tr.k === 'lantern');
+        if (!hasG && d > 80 && canRep('spd')) setQ([[2, { d:1, s:1 }], [22, {}]], 'spd');
+        else if (!hasB && d > 85 && canRep('spu')) setQ([[2, { u:1, s:1 }], [22, {}]], 'spu');
+        else if (!hasL && d > 95 && canRep('spa')) setQ([[2, { k:1 }], [10, {}], [2, { s:1 }], [20, {}]], 'spa');
+        else if (myT.length >= 2 && d < 320 && canRep('sp')) setQ(rnd() < .35 ? [[2, { B:1, s:1 }], [22, {}]] : [[2, { s:1 }], [22, {}]], 'sp');
+        else setQ([[10, { B:1 }]], 'space');
+      }
+      else if (id === 'hcm' && A.hp < A.c.hp * .52 && d > 175 && w.t >= (A.healAt || 0) && canRep('spd') && r < (show ? .22 : .2)) {
+        setQ([[2, { d:1, s:1 }], [38, {}]], 'spd'); // Bác Hồ rảnh thì hút thuốc lá hồi máu!
+      }
+      else if ((id === 'jesus' || id === 'mao' || id === 'hcm' || wk) && d > 95 && d < 275 && r < aggr * (show ? .56 : .38)) {
+        const pick = nextFrom(spBag, ['sp', 'spu', 'spd', 'spa']);
+        if (pick === 'sp' && canRep('sp')) setQ([[2, { s:1 }], [18, {}]], 'sp');
+        else if (pick === 'spu' && canRep('spu')) setQ(canRep('spa') ? [[2, { u:1, s:1 }], [14, {}], [2, { k:1, F:1 }], [7, { F:1 }], [2, { s:1 }], [16, {}]] : [[2, { u:1, s:1 }], [14, {}], [2, { k:1, F:1 }], [7, { F:1 }], ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]], 'spu');
+        else if (pick === 'spd' && canRep('spd') && (id !== 'hcm' || (A.hp < A.c.hp * .58 && w.t >= (A.healAt || 0)))) setQ([[2, { d:1, s:1 }], [16, {}], ...(id === 'hcm' ? [[24, {}]] : [[2, { k:1, F:1 }], [7, { F:1 }], ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]])], 'spd');
+        else if (canRep('spa')) setQ([[2, { k:1, F:1 }], [9, { F:1 }], [2, { s:1 }], [18, {}]], 'spa');
+      }
+      // 6. Vận Nộ [Space] khi ở xa an toàn (để EvE tung Tuyệt chiêu liên tục cực đã!)
+      else if (d > 220 && A.rage < 92 && (lv > 0 || show) && stale < 55 && r < (show ? .24 : .12)) {
+        setQ([[28, { c:1 }]], 'ki');
+      }
+      // 7. Phá Giáp (S+U) khi thấy đối thủ ôm thủ!
+      else if (D.bs > 0 && d < 138 && id !== 'hcm' && canRep('spd') && r < aggr * .62) {
+        setQ([[2, { d:1, s:1 }], [16, {}], [2, { k:1, F:1 }], [6, { F:1 }], ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]], 'spd');
+      }
+      // 8. Chống nhảy (W+U) nối Không chiến khi địch nhảy cao!
+      else if (D.y < -28 && d < 116 && canRep('spu') && r < aggr * .85) {
+        setQ(canRep('spa') ? [[2, { u:1, s:1 }], [14, {}], [2, { k:1, F:1 }], [7, { F:1 }], ...tap('p', 6, { F:1 }), [2, { s:1 }], [16, {}]] : [[2, { u:1, s:1 }], [14, {}], [2, { k:1, F:1 }], [7, { F:1 }], ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]], 'spu');
+      }
+      // 9. Cận chiến: Combo chuẩn Bleach vs Naruto đa dạng (Hất tung Air Combo, Shunpo Cancel, Low-opener, Air U!)
+      else if (d < (cat ? 80 : wk ? 108 : 96) && r < aggr) {
+        const c = rnd();
+        if (c < .24 && (lv > 0 || show) && canRep('up')) {
+          setQ([...tap('p', 6), ...tap('p', 6), [2, { u:1, p:1 }], [6, {}], [2, { k:1, F:1 }], [7, { F:1 }], ...tap('p', 6, { F:1 }), ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]], 'aircb');
+        } else if (c < .42 && (lv > 0 || show) && A.rage >= 25 && canRep('sp')) {
+          setQ([...tap('p', 6), ...tap('p', 6), [2, { s:1 }], [13, {}], [2, { g:1, F:1 }], [7, {}], ...tap('p', 6), ...tap('p', 6), ...tap('p', 16)], 'shunpocb');
+        } else if (c < .58 && canRep('spu') && canRep('sj')) {
+          setQ(canRep('spa') ? [[2, { d:1, p:1 }], [7, {}], ...tap('p', 6), [2, { u:1, s:1 }], [14, {}], [2, { k:1, F:1 }], [6, { F:1 }], [2, { s:1 }], [16, {}]] : [[2, { d:1, p:1 }], [7, {}], ...tap('p', 6), [2, { u:1, s:1 }], [16, {}]], 'lowspu');
+        } else if (c < .74) {
+          setQ([...tap('p', 6), ...tap('p', 6), ...tap('p', 14)], 'p123');
+        } else if (c < .86 && id !== 'hcm' && canRep('spd')) {
+          setQ([[2, { d:1, s:1 }], [18, {}]], 'spd');
+        } else if (canRep('sp')) {
+          setQ([...tap('p', 6), [2, { s:1 }], [16, {}]], 'psp');
+        } else {
+          setQ([...tap('p', 6), ...tap('p', 6), ...tap('p', 14)], 'p123');
+        }
+      }
+      // 10. Tầm trung & Xa: Xoay vòng chiêu U đặc trưng, Không Trung Kỹ (Air U), Shunpo áp sát, Double Jump cross-up!
+      else if (d > 155 && (r < aggr * .62 || stale > 55)) {
+        stale = 0;
+        const m = rnd();
+        if (m < .34 && canRep('sp') && !(id === 'khongminh' && A.kmCd > 0) && !cat) {
+          setQ([[2, { s:1 }], [18, {}]], 'sp');
+        } else if (m < .56 && canRep('spa')) {
+          setQ([[2, { k:1, F:1 }], [9, { F:1 }], [2, { s:1 }], [18, {}]], 'spa');
+        } else if (m < .78 && A.shCd <= 0) {
+          setQ([[2, { g:1, F:1 }], [8, {}], ...tap('p', 6), ...tap('p', 6)], 'shunpoin');
+        } else {
+          setQ([[2, { F:1 }], [2, {}], [2, { F:1 }], [9, { F:1 }], ...tap('p', 6), ...tap('p', 12)], 'dashin');
+        }
+      }
+      else if (d > 95 && d <= 155 && r < aggr * .58) {
+        const m = rnd();
+        if (m < .3 && canRep('sp') && !(id === 'khongminh' && A.kmCd > 0)) setQ([[2, { s:1 }], [18, {}]], 'sp');
+        else if (m < .55 && canRep('spa')) setQ([[2, { k:1, F:1 }], [8, { F:1 }], [2, { s:1 }], [16, {}]], 'spa');
+        else if (m < .78) setQ([[2, { k:1, F:1 }], [10, { F:1 }], ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]], 'jumpin');
+        else setQ([[2, { g:1, F:1 }], [8, {}]], 'shunpo');
+      }
+      else {
+        setQ([[7 + ((rnd() * 11) | 0), rnd() < (d > 110 ? .84 : .62) ? { F:1 } : { B:1 }]], 'move');
+      }
+    }
+    if (!q.length) return {};
+    const o = q[0][1];
+    if (--q[0][0] <= 0) { q.shift(); if (!q.length) curTag = ''; }
+    return out(o);
   };
 }
 // Trùm thứ n (tính từ 0) của chế độ đánh boss: nhân vật k nhưng trâu hơn và đánh đau hơn, càng về sau càng gắt
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(720, 260 + n * 40), pow:Math.min(1.8, 1 + n * .06), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt, placeTrap, addQinAura };
 
-const BAN = 'hcm-bvn-13';
+const BAN = 'hcm-bvn-14';
