@@ -66,10 +66,59 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 #maps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:none}#maps button{height:74px;padding:0 0 5px 6px;color:var(--w);background-size:cover;background-position:50% 90%;display:flex;align-items:end;justify-content:start;text-align:left;font:400 12px/1.1 Bungee,Impact,sans-serif;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;border-width:4px}#maps [aria-pressed=true]{border-color:var(--y);outline:3px solid var(--ink)}#maps .rd{background:var(--bl);justify-content:center;padding:0;align-items:center;text-align:center}
 #bar{grid-column:1/-1;display:flex;gap:14px;justify-content:center}#bar .go{flex:0 1 420px}#bar select{flex:none;width:128px}
 /* trận đấu */
-#fight{background:#000;flex-direction:column}#stage{position:relative;flex:1 1 46%;min-height:200px;overflow:hidden}
+#fight{background:#000;flex-direction:column}#arena{display:flex;flex:1 1 46%;min-height:200px;min-width:0;overflow:hidden}#stage{position:relative;flex:1 1 0;min-height:200px;min-width:0;overflow:hidden}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block}
-#tools{position:absolute;left:50%;transform:translateX(-50%);top:max(50px,14%);display:flex;gap:8px;z-index:3;opacity:.8}#tools button{font-size:14px;white-space:nowrap}
+#tools{position:absolute;left:50%;transform:translateX(-50%);top:max(50px,14%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;z-index:3;opacity:.88}#tools button{font-size:13px;white-space:nowrap;min-height:38px;padding:6px 10px}
 #end{position:absolute;inset:auto 12px 14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;z-index:4}#tools.off,body:has(#end:not([hidden])) #tools{display:none}#end button:first-child{background:var(--y)}
+/* Bảng hướng dẫn chiêu & combo + debug cân bằng */
+#guide{width:356px;max-width:42vw;flex:none;background:#1a1114;color:var(--w);border-left:5px solid var(--ink);display:flex;flex-direction:column;min-height:0;overflow:hidden;z-index:12;user-select:text;-webkit-user-select:text}
+#guide header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--red);border-bottom:4px solid var(--ink);flex:none}
+#guide header h3{font-size:17px;color:var(--y);flex:1;line-height:1.15;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+#guide header select{min-height:34px;padding:4px 8px;font-size:13px;max-width:165px}
+#guide header button{min-height:34px;padding:4px 10px;font-size:13px}
+#gbody{flex:1 1 0;overflow-y:auto;padding:10px;display:grid;gap:10px;align-content:start}
+.gstats{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700}
+.gstats span{background:#2d1d22;border:2px solid var(--ink);border-radius:5px;padding:3px 7px;color:var(--w)}
+.gstats .hl{background:var(--y);color:var(--ink)}
+.gpass{background:#342115;border:2px solid #f0a830;border-radius:6px;padding:6px 8px;font-size:12px;line-height:1.4;color:#ffe7a8}
+.gdbg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#24181c;border:2px solid #3c2930;border-radius:8px;padding:8px}
+.gdbg button{min-height:34px;padding:5px 8px;font-size:12px;box-shadow:0 2px 0 var(--ink)}
+.gdbg button[aria-pressed=true]{background:var(--y);color:var(--ink)}
+.gsec{display:grid;gap:6px}
+.gsec h4{margin:2px 0 0;font:400 13px/1.2 Bungee,Impact,sans-serif;color:var(--y);letter-spacing:.02em}
+.mvbtn,.cbbtn{width:100%;text-align:left;background:#261a1e;color:var(--w);border:3px solid var(--ink);border-radius:8px;padding:8px 9px;min-height:0;box-shadow:0 3px 0 var(--ink);display:grid;gap:4px;font:500 13px/1.35 "Be Vietnam Pro",system-ui,sans-serif;transition:border-color .12s,background .12s}
+.mvbtn:hover,.cbbtn:hover{background:#332228;border-color:var(--y)}
+.mvbtn.firing,.cbbtn.firing{background:#472a18;border-color:var(--y)}
+.mvtop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.mvkeys{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap}
+.mvkeys .kp{display:inline-block;padding:2px 6px;border-radius:4px;border:2px solid var(--ink);font:700 11.5px/1.15 "Be Vietnam Pro",sans-serif;background:var(--w);color:var(--ink)}
+.mvkeys .kp.p{background:#ff9d8a}.mvkeys .kp.k{background:#9fd0ff}.mvkeys .kp.g{background:#a8f0c0}.mvkeys .kp.s{background:#ffd89a}.mvkeys .kp.x{background:var(--y)}.mvkeys .kp.w{background:#80e8ff}.mvkeys .kp.c{background:#fff09a}.mvkeys .kp.dir{background:#efe3c8}
+.mvkeys .plu{font-weight:800;font-size:11px;color:#d6c7bc}
+.mvtag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:99px;background:#3b262d;color:#ffd89a;white-space:nowrap}
+.mvname{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:800;font-size:14px;color:var(--w)}
+.mvname em{font-style:normal;font-size:11px;font-weight:800;color:var(--y);white-space:nowrap}
+.mvmeta{font-size:11.5px;color:#b7d9ff;font-weight:700}
+.mvnote{font-size:11.5px;color:#d9cec6;line-height:1.35}
+/* Modal xem chiêu ở màn chọn tướng */
+#kmodal{position:fixed;inset:0;z-index:28;background:rgba(10,8,18,.78);display:grid;place-items:center;padding:16px}
+#kbox{width:min(760px,100%);max-height:min(88svh,820px);background:#1a1114;border:5px solid var(--ink);border-radius:12px;box-shadow:0 10px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden}
+#kbox header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--red);border-bottom:4px solid var(--ink)}
+#kbox header h3{flex:1;font-size:20px;color:var(--y);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+#kbox header select{min-height:38px;padding:4px 10px;font-size:14px}
+#kbox header button{min-height:38px;padding:6px 12px;font-size:14px}
+#kbody{overflow-y:auto;padding:14px;display:grid;gap:12px}
+#kbody .ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* Tra cứu chiêu trong trang Cách đánh */
+#howKit{margin-top:42px;background:#1a1114;border:5px solid var(--ink);border-radius:12px;padding:20px;box-shadow:0 8px 0 var(--ink);display:grid;gap:14px}
+#howKitTop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#howKitTop h3{font-size:clamp(20px,2.8vw,28px);color:var(--y)}
+#howKitPills{display:flex;flex-wrap:wrap;gap:6px}
+#howKitPills button{min-height:34px;padding:5px 10px;font-size:12.5px;box-shadow:0 2px 0 var(--ink)}
+#howKitPills button[aria-pressed=true]{background:var(--y)}
+#howKitBody .ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pl .actrow{display:grid;grid-template-columns:1fr auto;gap:6px}.pl .actrow button{min-height:40px;padding:6px 8px;font-size:13.5px}
+.vsKitBtn{margin-top:12px;min-height:38px;padding:6px 12px;font-size:13.5px;background:var(--ink);color:var(--y)}
+@media(max-width:899px){#guide{position:fixed;inset:48px 8px 8px;width:auto;max-width:none;border:4px solid var(--ink);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.6)}#kbody .ggrid,#howKitBody .ggrid{grid-template-columns:1fr}}
 #pad{display:none;touch-action:none;user-select:none;-webkit-user-select:none;padding:14px 16px 26px;justify-content:space-between;align-items:center;background:var(--red);border-top:6px solid var(--ink)}
 #stick{width:158px;height:158px;border-radius:50%;background:var(--dk);border:4px solid var(--ink);position:relative;touch-action:none;flex:none}
 #nub{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:var(--ink);border:4px solid #55302a;pointer-events:none}
@@ -104,7 +153,7 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 <header><button id="tX">Quay lại</button><div><a href="#dan-meme">Dàn meme</a><a href="#san-dau">Sàn đấu</a><a href="#cach-danh">Cách đánh</a><a href="#app">App nhà làm</a></div></header>
 <section data-t="dan-meme"><div id="vs"></div></section>
 <section id="mapx" data-t="san-dau"><div class="in"><h2>4 bãi chiến trường</h2></div><ul id="mapl"></ul></section>
-<section id="how" data-t="cach-danh"><div class="in"><div><h2>Cách đánh (Chuẩn Bleach vs Naruto)</h2><p>Thanh máu toàn bộ nhân vật đã tăng <b>gấp đôi (2x HP)</b> để đánh sướng tay hơn! <b>Phím mũi tên (↑ ↓ ← →) và W A S D dùng y hệt nhau</b> (bấm <b>↓+U</b> hay <b>S+U</b>, <b>↑+I</b> hay <b>W+I</b> đều mượt như nhau)!</p><p>Combo chuẩn <b>Bleach vs Naruto</b>: <b>J-J-J</b>, <b>W/↑+J</b> hất tung nối không chiến, <b>S/↓+J</b> quét thấp, <b>Air J → J → S/↓+J</b> đập nảy đất! Có sẵn vùng đệm phím giúp ra <b>W/↑+J, W/↑+U, W/↑+I</b> cực mượt không bị nhảy hụt.</p><p>Mỗi hướng là 1 chiêu riêng biệt: <b>U / W(↑)+U / S(↓)+U / Air U</b> và <b>3 Tuyệt chiêu</b> khi đầy nộ: <b>I</b>, <b>W(↑)+I</b>, <b>S(↓)+I</b>! Giữ <b>Space</b> để <b>Vận chiêu tăng nộ</b> (bị đánh trúng là phá ngay!). Khi bị dính combo mà có từ <b>1/3 cây nộ</b>, bấm <b>O</b> để <b>Nổ Tung Tách Hai Bên</b> chống bị đánh chay tới chết!</p><p><b>Bộ chiêu riêng Bác Hồ Chí Minh:</b> <b>U</b> Nói 29 thứ tiếng (có giọng đọc thật) · <b>W/↑+U</b> Hoa Sen Xung Thiên · <b>S/↓+U</b> Hút thuốc lá hồi máu · <b>Air U</b> Mưa Cánh Sen · <b>I</b> Tuyên Ngôn Độc Lập · <b>W/↑+I</b> 5 Điều Bác Hồ Dạy · <b>S/↓+I</b> Ra Đi Tìm Đường Cứu Nước (1911)!</p></div><table><tbody id="moves"></tbody></table></div></section>
+<section id="how" data-t="cach-danh"><div class="in"><div><h2>Cách đánh (Chuẩn Bleach vs Naruto)</h2><p>Thanh máu toàn bộ nhân vật đã tăng <b>gấp đôi (2x HP)</b> để đánh sướng tay hơn! <b>Phím mũi tên (↑ ↓ ← →) và W A S D dùng y hệt nhau</b> (bấm <b>↓+U</b> hay <b>S+U</b>, <b>↑+I</b> hay <b>W+I</b> đều mượt như nhau)!</p><p><b>Phím K là Nhảy, bấm K 2 lần là Nhảy Đôi (Double Jump)!</b> Phím <b>W / ↑ không còn nhảy nữa</b> — chỉ dùng để chọn hướng chiêu (<b>W/↑+J</b>, <b>W/↑+U</b>, <b>W/↑+I</b>) nên ra chiêu cực chuẩn, không bao giờ nhảy nhầm!</p><p>Combo chuẩn <b>Bleach vs Naruto</b>: <b>J-J-J</b>, <b>W/↑+J</b> hất tung rồi bấm <b>K</b> nhảy theo nối không chiến, <b>S/↓+J</b> quét thấp, <b>Air J → J → S/↓+J</b> đập nảy đất! Trong trận bấm <b>Chiêu [Tab]</b> để mở bảng chiêu trực quan và ấn thử từng chiêu ngay trên màn hình.</p><p>Mỗi hướng là 1 chiêu riêng biệt: <b>U / W(↑)+U / S(↓)+U / Air U</b> và <b>3 Tuyệt chiêu</b> khi đầy nộ: <b>I</b>, <b>W(↑)+I</b>, <b>S(↓)+I</b>! Giữ <b>Space</b> để <b>Vận chiêu tăng nộ</b> (bị đánh trúng là phá ngay!). Khi bị dính combo mà có từ <b>1/3 cây nộ</b>, bấm <b>O</b> để <b>Nổ Tung Tách Hai Bên</b> chống bị đánh chay tới chết!</p></div><table><tbody id="moves"></tbody></table></div><div class="in"><div id="howKit"><div id="howKitTop"><h3>Tra cứu chiêu thức &amp; combo từng tướng</h3><span style="font-size:13px;color:#ffd89a">Chọn tướng để xem tên chiêu, sát thương, tầm đánh &amp; chuỗi combo</span></div><div id="howKitPills"></div><div id="howKitBody"></div></div></div></section>
 <section id="apps" data-t="app"><div class="in"><h2>App nhà làm</h2><p>Game này mình làm miễn phí cho mọi người chơi vui. Đánh mỏi tay rồi thì ghé ngó mấy app iPhone nhà làm bên dưới. Tải miễn phí về dùng thử là ủng hộ mình một tay rồi đó (có app kèm gói mở rộng tuỳ chọn bên trong).</p><p><b>Xài thấy ưng thì cho mình xin cái review 5 sao trên App Store nha.</b> Chưa ưng chỗ nào thì cứ ghi thẳng vô đó, mình đọc hết để sửa.</p></div><div class="ds">
 <article style="background:#ff9ccb"><div><img class="ic" src="art/app-duo-diary.webp" alt="" width="88" height="88" loading="lazy"><h3>Duo Diary</h3><b>Bản đồ và nhật ký của riêng hai đứa</b><p>Nơi đăng kỷ niệm riêng cho hai đứa, đếm ngày yêu và biết người kia đang ở đâu, cách mình bao xa. Đi chơi chung là app tự lưu lại hành trình đã qua. Chỉ hai đứa thấy nhau, muốn tạm dừng chia sẻ lúc nào cũng được.</p><a class="tai" href="https://apps.apple.com/vn/app/id6841373758" target="_blank" rel="noopener" aria-label="Tải Duo Diary trên App Store">Tải miễn phí (App Store)</a><small>Tiếng Việt · iOS 16.4 trở lên</small></div><img class="hinh" src="art/app-duo-diary-hinh.webp" alt="Màn hình app Duo Diary" width="520" height="1130" loading="lazy"></article>
 <article style="background:#f7cfc4"><div><img class="ic" src="art/app-moodmage.webp" alt="" width="88" height="88" loading="lazy"><h3>Moodmage</h3><b>Hôm nay sao rồi, kể mèo nghe</b><p>Mỗi ngày ghi tâm trạng, giấc ngủ với vài dòng nhật ký để cuối tháng nhìn lại mình đã trải qua những gì. Có thần số học, hoàng đạo, tử vi coi cho vui, và một con mèo chọn giùm hôm nay ăn gì.</p><a class="tai" href="https://apps.apple.com/vn/app/id6807638760" target="_blank" rel="noopener" aria-label="Tải Moodmage trên App Store">Tải miễn phí (App Store)</a><small>Tiếng Việt · iOS 15.1 trở lên</small></div><img class="hinh" src="art/app-moodmage-hinh.webp" alt="Màn hình app Moodmage" width="520" height="1130" loading="lazy"></article>
@@ -131,12 +180,20 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 </section>
 
 <section class="scr" id="fight">
-  <div id="stage"><canvas id="c" aria-label="Sàn đấu"></canvas><div id="tools"><button id="quit">Thoát</button><button id="mute" aria-pressed="false">Tắt tiếng</button><button id="vbtn" aria-pressed="true">Giọng nói: Bật</button></div><div id="end" hidden><button id="again">Tái đấu</button><button id="swap">Đổi meme / map</button><button id="back">Về sảnh</button></div></div>
-  <div id="pad"><div id="stick" aria-label="Cần điều khiển"><div id="nub"></div></div><div id="btns"><button data-k="s">Chiêu</button><button data-k="x" id="bX">Nộ</button><button data-k="w" id="bW">Nổ tách</button><button data-k="p">Đấm</button><button data-k="k">Đá</button><button data-k="g">Lướt</button><button data-k="c">Vận nộ</button></div></div>
+  <div id="arena">
+    <div id="stage"><canvas id="c" aria-label="Sàn đấu"></canvas><div id="tools"><button id="quit">Thoát</button><button id="gbtn" aria-pressed="false">Chiêu [Tab]</button><button id="mute" aria-pressed="false">Tắt tiếng</button><button id="vbtn" aria-pressed="true">Giọng nói: Bật</button></div><div id="end" hidden><button id="again">Tái đấu</button><button id="swap">Đổi meme / map</button><button id="back">Về sảnh</button></div></div>
+    <aside id="guide" hidden>
+      <header><h3 id="gTitle">Bảng chiêu</h3><select id="gPick" aria-label="Đổi tướng nhanh" hidden></select><button id="gClose" title="Đóng (Tab)">✕</button></header>
+      <div id="gbody"></div>
+    </aside>
+  </div>
+  <div id="pad"><div id="stick" aria-label="Cần điều khiển"><div id="nub"></div></div><div id="btns"><button data-k="s">Chiêu</button><button data-k="x" id="bX">Nộ</button><button data-k="w" id="bW">Nổ tách</button><button data-k="p">Đấm</button><button data-k="k">Nhảy</button><button data-k="g">Lướt</button><button data-k="c">Vận nộ</button></div></div>
 </section>
+<div id="kmodal" hidden><div id="kbox"><header><h3 id="kTitle">Bảng chiêu</h3><select id="kPick" aria-label="Chọn tướng"></select><button id="kClose">Đóng</button></header><div id="kbody"></div></div></div>
 <div id="toast" role="status" hidden></div>
 <script src="noi-cf.js"></script>
 <script src="sim.js"></script>
+<script src="kit.js"></script>
 <script src="mang.js"></script>
 <script>
 'use strict'; // giữ các hàm dưới đây trong khối, không đè lên hàm trùng tên của sim.js
@@ -241,31 +298,32 @@ function speak(text, { rate = 1.15, pitch = 1, vol = .9, prio = 1 } = {}) {
 
 /* ---------- Trạng thái ---------- */
 // W, H là toạ độ trong game; R là số điểm ảnh thật cho mỗi đơn vị, để hình nét theo màn hình
-let W = 640, H = 360, R = 1, scr = 'home', T = 0, w = null, bots = [null, null], wins = [0, 0], round = 1, fx = [], shake = 0, msg = null, ghost = [], koT = 0, fin = null, camx = 500, cb = [null, null], ult = null, slow = 0, flash = 0, hist = [], show = [100, 100], vsT = 0, hold = false, boss = null; // boss: lượt đánh trùm đang chạy { n: số trùm đã hạ, hp: máu mang sang, k0: trùm đầu }
+let W = 640, H = 360, R = 1, scr = 'home', T = 0, w = null, bots = [null, null], wins = [0, 0], round = 1, fx = [], shake = 0, msg = null, ghost = [], koT = 0, fin = null, camx = 500, cb = [null, null], ult = null, slow = 0, flash = 0, hist = [], show = [100, 100], vsT = 0, hold = false, boss = null, debugBox = false, dummyMode = 0, demoQ = [], moveBan = null, guideOpen = false; // boss: lượt đánh trùm đang chạy { n: số trùm đã hạ, hp: máu mang sang, k0: trùm đầu }
 // cfg: trận đang chọn. kind: bot, train, two, net. side: mình ở bên nào
 const mePick = () => { const k = store.get('me', 0) | 0; return k >= 0 && k < CHARS.length ? k : 0; }; // meme chọn lần trước
 let cfg = { kind:'bot', side:0, c:[mePick(), mePick() ? 0 : 1], m:store.get('map', 0) % 5 | 0, map:0, names:['', ''] };
 const edge = [{}, {}], inp = [{}, {}], lat = [{}, {}], amb = [];
 const QUOTE = [['Mệt rồi đó, lần sau đừng rủ.', 'Gạch nhà còn cả đống, đánh tiếp không?', 'Khóc miếng thôi mà cũng thắng.'], ['Xin chào. Xin vĩnh biệt.', 'Cả làng gửi lời hỏi thăm nha.', 'Mặt vẫn tươi, đánh tiếp đê.'], ['Chói quá mở mắt không nổi hả?', 'Đấm nữa đi, mặt dày chấp hết.', 'Hả? Xong rồi đó hả?'], ['Bảy cú vào mỏ, đếm đủ chưa?', 'Về tập né đi rồi ra đây.', 'Mèo cam không đùa đâu nha.'], ['Chạy đâu cho thoát bàn tay này.', 'Cá tươi mới vớt, ăn ngon không?', 'Quay xong chóng mặt ghê á.'], ['Thôi xin đấy, tầm này ai đánh lại.', 'Tiền đè hơi nặng, thông cảm nha.', 'Từ chối nhận kèo thua.'], ['Ú chứ không có yếu đâu nha.', 'Làm miếng bánh cá cho đỡ quê.', 'Lăn xong mệt quá, nghỉ ăn cơm.'], ['YAHAAA! Chạy đâu cho thoát!', 'Xe tải mất phanh, không chịu trách nhiệm.', 'Unaaa! Làm kèo nữa đi!'], ['Ừ. Thắng rồi đó.', 'Mới chỉ tay sương sương thôi mà.', 'Đứng im nhìn hào quang nè.'], ['Gâu. Đứt phanh rồi né ra!', 'Nhìn hai hướng vẫn cắn trúng nha.', 'Mới đớp nhẹ một cái thôi á.'], ['Vả phát cho tỉnh ngủ.', 'Đánh thế này chán chả buồn khịa.', 'Còn mặt bên kia, đưa đây vả nốt.'], ['Dao bén ghê, thử miếng nữa không?', 'Chém gió thôi mà cũng xỉu.', 'Quạc. Ai kế tiếp?'], ['Áo rách chứ tay không rách.', 'Cho xin 5 nghìn đi xe ôm về.', 'Giả nghèo thôi, nhà mặt phố.'], ['Ủa đánh thật hả?', 'Cay không? Cay thì đánh tiếp.', 'LOL.'], ['Khóc xong vẫn thắng nha.', 'Nãy đấm mấy cái, đếm kịp không?', 'REEEEEEE!'], ['Ờ. Thắng hả?', 'Có gì đâu mà căng.', 'Thôi kệ đi.'], ['Peace!', 'Chụp tấm kỷ niệm nha.', 'Đi đây, bai.'], ['Anh đợi em từ nãy giờ.', 'Thôi, em về đi.', 'Tường còn hiểu anh hơn.'], ['Ủa rồi thắng hả?', 'Ủa sao nằm đó?', 'Trả cái thùng đây.'], ['Lão Tôn mới gõ nhẹ một gậy thôi đó nha.', 'Cân Đẩu Vân bay một vòng quay lại vẫn chưa thấy dậy.', 'Gọi cả Thiên Đình xuống đây đánh luôn một thể!'], ['Ánh mặt trời đỏ chói quá mở mắt không nổi hả?', 'Đọc kỹ Sách Đỏ rồi vô làm kèo lại nha.', 'Thiên thượng thái dương hồng, thắng nhẹ kèo này!'], ['Tha thứ hết nha, làm kèo mới đê.', 'Đứng dưới hào quang thiên đường thấy sáng mắt chưa?', 'Amen. Hiệp này con thắng nhẹ!'], ['Không có gì quý hơn độc lập, tự do!', 'Đồng bào nghe tôi nói có rõ không? Hiệp này thắng đẹp nha!', 'Khiêm tốn, thật thà, dũng cảm — làm thêm ván nữa nào!']];
 const LIST = [
-  ['Di chuyển (W A S D hoặc phím mũi tên đều giống nhau)', ['W/↑', 'A/←', 'S/↓', 'D/→']],
-  ['Combo 3 đòn liên hoàn', ['p', 'p', 'p']],
-  ['Hất tung lên trời / Gậy Trúc Xung Thiên (nhảy W/↑ nối Air Combo!)', ['W/↑', '+', 'p']],
-  ['Đòn thấp hất nhẹ / Quét Dép Cao Su', ['S/↓', '+', 'p', '/', 'S/↓', '+', 'k']],
+  ['Di chuyển & Chọn hướng chiêu (W/↑ KHÔNG nhảy nữa!)', ['W/↑', 'A/←', 'S/↓', 'D/→']],
+  ['Nhảy & Nhảy Đôi (Double Jump — bấm 2 lần)', ['k', '/', 'k', '+', 'k']],
+  ['Combo 3 đòn liên hoàn (cú 3 hất tung)', ['p', 'p', 'p']],
+  ['Hất tung lên trời (bấm K nhảy theo nối Air Combo!)', ['W/↑', '+', 'p']],
+  ['Đòn quét thấp (nối tiếp J hoặc W/↑+J)', ['S/↓', '+', 'p']],
   ['Không chiến đập nảy đất (Ground Bounce)', ['Trên không', 'p', 'p', 'S/↓', '+', 'p']],
   ['Shunpo / Tức Bộ (Lướt xuyên & Hủy đòn tốn 15% nộ)', ['g']],
-  ['Chiêu riêng (Bác Hồ: Nói 29 thứ tiếng có giọng đọc!)', ['s']],
-  ['Chiêu trên (Phi Không Kích / Hoa Sen Xung Thiên)', ['W/↑', '+', 's']],
-  ['Chiêu dưới (Phá Giáp / Bác Hồ: Hút Thuốc Lá Hồi Máu!)', ['S/↓', '+', 's']],
-  ['Không Trung Kỹ (Bác Hồ: Mưa Cánh Sen Vàng)', ['Trên không', 's']],
+  ['Chiêu riêng từng tướng', ['s']],
+  ['Chiêu trên (Hất tung — bấm K nhảy đôi nối tiếp!)', ['W/↑', '+', 's']],
+  ['Chiêu dưới (Phá Giáp 100% / Bác Hồ: Hồi máu)', ['S/↓', '+', 's']],
+  ['Không Trung Kỹ (Bấm U khi đang trên không)', ['Trên không', 's']],
   ['Vận chiêu tăng nộ (giữ phím, bị đánh là phá ngay!)', ['c']],
   ['Nổ Tung Tách Hai Bên (tốn 1/3 nộ, cắt combo đánh chay!)', ['w']],
   ['Đỡ đòn (kiểu BVN hoặc game thùng)', ['giữ S/↓', '/', 'giữ lùi']],
-  ['Tuyệt chiêu 1 — Tất Sát (Bác Hồ: Tuyên Ngôn Độc Lập)', ['x']],
-  ['Tuyệt chiêu 2 — Trên trời (Bác Hồ: 5 Điều Bác Hồ Dạy)', ['W/↑', '+', 'x']],
-  ['Tuyệt chiêu 3 — Mặt đất (Bác Hồ: Ra Đi Tìm Đường Cứu Nước)', ['S/↓', '+', 'x']],
+  ['Tuyệt chiêu 1 — Tất Sát (100% Nộ)', ['x']],
+  ['Tuyệt chiêu 2 — Trên trời (100% Nộ)', ['W/↑', '+', 'x']],
+  ['Tuyệt chiêu 3 — Mặt đất (100% Nộ)', ['S/↓', '+', 'x']],
 ];
-const KEY = { p:'J', k:'K', g:'L', s:'U', x:'I', w:'O', c:'Space' }, TK = { p:'Đấm', k:'Đá', g:'Lướt', s:'Chiêu', x:'Nộ', w:'Nổ tách', c:'Vận nộ' }, isT = () => document.body.classList.contains('touch');
+const KEY = { p:'J', k:'K', g:'L', s:'U', x:'I', w:'O', c:'Space' }, TK = { p:'Đấm', k:'Nhảy', g:'Lướt', s:'Chiêu', x:'Nộ', w:'Nổ tách', c:'Vận nộ' }, isT = () => document.body.classList.contains('touch');
 const go = s => { scr = s; document.body.dataset.s = s; if (s !== 'fight') document.activeElement?.blur(); document.querySelector('meta[name=viewport]').content = 'width=device-width,initial-scale=1' + (s === 'fight' ? ',maximum-scale=1,user-scalable=no' : ''); };
 let tt = 0; const toast = s => { $('toast').textContent = s; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 4200); };
 const nick = () => ($('nick').value.trim() || 'Báo thủ').slice(0, 14);
@@ -341,7 +399,7 @@ const tagOf = i => cfg.kind === 'net' ? (i === cfg.side ? 'Bạn' : 'Đối th�
 function selUI() {
   const N = cfg.kind === 'net'; if (N) act = cfg.side;
   [0, 1].forEach(i => { const el = $('p' + i), mine = !N || i === cfg.side, ch = cfg.c[i], rd = N && (i === cfg.side ? net.rdy : net.or);
-    el.innerHTML = `<canvas width="640" height="640" data-i="${i}"></canvas><div><b class="g"></b><small></small>${N ? '' : `<button data-act="${i}" aria-pressed="${act === i}">${act === i ? 'Đang chọn' : 'Đổi meme'}</button>`}</div>`;
+    el.innerHTML = `<canvas width="640" height="640" data-i="${i}"></canvas><div><b class="g"></b><small></small>${N ? (ch >= 0 ? `<button data-kit="${ch}">Xem chiêu</button>` : '') : `<div class="actrow"><button data-act="${i}" aria-pressed="${act === i}">${act === i ? 'Đang chọn' : 'Đổi meme'}</button><button data-kit="${ch}" title="Xem bộ chiêu &amp; combo">Chiêu</button></div>`}</div>`;
     el.classList.toggle('on', act === i && !rd); if (N) delete el.dataset.act; else el.dataset.act = i;
     el.querySelector('b').textContent = cfg.names[i]; el.querySelector('small').textContent = rd ? 'Đã chốt!' : N && !mine ? (ch < 0 ? 'Đang vào…' : 'Đang ngắm ' + CHARS[ch].name) : `${CHARS[ch].name}: ${CHARS[ch].sp.toLowerCase().replace(/\blol\b/, 'LOL')}, ${CHARS[ch].ult.toLowerCase().replace(/\blol\b/, 'LOL')}`; });
   $('ros').innerHTML = CHARS.map((h, k) => { const a = cfg.c[0] === k, b = cfg.c[1] === k; return `<button data-c="${k}" class="${a ? 's0 ' : ''}${b ? 's1' : ''}" aria-pressed="${cfg.c[act] === k}" title="${h.sp}, ${h.ult.toLowerCase().replace(/\blol\b/, 'LOL')}" ${N && net.rdy ? 'disabled' : ''}><canvas width="288" height="240" data-f="${h.id}"></canvas><b>${h.name}</b>${a ? `<i class="t0">${tagOf(0)}</i>` : ''}${b ? `<i class="t1">${tagOf(1)}</i>` : ''}</button>`; }).join('') + `<button class="q" data-c="-1" ${N && net.rdy ? 'disabled' : ''}>?<b>Random</b></button>`;
@@ -352,7 +410,8 @@ function selUI() {
 // Mặt trong lưới chọn và hình ở trang chủ: vẽ một lần từ ảnh nhỏ. Ô thứ n của art/the.webp rộng 400: mặt 288x240 ở trên, hình 400x400 ở dưới.
 function thumbs() { if (!THE.naturalWidth) return; document.querySelectorAll('canvas[data-f],canvas[data-v]').forEach(k => { const v = k.dataset.v, n = CHARS.findIndex(h => h.id === (v || k.dataset.f)), g = k.getContext('2d'); g.clearRect(0, 0, k.width, k.height); if (v) g.drawImage(THE, n * 400, 240, 400, 400, 0, 2, 400, 400); else g.drawImage(THE, n * 400, 0, 288, 240, 0, 0, 288, 240); }); }
 function cards() { document.querySelectorAll('canvas[data-i]').forEach(k => { const i = +k.dataset.i, ch = cfg.c[i], g = k.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 320, 320); if (ch < 0) return; const rd = cfg.kind === 'net' && (i === cfg.side ? net?.rdy : net?.or); spr(g, CHARS[ch].id, rd ? FR[CHARS[ch].id].win : frame(CHARS[ch].id, 'idle', T + i * 30, 0), 160, 312, i ? -1 : 1, { s:320 / CELL, alt:i && cfg.c[0] === ch }); }); }
-$('select').onclick = e => { const b = e.target.closest('button') || e.target.closest('.pl[data-act]'); if (!b || b.disabled || net?.rdy && cfg.kind === 'net' && b.id !== 'sX') return; wake();
+$('select').onclick = e => { const b = e.target.closest('button') || e.target.closest('.pl[data-act]'); if (!b || b.disabled || net?.rdy && cfg.kind === 'net' && b.id !== 'sX' && !b.dataset.kit) return; wake();
+  if (b.dataset.kit !== undefined) { openKitModal(+b.dataset.kit); return; }
   if (b.dataset.act) { act = +b.dataset.act; tone(440, 560, .07, .07); selUI(); } else if (b.dataset.c) { const i = act, n = CHARS.length, k = +b.dataset.c < 0 ? (cfg.c[i] + 1 + (Math.random() * (n - 1) | 0)) % n : +b.dataset.c; cfg.c[i] = k; if (i === cfg.side) store.set('me', k); if (cfg.kind === 'two') act = 1 - i; tone(660, 880, .09, .08); selUI(); } else if (b.dataset.m) { cfg.m = +b.dataset.m; sharp(MAPS[cfg.m]); store.set('map', cfg.m); tone(520, 700, .08, .08); selUI(); }
   else if (b.id === 'sX') home(); else if (b.id === 'sGo') { if (cfg.kind === 'net') { net.rdy = 1; net.v = guessW(); selUI(); } else { cfg.map = cfg.m === 4 ? Math.random() * 4 | 0 : cfg.m; start(); } } };
 
@@ -361,7 +420,7 @@ function dims(r) { const a = r.width / Math.max(1, r.height); let x, y; if (a > 
 const guessW = () => dims({ width:innerWidth, height:innerHeight - (isT() && innerHeight > innerWidth ? 204 : 0) })[0];
 function size() { if (scr !== 'fight') return; [W, H] = dims($('stage').getBoundingClientRect()); const b = $('stage').getBoundingClientRect(); R = Math.max(1, Math.min(b.width * Math.min(devicePixelRatio || 1, 1.25), 1280) / W); cv.width = Math.round(W * R); cv.height = Math.round(H * R); if (w && cfg.kind !== 'net') w.view = W; }
 const ro = new ResizeObserver(size); ro.observe($('stage'));
-function start() { wake(); wins = [0, 0]; round = 1; fin = null; for (const o of [inp, lat, edge]) { o[0] = {}; o[1] = {}; } bots = [null, cfg.kind === 'bot' ? bot(+$('lv').value) : null]; boss = cfg.kind === 'boss' ? { n:0, hp:null, k0:boss ? boss.k0 : cfg.c[1] } : null; go('fight'); $('swap').hidden = cfg.kind === 'net'; amb.length = 0; size(); w = null; vsT = 110; newRound(); [196, 262, 330, 392].forEach((f, i) => tone(f, f, .16, .1, i * .12, 'sawtooth')); }
+function start() { wake(); wins = [0, 0]; round = 1; fin = null; demoQ = []; moveBan = null; for (const o of [inp, lat, edge]) { o[0] = {}; o[1] = {}; } bots = [null, cfg.kind === 'bot' ? bot(+$('lv').value) : null]; boss = cfg.kind === 'boss' ? { n:0, hp:null, k0:boss ? boss.k0 : cfg.c[1] } : null; go('fight'); $('swap').hidden = cfg.kind === 'net'; setGuideOpen(cfg.kind === 'train' && innerWidth >= 900); amb.length = 0; size(); w = null; vsT = cfg.kind === 'train' ? 0 : 110; newRound(); [196, 262, 330, 392].forEach((f, i) => tone(f, f, .16, .1, i * .12, 'sawtooth')); }
 function newRound() {
   const old = w && round > 1 ? (rb ? rb.end : w).f.map(f => f.rage) : null, C = cfg.c.map(i => CHARS[i]); if (boss) { cfg.c[1] = (boss.k0 + boss.n * 5) % CHARS.length; C[1] = trum(cfg.c[1], boss.n); bots[1] = bot(C[1].lv); cfg.names[1] = C[1].name; } // mỗi trùm là một meme khác, trâu và khôn dần
   w = world(C[0], C[1], cfg.kind === 'net' ? net.view : W); if (old) w.f.forEach((f, i) => f.rage = old[i]); if (boss) { w.time = 120 * 60; w.f[1].rage = 0; if (boss.hp != null) w.f[0].hp = boss.hp; }
@@ -376,6 +435,7 @@ function handle(e) {
     case 'hit': spark(e.x, e.y, e.big || e.ult, e.ult ? '#ffea6a' : '#ffd21f'); if (e.ult) fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:16, r:78, col:e.big ? '#ff4b2e' : '#ffd21f' }); shake = Math.max(shake, e.big || e.ult ? 9 : 3); noise(e.big ? .2 : .1, e.big ? 1300 : 2600, e.big ? .7 : .4); tone(e.big ? 190 : 330, 55, e.big ? .18 : .09, .13); cb[1 - e.who] = { n:e.combo, t:0, d:w.f[e.who].cdmg, c:e.counter }; if (e.broken) { fx.push({ k:'pop', s:'PHÁ VẬN NỘ!', x:e.x, y:e.y - 38, t:0, life:34, col:'#ff5a36' }); tone(620, 120, .2, .14, 0, 'sawtooth'); } break;
     case 'block': spark(e.x, e.y, false, '#9fd0ff'); tone(900, 500, .06, .07); noise(.05, 5000, .15); break;
     case 'jump': dust(e.x, 3); tone(220, 480, .1, .06); break;
+    case 'djump': fx.push({ k:'ring', x:e.x, y:(e.y || 0) - 8, t:0, life:16, r:54, col:'#80e8ff' }); fx.push({ k:'pop', s:'NHẢY ĐÔI!', x:e.x, y:(e.y || 0) - 44, t:0, life:22, col:'#80e8ff' }); tone(360, 740, .09, .07, 0, 'triangle'); tone(540, 1020, .09, .06, .04, 'triangle'); break;
     case 'dash': dust(e.x, 5); noise(.08, 1800, .15); break;
     case 'shunpo': dust(e.x, 6); tone(760, 1480, .09, .08, 0, 'triangle'); noise(.09, 3200, .2); fx.push({ k:'ring', x:e.x, y:(e.y || 0) - 62, t:0, life:16, r:e.cancel ? 78 : 54, col:e.cancel ? '#ffd21f' : '#9fd0ff' }); if (e.cancel) fx.push({ k:'pop', s:'TỐC BIẾN!', x:e.x, y:(e.y || 0) - 122, t:0, life:26, col:'#ffd21f' }); break;
     case 'kawa': fx.push({ k:'smoke', x:e.x, y:(e.y || 0) - 58, t:0, life:24, col:e.wk || e.js ? '#fff09a' : '#f4f4f4' }); fx.push({ k:'smoke', x:e.tx, y:-58, t:0, life:18, col:e.wk || e.js ? '#ffd21f' : '#ffffff' }); if (e.js) fx.push({ k:'ring', x:e.x, y:(e.y || 0) - 64, t:0, life:22, r:84, col:'#fff5b8' }); else fx.push({ k:e.wk ? 'longkhi' : 'klog', x:e.x, y:(e.y || 0) - 58, vx:(e.x > e.tx ? 1 : -1) * 1.6, vy:-5.2, t:0, life:38 }); fx.push({ k:'pop', s:e.js ? 'PHỤC SINH!' : e.wk ? '72 BIẾN!' : 'THẾ THÂN!', x:e.tx, y:-128, t:0, life:34, col:e.wk || e.js ? '#ffd21f' : '#80e8ff' }); flash = 4; noise(.14, 1600, .45); tone(420, 180, .1, .11); tone(920, 1380, .08, .08, .05); break;
@@ -476,7 +536,21 @@ function tick() {
     const p = rb.take(); slip = slip.map((v, i) => { v = (v + p[i]) * .78; return Math.abs(v) > 90 || Math.abs(v) < .5 ? 0 : v; }); net.ow += ((Math.max(0, rb.adv) + 1 + net.pdl) * 16.7 - net.ow) * .02;
     if (rb.ready()) { rb.advance(get(0)); stall = 0; } else stall++; w = rb.w; if (rb.desync) { home(); return toast('Hai máy bị lệch nhịp, kèo huỷ. Ghép lại nha.'); } if (stall > 600) { home(); return toast('Bên kia rớt mạng rồi, bạn ăn kèo!'); }
     if (rb.final && !koT) handle({ t:'ko', win:w.win, time:rb.end.f.every(f => f.hp > 0) });
-  } else step(w, bots[0] ? bots[0](w, 0) : get(0), bots[1] ? bots[1](w, 1) : cfg.kind === 'two' ? get(1) : {});
+  } else {
+    let i0 = bots[0] ? bots[0](w, 0) : get(0);
+    if (!bots[0] && demoQ.length) {
+      const st = demoQ[0], F = w.f[0].face > 0 ? 'r' : 'l', B = w.f[0].face > 0 ? 'l' : 'r', o = { E:{} };
+      for (const k in st[1]) { const m = k === 'F' ? F : k === 'B' ? B : k; o[m] = st[1][k]; if (st[2]) o.E[m] = 1; }
+      if (w.stop <= 0) { st[2] = 0; if (--st[0] <= 0) demoQ.shift(); }
+      i0 = o;
+    }
+    let i1 = bots[1] ? bots[1](w, 1) : cfg.kind === 'two' ? get(1) : {};
+    if (cfg.kind === 'train' && dummyMode > 0) {
+      const B = w.f[1].face > 0 ? 'l' : 'r';
+      i1 = dummyMode === 1 ? { [B]:1 } : { d:1, [B]:1 };
+    }
+    step(w, i0, i1);
+  }
   if (cfg.kind === 'train') { w.time = 5940; const [A, B] = w.f; if (!A.ch && !A.mv && !w.dark && !A.shCd && A.rage < 100) A.rage = 100; if (!B.stun && !B.fall && !B.down) B.hp = Math.min(B.c.hp, B.hp + 6); if (B.hp < 24) B.hp = 24; }
   else if (koT && ++koT === 130) after();
   if (!w || scr !== 'fight') return;
@@ -1042,10 +1116,12 @@ function paint() {
   for (const p of w.pr) { const x = p.x + ox, y = gy + p.y; if (p.k === 'batcom') drawBatCom(x, y, T * .24 * (Math.sign(p.vx) || 1)); else if (p.k === 'chimse') drawChimSe(x, y, Math.sign(p.vx) || 1); else if (p.k === 'chauchau') drawChauChau(x, y, Math.sign(p.vx) || 1); else if (p.k === 'kpi_roi') drawKpiRocket(x, y, p.vx, p.vy); else if (p.k === 'tieng29') { const lb = TIENG29[p.n % 29], col = ['#ffd21f', '#fff', '#ff8a73', '#9fd0ff', '#a8f0c0'][p.n % 5]; cuoi(lb, x, y, p.r > 18 ? 22 : 16, Math.sin(T * .35 + p.n) * .08, col); } else if (p.k === 'sen' || p.k === 'sen_roi') { DWH.src ||= 'art/do-hcm.webp'; dwh(0, x - p.vx * 1.3, y - p.vy * 1.3, 52, T * .22, 1, .35); dwh(0, x, y, 64, T * .22, 1, 1); } else if (p.k === 'gay_roi') dwk(0, x, y, 108, Math.atan2(p.vy, p.vx), 1, 1); else if (p.k === 'thanhgia' || p.k === 'tg_roi') { DWJ.src ||= 'art/do-gie-su.webp'; dwj(3, x - p.vx * 1.4, y - p.vy * 1.4, 56, T * .24, 1, .35); dwj(3, x, y, 68, T * .24, 1, 1); } else if (p.k === 'sachdo' || p.k === 'sach_roi') { DWM.src ||= 'art/do-mao.webp'; dwm(0, x - p.vx * 1.4, y - p.vy * 1.4, 54, T * .28, 1, .35); dwm(0, x, y, 64, T * .28, 1, 1); } else if (p.k === 'thung') { DBT.src ||= 'art/do-ba-tu.webp'; dbt(0, x, y, 66, (Math.sign(p.vx) || 1) * T * .22); } else if (p.k === 'hoi') { const u = Math.max(0, Math.min(1, (y - gy + 340) / 330)); c.save(); c.fillStyle = `rgba(20,10,10,${.15 + u * .3})`; c.beginPath(); c.ellipse(x, gy + 5, p.r * (.5 + u * .8), 6, 0, 0, 7); c.fill(); c.restore(); dbt(2, x, y - p.r * .5, p.r * 4.6, Math.sin(T * .3 + p.n) * .14); } else if (p.k === 'hat') dha(0, x, y, p.r * 4.4, Math.sin(T * .5 + p.n) * .25, Math.sign(p.vx) || 1); else if (p.k === 'lol') cuoi('LOL', x, y, p.r * 1.7, Math.sin(p.n * .16) * .2, '#ffd21f'); else if (p.k === 'cuoi') cuoi(p.r > 30 ? 'LOL' : ['LOL', 'HAHA', 'LOL', 'XD'][p.n % 4], x, y, p.r > 30 ? 74 : 32, p.r > 30 ? Math.sin(T * .6) * .08 : (p.n % 2 ? .16 : -.16), p.r > 30 || p.n % 3 === 1 ? '#ff4b2e' : p.n % 3 ? '#fff' : '#ffd21f'); else if (p.k === 'dep') depLao(x, y, p.d); else if (p.k === 'gao') doXom(x, y, p.n); else if (p.k === 'gio') { const d = Math.sign(p.vx) || 1; mon(6, x - d * 24, y, 50, 0, d, .3); mon(6, x - d * 12, y, 58, 0, d, .55); mon(6, x, y, 68, 0, d); } else if (p.k === 'banh') mon(4, x, y, 58, Math.sin(T * .35) * .5, Math.sign(p.vx) || 1); else if (p.k === 'brick') mon(3, x, y, 44, T * .3); else if (p.k === 'heart') { const z = 46 + Math.sin(T * .5) * 5; mon(5, x - p.vx * 5, y, z * .6, 0, 1, .5); mon(5, x, y, z); } }
   for (const p of fx) { const x = p.x + ox, y = gy + p.y, q = p.t / p.life; if (p.k === 'star') { const r = p.r * (.5 + q * .7); for (const [m, k] of [[1.15, INK], [1, p.col], [.5, '#fff']]) { c.fillStyle = k; c.beginPath(); for (let i = 0; i < 16; i++) { const z = r * m * (i % 2 ? .38 : 1), a = i * Math.PI / 8 + p.x; c.lineTo(x + Math.cos(a) * z, y + Math.sin(a) * z); } c.fill(); } } else if (p.k === 'ring') { c.save(); c.strokeStyle = p.col; c.globalAlpha = 1 - q; c.lineWidth = Math.max(2, 9 * (1 - q)); c.beginPath(); c.arc(x, y, 14 + q * p.r, 0, 7); c.stroke(); c.restore(); } else if (p.k === 'smoke') { c.save(); c.globalAlpha = Math.max(0, 1 - q); c.fillStyle = p.col || '#fff'; for (let i = 0; i < 7; i++) { const a = i * .9 + p.x, d = q * 34 + (i % 2 ? 8 : 16); c.beginPath(); c.arc(x + Math.cos(a) * d, y + Math.sin(a) * d * .7, 22 * (1 - q * .55), 0, 7); c.fill(); } c.restore(); } else if (p.k === 'klog') { dwk(2, x, y, 66, p.t * .26, 1, Math.min(1, (1 - q) * 3)); } else if (p.k === 'longkhi') { c.save(); c.globalAlpha = Math.max(0, 1 - q); for (let i = 0; i < 6; i++) { const a = i * 1.05 + p.t * .08, r = 12 + q * 46; c.strokeStyle = INK; c.lineWidth = 5; c.beginPath(); c.moveTo(x + Math.cos(a) * r - 7, y + Math.sin(a) * r); c.quadraticCurveTo(x + Math.cos(a) * r, y + Math.sin(a) * r - 8, x + Math.cos(a) * r + 7, y + Math.sin(a) * r); c.stroke(); c.strokeStyle = '#ffd21f'; c.lineWidth = 2.5; c.stroke(); } c.restore(); } else if (p.k === 'wkclone') { spr(c, 'wukong', p.t < 7 ? 7 : 10, x, gy + 5 + p.y, p.dir, { a:(1 - q) * .88, alt:p.alt }); c.save(); c.strokeStyle = `rgba(255,210,31,${1 - q})`; c.lineWidth = 6; c.beginPath(); c.arc(x + p.dir * 38, gy + p.y - 62, 46, p.dir > 0 ? -.9 : Math.PI - .9, p.dir > 0 ? .9 : Math.PI + .9); c.stroke(); c.restore(); } else if (p.k === 'maostar') { DWM.src ||= 'art/do-mao.webp'; dwm(3, x, y, p.r * (.45 + q * .85), p.t * .14, 1, Math.max(0, 1 - q)); } else if (p.k === 'jhammer') { DWJ.src ||= 'art/do-gie-su.webp'; const ang = p.t < 5 ? -.8 + p.t * .26 : .5 - (p.t - 5) * .04; dwj(2, x - p.d * 34, y - 28, 96, ang * p.d, p.d, Math.max(0, 1 - q)); } else if (p.k === 'jbeam') { c.save(); c.globalCompositeOperation = 'lighter'; const bw = p.w * (1 - q * .55), a = Math.max(0, 1 - q); c.fillStyle = `rgba(255,215,60,${.45 * a})`; c.fillRect(x - bw * .65, -20, bw * 1.3, gy + 24); c.fillStyle = `rgba(255,255,230,${.92 * a})`; c.fillRect(x - bw * .3, -20, bw * .6, gy + 24); c.restore(); } else if (p.k === 'hsmoke') { c.save(); c.globalAlpha = Math.max(0, (1 - q) * .85); c.strokeStyle = '#fff'; c.lineWidth = 4 * (1 - q) + 1.5; c.beginPath(); c.arc(x, y, 9 + q * 24, 0, 7); c.stroke(); c.restore(); } else if (p.k === 'mslag') { const a = Math.max(0, 1 - q); c.save(); c.globalAlpha = a; for (let i = 0; i < 6; i++) { const ang = i * 1.05 + .4, dist = q * 54, sx = x + Math.cos(ang) * dist, sy = y - Math.abs(Math.sin(ang)) * dist * .8; c.fillStyle = i % 2 ? '#5a2b20' : '#ff5a2a'; c.strokeStyle = INK; c.lineWidth = 2.5; c.fillRect(sx - 9, sy - 7, 18, 14); c.strokeRect(sx - 9, sy - 7, 18, 14); } c.restore(); } else if (p.k === 'mdazibao') { const drop = p.t < 7 ? (7 - p.t) / 7 : 0, a = Math.min(1, (p.life - p.t) / 8), tw = p.last ? 248 : 196, th = p.last ? 88 : 66, ty = gy - (p.last ? 84 : 74) - drop * 260, rot = p.last ? 0 : (p.n % 2 ? .09 : -.09); c.save(); c.globalAlpha = a; c.translate(x, ty); c.rotate(rot); c.fillStyle = p.last ? '#da251d' : '#fff1be'; c.strokeStyle = INK; c.lineWidth = 5; c.fillRect(-tw / 2, -th / 2, tw, th); c.strokeRect(-tw / 2, -th / 2, tw, th); txt(p.last ? 'ĐẠI TỰ BÁO!' : `PHÁ TỨ CỰU #${p.n + 1}`, 0, -th / 2 + 22, p.last ? 20 : 15, p.last ? '#ffd21f' : '#c4261d'); txt(TUCUU[p.n] || '', 0, th / 2 - 14, p.last ? 14 : 13, p.last ? '#fff8e4' : INK, 'center', p.last ? INK : '#fff1be', tw - 20); c.restore(); } else if (p.k === 'mcredit') { const sc = p.t < 7 ? 2.1 - (p.t / 7) * 1.1 : 1, a = Math.min(1, (p.life - p.t) / 14); c.save(); c.globalAlpha = a; c.translate(W / 2, H * .34); c.rotate(-.07); c.scale(sc, sc); c.fillStyle = '#c4261d'; c.strokeStyle = INK; c.lineWidth = 6; c.fillRect(-165, -40, 330, 80); c.strokeRect(-165, -40, 330, 80); c.strokeStyle = '#ffd21f'; c.lineWidth = 3; c.strokeRect(-158, -33, 316, 66); txt('-9,999,999', 0, -2, 30, '#ffd21f'); txt('SOCIAL CREDIT!', 0, 26, 18, '#fff'); c.restore(); } else if (p.k === 'htablet') { const drop = p.t < 6 ? (6 - p.t) / 6 : 0, a = Math.min(1, (p.life - p.t) / 8), tw = p.last ? 236 : 194, th = p.last ? 86 : 64, ty = gy - (p.last ? 84 : 74) - drop * 260, rot = p.last ? 0 : (p.n % 2 ? .08 : -.08); c.save(); c.globalAlpha = a; c.translate(x, ty); c.rotate(rot); c.fillStyle = '#da251d'; c.strokeStyle = INK; c.lineWidth = 5; c.fillRect(-tw / 2, -th / 2, tw, th); c.strokeRect(-tw / 2, -th / 2, tw, th); c.strokeStyle = '#ffd21f'; c.lineWidth = 3; c.strokeRect(-tw / 2 + 5, -th / 2 + 5, tw - 10, th - 10); txt(`ĐIỀU ${p.n + 1}`, 0, -th / 2 + 22, p.last ? 20 : 16, '#ffd21f'); txt(DIEU5[p.n] || '', 0, th / 2 - 14, p.last ? 14 : 12, '#fff8e4', 'center', INK, tw - 22); c.restore(); } else if (p.k === 'hsay') { c.save(); c.globalAlpha = Math.min(1, p.t / 5) * Math.min(1, (p.life - p.t) / 8); txt(p.s, Math.max(W * .5, Math.min(W * .5, x)), Math.max(66, gy + p.y), 19, '#ffd21f', 'center', '#7d120e', W * .92); c.restore(); } else if (p.k === 'hbamboo') { DWH.src ||= 'art/do-hcm.webp'; const rise = Math.min(1, p.t / 6), a = Math.min(1, (p.life - p.t) / 8); dwh(2, x, gy - 76 * rise, 168, -.78, 1, a); } else if (p.k === 'hcmstar') { DWH.src ||= 'art/do-hcm.webp'; dwh(1, x, y, p.r * (.45 + q * .85), p.t * .12, 1, Math.max(0, 1 - q)); } else if (p.k === 'ebeam') { c.save(); c.globalCompositeOperation = 'lighter'; const bw = p.w * (1 - q * .45), h = 210 * Math.min(1, q * 4), a = Math.max(0, 1 - q); c.fillStyle = `rgba(255,140,40,${.55 * a})`; c.fillRect(x - bw * .6, gy - h, bw * 1.2, h + 10); c.fillStyle = `rgba(255,245,180,${.92 * a})`; c.fillRect(x - bw * .28, gy - h, bw * .56, h + 10); c.restore(); } else if (p.k === 'pop') { c.save(); c.globalAlpha = Math.min(1, (1 - q) * 2.5); txt(p.s, x, y - q * 22, 18 + (q < .2 ? (1 - q * 5) * 6 : 0), p.col || '#ffd21f'); c.restore(); } else if (p.k === 'vo') mon(8, x, y, 46, 0, 1, Math.min(1, 2 - q * 2)); else { c.fillStyle = p.k === 'd' ? `rgba(239,220,180,${1 - q})` : p.col; const z = p.k === 'd' ? 5 + q * 7 : 4; c.fillRect(x - z / 2 | 0, y - z / 2 | 0, z, z); } }
   if (flash) { c.fillStyle = `rgba(255,255,255,${flash / 9})`; c.fillRect(-20, -20, W + 40, H + 40); }
+  if (debugBox && vsT <= 0) drawDebug(ox, gy);
   c.setTransform(R, 0, 0, R, 0, 0); if (vsT > 0) return vsDraw(m);
   // Thanh điện ảnh widescreen trên/dưới khi đang tung Tuyệt chiêu của bất kỳ nhân vật nào!
   if (dark && !ult) { c.fillStyle = 'rgba(10,6,16,.88)'; c.fillRect(0, 0, W, 11); c.fillRect(0, H - 11, W, 11); c.fillStyle = 'rgba(255,210,31,.55)'; c.fillRect(0, 11, W, 1.5); c.fillRect(0, H - 12.5, W, 1.5); }
   hud();
+  if (moveBan && --moveBan.t > 0) { const a = Math.min(1, moveBan.t / 14); c.save(); c.globalAlpha = a; txt(moveBan.keys, W / 2, H - 56, 13, '#80e8ff', 'center', INK, W * .92); txt(moveBan.name, W / 2, H - 36, 18, '#ffd21f', 'center', INK, W * .92); c.restore(); }
   if (msg && !w.over && (cfg.kind === 'net' || cfg.kind === 'two' && msg.t < 62) && (msg.t < 62 || w.t < 90)) w.f.forEach((f, i) => { if (cfg.kind === 'net' && i !== cfg.side) return; txt(cfg.kind === 'net' ? 'Bạn' : i + 1, f.x + ox, gy + f.y - 140 + Math.sin(T * .15) * 3, 14, '#ffd21f'); });
   if (ult) { const f = w.f[ult.who], d = ult.who ? 1 : -1, inT = Math.min(1, ult.t / 10), outT = ult.t > 52 ? Math.max(0, (62 - ult.t) / 10) : 1, x = (1 - inT) * W * d, y = H * .38, title = ult.k === 'ultu' ? (f.c.ultu || 'Thiên Phá Tuyệt Kích') : ult.k === 'ultd' ? (f.c.ultd || 'Địa Chấn Cực Đại') : f.c.ult; c.save(); c.globalAlpha = outT; c.translate(x, 0); c.fillStyle = ult.who ? '#1e4cb8' : '#b81f18'; c.fillRect(0, y - 50, W, 100); c.fillStyle = 'rgba(255,210,31,.24)'; for (let i = 0; i < 8; i++) { const sx = ((i * 110 - ult.t * 28 * d) % (W + 180) + W + 180) % (W + 180) - 90; c.fillRect(sx, y - 44 + i * 11, 70 + i % 3 * 34, 4); } c.fillStyle = '#ffd21f'; c.fillRect(0, y - 54, W, 4); c.fillRect(0, y + 50, W, 4); c.save(); c.beginPath(); c.rect(0, y - 50, W, 100); c.clip(); const zoom = 1 + Math.min(.14, ult.t * .004), jx = ult.t < 24 ? (T % 2 ? 2 : -2) : 0; spr(c, f.c.id, { xanh:13, meo:11, cam:9, ca:16, ly:14, u:7, vang:14, hong:7, cho:15, gau:15, vit:15, rach:15, que:15, ech:15, chill:15, ham:15, ngua:15, tu:15, wukong:15, mao:15, jesus:15, hcm:15 }[f.c.id] || 0, (ult.who ? W - 76 : 76) + jx, y + ({ xanh:130, meo:215, cam:203, ca:120, ly:165, u:148, vang:118, hong:200, cho:92, gau:190, vit:172, rach:150, que:176, ech:148, chill:196, ham:172, ngua:190, tu:186, wukong:178, mao:178, jesus:178, hcm:178 }[f.c.id] || 250), -d, { s:({ xanh:1.5, meo:1.9, cam:1.9, ca:1.35, ly:1.7, u:1.7, vang:1.6, hong:2.2, cho:1.6, gau:1.7, vit:1.7, rach:1.7, que:1.7, ech:1.7, chill:1.9, ham:1.7, ngua:1.8, tu:1.8, wukong:1.75, mao:1.75, jesus:1.75, hcm:1.75 }[f.c.id] || 2.2) * zoom, alt:alt(ult.who) }); c.restore(); txt(f.c.name.toUpperCase(), ult.who ? (W - 140) / 2 : (W + 140) / 2, y - 16, 15, '#ffd21f', 'center', INK, W - 180); txt(title, ult.who ? (W - 140) / 2 : (W + 140) / 2, y + 20, 30, '#fff', 'center', INK, W - 165); c.restore(); }
   if (msg && !fin && (w.over ? msg.t < 190 : msg.t < 62)) { const q = msg.big ? Math.max(1, 2.4 - (msg.t - 60) / 8) : 1; txt(msg.s, W / 2, H * .48, (msg.big ? 74 : 46) * q, '#ffd21f', 'center', '#7d120e', msg.big ? undefined : W * .9); if (msg.big && w.win >= 0 && w.f[w.win].hp >= w.f[w.win].c.hp - .1) txt('KHÔNG MẤT GIỌT!', W / 2, H * .48 + 40, 24, '#fff'); }
@@ -1069,8 +1145,188 @@ function hud() {
 }
 function win() { c.fillStyle = '#c4261d'; c.fillRect(0, 0, W, H); c.fillStyle = '#a81c15'; for (let i = -H; i < W; i += 36) { c.beginPath(); const o = (T * .6) % 36; c.moveTo(i + o, H); c.lineTo(i + o + 16, H); c.lineTo(i + o + 16 + H, 0); c.lineTo(i + o + H, 0); c.fill(); } const id = CHARS[fin.id].id, x = (W < 500 ? W / 2 : Math.min(W * .3, 170)) - Math.max(0, 1 - fin.t / 12) * 200; spr(c, id, FR[id].win, x, H * .5 + 145, 1, { s:id === 'xanh' ? 1.75 : 1.85, alt:alt(fin.k) }); const tx = W < 500 ? W / 2 : W * .68, ty = W < 500 ? H * .16 : H * .34, mw = W < 500 ? W * .92 : W * .56; txt(fin.title || (fin.i < 0 ? 'Hoà kèo!' : cfg.names[fin.k] + ' thắng!'), tx, ty, 32, '#ffd21f', 'center', '#7d120e', mw); c.font = '15px "Be Vietnam Pro",sans-serif'; const tw = Math.min(mw, c.measureText(fin.q).width + 28), by = ty + 20; c.fillStyle = INK; c.fillRect(tx - tw / 2 - 3, by - 3, tw + 6, 40); c.fillStyle = '#fff8e4'; c.fillRect(tx - tw / 2, by, tw, 34); c.fillStyle = INK; c.textAlign = 'center'; c.fillText(fin.q, tx, by + 22, tw - 10); }
 
+/* ---------- Bảng chiêu & combo từng tướng + Debug Hitbox / Frame Data ---------- */
+function keyChipCls(t) {
+  if (t === 'J') return 'p'; if (t === 'K') return 'k'; if (t === 'L') return 'g';
+  if (t === 'U') return 's'; if (t === 'I') return 'x'; if (t === 'O') return 'w';
+  if (t === 'Space') return 'c'; return 'dir';
+}
+function fmtKeys(arr, sep = '+') {
+  return arr.map(k => `<span class="kp ${keyChipCls(k)}">${k}</span>`).join(`<span class="plu">${sep}</span>`);
+}
+function kitContentHtml(chIdx, { live = false, grid = false } = {}) {
+  const ch = CHARS[chIdx] || CHARS[0], kit = KIT.getKit(ch), canTest = live && cfg.kind !== 'net';
+  const s = kit.stats;
+  let html = `<div class="gstats"><span class="hl">HP ${s.hp}</span><span>Tiến ${s.spd} / Lùi ${s.back}</span><span>${s.qText}</span></div>`;
+  if (s.passive) html += `<div class="gpass">${s.passive}</div>`;
+  if (live && cfg.kind !== 'net') {
+    const dmLabel = ['Bao cát: Tự do', 'Bao cát: Đỡ đứng', 'Bao cát: Đỡ ngồi'][dummyMode];
+    html += `<div class="gdbg">
+      <button type="button" data-dbg="box" aria-pressed="${debugBox}">Hitbox: ${debugBox ? 'BẬT' : 'TẮT'}</button>
+      ${cfg.kind === 'train' ? `<button type="button" data-dbg="rage">Đầy Nộ (100%)</button><button type="button" data-dbg="near">Áp sát thử đòn</button><button type="button" data-dbg="dummy">${dmLabel}</button>` : `<button type="button" data-dbg="near">Đóng [Tab]</button>`}
+    </div>`;
+  }
+  for (const g of kit.groups) {
+    html += `<div class="gsec"><h4>${g.title}</h4><div class="${grid ? 'ggrid' : 'gsec'}">`;
+    for (const it of g.items) {
+      const sep = it.id === 'p123' || it.id === 'jump' || it.id === 'airj' ? '→' : '+';
+      html += `<button type="button" class="mvbtn" data-mv="${it.id}" data-ch="${chIdx}">
+        <div class="mvtop"><span class="mvkeys">${fmtKeys(it.keys, sep)}</span><span class="mvtag">${it.tag}</span></div>
+        <div class="mvname"><span>${it.name}</span>${canTest ? '<em>▶ Ấn thử</em>' : ''}</div>
+        <div class="mvmeta">DMG: ${it.dmg} · ${it.rng} · ${it.frm}</div>
+        <div class="mvnote">${it.note}</div>
+      </button>`;
+    }
+    html += `</div></div>`;
+  }
+  html += `<div class="gsec"><h4>Chuỗi Combo gợi ý (${ch.name})</h4><div class="${grid ? 'ggrid' : 'gsec'}">`;
+  kit.combos.forEach((cbItem, ci) => {
+    html += `<button type="button" class="cbbtn" data-cb="${ci}" data-ch="${chIdx}">
+      <div class="mvtop"><span class="mvname" style="font-size:13px">${cbItem.name}</span><span class="mvtag">${cbItem.tag}</span></div>
+      <div class="mvkeys">${fmtKeys(cbItem.keys, '→')}${canTest ? '<em style="margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--y)">▶ Chạy thử</em>' : ''}</div>
+      <div class="mvnote">${cbItem.note}</div>
+    </button>`;
+  });
+  html += `</div></div>`;
+  return html;
+}
+function syncGuide() {
+  if (!guideOpen) return;
+  const idx = cfg.c[cfg.side] ?? 0, ch = CHARS[idx] || CHARS[0];
+  $('gTitle').textContent = ch.name;
+  const pick = $('gPick');
+  pick.hidden = cfg.kind !== 'train';
+  if (!pick.options.length) pick.innerHTML = CHARS.map((h, i) => `<option value="${i}">${h.name}</option>`).join('');
+  pick.value = String(idx);
+  $('gbody').innerHTML = kitContentHtml(idx, { live:true, grid:false });
+}
+function setGuideOpen(on) {
+  guideOpen = !!on;
+  $('guide').hidden = !guideOpen;
+  $('gbtn').setAttribute('aria-pressed', guideOpen);
+  if (guideOpen) syncGuide();
+  requestAnimationFrame(size);
+}
+function triggerDemo(seq, needRage, labelKeys, labelName, btn) {
+  if (!w || cfg.kind === 'net' || scr !== 'fight' || fin) return;
+  wake();
+  const A = w.f[0], D = w.f[1];
+  if (cfg.kind === 'train' && needRage && A.rage < needRage) A.rage = Math.max(A.rage, needRage);
+  if (needRage && A.rage < needRage) return toast(`Cần tối thiểu ${needRage}% Nộ để dùng chiêu này!`);
+  A.face = D.x >= A.x ? 1 : -1;
+  demoQ = seq.map(([frames, keys]) => [frames, { ...keys }, 1]);
+  moveBan = { keys: labelKeys, name: labelName, t: 105 };
+  if (btn) { btn.classList.add('firing'); setTimeout(() => btn.classList.remove('firing'), 360); }
+}
+function drawDebug(ox, gy) {
+  if (!w) return;
+  c.save();
+  // Hurtbox (xanh lá) & Active Hitbox (đỏ) của 2 nhân vật
+  w.f.forEach((f, i) => {
+    const x = f.x + ox, y = gy + f.y, bh = bodyH(f);
+    c.strokeStyle = f.inv > 0 ? '#80e8ff' : '#4dff88'; c.lineWidth = 2;
+    c.fillStyle = f.inv > 0 ? 'rgba(128,232,255,.16)' : 'rgba(77,255,136,.14)';
+    c.fillRect(x - 24, y - bh, 48, bh); c.strokeRect(x - 24, y - bh, 48, bh);
+    if (f.mv) {
+      const m = mvOf(f.c, f.mv);
+      let rx = 0, hy = -68, tall = 0, active = false;
+      if (m.dmg && f.t >= m.on && f.t <= m.off) { rx = m.rx; hy = m.hy; tall = m.tall ? 76 : 16; active = true; }
+      else if (f.mv === 'spu' && (f.t === 7 || f.t === 13 || f.t === 14 || f.t === 19)) { rx = ['wukong','hcm'].includes(f.c.id) ? 114 : ['mao','jesus'].includes(f.c.id) ? 108 : 92; hy = -72; tall = 44; active = true; }
+      else if (f.mv === 'spd' && f.t >= 12 && f.t <= 22) { rx = f.c.id === 'wukong' ? 152 : f.c.id === 'mao' ? 146 : f.c.id === 'jesus' ? 142 : f.c.id === 'hcm' ? 105 : 110; hy = -62; tall = 36; active = true; }
+      else if (f.mv === 'sp' && f.c.id === 'wukong' && f.t >= 9 && f.t <= 20) { rx = gayL(f.t) + 24; hy = -68; tall = 26; active = true; }
+      else if (f.mv === 'sp' && f.c.id === 'ca' && f.t >= 14 && f.t <= 23) { rx = armL(f.t) + 30; hy = -84; tall = 22; active = true; }
+      else if (f.mv === 'sp' && f.c.id === 'hong' && f.t >= 14 && f.t <= 17) { rx = 250; hy = -60; tall = 28; active = true; }
+      if (active && rx > 0) {
+        const bx = f.face > 0 ? x - 18 : x - rx;
+        c.fillStyle = 'rgba(255,55,40,.32)'; c.strokeStyle = '#ff3b28'; c.lineWidth = 2;
+        c.fillRect(bx, y + hy - tall / 2, rx + 18, tall + 18);
+        c.strokeRect(bx, y + hy - tall / 2, rx + 18, tall + 18);
+      }
+    }
+  });
+  // Hitbox vật bay (vàng)
+  for (const p of w.pr) {
+    c.fillStyle = 'rgba(255,210,31,.25)'; c.strokeStyle = '#ffd21f'; c.lineWidth = 2;
+    c.beginPath(); c.arc(p.x + ox, gy + p.y, p.r, 0, 7); c.fill(); c.stroke();
+  }
+  // Bảng Frame Data trực tiếp góc trên giữa (dưới đồng hồ)
+  const [A, B] = w.f;
+  const dist = Math.round(Math.abs(B.x - A.x));
+  const s1 = `P1 ${A.c.id} | mv:${A.mv || 'idle'}(${A.t}) | y:${Math.round(A.y)} dj:${A.dj} | inv:${A.inv} gd:${Math.round(A.gd)} | dx:${dist}`;
+  const s2 = `P2 ${B.c.id} | mv:${B.mv || 'idle'}(${B.t}) | stun:${B.stun} fall:${B.fall ? 1 : 0} jug:${B.jug} | cb:${B.combo} dmg:${Math.round(B.cdmg)}`;
+  c.setTransform(R, 0, 0, R, 0, 0);
+  c.fillStyle = 'rgba(12,10,16,.78)'; c.fillRect(6, 52, W - 12, 30);
+  c.font = '700 10px monospace'; c.textAlign = 'left';
+  c.fillStyle = '#80ff9f'; c.fillText(s1, 12, 64);
+  c.fillStyle = '#ffd89a'; c.fillText(s2, 12, 77);
+  c.restore();
+}
+function openKitModal(chIdx) {
+  const idx = chIdx >= 0 && chIdx < CHARS.length ? chIdx : 0;
+  const pick = $('kPick');
+  if (!pick.options.length) pick.innerHTML = CHARS.map((h, i) => `<option value="${i}">${h.name}</option>`).join('');
+  pick.value = String(idx);
+  $('kTitle').textContent = 'Bộ chiêu: ' + CHARS[idx].name;
+  $('kbody').innerHTML = kitContentHtml(idx, { live:false, grid:true });
+  $('kmodal').hidden = false;
+}
+let howChar = CHARS.length - 1;
+function renderHowKit(idx) {
+  howChar = idx >= 0 && idx < CHARS.length ? idx : 0;
+  $('howKitPills').innerHTML = CHARS.map((h, i) => `<button type="button" data-hk="${i}" aria-pressed="${i === howChar}">${h.name}</button>`).join('');
+  $('howKitBody').innerHTML = kitContentHtml(howChar, { live:false, grid:true });
+}
+$('howKitPills').onclick = e => { const b = e.target.closest('button[data-hk]'); if (!b) return; renderHowKit(+b.dataset.hk); };
+$('kPick').onchange = e => openKitModal(+e.target.value);
+$('kClose').onclick = () => $('kmodal').hidden = true;
+$('kmodal').onclick = e => { if (e.target === $('kmodal')) $('kmodal').hidden = true; };
+$('gbtn').onclick = e => { setGuideOpen(!guideOpen); e.currentTarget.blur(); };
+$('gClose').onclick = () => setGuideOpen(false);
+$('gPick').onchange = e => {
+  if (cfg.kind !== 'train') return;
+  cfg.c[0] = +e.target.value; store.set('me', cfg.c[0]);
+  demoQ = []; newRound(); syncGuide(); e.target.blur();
+};
+$('gbody').onclick = e => {
+  const dbg = e.target.closest('button[data-dbg]');
+  if (dbg) {
+    const k = dbg.dataset.dbg;
+    if (k === 'box') { debugBox = !debugBox; syncGuide(); }
+    else if (k === 'rage' && w) { w.f[0].rage = 100; toast('Đã nạp 100% Nộ!'); }
+    else if (k === 'near' && w) {
+      if (cfg.kind !== 'train') { setGuideOpen(false); return; }
+      w.f[0].x = Math.max(80, Math.min(STAGE - 160, w.f[1].x - 76)); w.f[0].y = 0; w.f[0].vy = 0; w.f[0].face = 1;
+      w.f[1].hp = w.f[1].c.hp; w.f[1].y = 0; w.f[1].vy = 0; w.f[1].stun = 0; w.f[1].down = 0; w.f[1].fall = false;
+      toast('Đã kéo sát bao cát (dx = 76px)!');
+    }
+    else if (k === 'dummy') { dummyMode = (dummyMode + 1) % 3; syncGuide(); }
+    dbg.blur(); return;
+  }
+  const mv = e.target.closest('button[data-mv]');
+  if (mv) {
+    const kit = KIT.getKit(CHARS[+mv.dataset.ch]), item = kit.groups.flatMap(g => g.items).find(x => x.id === mv.dataset.mv);
+    const t = item && KIT.testSeqFor(item.test);
+    if (t && cfg.kind !== 'net') triggerDemo(t.seq, t.needRage || 0, item.keys.join(' + '), item.name, mv);
+    else if (item) toast(`${item.keys.join(' + ')} — ${item.name}: ${item.note}`);
+    mv.blur(); return;
+  }
+  const cbBtn = e.target.closest('button[data-cb]');
+  if (cbBtn) {
+    const kit = KIT.getKit(CHARS[+cbBtn.dataset.ch]), item = kit.combos[+cbBtn.dataset.cb];
+    if (item && cfg.kind !== 'net') {
+      if (cfg.kind === 'train' && w && Math.abs(w.f[1].x - w.f[0].x) > 105) {
+        w.f[0].x = Math.max(80, Math.min(STAGE - 160, w.f[1].x - 72)); w.f[0].y = 0; w.f[0].vy = 0;
+      }
+      triggerDemo(item.seq, item.needRage || 0, item.keys.join(' → '), item.name, cbBtn);
+    } else if (item) toast(`${item.keys.join(' → ')} — ${item.name}`);
+    cbBtn.blur();
+  }
+};
+
 /* ---------- Trang chủ ---------- */
-$('vs').innerHTML = CHARS.map((h, i) => `<article><canvas width="400" height="400" data-v="${h.id}"></canvas><div><h2>${h.name}</h2><p>${['Đời vả cho xanh mặt nhưng trong túi lúc nào cũng thủ sẵn cục gạch. Chọc nó điên lên là nó lăn ra ăn vạ ngay tại chỗ, đứng gần chỉ có nước ăn đòn theo.', 'Ăn đấm tới tấp mà mặt vẫn cười tươi như không có chuyện gì. Bình thường hay thả tim từ xa làm màu, tới lúc căng là réo cả làng kéo sang ủi phẳng sân.', 'Nhỏ con, chạy lẹ nhưng tay ngắn tũn. Khỏi cần né cho mệt — cứ giơ mặt ra hứng trọn đòn rồi vả ngược lại, đủ nộ thì xả nguyên tia sáng chân lý chói mù mắt.', 'Hoàng thượng hệ võ đài, mặt hầm hầm như sắp đòi nợ. Chuyên cúi người né đòn rồi móc thẳng vào cằm, mà lỡ dính cú đầu trong chuỗi 7 đấm thì cứ xác định ngồi xem phim.', 'Mặt ngơ ngơ tưởng hiền lắm, ai ngờ thò tay dài ngoằng lôi cổ từ đầu bên kia sàn. Lúc sung sức còn ôm nguyên con cá khổng lồ quay như chong chóng. (Vẽ theo sticker của tác giả rednote ID 873196841.)', 'Hệ "thôi xin đấy", ném gạch hay bắn tim tới cũng xua tay trả về nơi sản xuất hết. Không thích đấm đá tay chân, giàu thì cứ gọi mưa cọc tiền thả vỡ đầu đối thủ cho nhàn.', 'Đi hơi chậm vì nặng vía, nhưng đòn nào ra đòn nấy đau điếng. Hay quăng bánh cá nảy tưng tưng phá nhịp, tới lúc tức mình là cuộn tròn biến thành xe lu cán qua cán lại.', 'Năng lượng dư thừa không biết xả đâu, cứ nhảy xoay vòng phi thẳng vào mặt người ta. Nóng máu lên là nhảy lên lái hẳn con xe tải vàng ủi không phanh.', 'Mặt liệt như mất kết nối với thế giới, đứng từ xa chỉ tay một phát cũng dính đòn. Đừng thấy nó im ỉm mà áp sát — nó gồng lên nổ hào quang là bay màu cả khúc.', 'Mắt lác nhìn hai bên nhưng tông thì chưa bao giờ trượt. Lái xe trượt lao thẳng như mất phanh, còn khi đứt xích là hoá chó điên lao vào cắn không cho thở.', 'Mặt đúng kiểu chán chẳng buồn nói chuyện, chỉ thích giải quyết bằng bạt tai. Tát lẻ đã rát mà vào chuỗi vả liên hoàn thì đối thủ chỉ biết đứng im nghe tiếng gió.', 'Ngồi mài dao cả ngày mà mặt tỉnh bơ, hỏi gì cũng im. Đứng xa thì chém gió bay tới tận nơi, còn khi nó bảo mài xong rồi đó thì chạy lẹ, không là ăn nguyên chuỗi dao phay.', 'Áo rách tả tơi, mặt mũi bất cần đời. Ném chiếc dép tổ ong bay ra rồi còn vòng về, né một lần chưa xong. Càng gần hết máu đánh càng đau, còn nó chìa bát ra xin là cả xóm quăng nồi niêu gạo mắm tới giúp.', 'Tay chân như que tăm mà cái đầu chà bá. Đánh trúng cũng cười, ăn đòn cũng cười. Phun chữ LOL càng bay xa càng to, đủ nộ thì cái đầu phồng lên cười thẳng vô mặt tới khi đối thủ nằm luôn.', 'Mặt đểu quanh năm, tay đấm nhanh tới mức chỉ thấy vệt mờ. Ăn đòn là nước mắt chảy ròng ròng, nhưng đừng vội mừng: chọc đủ nộ thì mặt nó đỏ như gạch, há miệng thét một phát là bay hết loa phường.', 'Hai tay đút túi quần từ đầu trận tới cuối trận. Ai đánh cứ đánh, nó lững thững đi xuyên qua rồi hích vai một cái. Đủ nộ thì đeo tai nghe bật lofi, cả sàn đấu chậm lại cho nó tản bộ đá dạo. (Nhân vật gốc của họa sĩ Phillip Banks.)', 'Mặt ngơ như không biết gì, tay thì lúc nào cũng giơ hai ngón. Hai má trữ đầy hạt hướng dương, phồng lên là phun liên thanh. Đủ nộ thì rủ chụp hình: đếm 1, 2, 3, nháy đèn lia lịa rồi in đối thủ thành tấm ảnh. Có nằm đo đất cũng phải peace cái đã.', 'Đi đâu cũng vác theo bức tường để dựa. Tóc mái che hết mắt, hất một cái là đối thủ bay ra xa, gạch đá cũng rớt theo. Đủ nộ thì suy: đứng dựa tường ôm trán, mây buồn trôi tới đầu đối thủ mưa cho ướt nhẹp, xong tặng thêm cú sét.', 'Đi đánh nhau mà vẫn đem theo thùng giấy để ngồi. Chọc tức là quăng luôn cái thùng úp lên đầu đối thủ. Đủ nộ thì giơ hai tay lên trời hỏi ủa gì vậy trời, dấu hỏi từ trên trời rớt xuống bôm bốp. (Nhân vật gốc: Persian Cat Room Guardian của nghệ nhân AnyaBoz.)', 'Tề Thiên Đại Thánh ghé sân đấu meme vác sẵn Gậy Như Ý. Đánh combo mượt tay kiểu Bleach vs Naruto: hất tung lên trời nối không chiến, đập nảy đất rồi lướt Tức Bộ ép góc. Bấm U phóng gậy dài, W+U cưỡi Cân Đẩu Vân phi kích, S+U nện vỡ giáp. Đủ nộ là nhổ lông thổi 72 Biến phân thân hội đồng rồi giáng Gậy Như Ý khổng lồ từ trên trời xuống!', 'Mặt điềm tĩnh vẫy tay chào nhưng bộ 7 chiêu đậm chất meme lịch sử: U ném Nồi Cơm Chung Công Xã hút nộ địch "chia đều tập thể", W+U gõ xoong đuổi chim sẻ kéo theo báo ứng châu chấu, S+U dựng Lò Thép Sân Sau nện cục gang phế phẩm vỡ giáp, Air U phóng Vệ Tinh +99999% KPI. Đủ nộ có 3 tuyệt chiêu cực thâm: I Mặt Trời Đỏ đóng dấu -9,999,999 Social Credit, W+I Đấu Tố Đại Tự Báo phá Tứ Cựu, S+I Bơi Ngửa Sông Trường Giang 15km/65 phút phá kỷ lục thế giới!', 'Áo choàng trắng tinh khôi, vòng hào quang vàng lơ lửng trên đầu nhưng đánh combo thì cực gắt. Bấm U phóng Thánh Giá Ánh Sáng, W+U thăng thiên nối không chiến, S+U gọi cột sáng phá giáp, O nổ tung tách hai bên. Đủ nộ là tung tuyệt chiêu Đóng Đinh Lên Thánh Giá gõ 3 phát búa vàng BỐP-BỐP-BỐP rồi dội cột ánh sáng thiên đường nổ tung sàn đấu!', 'Áo kaki giản dị, dép cao su, gậy trúc và nụ cười hiền từ nhưng bộ chiêu thức cực kỳ đa dạng: U nói 29 thứ tiếng bắn liên hoàn sóng chữ, W+U Hoa Sen Vàng hất tung, S+U thong thả hút thuốc lá hồi máu, Air U thả Mưa Cánh Sen. Đủ nộ có trọn 3 tuyệt chiêu lịch sử khác hẳn nhau: I đọc Tuyên Ngôn Độc Lập ("Đồng bào nghe tôi nói có rõ không?"), W+I giáng 5 Điều Bác Hồ Dạy, và S+I lái tàu Bến Nhà Rồng 1911 Ra Đi Tìm Đường Cứu Nước!'][i]}</p></div></article>`).join('');
+$('vs').innerHTML = CHARS.map((h, i) => `<article><canvas width="400" height="400" data-v="${h.id}"></canvas><div><h2>${h.name}</h2><p>${['Đời vả cho xanh mặt nhưng trong túi lúc nào cũng thủ sẵn cục gạch. Chọc nó điên lên là nó lăn ra ăn vạ ngay tại chỗ, đứng gần chỉ có nước ăn đòn theo.', 'Ăn đấm tới tấp mà mặt vẫn cười tươi như không có chuyện gì. Bình thường hay thả tim từ xa làm màu, tới lúc căng là réo cả làng kéo sang ủi phẳng sân.', 'Nhỏ con, chạy lẹ nhưng tay ngắn tũn. Khỏi cần né cho mệt — cứ giơ mặt ra hứng trọn đòn rồi vả ngược lại, đủ nộ thì xả nguyên tia sáng chân lý chói mù mắt.', 'Hoàng thượng hệ võ đài, mặt hầm hầm như sắp đòi nợ. Chuyên cúi người né đòn rồi móc thẳng vào cằm, mà lỡ dính cú đầu trong chuỗi 7 đấm thì cứ xác định ngồi xem phim.', 'Mặt ngơ ngơ tưởng hiền lắm, ai ngờ thò tay dài ngoằng lôi cổ từ đầu bên kia sàn. Lúc sung sức còn ôm nguyên con cá khổng lồ quay như chong chóng. (Vẽ theo sticker của tác giả rednote ID 873196841.)', 'Hệ "thôi xin đấy", ném gạch hay bắn tim tới cũng xua tay trả về nơi sản xuất hết. Không thích đấm đá tay chân, giàu thì cứ gọi mưa cọc tiền thả vỡ đầu đối thủ cho nhàn.', 'Đi hơi chậm vì nặng vía, nhưng đòn nào ra đòn nấy đau điếng. Hay quăng bánh cá nảy tưng tưng phá nhịp, tới lúc tức mình là cuộn tròn biến thành xe lu cán qua cán lại.', 'Năng lượng dư thừa không biết xả đâu, cứ nhảy xoay vòng phi thẳng vào mặt người ta. Nóng máu lên là nhảy lên lái hẳn con xe tải vàng ủi không phanh.', 'Mặt liệt như mất kết nối với thế giới, đứng từ xa chỉ tay một phát cũng dính đòn. Đừng thấy nó im ỉm mà áp sát — nó gồng lên nổ hào quang là bay màu cả khúc.', 'Mắt lác nhìn hai bên nhưng tông thì chưa bao giờ trượt. Lái xe trượt lao thẳng như mất phanh, còn khi đứt xích là hoá chó điên lao vào cắn không cho thở.', 'Mặt đúng kiểu chán chẳng buồn nói chuyện, chỉ thích giải quyết bằng bạt tai. Tát lẻ đã rát mà vào chuỗi vả liên hoàn thì đối thủ chỉ biết đứng im nghe tiếng gió.', 'Ngồi mài dao cả ngày mà mặt tỉnh bơ, hỏi gì cũng im. Đứng xa thì chém gió bay tới tận nơi, còn khi nó bảo mài xong rồi đó thì chạy lẹ, không là ăn nguyên chuỗi dao phay.', 'Áo rách tả tơi, mặt mũi bất cần đời. Ném chiếc dép tổ ong bay ra rồi còn vòng về, né một lần chưa xong. Càng gần hết máu đánh càng đau, còn nó chìa bát ra xin là cả xóm quăng nồi niêu gạo mắm tới giúp.', 'Tay chân như que tăm mà cái đầu chà bá. Đánh trúng cũng cười, ăn đòn cũng cười. Phun chữ LOL càng bay xa càng to, đủ nộ thì cái đầu phồng lên cười thẳng vô mặt tới khi đối thủ nằm luôn.', 'Mặt đểu quanh năm, tay đấm nhanh tới mức chỉ thấy vệt mờ. Ăn đòn là nước mắt chảy ròng ròng, nhưng đừng vội mừng: chọc đủ nộ thì mặt nó đỏ như gạch, há miệng thét một phát là bay hết loa phường.', 'Hai tay đút túi quần từ đầu trận tới cuối trận. Ai đánh cứ đánh, nó lững thững đi xuyên qua rồi hích vai một cái. Đủ nộ thì đeo tai nghe bật lofi, cả sàn đấu chậm lại cho nó tản bộ đá dạo. (Nhân vật gốc của họa sĩ Phillip Banks.)', 'Mặt ngơ như không biết gì, tay thì lúc nào cũng giơ hai ngón. Hai má trữ đầy hạt hướng dương, phồng lên là phun liên thanh. Đủ nộ thì rủ chụp hình: đếm 1, 2, 3, nháy đèn lia lịa rồi in đối thủ thành tấm ảnh. Có nằm đo đất cũng phải peace cái đã.', 'Đi đâu cũng vác theo bức tường để dựa. Tóc mái che hết mắt, hất một cái là đối thủ bay ra xa, gạch đá cũng rớt theo. Đủ nộ thì suy: đứng dựa tường ôm trán, mây buồn trôi tới đầu đối thủ mưa cho ướt nhẹp, xong tặng thêm cú sét.', 'Đi đánh nhau mà vẫn đem theo thùng giấy để ngồi. Chọc tức là quăng luôn cái thùng úp lên đầu đối thủ. Đủ nộ thì giơ hai tay lên trời hỏi ủa gì vậy trời, dấu hỏi từ trên trời rớt xuống bôm bốp. (Nhân vật gốc: Persian Cat Room Guardian của nghệ nhân AnyaBoz.)', 'Tề Thiên Đại Thánh ghé sân đấu meme vác sẵn Gậy Như Ý. Đánh combo mượt tay kiểu Bleach vs Naruto: hất tung lên trời nối không chiến, đập nảy đất rồi lướt Tức Bộ ép góc. Bấm U phóng gậy dài, W+U cưỡi Cân Đẩu Vân phi kích, S+U nện vỡ giáp. Đủ nộ là nhổ lông thổi 72 Biến phân thân hội đồng rồi giáng Gậy Như Ý khổng lồ từ trên trời xuống!', 'Mặt điềm tĩnh vẫy tay chào nhưng bộ 7 chiêu đậm chất meme lịch sử: U ném Nồi Cơm Chung Công Xã hút nộ địch "chia đều tập thể", W+U gõ xoong đuổi chim sẻ kéo theo báo ứng châu chấu, S+U dựng Lò Thép Sân Sau nện cục gang phế phẩm vỡ giáp, Air U phóng Vệ Tinh +99999% KPI. Đủ nộ có 3 tuyệt chiêu cực thâm: I Mặt Trời Đỏ đóng dấu -9,999,999 Social Credit, W+I Đấu Tố Đại Tự Báo phá Tứ Cựu, S+I Bơi Ngửa Sông Trường Giang 15km/65 phút phá kỷ lục thế giới!', 'Áo choàng trắng tinh khôi, vòng hào quang vàng lơ lửng trên đầu nhưng đánh combo thì cực gắt. Bấm U phóng Thánh Giá Ánh Sáng, W+U thăng thiên nối không chiến, S+U gọi cột sáng phá giáp, O nổ tung tách hai bên. Đủ nộ là tung tuyệt chiêu Đóng Đinh Lên Thánh Giá gõ 3 phát búa vàng BỐP-BỐP-BỐP rồi dội cột ánh sáng thiên đường nổ tung sàn đấu!', 'Áo kaki giản dị, dép cao su, gậy trúc và nụ cười hiền từ nhưng bộ chiêu thức cực kỳ đa dạng: U nói 29 thứ tiếng bắn liên hoàn sóng chữ, W+U Hoa Sen Vàng hất tung, S+U thong thả hút thuốc lá hồi máu, Air U thả Mưa Cánh Sen. Đủ nộ có trọn 3 tuyệt chiêu lịch sử khác hẳn nhau: I đọc Tuyên Ngôn Độc Lập ("Đồng bào nghe tôi nói có rõ không?"), W+I giáng 5 Điều Bác Hồ Dạy, và S+I lái tàu Bến Nhà Rồng 1911 Ra Đi Tìm Đường Cứu Nước!'][i]}</p><button type="button" class="vsKitBtn" data-vskit="${i}">Xem bộ chiêu &amp; combo</button></div></article>`).join('');
+$('vs').onclick = e => { const b = e.target.closest('button[data-vskit]'); if (!b) return; renderHowKit(+b.dataset.vskit); location.hash = '#cach-danh'; setTimeout(() => $('howKit').scrollIntoView({ behavior:'smooth', block:'start' }), 60); };
+renderHowKit(howChar);
 $('mapl').innerHTML = MAPS.map(m => `<li style="background-image:url(art/map-${m.id}.webp);--p:${m.p}">${m.name}</li>`).join('');
 const moves = () => $('moves').innerHTML = LIST.map(([n, k]) => `<tr><td>${n}</td><td>${k.map(q => q === '+' || q === '/' ? ` ${q} ` : `<kbd class="${q}">${(isT() ? TK : KEY)[q] || q}</kbd>`).join('')}</td></tr>`).join('');
 $('nick').value = store.get('nick', '') || ['Tay mơ', 'Báo thủ', 'Dân chơi', 'Gà chiến'][Math.random() * 4 | 0] + ' ' + (10 + Math.random() * 89 | 0); $('nick').onchange = () => store.set('nick', nick()); $('lv').value = String(store.get('lv', 0)); $('lv').onchange = e => store.set('lv', e.target.value);
@@ -1092,9 +1348,14 @@ const vt = () => { $('vbtn').textContent = voiceOn ? 'Voice EN: ON' : 'Voice EN:
 /* ---------- Điều khiển (WASD và Mũi tên hoàn toàn tương đương trong chế độ 1 người / online!) ---------- */
 const K1 = { KeyA:'l', KeyD:'r', KeyW:'u', KeyS:'d', KeyJ:'p', KeyK:'k', KeyL:'g', KeyU:'s', KeyI:'x', KeyO:'w', Space:'c' }, K2 = { ArrowLeft:'l', ArrowRight:'r', ArrowUp:'u', ArrowDown:'d', Comma:'p', Period:'k', Slash:'g', Semicolon:'s', Quote:'x', BracketLeft:'w', Enter:'c', Numpad1:'p', Numpad2:'k', Numpad3:'g', Numpad4:'s', Numpad5:'x', Numpad6:'w', Numpad0:'c' };
 const held = [new Map(), new Map()]; // theo dõi từng phím vật lý đang giữ để bấm S + ↓ hay W + ↑ không bị triệt nhau!
-const press = (i, k, on) => { if (on && !inp[i][k]) { edge[i][k] = 1; lat[i][k] = 'pkxsgw'.includes(k) ? 4 : 1; if (!i) { hist.push(k); if (hist.length > 24) hist.shift(); } } inp[i][k] = on; };
+const press = (i, k, on) => { if (on && !inp[i][k]) { if (!i) demoQ = []; edge[i][k] = 1; lat[i][k] = 'pxsgw'.includes(k) ? 4 : 1; if (!i) { hist.push(k); if (hist.length > 24) hist.shift(); } } inp[i][k] = on; };
 const keyOf = code => { const a = K1[code], b = K2[code]; if (!a && !b) return null; return cfg.kind === 'two' ? (b ? [1, b] : [0, a]) : [0, a || b]; };
-addEventListener('keydown', e => { if (scr !== 'fight' || fin || e.metaKey || e.ctrlKey) return; const m = keyOf(e.code); if (!m) return; e.preventDefault(); if (e.repeat) return; const [i, k] = m; let s = held[i].get(k); if (!s) held[i].set(k, s = new Set()); const was = s.size > 0; s.add(e.code); if (!was) press(i, k, true); });
+addEventListener('keydown', e => {
+  if (e.code === 'Escape' && !$('kmodal').hidden) { $('kmodal').hidden = true; return; }
+  if (scr === 'fight' && e.code === 'Tab') { e.preventDefault(); if (!e.repeat) setGuideOpen(!guideOpen); return; }
+  if (scr !== 'fight' || fin || e.metaKey || e.ctrlKey) return;
+  const m = keyOf(e.code); if (!m) return; e.preventDefault(); if (e.repeat) return; const [i, k] = m; let s = held[i].get(k); if (!s) held[i].set(k, s = new Set()); const was = s.size > 0; s.add(e.code); if (!was) press(i, k, true);
+});
 addEventListener('keyup', e => { const m = keyOf(e.code); if (!m) return; const [i, k] = m, s = held[i].get(k); if (s) { s.delete(e.code); if (s.size === 0) press(i, k, false); } else press(i, k, false); });
 addEventListener('blur', () => { inp[0] = {}; inp[1] = {}; held[0].clear(); held[1].clear(); });
 const touch = () => { if (!isT()) { document.body.classList.add('touch'); moves(); } }; if (matchMedia('(pointer:coarse)').matches) touch(); addEventListener('pointerdown', e => { if (e.pointerType === 'touch') touch(); }); moves();
@@ -1103,8 +1364,8 @@ const mv = e => { if (e.pointerId !== sid) return; const r = stick.getBoundingCl
 const off = e => { if (e.pointerId !== sid) return; sid = null; $('nub').style.transform = ''; for (const k of 'lrud') press(0, k, false); };
 stick.onpointerdown = e => { e.preventDefault(); sid = e.pointerId; stick.setPointerCapture(sid); mv(e); }; stick.onpointermove = mv; stick.onpointerup = stick.onpointercancel = off;
 document.querySelectorAll('#btns button').forEach(b => { b.onpointerdown = e => { e.preventDefault(); press(0, b.dataset.k, true); }; b.onpointerup = b.onpointercancel = b.onpointerleave = () => press(0, b.dataset.k, false); }); $('pad').oncontextmenu = e => e.preventDefault();
-// Màn đánh: bấm nhanh, bấm lệch ra khe giữa các nút hay hai ngón cùng chạm đều không được phóng to. Nút Thoát, Tắt tiếng, Tái đấu… vẫn cần cú chạm thường nên chừa ra.
-for (const e of ['touchstart', 'touchmove', 'touchend']) $('fight').addEventListener(e, v => { if (v.cancelable && (v.touches.length > 1 || !v.target.closest?.('#tools,#end'))) v.preventDefault(); }, { passive:false });
+// Màn đánh: bấm nhanh, bấm lệch ra khe giữa các nút hay hai ngón cùng chạm đều không được phóng to. Nút Thoát, Tắt tiếng, Tái đấu, Bảng chiêu… vẫn cần cú chạm thường nên chừa ra.
+for (const e of ['touchstart', 'touchmove', 'touchend']) $('fight').addEventListener(e, v => { if (v.cancelable && (v.touches.length > 1 || !v.target.closest?.('#tools,#end,#guide'))) v.preventDefault(); }, { passive:false });
 for (const e of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(e, v => { if (scr === 'fight') v.preventDefault(); }, { passive:false });
 
 /* ---------- Nhịp chạy (ổn định 60fps, không dồn khung gây giật) ---------- */

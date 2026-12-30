@@ -1,0 +1,260 @@
+// Danh mục chiêu thức, thông số cân bằng & combo chuẩn cho từng tướng (đọc số liệu trực tiếp từ CHARS và MV trong sim.js).
+(() => {
+  const r1 = v => Math.round(v * 10) / 10;
+
+  // Mô tả chiêu riêng (U), biến thể (W+U / S+U / Air U) và tuyệt chiêu (I / W+I / S+I) khớp 100% logic trong sim.js
+  const SP_INFO = {
+    xanh:   { dmg:'8', rng:'Tầm xa (vòng cung)', frm:'14/34f', note:'Ném gạch theo đường cong, vỡ khi chạm đất.' },
+    do:     { dmg:'8', rng:'Tầm xa (thẳng)', frm:'14/34f', note:'Bắn tim bay thẳng ngang tầm ngực, ép góc tốt.' },
+    meo:    { dmg:'14 (tát trả)', rng:'Phản đòn 3–21f', frm:'3–21/34f', note:'Giơ mặt hứng đòn thường/đạn: miễn sát thương, +22% nộ, tát trả cực đau! (Không đỡ đòn thấp/Nộ).' },
+    cam:    { dmg:'9', rng:'Lao 84px', frm:'11–18/34f', note:'Cúi né bất tử (khung 2–15) rồi lao móc hàm hất nhẹ.' },
+    ca:     { dmg:'7', rng:'Tay dài 261px', frm:'14–23/34f', note:'Thò tay kéo đối thủ lại sát mặt để nối combo! (Ngồi xuống sẽ né được).' },
+    ly:     { dmg:'8', rng:'100px · Phản đạn', frm:'5–22/34f', note:'Xua tay dội ngược đạn địch bay trả lại + đẩy văng cực xa.' },
+    u:      { dmg:'8', rng:'Bánh cá nảy sàn', frm:'14/34f', note:'Quăng bánh cá nảy tưng tưng phá nhịp tiếp cận.' },
+    vang:   { dmg:'9', rng:'Nhảy xoáy 82px', frm:'8–26/34f', note:'Nhảy xoay tròn vượt qua đòn thấp và đạn thấp.' },
+    hong:   { dmg:'8', rng:'Chỉ tay 250px', frm:'14–17/34f', note:'Đòn tầm cực xa gần nửa màn hình, đánh đòn cao (high).' },
+    cho:    { dmg:'8', rng:'Lướt tốc 8.6', frm:'8–25/34f', note:'Lao xe trượt tông thẳng áp sát siêu nhanh.' },
+    gau:    { dmg:'11', rng:'104px · Cực đau', frm:'12–17/34f', note:'Bước tới vả bạt tai sát thương cao nhất nhóm chiêu thường.' },
+    vit:    { dmg:'8', rng:'Sóng gió tầm trung', frm:'14/34f', note:'Chém luồng gió bay nhanh tầm trung, ép giữ khoảng cách.' },
+    rach:   { dmg:'6 + 4', rng:'Boomerang 2 lượt', frm:'14/34f', note:'Ném dép bay ra (6 DMG) rồi vòng ngược về (4 DMG). Nội tại <30% máu: +15% DMG!' },
+    que:    { dmg:'8', rng:'Lượn sóng', frm:'14/34f', note:'Phun chữ LOL lượn hình sin, bay càng xa chữ càng to.' },
+    ech:    { dmg:'15.4 (5 hit)', rng:'100px · Bất tử đầu', frm:'12–28/34f', note:'Bất tử khung 4–10, lấn tới đấm liên thanh 5 cú dồn sát thương cực cao!' },
+    chill:  { dmg:'8', rng:'Xuyên đòn 80px', frm:'14–25/34f', note:'Bất tử đi xuyên qua đòn (khung 3–20) rồi hích vai đẩy lùi.' },
+    ham:    { dmg:'11 (5 hạt)', rng:'Liên thanh · CD 1.7s', frm:'13–29/34f', note:'Phun 5 hạt hướng dương liên thanh, sau đó nhét lại vô má (100f hồi chiêu).' },
+    ngua:   { dmg:'8.5', rng:'126px · Quét đạn', frm:'10–15/34f', note:'Hất tóc quét rớt mọi đạn thường đang bay tới + đẩy lùi mạnh.' },
+    tu:     { dmg:'7.5', rng:'Úp thùng choáng 38f', frm:'14/34f', note:'Quăng thùng giấy, trúng sẽ úp lên đầu gây choáng siêu lâu (38f) dễ nối combo!' },
+    wukong: { dmg:'9', rng:'Phóng gậy 288px', frm:'9–20/34f', note:'Phóng Gậy Như Ý cực xa, phá sạch đạn thường và hất nhẹ nối Shunpo!' },
+    mao:    { dmg:'8.2', rng:'Tầm xa · Hút 12% nộ', frm:'11/34f', note:'Ném bát cơm công xã: trúng địch sẽ hút 12% nộ "chia đều tập thể"!' },
+    jesus:  { dmg:'8.5', rng:'Tầm xa · Bay thẳng', frm:'11/34f', note:'Phóng Thánh Giá Ánh Sáng bay nhanh, dễ hủy sang Shunpo áp sát.' },
+    hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
+  };
+
+  const SPU_INFO = {
+    wukong: { name:'Cân Đẩu Vân Phi Kích', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Cưỡi mây lao chéo lên trời 3 hit, bấm K nhảy đôi theo nối Air Combo!' },
+    mao:    { name:'Gõ Xoong Đuổi Chim Sẻ', dmg:'14.5 (4 hit)', rng:'110px + Đạn bồi', frm:'7/14 + 12/19f', note:'Gõ xoong hất tung + chim sẻ bay loạn + đàn châu chấu cắn bồi sát thương rất cao!' },
+    jesus:  { name:'Thăng Thiên Hất Tung', dmg:'10.6 (3 hit)', rng:'106px · Hất cao', frm:'7/13/19 · 25f', note:'Lao lên trời 3 đòn ánh sáng, bấm K để nhảy đôi đuổi theo.' },
+    hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
+    _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
+  };
+
+  const SPD_INFO = {
+    wukong: { name:'Gậy Như Ý Phá Giáp', dmg:'10.5', rng:'152px · Vỡ Giáp', frm:'12–18/30f', note:'Nện gậy tầm cực dài, đánh 1 phát vỡ giáp 100% và hất lên (K nhảy theo được!).' },
+    mao:    { name:'Lò Thép Sân Sau', dmg:'10.5', rng:'146px · Vỡ Giáp', frm:'14–22/36f', note:'Dựng lò đất nện cục gang phế phẩm vỡ giáp 100%, hất tung nối K nhảy theo.' },
+    jesus:  { name:'Cột Sáng Thiên Đường', dmg:'10', rng:'142px · Vỡ Giáp', frm:'12–18/30f', note:'Giáng cột sáng phá vỡ hoàn toàn phòng thủ địch, hất tung nối combo.' },
+    hcm:    { name:'Hút Thuốc Lá Hồi Máu', dmg:'5 (hơi cuối)', rng:'Hồi +30 HP · CD 3.5s', frm:'12/26/40 · 48f', note:'Rít 3 hơi hồi tối đa +30 HP (bị đánh là ngắt chiêu!). Hơi thứ 3 nhả khói vỡ giáp gần.' },
+    _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
+  };
+
+  const SPA_INFO = {
+    wukong: { name:'Phi Gậy Chéo Đất', dmg:'8.5', rng:'Đạn chéo · Nảy đất', frm:'8/24f', note:'Lơ lửng phóng Gậy Như Ý chéo xuống, đập đối thủ nảy đất (Ground Bounce).' },
+    mao:    { name:'Phóng Vệ Tinh +99999% KPI', dmg:'8.5', rng:'Tên lửa chéo · Nảy đất', frm:'8/24f', note:'Phóng tên lửa lúa chỉ tiêu ảo rơi chéo xuống, đập nảy đất cực an toàn.' },
+    jesus:  { name:'Thánh Giá Giáng Trần', dmg:'8', rng:'Đạn chéo · Nảy đất', frm:'8/24f', note:'Phóng Thánh Giá chéo xuống từ trên không, gây nảy đất nối combo.' },
+    hcm:    { name:'Mưa Cánh Sen Vàng', dmg:'10.9 (3 bông)', rng:'3 bông chéo · Nảy đất', frm:'7/10/13 · 24f', note:'Lơ lửng thả 3 bông sen vàng liên tiếp, bông cuối đập nảy đất (Ground Bounce)!' },
+    _def:   { name:'Không Trung Bổ Nhào', dmg:'8', rng:'Lao chéo 96px · Nảy đất', frm:'6–20/24f', note:'Lao thân chéo xuống mặt đất đập địch nảy lên để bồi thêm chiêu dưới đất.' },
+  };
+
+  const ULT_INFO = {
+    xanh:   { dmg:'~36.6 (10 hit)', rng:'Quanh người 235px', note:'Lăn ra gào khóc tạo sóng xung kích xung quanh.' },
+    do:     { dmg:'~35 (8 hit)', rng:'Cả màn hình', note:'Gọi 8 anh em lao từ sau lưng ủi thẳng qua sân.' },
+    meo:    { dmg:'~40 (7 hit)', rng:'Laser hết màn', note:'Bắn tia sáng chân lý ngang tầm đầu (ngồi thấp hoặc nhảy cao né được).' },
+    cam:    { dmg:'~42 (7 hit)', rng:'Lao 96px', note:'Trúng cú đầu sẽ khóa chuỗi 7 đấm bốc cực rát!' },
+    ca:     { dmg:'~37 (7 hit)', rng:'Quay 2 bên 138px', note:'Ôm cá khổng lồ xoay tròn vừa đi vừa quét 2 phía.' },
+    ly:     { dmg:'~36 (10 đợt)', rng:'Rơi theo địch', note:'Gọi mưa cọc tiền rơi thẳng xuống đầu đối thủ.' },
+    u:      { dmg:'~36 (5 hit)', rng:'Lăn xuyên sàn', note:'Cuộn tròn thành xe lu lăn qua lăn lại (nhảy qua hoặc đỡ được).' },
+    vang:   { dmg:'~36 (7+ hit)', rng:'Xe tải ủi sàn', note:'Lái xe tải vàng mất phanh ủi thẳng đối thủ vào góc.' },
+    hong:   { dmg:'~37 (4 đợt)', rng:'Nổ rộng 205px', note:'Tụ sáng rồi nổ 4 vòng hào quang cực rộng quanh thân.' },
+    cho:    { dmg:'~37.4 (9 hit)', rng:'Lao áp sát', note:'Hóa chó điên lao tới cắn liên hoàn không kịp thở.' },
+    gau:    { dmg:'~37.4 (9 hit)', rng:'Lao áp sát', note:'Lao vào chuỗi bạt tai liên hoàn cực uy lực.' },
+    vit:    { dmg:'~37.4 (9 hit)', rng:'Bất tử mài dao', note:'Ngồi mài dao bất tử đầu chiêu rồi lao chém liên hoàn.' },
+    rach:   { dmg:'~36 (10 món)', rng:'Mưa đồ gia dụng', note:'Chìa bát xin ăn, cả xóm quăng xoong nồi bao gạo rơi chéo.' },
+    que:    { dmg:'~36 (10 đợt)', rng:'Phun tầm xa', note:'Đầu phồng to phun liên hoàn chữ LOL khổng lồ.' },
+    ech:    { dmg:'~34.9 (10 hit)', rng:'Sóng âm 290px', note:'Thét vỡ loa quét thẳng trước mặt (không nhảy qua được).' },
+    chill:  { dmg:'~35 (6 hit)', rng:'Vòng lofi 230px', note:'Bật nhạc lofi làm chậm rồi tản bộ xuyên 2 bên đá từng phát.' },
+    ham:    { dmg:'~36.4 (7 hit)', rng:'Flash 270px', note:'Đếm 3-2-1 nháy đèn làm đứng hình rồi in thành ảnh Polaroid.' },
+    ngua:   { dmg:'~36.1 (10 hit)', rng:'Mây đuổi + Sét', note:'Mây buồn trôi bám đầu mưa liên tục rồi giáng sét cuối.' },
+    tu:     { dmg:'~35 (7 đợt)', rng:'Rơi thẳng đầu', note:'6 dấu hỏi rơi đúng vị trí địch + dấu hỏi khổng lồ cuối.' },
+    wukong: { dmg:'~33.8 (7 hit)', rng:'360px + Rơi trời', note:'6 phân thân 72 Biến hội đồng rồi giáng Gậy Như Ý khổng lồ!' },
+    mao:    { dmg:'~34.2 (8 hit)', rng:'Sóng sáng 310px', note:'Mặt Trời Đỏ chói lòa 7 đợt + đóng dấu -9,999,999 Social Credit!' },
+    jesus:  { dmg:'~31.5 (5 hit)', rng:'Khóa 340px', note:'Trói vào Thánh Giá, gõ 3 phát búa vàng BỐP-BỐP-BỐP + cột sáng thiên đường!' },
+    hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
+  };
+
+  function buildCombos(ch) {
+    const id = ch.id;
+    const spName = ch.sp;
+    const spuName = (SPU_INFO[id] || SPU_INFO._def).name;
+    const spdName = (SPD_INFO[id] || SPD_INFO._def).name;
+    const spaName = (SPA_INFO[id] || SPA_INFO._def).name;
+
+    // Mỗi bước trong seq: [số khung giữ, đối tượng phím giống sim.js (F = hướng về đối thủ)]
+    const tap = (k, n = 6, o = {}) => [[2, { ...o, [k]:1 }], [n, { ...o }]];
+
+    const list = [
+      {
+        name: 'Combo Cơ Bản → Hất Tung Không Chiến',
+        tag: '6–7 HIT · 0% Nộ',
+        keys: ['J', 'J', 'W/↑+J', 'K', 'J', 'J', 'S/↓+J'],
+        note: 'Chuỗi chuẩn Bleach vs Naruto: J-J nối W/↑+J hất tung, bấm K nhảy đuổi theo rồi đánh 2 phát trên không + S/↓+J đập nảy đất!',
+        seq: [...tap('p', 6), ...tap('p', 6), [2, { u:1, p:1 }], [6, {}], [2, { k:1, F:1 }], [7, { F:1 }], ...tap('p', 6, { F:1 }), ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]],
+      },
+      {
+        name: `Combo Quét Thấp → ${spuName} → ${spaName}`,
+        tag: '6–8 HIT · 0% Nộ',
+        keys: ['S/↓+J', 'J', 'W/↑+U', 'K', 'Không+U'],
+        note: 'Mở đòn thấp phá người đứng đỡ, nối W/↑+U bay lên trời rồi bấm K nhảy đôi + U thả Không Trung Kỹ đập nảy đất!',
+        seq: [[2, { d:1, p:1 }], [8, {}], ...tap('p', 6), [2, { u:1, s:1 }], [14, {}], [2, { k:1, F:1 }], [5, { F:1 }], [2, { s:1 }], [18, {}]],
+      },
+    ];
+
+    if (id === 'hcm') {
+      list.push({
+        name: 'Combo 29 Thứ Tiếng → Tốc Biến → Tuyên Ngôn',
+        tag: '14+ HIT · 100% Nộ',
+        keys: ['J', 'J', 'U', 'L', 'I'],
+        note: 'Đấm áp sát rồi bắn 3 sóng chữ 29 thứ tiếng, hủy L lướt áp sát rồi xả Tuyên Ngôn Độc Lập!',
+        needRage: 100,
+        seq: [...tap('p', 6), ...tap('p', 6), [2, { s:1 }], [18, {}], [2, { x:1 }], [10, {}]],
+      });
+    } else if (id === 'ca') {
+      list.push({
+        name: 'Lôi Cổ Từ Xa → Hất Tung → Không Chiến',
+        tag: '6 HIT · 0% Nộ',
+        keys: ['U', 'J', 'W/↑+J', 'K', 'J', 'S/↓+J'],
+        note: 'Dùng Tay dài lôi cổ kéo địch lại sát mặt rồi nối thẳng combo hất tung lên trời!',
+        seq: [[2, { s:1 }], [22, {}], ...tap('p', 6), [2, { u:1, p:1 }], [6, {}], [2, { k:1, F:1 }], [7, { F:1 }], ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]],
+      });
+    } else if (id === 'tu') {
+      list.push({
+        name: 'Úp Thùng Choáng 38f → Phá Giáp → Tất Sát',
+        tag: '9+ HIT · 100% Nộ',
+        keys: ['U', 'L', 'S/↓+U', 'I'],
+        note: 'Quăng thùng úp đầu choáng cực lâu, lướt L áp sát rồi bồi S/↓+U + Tuyệt chiêu!',
+        needRage: 100,
+        seq: [[2, { s:1 }], [16, {}], [2, { g:1, F:1 }], [9, {}], [2, { d:1, s:1 }], [16, {}], [2, { x:1 }], [10, {}]],
+      });
+    } else {
+      list.push({
+        name: `Phá Giáp (${spdName}) → Hủy Nhảy → Tất Sát`,
+        tag: 'Tất Sát · 100% Nộ',
+        keys: ['S/↓+U', 'K', 'J', 'S/↓+J', 'I'],
+        note: 'Chuyên trị địch ôm thủ: S/↓+U phá vỡ 100% giáp và hất lên, K nhảy theo đập nảy đất rồi xả I!',
+        needRage: 100,
+        seq: [[2, { d:1, s:1 }], [16, {}], [2, { k:1, F:1 }], [6, { F:1 }], ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [16, {}], [2, { x:1 }], [10, {}]],
+      });
+    }
+
+    list.push({
+      name: `Combo ${spName} → Tốc Biến Hủy Đòn (Shunpo Cancel)`,
+      tag: 'Ép góc · 15% Nộ',
+      keys: ['J', 'J', 'U', 'L', 'J', 'J', 'J'],
+      note: 'Hủy hoạt ảnh sau khi đánh trúng bằng L (tốn 15% nộ) để lướt dính sát người nối tiếp chuỗi J-J-J!',
+      needRage: 30,
+      seq: [...tap('p', 6), ...tap('p', 6), [2, { s:1 }], [14, {}], [2, { g:1, F:1 }], [8, {}], ...tap('p', 6), ...tap('p', 6), ...tap('p', 16)],
+    });
+
+    return list;
+  }
+
+  function getKit(ch) {
+    if (typeof ch === 'number') ch = CHARS[ch] || CHARS[0];
+    else if (typeof ch === 'string') ch = CHARS.find(x => x.id === ch) || CHARS[0];
+    const id = ch.id;
+    const p1 = mvOf(ch, 'p1'), p2 = mvOf(ch, 'p2'), p3 = mvOf(ch, 'p3');
+    const up = mvOf(ch, 'up'), sj = mvOf(ch, 'sj');
+    const jp = MV.jp, jp2 = MV.jp2, adive = MV.adive;
+    const sp = SP_INFO[id] || { dmg:'8', rng:'Tầm trung', frm:'14/34f', note:'Chiêu thức đặc trưng của nhân vật.' };
+    const spu = SPU_INFO[id] || SPU_INFO._def;
+    const spd = SPD_INFO[id] || SPD_INFO._def;
+    const spa = SPA_INFO[id] || SPA_INFO._def;
+    const ult = ULT_INFO[id] || { dmg:'~35', rng:'Tầm rộng', note:'Tuyệt chiêu riêng tốn 100% nộ.' };
+
+    const ultuName = ch.ultu || 'Thiên Phá Tuyệt Kích';
+    const ultuMeta = id === 'hcm'
+      ? { dmg:'~35.8 (5 bảng)', rng:'Khóa theo địch', note:'5 Điều Bác Hồ Dạy lần lượt giáng từ trên trời xuống đè địch, bảng 5 nổ Sao Vàng!' }
+      : id === 'mao'
+      ? { dmg:'~35 (5 khối)', rng:'Khóa theo địch', note:'Dán Đại Tự Báo & giáng 4 khối Phá Tứ Cựu liên hoàn từ trên trời!' }
+      : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
+
+    const ultdName = ch.ultd || 'Địa Chấn Cực Đại';
+    const ultdMeta = id === 'hcm'
+      ? { dmg:'~44+ (ủi sàn)', rng:'Tàu Bến Nhà Rồng', note:'Còi tàu 1911 vang lên, lái tàu viễn dương rẽ sóng ủi xuyên sân rồi bùng nổ Sao Vàng!' }
+      : id === 'mao'
+      ? { dmg:'~44+ (ủi sàn)', rng:'Bơi ngửa tốc 12.2', note:'Bơi ngửa vượt sông Trường Giang 15km/65 phút ủi xuyên toàn bộ sàn đấu!' }
+      : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
+
+    const qText = ch.q ? `Ra đòn nhanh -${ch.q.f}f · Tầm x${ch.q.rx} · DMG x${ch.q.dmg}` : 'Bộ khung chuẩn (1.0x)';
+    const passive = id === 'rach'
+      ? 'Nội tại Nghèo Rách: Dưới 30% máu tăng +15% toàn bộ sát thương!'
+      : id === 'ham'
+      ? 'Lưu ý: Phun hạt (U) hồi chiêu nhét má 1.7 giây (100 khung).'
+      : id === 'hcm'
+      ? 'Lưu ý: S/↓+U Hút Thuốc Lá Hồi +30 HP (CD 3.5s, bị đánh là ngắt chiêu).'
+      : id === 'mao'
+      ? 'Lưu ý: U Nồi Cơm Chung hút 12% nộ của địch chia đều cho bản thân.'
+      : '';
+
+    const groups = [
+      {
+        title: 'Chiêu thức riêng (Phím U)',
+        items: [
+          { id:'sp',  keys:['U'],          name:ch.sp,    dmg:sp.dmg,  rng:sp.rng,  frm:sp.frm, tag:'Chiêu riêng', note:sp.note, test:'sp' },
+          { id:'spu', keys:['W/↑', 'U'],   name:spu.name, dmg:spu.dmg, rng:spu.rng, frm:spu.frm, tag:'Hất tung · K nối', note:spu.note, test:'spu' },
+          { id:'spd', keys:['S/↓', 'U'],   name:spd.name, dmg:spd.dmg, rng:spd.rng, frm:spd.frm, tag:id === 'hcm' ? 'Hồi máu · Vỡ giáp' : 'Vỡ Giáp 100%', note:spd.note, test:'spd' },
+          { id:'spa', keys:['Không', 'U'], name:spa.name, dmg:spa.dmg, rng:spa.rng, frm:spa.frm, tag:'Nảy đất (Air)', note:spa.note, test:'spa' },
+        ],
+      },
+      {
+        title: '3 Tuyệt chiêu (100% Nộ · Phím I)',
+        items: [
+          { id:'ult',  keys:['I'],        name:ch.ult,   dmg:ult.dmg,      rng:ult.rng,      frm:'100% Nộ', tag:'Tuyệt chiêu 1', note:ult.note, test:'ult' },
+          { id:'ultu', keys:['W/↑', 'I'], name:ultuName, dmg:ultuMeta.dmg, rng:ultuMeta.rng, frm:'100% Nộ', tag:'Tuyệt chiêu 2', note:ultuMeta.note, test:'ultu' },
+          { id:'ultd', keys:['S/↓', 'I'], name:ultdName, dmg:ultdMeta.dmg, rng:ultdMeta.rng, frm:'100% Nộ', tag:'Tuyệt chiêu 3', note:ultdMeta.note, test:'ultd' },
+        ],
+      },
+      {
+        title: 'Đòn cơ bản & Di chuyển (J · K · L · O · Space)',
+        items: [
+          { id:'p123',  keys:['J', 'J', 'J'], name:'Combo 3 đòn liên hoàn', dmg:`${r1(p1.dmg)}+${r1(p2.dmg)}+${r1(p3.dmg)}`, rng:`${Math.round(p1.rx)}–${Math.round(p2.rx)}px`, frm:`${p1.on}f startup`, tag:'Cú 3 hất tung', note:'Đánh 3 nhịp cơ bản, cú thứ 3 hất tung lên trời — bấm K nhảy đuổi theo được!', test:'p123' },
+          { id:'up',    keys:['W/↑', 'J'],    name:id === 'hcm' ? 'Gậy Trúc Xung Thiên' : 'Hất Tung Lên Trời', dmg:`${r1(up.dmg)}`, rng:`${Math.round(up.rx)}px · Cao`, frm:`${up.on}–${up.off}/${up.end}f`, tag:'Anti-Air · K nối', note:'Chống nhảy và mở không chiến chuẩn BVN. W/↑ không còn nhảy nên bấm cực chuẩn!', test:'up' },
+          { id:'sj',    keys:['S/↓', 'J'],    name:id === 'hcm' ? 'Quét Dép Cao Su' : 'Đòn Quét Thấp', dmg:`${r1(sj.dmg)}`, rng:`${Math.round(sj.rx)}px · Low`, frm:`${sj.on}–${sj.off}/${sj.end}f`, tag:'Đòn thấp (Low)', note:'Bắt buộc địch phải ngồi đỡ. Trúng là nối tiếp được J hoặc W/↑+J!', test:'sj' },
+          { id:'jump',  keys:['K', 'K'],      name:'Nhảy & Double Jump', dmg:'0', rng:'Nhảy 2 tầng', frm:'Tức thì', tag:'Hủy đòn trên không', note:'K lần 1: Nhảy. K lần 2 trên không: Double Jump đổi hướng hoặc đuổi theo combo!', test:'djump' },
+          { id:'airj',  keys:['Không', 'J', 'J', 'S/↓+J'], name:'Không Chiến Nảy Đất', dmg:`${jp.dmg}+${jp2.dmg}+${adive.dmg}`, rng:'88–96px · Air', frm:'3f startup', tag:'Ground Bounce', note:'2 đòn đầu giữ lơ lửng trên không, cú S/↓+J (hoặc J thứ 3) đập đối thủ nảy bật khỏi sàn!', test:'airj' },
+          { id:'shunpo',keys:['L'],           name:'Shunpo / Tức Bộ', dmg:'0', rng:'Lướt xuyên người', frm:'8f bất tử', tag:'Hủy đòn: 15% Nộ', note:'Lướt tốc biến xuyên qua đối thủ/đạn. Bấm giữa lúc đánh trúng (tốn 15% nộ) để nối combo dài!', test:'shunpo' },
+          { id:'burst', keys:['O'],           name:'Nổ Tung Tách Hai Bên', dmg:'0', rng:'Xung kích 250px', frm:'22f bất tử', tag:'33% Nộ · Cắt combo', note:'Dùng được NGAY CẢ KHI ĐANG BỊ ĐÁNH COMBO / CHOÁNG để đẩy bật 2 bên và xóa đạn!', test:'burst' },
+          { id:'ki',    keys:['Space'],       name:'Vận Chiêu Tăng Nộ', dmg:'0', rng:'+0.48 Nộ/khung', frm:'Giữ phím', tag:'Dễ bị Phá (+20%)', note:'Giữ Space khi an toàn để nạp nộ nhanh. Bị đánh lúc đang vận sẽ dính Phá Vận Nộ (+20% DMG)!', test:'ki' },
+        ],
+      },
+    ];
+
+    return {
+      ch,
+      stats: { hp: ch.hp, spd: ch.spd, back: ch.back, qText, passive },
+      groups,
+      combos: buildCombos(ch),
+    };
+  }
+
+  // Tạo chuỗi phím thử trực tiếp cho từng nút chiêu (chạy mượt cả chiêu mặt đất lẫn chiêu trên không!)
+  function testSeqFor(id) {
+    switch (id) {
+      case 'p123':  return { seq: [[2,{p:1}],[6,{}],[2,{p:1}],[6,{}],[2,{p:1}],[18,{}]] };
+      case 'up':    return { seq: [[2,{u:1,p:1}],[18,{}]] };
+      case 'sj':    return { seq: [[2,{d:1,p:1}],[16,{}]] };
+      case 'djump': return { seq: [[2,{k:1,F:1}],[12,{F:1}],[2,{k:1,F:1}],[18,{}]] };
+      case 'airj':  return { seq: [[2,{k:1,F:1}],[8,{F:1}],[2,{p:1,F:1}],[7,{F:1}],[2,{p:1,F:1}],[7,{F:1}],[2,{d:1,p:1}],[16,{}]] };
+      case 'shunpo':return { seq: [[2,{g:1,F:1}],[12,{}]] };
+      case 'burst': return { needRage: 35, seq: [[2,{w:1}],[14,{}]] };
+      case 'ki':    return { seq: [[36,{c:1}],[4,{}]] };
+      case 'sp':    return { seq: [[2,{s:1}],[22,{}]] };
+      case 'spu':   return { seq: [[2,{u:1,s:1}],[22,{}]] };
+      case 'spd':   return { seq: [[2,{d:1,s:1}],[24,{}]] };
+      case 'spa':   return { seq: [[2,{k:1,F:1}],[10,{F:1}],[2,{s:1}],[20,{}]] };
+      case 'ult':   return { needRage: 100, seq: [[2,{x:1}],[14,{}]] };
+      case 'ultu':  return { needRage: 100, seq: [[2,{u:1,x:1}],[14,{}]] };
+      case 'ultd':  return { needRage: 100, seq: [[2,{d:1,x:1}],[14,{}]] };
+      default: return null;
+    }
+  }
+
+  window.KIT = { getKit, testSeqFor };
+})();

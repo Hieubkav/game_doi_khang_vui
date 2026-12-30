@@ -28,17 +28,17 @@ const CHARS = [
 // f: [đến khung, dáng]. on..off: khung gây sát thương. rx: tầm. hy: độ cao đòn. lv: low phải ngồi đỡ, high phải đứng đỡ.
 // next: phím nối đòn (chuẩn combo Bleach vs Naruto: J-J-J, W+J hất tung nhảy theo Air Combo, S+J quét hất, L Shunpo hủy đòn, U/W+U/S+U/Air U chiêu biến thể, O Thế thân).
 const MV = {
-  p1:{ f:[[4,'pw'],[10,'punch'],[99,'pf']], on:5, off:8, end:17, dmg:4, rx:86, hy:-72, stun:20, kb:2.2, next:{ p:'p2', k:'k2', up:'up', dn:'sj' } },
-  p2:{ f:[[4,'pw'],[10,'punch'],[99,'pf']], on:5, off:8, end:18, dmg:4.5, rx:90, hy:-72, stun:22, kb:2.4, next:{ p:'p3', k:'k3', up:'up', dn:'sj' } },
+  p1:{ f:[[4,'pw'],[10,'punch'],[99,'pf']], on:5, off:8, end:17, dmg:4, rx:86, hy:-72, stun:20, kb:2.2, next:{ p:'p2', up:'up', dn:'sj' } },
+  p2:{ f:[[4,'pw'],[10,'punch'],[99,'pf']], on:5, off:8, end:18, dmg:4.5, rx:90, hy:-72, stun:22, kb:2.4, next:{ p:'p3', up:'up', dn:'sj' } },
   p3:{ f:[[5,'crouch'],[20,'upper'],[99,'idle']], on:6, off:12, end:30, dmg:8, rx:82, hy:-80, stun:24, kb:1.8, lift:10, big:1, jc:1 },
-  k1:{ f:[[6,'pw'],[15,'kick'],[99,'idle']], on:7, off:11, end:24, dmg:7, rx:98, hy:-84, stun:22, kb:3.2, next:{ p:'p2', k:'sw', up:'up', dn:'sw' } },
-  k2:{ f:[[5,'pw'],[14,'kick'],[99,'idle']], on:6, off:10, end:23, dmg:6, rx:98, hy:-76, stun:22, kb:2.8, next:{ p:'p3', k:'sw', up:'up', dn:'sw' } },
+  k1:{ f:[[6,'pw'],[15,'kick'],[99,'idle']], on:7, off:11, end:24, dmg:7, rx:98, hy:-84, stun:22, kb:3.2, next:{ p:'p2', up:'up', dn:'sj' } },
+  k2:{ f:[[5,'pw'],[14,'kick'],[99,'idle']], on:6, off:10, end:23, dmg:6, rx:98, hy:-76, stun:22, kb:2.8, next:{ p:'p3', up:'up', dn:'sj' } },
   k3:{ f:[[6,'pw'],[18,'kick'],[99,'idle']], on:7, off:11, end:28, dmg:9, rx:104, hy:-76, stun:24, kb:7.6, lift:5.5, big:1 },
   up:{ f:[[4,'crouch'],[20,'upper'],[99,'idle']], on:5, off:13, end:32, dmg:7.5, rx:82, hy:-96, tall:1, stun:24, kb:1.5, lift:10.6, big:1, jc:1 },
-  sj:{ f:[[4,'crouch'],[13,'sweep'],[99,'crouch']], on:5, off:10, end:23, dmg:5.5, rx:96, hy:-26, lv:'low', stun:22, kb:2.0, lift:5.6, duck:1, next:{ p:'p2', k:'k2', up:'up' } },
+  sj:{ f:[[4,'crouch'],[13,'sweep'],[99,'crouch']], on:5, off:10, end:23, dmg:5.5, rx:96, hy:-26, lv:'low', stun:22, kb:2.0, lift:5.6, duck:1, next:{ p:'p2', up:'up' } },
   sw:{ f:[[6,'crouch'],[17,'sweep'],[99,'crouch']], on:7, off:11, end:27, dmg:6, rx:104, hy:-14, lv:'low', stun:19, kb:2.5, lift:4.2, duck:1 },
-  jp:{ f:[[4,'pw'],[14,'punch'],[99,'jump']], on:3, off:11, end:18, dmg:5, rx:88, hy:-50, lv:'high', stun:22, kb:1.5, lift:5.4, air:1, hover:1, next:{ p:'jp2', k:'jk', dn:'adive' } },
-  jp2:{ f:[[3,'pw'],[13,'kick'],[99,'jump']], on:3, off:11, end:19, dmg:5.5, rx:94, hy:-54, lv:'high', stun:23, kb:1.8, lift:5.2, air:1, hover:1, next:{ p:'adive', k:'jk', dn:'adive' } },
+  jp:{ f:[[4,'pw'],[14,'punch'],[99,'jump']], on:3, off:11, end:18, dmg:5, rx:88, hy:-50, lv:'high', stun:22, kb:1.5, lift:5.4, air:1, hover:1, jc:1, next:{ p:'jp2', dn:'adive' } },
+  jp2:{ f:[[3,'pw'],[13,'kick'],[99,'jump']], on:3, off:11, end:19, dmg:5.5, rx:94, hy:-54, lv:'high', stun:23, kb:1.8, lift:5.2, air:1, hover:1, jc:1, next:{ p:'adive', dn:'adive' } },
   adive:{ f:[[4,'tw'],[18,'sweep'],[99,'jump']], on:5, off:17, end:99, dmg:7.5, rx:96, hy:-46, lv:'high', stun:26, kb:2.2, slam:1, big:1, air:1 },
   jk:{ f:[[99,'kick']], on:4, off:16, end:26, dmg:7, rx:92, hy:-45, lv:'high', stun:22, kb:4.8, lift:4.8, air:1 },
   fk:{ f:[[5,'crouch'],[99,'kick']], on:7, off:26, end:99, dmg:10, rx:88, hy:-55, stun:22, kb:6, lift:6, big:1, air:1, sp:1 },
@@ -69,7 +69,7 @@ const mvOf = (c, k) => { const b = MV[k]; if (!c.q || !b.dmg || b.air || k === '
 const SCALE = [1]; for (let i = 1; i < 16; i++) SCALE.push(SCALE[i - 1] * .89);
 const STAGE = 1000, G = .55;
 
-const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, ut:0 });
+const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, dj:0, jk:0, ut:0 });
 const world = (a, b, view = 640) => ({ t:0, stop:0, dark:0, f:[mk(a, STAGE/2 - 85, 1), mk(b, STAGE/2 + 85, -1)], pr:[], ev:[], time:99 * 60, over:false, view });
 const ev = (w, t, o = {}) => w.ev.push({ t, ...o });
 const idx = (w, f) => w.f.indexOf(f);
@@ -127,22 +127,16 @@ const seq = (A, w, a, b, n) => { const q = A.tok, y = q.at(-1), x = q.at(-2); re
 // ↓ rồi → trong 28 khung, cho phép bấm hơi lố tay (giữ song song với nút U chuẩn BVN!)
 const qcf = (A, w) => { let i = A.tok.length; while (i-- && w.t - A.tok[i].t < 28) if (A.tok[i].k === 'D') return A.tok.slice(i + 1).some(z => z.k === 'F'); return false; };
 const canSp = (w, A) => w.t >= A.nap && !w.pr.some(p => p.o === A && !MUA(p));
-// Đọc phím thành chiêu (chuẩn BVN: W/↑ và S/↓ có vùng đệm 6 khung + hủy nhảy sớm + Tuyệt chiêu I / W+I / S+I dùng được cả dưới đất lẫn trên không!).
+// Đọc phím thành chiêu (chuẩn BVN: W/↑ KHÔNG nhảy mà chỉ chọn hướng chiêu, K = Nhảy & Nhảy đôi Double Jump! Tuyệt chiêu I / W+I / S+I dùng được cả dưới đất lẫn trên không).
 function command(w, A, e) {
   const up = !!(A.inp.u || A.dirU > 0), dn = !!(A.inp.d || A.dirD > 0);
-  const earlyJump = A.y < 0 && A.jt > 0 && A.jt <= 10 && A.vy < -2;
-  if ((e.x || (e.p && A.inp.k) || (e.k && A.inp.p)) && A.rage >= 100) {
-    A.y = 0; A.vy = 0; A.jt = 0;
+  if (e.x && A.rage >= 100) {
+    A.y = 0; A.vy = 0; A.jt = 0; A.dj = 0;
     return up ? 'ultu' : dn ? 'ultd' : 'ult';
   }
   if (A.y < 0) {
-    if (earlyJump && up) {
-      if (e.s) { A.y = 0; A.vy = 0; A.jt = 0; return 'spu'; }
-      if (e.p) { A.y = 0; A.vy = 0; A.jt = 0; return 'up'; }
-    }
     if (e.s && !A.airSp) return 'spa';
     if (e.p) return dn ? 'adive' : 'jp';
-    if (e.k) return 'jk';
     return null;
   }
   if (e.s) {
@@ -152,10 +146,25 @@ function command(w, A, e) {
     return null;
   }
   if (e.p && qcf(A, w) && canSp(w, A)) return 'sp';
-  if (e.k && seq(A, w, 'F', 'F', 24)) return 'fk';
   if (e.p) return up ? 'up' : dn ? 'sj' : 'p1';
-  if (e.k) return dn ? 'sw' : 'k1';
   return null;
+}
+// Nhảy (K) & Nhảy đôi Double Jump (K lần 2 trên không)
+function doJump(w, A, raw, cancel = false) {
+  const air = A.y < 0;
+  if (air && A.dj >= 1) return false;
+  A.ch = 0; A.mv = null; A.duck = false; A.jk = 0;
+  const dir = (raw.r ? 1 : 0) - (raw.l ? 1 : 0);
+  if (air) {
+    A.dj = 1; A.vy = -9.8;
+    A.vx = dir ? dir * 4.2 : (cancel ? A.face * 3.4 : A.vx * .5);
+    ev(w, 'djump', { x:A.x, y:A.y });
+  } else {
+    A.dj = 0; A.jt = 1; A.vy = cancel ? -10.8 : -10.6; A.y = -1;
+    A.vx = dir ? dir * 3.8 : (cancel ? A.face * 3.8 : 0);
+    ev(w, 'jump', { x:A.x });
+  }
+  return true;
 }
 
 // Nổ Tung Tách Hai Bên (Burst - nút O): tốn 1/3 cây nộ, tạo sóng xung kích đẩy bật 2 bên tách nhau ra, cắt đứt combo bị đánh chay tới chết!
@@ -243,6 +252,7 @@ function act(w, A, D, e) {
       }
     }
     if (A.did && e.g && A.rage >= 15) { shunpo(w, A, true); return; }
+    if (A.did && e.k && doJump(w, A, A.inp, true)) return;
     if (A.did && e.x && A.rage >= 100) { fire(w, A, A.inp.u ? 'ultu' : A.inp.d ? 'ultd' : 'ult'); return; }
   } else if (k === 'spd') { // S+U: Hút Thuốc Lá Hồi Máu (hcm) / Lò Thép Sân Sau (mao) / Phá Giáp Trảm (khác)
     const wk = A.c.id === 'wukong', mao = A.c.id === 'mao', js = A.c.id === 'jesus', hcm = A.c.id === 'hcm';
@@ -267,7 +277,7 @@ function act(w, A, D, e) {
       }
       if (A.did === 1) {
         if (e.g && A.rage >= 15) { shunpo(w, A, true); return; }
-        if (e.u && A.y === 0) { A.mv = null; A.duck = false; A.vy = -10.5; A.y = -1; A.jt = 1; A.vx = A.face * 3.6; ev(w, 'jump', { x:A.x }); return; }
+        if (e.k && A.y === 0 && doJump(w, A, A.inp, true)) return;
         if (e.x && A.rage >= 100) { fire(w, A, A.inp.u ? 'ultu' : A.inp.d ? 'ultd' : 'ult'); return; }
       }
     } else {
@@ -278,7 +288,7 @@ function act(w, A, D, e) {
       }
       if (A.did === 1) {
         if (e.g && A.rage >= 15) { shunpo(w, A, true); return; }
-        if (e.u && A.y === 0) { A.mv = null; A.duck = false; A.vy = -10.5; A.y = -1; A.jt = 1; A.vx = A.face * 3.6; ev(w, 'jump', { x:A.x }); return; }
+        if (e.k && A.y === 0 && doJump(w, A, A.inp, true)) return;
         if (e.x && A.rage >= 100) { fire(w, A, A.inp.u ? 'ultu' : A.inp.d ? 'ultd' : 'ult'); return; }
       }
     }
@@ -678,14 +688,14 @@ function act(w, A, D, e) {
     else if (!m.air) { A.vx *= .82; if (t === m.on - 1) A.vx += A.face * (m.big ? 3.2 : 2.1); }
     const h = A.y + m.hy;
     if (!A.did && t >= m.on && t <= m.off && dx > -18 && dx < m.rx && h > D.y - bodyH(D) - (m.tall ? 76 : 16) && h < D.y + 18) { A.did = land(w, A, D, m); A.hitT = t; }
-    if (A.did) { // Hủy đòn kiểu Bleach vs Naruto: nối combo, Jump Cancel lên trời, Shunpo Cancel áp sát, hoặc hủy sang chiêu/nộ!
+    if (A.did) { // Hủy đòn kiểu Bleach vs Naruto: nối combo, Jump Cancel / Double Jump (K), Shunpo Cancel áp sát, hoặc hủy sang chiêu/nộ!
       if (e.g && A.rage >= 15) { shunpo(w, A, true); return; }
       const c = command(w, A, e);
       if (isUlt(c) || (c && MV[c].sp && (!m.air || c === 'spa'))) { fire(w, A, c); return; }
       const up = !!(A.inp.u || A.dirU > 0), dn = !!(A.inp.d || A.dirD > 0);
-      const n = m.next && (e.p ? (up && m.next.up ? m.next.up : dn && m.next.dn ? m.next.dn : m.next.p) : e.k ? m.next.k : null);
+      const n = m.next && e.p ? (up && m.next.up ? m.next.up : dn && m.next.dn ? m.next.dn : m.next.p) : null;
       if (n) { start(w, A, n); return; }
-      if (m.jc && e.u && A.y === 0) { A.mv = null; A.duck = false; A.vy = -10.8; A.y = -1; A.jt = 1; A.vx = A.face * 3.8; ev(w, 'jump', { x:A.x }); return; }
+      if (m.jc && e.k && doJump(w, A, A.inp, true)) return;
     }
   }
   if (m.air && k !== 'fk' && k !== 'spa' && k !== 'jp' && k !== 'jp2' ? A.y >= 0 : k === 'fk' ? t > 8 && A.y >= 0 : (m.air && A.y >= 0) || t >= het(A, k, m)) { A.mv = null; A.duck = false; if (k === 'fk') { A.vx = 0; A.bsl = 0; A.rec = A.did === 1 ? 4 : 14; } }
@@ -696,15 +706,15 @@ function fire(w, A, c) {
   if (isUlt(c)) { A.rage = 0; A.vx = 0; A.ut = 0; w.stop = 62; w.dark = 62; ev(w, 'ult', { who:idx(w, A), k:c }); }
 }
 
-// Đọc phím cả khi hình đang khựng, nếu không phím bấm nhanh sẽ bị nuốt. Phím đòn bấm sớm xếp hàng tối đa 14 khung.
+// Đọc phím cả khi hình đang khựng, nếu không phím bấm nhanh sẽ bị nuốt. Phím đòn bấm sớm xếp hàng tối đa 14 khung; K là phím Nhảy / Double Jump.
 function read(w, A, raw) {
   const p = A.pv, on = k => raw[k] && (!p[k] || raw.E?.[k]); A.inp = raw; A.pv = raw; A.q ||= [];
   const F = A.face > 0 ? 'r' : 'l', B = A.face > 0 ? 'l' : 'r';
   for (const [k, n] of [['d', 'D'], ['u', 'U'], [F, 'F'], [B, 'B']]) if (on(k)) A.tok.push({ k:n, t:w.t }); if (A.tok.length > 6) A.tok.shift();
-  for (const k of ['p', 'k', 'x', 's', 'g', 'w']) if (on(k) && A.q.length < 4) A.q.push({ k, n:14 });
+  for (const k of ['p', 'x', 's', 'g', 'w']) if (on(k) && A.q.length < 4) A.q.push({ k, n:14 });
   if (raw.u) A.dirU = 6; else if (A.dirU > 0) A.dirU--;
   if (raw.d) A.dirD = 6; else if (A.dirD > 0) A.dirD--;
-  if (on('u')) A.ju = 4;
+  if (on('k')) A.jk = 6;
   A.edge = { F:on(F), B:on(B) };
 }
 function stepF(w, A, D, raw) {
@@ -715,7 +725,7 @@ function stepF(w, A, D, raw) {
   if (A.q.some(z => z.k === 'w')) e.w = true;
   if (A.q.some(z => z.k === 'g')) e.g = true;
   if (A.q.some(z => z.k === 'x')) e.x = true;
-  if (A.ju > 0) { A.ju--; e.u = true; }
+  if (A.jk > 0) { A.jk--; e.k = true; }
   if (A.inv > 0) A.inv--; if (A.rec > 0) A.rec--; if (A.shCd > 0) A.shCd--; if (A.gd > 0 && !A.bs) A.gd = Math.max(0, A.gd - .22);
   if (A.up && !A.stun) A.up = 0;
   const alive = A.hp > 0 && !w.over, was = A.mv;
@@ -743,7 +753,7 @@ function stepF(w, A, D, raw) {
       A.combo = 0; A.face = D.x >= A.x ? 1 : -1;
       const c = A.rec > 0 ? null : command(w, A, e);
       if (c) fire(w, A, c);
-      else if (e.u && !A.rec) { A.ch = 0; A.vy = -10.4; A.y = -1; A.jt = 1; A.vx = ((raw.r ? 1 : 0) - (raw.l ? 1 : 0)) * 3.4; A.duck = false; ev(w, 'jump', { x:A.x }); }
+      else if (e.k && !A.rec) doJump(w, A, raw, false);
       else if (raw.c && !A.rec && A.rage < 100 && !raw.l && !raw.r && !raw.d) {
         // Giữ Space để vận chiêu tăng nộ (nếu bị đánh trúng sẽ bị phá ngay!)
         A.ch++; A.duck = false; A.vx *= .7;
@@ -758,7 +768,12 @@ function stepF(w, A, D, raw) {
         if (A.dash > 0) { A.dash--; v = A.face * 6.4; } else if (A.dash < 0) { A.dash++; v = -A.face * 5.6; }
         A.vx += (v - A.vx) * .5; if (dir && !A.duck) A.walk += .13 * fw;
       }
-    } else { A.ch = 0; const c = command(w, A, e); if (c) fire(w, A, c); }
+    } else {
+      A.ch = 0;
+      const c = command(w, A, e);
+      if (c) fire(w, A, c);
+      else if (e.k && A.dj < 1 && A.jt >= 3) doJump(w, A, raw, false);
+    }
   } else A.ch = 0;
   if (A.mv && A.mv !== was) A.q = isUlt(A.mv) ? [] : A.q.slice(1);
   A.x += isUlt(A.mv) ? A.vx * .52 : A.vx;
@@ -770,7 +785,7 @@ function stepF(w, A, D, raw) {
       A.y = -1; A.vy = -8.6; A.bounce = 0; A.bounced = 1; A.stun = 30; A.vx *= .55;
       ev(w, 'bounce', { x:A.x });
     } else {
-      A.y = 0; A.vy = 0; A.airSh = 0; A.airSp = 0;
+      A.y = 0; A.vy = 0; A.airSh = 0; A.airSp = 0; A.dj = 0;
       if (f) { A.fall = false; A.stun = 0; A.down = A.hp > 0 ? 34 : 999; A.vx *= .5; ev(w, 'thud', { x:A.x }); }
     }
   }
@@ -905,17 +920,17 @@ function bot(lv, rnd = Math.random) {
       else if (cat && d < 130 && !D.mv && r > 1 - grd * .2) q = ball;
       else if (d < (cat ? 76 : wk ? 102 : 90) && r < aggr) {
         const c = rnd();
-        if (c < .24 && lv) q = [...tap('p', 7), ...tap('p', 7), [2, { u:1, p:1 }], [7, {}], [2, { u:1 }], [8, {}], ...tap('p', 7), [2, { d:1, p:1 }], [16, {}]]; // BVN Air Launch combo!
-        else if (c < .42) q = [...tap('p'), ...tap('p'), ...tap('p', 18)];
-        else if (c < .58) q = [...tap('p'), ...tap('p'), ...tap('k', 16)];
-        else if (c < .72 && lv && !cat) q = [...tap('p', 7), ...tap('p', 5), [2, { s:1 }], [16, {}]];
-        else if (c < .84) q = [[2, { u:1, s:1 }], [20, {}]];
-        else if (c < .93) q = [[3, { d:1 }], [2, { d:1, k:1 }], [18, {}]];
+        if (c < .26 && lv) q = [...tap('p', 7), ...tap('p', 7), [2, { u:1, p:1 }], [7, {}], [2, { k:1 }], [8, {}], ...tap('p', 7), [2, { d:1, p:1 }], [16, {}]]; // BVN Air Launch combo (K nhảy theo)!
+        else if (c < .46) q = [...tap('p'), ...tap('p'), ...tap('p', 18)];
+        else if (c < .60) q = [[2, { d:1, p:1 }], [8, {}], ...tap('p', 7), [2, { u:1, p:1 }], [16, {}]];
+        else if (c < .74 && lv && !cat) q = [...tap('p', 7), ...tap('p', 5), [2, { s:1 }], [16, {}]];
+        else if (c < .86) q = [[2, { u:1, s:1 }], [20, {}]];
+        else if (c < .94) q = [[3, { d:1 }], [2, { d:1, p:1 }], [18, {}]];
         else q = [...tap('p', 12)];
       }
-      else if (d > 170 && r < aggr * .48) q = near ? (lv && rnd() < .55 ? [[2, { g:1, F:1 }], [8, {}]] : [[2, { F:1 }], [2, {}], [2, { F:1 }], [2, { F:1, k:1 }], [20, {}]]) : ball;
+      else if (d > 170 && r < aggr * .48) q = near ? (lv && rnd() < .55 ? [[2, { g:1, F:1 }], [8, {}]] : [[2, { F:1 }], [2, {}], [2, { F:1 }], [8, { F:1 }], [2, { p:1 }], [16, {}]]) : ball;
       else if (d > 110 && d < 230 && r < aggr * .3) q = [[2, { g:1, F:1 }], [10, {}]];
-      else if (d < 190 && r < aggr * .38) q = [[3, { u:1, F:1 }], [14, { F:1 }], [2, { k:1 }], [12, {}]];
+      else if (d < 190 && r < aggr * .38) q = [[3, { k:1, F:1 }], [12, { F:1 }], [2, { p:1 }], [12, {}]];
       else if (cat && d < 100) q = [[4, { F:1 }]]; // tay ngắn nên phải áp sát thêm
       else q = [[8 + rnd() * 14 | 0, rnd() < .74 ? { F:1 } : { B:1 }]];
     }
@@ -924,6 +939,6 @@ function bot(lv, rnd = Math.random) {
 }
 // Trùm thứ n (tính từ 0) của chế độ đánh boss: nhân vật k nhưng trâu hơn và đánh đau hơn, càng về sau càng gắt
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(720, 260 + n * 40), pow:Math.min(1.8, 1 + n * .06), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
-if (typeof module !== 'undefined') module.exports = { CHARS, MV, world, step, bot, pose, trum, gayL, BURST, isUlt };
+if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt };
 
-const BAN = 'hcm-bvn-6';
+const BAN = 'hcm-bvn-7';
