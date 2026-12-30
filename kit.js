@@ -36,7 +36,7 @@
     mao:    { name:'Gõ Xoong Đuổi Chim Sẻ', dmg:'14.5 (4 hit)', rng:'110px + Đạn bồi', frm:'7/14 + 12/19f', note:'Gõ xoong hất tung + chim sẻ bay loạn + đàn châu chấu cắn bồi sát thương rất cao!' },
     jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ ăn sét trời kèm câu "MÀY THÌ BIẾT CÁI CHÚA GÌ?!" + Chúa hồi +8 HP & +20% Nộ!' },
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
-    khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (8 khi phục kích)', rng:'Lưu vĩnh viễn · CD 1.5s', frm:'18/38f · Chậm', note:'Cài bụi rậm lấp ló giáo mác lưu MÃI trên sân! Địch giẫm trúng hoặc bị gió thổi vào sẽ bị lính xổ ra chém trói chân 44f (cháy lửa nổ 10 DMG!).' },
+    khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (8 phục kích · 20 khi cháy nổ!)', rng:'Lưu vĩnh viễn · CD 1.5s', frm:'18/38f · Chậm', note:'Cài bụi rậm lấp ló giáo mác lưu MÃI trên sân! Địch giẫm trúng hoặc bị gió thổi vào sẽ bị lính xổ ra chém trói chân 44f (châm lửa nổ siêu thốn 20 DMG!).' },
     qin:    { name:'Binh Mã Dũng Xuất Chinh', dmg:'8.6 + Lính 7.5', rng:'Triệu hồi quân + Hất tung', frm:'8/15 · 28f · Đổi nền', note:'Đổi nền Địa Cung, hất tung nối K và triệu hồi Tượng Binh Mã Dũng cầm giáo hành quân đẩy lùi địch ép sát Trường Thành!' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };
@@ -46,7 +46,7 @@
     mao:    { name:'Lò Thép Sân Sau', dmg:'10.5', rng:'146px · Vỡ Giáp', frm:'14–22/36f', note:'Dựng lò đất nện cục gang phế phẩm vỡ giáp 100%, hất tung nối K nhảy theo.' },
     jesus:  { name:'Đi Bộ Trên Mặt Nước', dmg:'10', rng:'Lướt sóng 146px · Vỡ Giáp', frm:'11–19/30f', note:'Trượt sóng ung dung trên mặt nước làm cá nhảy tung tóe, phá vỡ 100% giáp và hất tung nối K nhảy theo!' },
     hcm:    { name:'Hút Thuốc Lá Hồi Máu', dmg:'5 (hơi cuối)', rng:'Hồi +30 HP · CD 3.5s', frm:'12/26/40 · 48f', note:'Rít 3 hơi hồi tối đa +30 HP (bị đánh là ngắt chiêu!). Hơi thứ 3 nhả khói vỡ giáp gần.' },
-    khongminh: { name:'Rải Bãi Cỏ Khô & Dầu Lửa', dmg:'1 (8.5 khi bùng lửa)', rng:'Lưu vĩnh viễn · CD 1.4s', frm:'18/38f · Chậm', note:'Rải cỏ tẩm dầu lưu MÃI trên sàn làm địch đi chậm 35%! Chạm Đèn Trời/Lửa sẽ bùng cháy hất tung và LAN CHÁY dây chuyền toàn bộ Cỏ & Phục Binh gần đó!' },
+    khongminh: { name:'Rải Bãi Cỏ Khô & Dầu Lửa', dmg:'1 (17 khi bùng nổ!)', rng:'Lưu vĩnh viễn · CD 1.4s', frm:'18/38f · Chậm', note:'Rải cỏ tẩm dầu lưu MÃI trên sàn làm địch đi chậm 35%! Chạm Đèn Trời/Lửa sẽ bùng nổ 17 DMG hất tung và LAN CHÁY dây chuyền toàn bộ Cỏ & Phục Binh gần đó!' },
     qin:    { name:'Vạn Lý Trường Thành', dmg:'9.5 (Vỡ Giáp)', rng:'Dựng Tường 8s (3 HP)', frm:'13/34f · Đổi nền', note:'Đổi nền Phong Hỏa và dựng Tường Vạn Lý Trường Thành thật ngay trên sân: phá giáp 100%, chặn đường chạy & cản đạn đối thủ!' },
     _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
   };
@@ -56,7 +56,7 @@
     mao:    { name:'Phóng Vệ Tinh +99999% KPI', dmg:'8.5', rng:'Tên lửa chéo · Nảy đất', frm:'8/24f', note:'Phóng tên lửa lúa chỉ tiêu ảo rơi chéo xuống, đập nảy đất cực an toàn.' },
     jesus:  { name:'Hóa 5 Bánh Mì 2 Cá', dmg:'10.4 (4 món)', rng:'Mưa Buffet · Nảy đất', frm:'6/9/12/15 · 24f', note:'Lơ lửng phát quà bánh mì & cá nướng rơi chéo rải thảm, miếng cuối đập nảy đất (Ground Bounce)!' },
     hcm:    { name:'Mưa Cánh Sen Vàng', dmg:'10.9 (3 bông)', rng:'3 bông chéo · Nảy đất', frm:'7/10/13 · 24f', note:'Lơ lửng thả 3 bông sen vàng liên tiếp, bông cuối đập nảy đất (Ground Bounce)!' },
-    khongminh: { name:'Treo Đèn Trời Khổng Minh', dmg:'2 (7.5 khi nổ lửa)', rng:'Treo vĩnh viễn · CD 1.4s', frm:'14/30f · Chậm', note:'Treo Đèn Trời lửa lơ lửng MÃI trên không! Địch nhảy chạm sẽ bị đập rơi, hoặc bấm U Gió Đông thổi đèn rơi xuống châm cháy Bãi Cỏ & Bụi Phục Binh!' },
+    khongminh: { name:'Treo Đèn Trời Khổng Minh', dmg:'2 (13–15 khi nổ lửa!)', rng:'Treo vĩnh viễn · CD 1.4s', frm:'14/30f · Chậm', note:'Treo Đèn Trời lửa lơ lửng MÃI trên không! Địch nhảy chạm nổ 13 DMG, hoặc bấm U Gió Đông thổi đèn rơi nổ 15 DMG châm cháy dây chuyền Bãi Cỏ & Bụi Phục Binh!' },
     qin:    { name:'Uống Tiên Đan Thủy Ngân', dmg:'7.5 (Tự mất 5 HP)', rng:'+28 Nộ · Tốc +25% (4s)', frm:'9/28f · Nảy đất', note:'Tu Bầu Thủy Ngân cười điên 1998! Tự mất nhẹ 5 HP đổi ngay +28% Nộ (để xả Tuyệt chiêu tích Thực Thể nhanh hơn), tăng tốc 4s và vẩy thủy ngân đập nảy đất!' },
     _def:   { name:'Không Trung Bổ Nhào', dmg:'8', rng:'Lao chéo 96px · Nảy đất', frm:'6–20/24f', note:'Lao thân chéo xuống mặt đất đập địch nảy lên để bồi thêm chiêu dưới đất.' },
   };
@@ -85,7 +85,7 @@
     mao:    { dmg:'~34.2 (8 hit)', rng:'Sóng sáng 310px', note:'Mặt Trời Đỏ chói lòa 7 đợt + đóng dấu -9,999,999 Social Credit!' },
     jesus:  { dmg:'~34 (7 hit)', rng:'Thánh Giá 360px', note:'Giáng Thánh Giá khổng lồ ghim địch, đóng liên hoàn 5 cây đinh vàng (2 tay, 2 chân, đinh chốt giữa) rồi nổ cột sáng cầu vồng AMEN!' },
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
-    khongminh: { dmg:'14 (+6.5 / mỗi đồ)', rng:'Hút Bát Quái 320px', note:'Đánh trần rất yếu (14 DMG) nhưng hút địch vào tâm vòng Bát Quái và KÍCH HOẠT TẤT CẢ Cỏ/Phục Binh/Đèn Trời trên sân hội đồng cùng lúc!' },
+    khongminh: { dmg:'18 (+13 / mỗi đồ nổ!)', rng:'Hút Bát Quái 320px', note:'Đánh trần yếu (18 DMG) nhưng hút địch vào tâm vòng Bát Quái và KÍCH NỔ TẤT CẢ Cỏ/Phục Binh/Đèn Trời trên sân hội đồng (+13 DMG/món)!' },
     qin:    { dmg:'~36 (+6 khi MAX Rồng)', rng:'Đổi nền Biển Lửa Hàm Dương', note:'Biến toàn sân thành Biển Lửa Đốt Sách Chôn Nho: sách cổ bốc cháy bay xoáy kín nền trời, mở hố sụp rồi mưa sách lửa giáng liên hoàn!' },
   };
 
@@ -270,7 +270,7 @@
       : id === 'jesus'
       ? { dmg:'~36–39 (ủi sàn)', rng:'Bàn Tiệc 12 Môn Đồ', note:'Dựng nguyên Bữa Tiệc Ly đầy bánh mì rượu vang & 12 môn đồ cổ vũ ủi xuyên sàn đấu + nổ cầu vồng 7 sắc!' }
       : id === 'khongminh'
-      ? { dmg:'14 (+7 / mỗi đồ)', rng:'Chiến thuyền toàn sân', note:'Chiến thuyền lửa Xích Bích quét sân và ĐỐT NỔ MỌI ĐỒ đang lưu trên bản đồ (+7 DMG mỗi món, tối đa 5 đồ ≈ 49 DMG)!' }
+      ? { dmg:'18 (+14 / mỗi đồ nổ!)', rng:'Chiến thuyền toàn sân', note:'Chiến thuyền lửa Xích Bích quét sân và ĐỐT NỔ MỌI ĐỒ đang lưu trên bản đồ (+14 DMG mỗi món, tối đa 5 đồ ≈ 88 DMG gốc)!' }
       : id === 'qin'
       ? { dmg:'~40 (ủi sàn)', rng:'Đổi nền Địa Cung Thủy Ngân', note:'Đánh chìm sân đấu xuống Lăng Mộ Ngầm có Sông Thủy Ngân bạc chảy cuồn cuộn dưới sàn, lái Chiến Xa Đồng + Binh Mã Dũng kẹp nát địch!' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
