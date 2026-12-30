@@ -55,7 +55,7 @@ const MV = {
   slap:{ f:[[14,'slap'],[99,'idle']], on:2, off:8, end:26, dmg:14, rx:130, hy:-72, stun:24, kb:7, lift:6, big:1, sp:1 }, // tát trả sau khi Ăn trọn
 };
 const isUlt = k => k === 'ult' || k === 'ultu' || k === 'ultd';
-const BURST = 50; // 1/2 cây nộ (50%): Nổ Tung Tách Hai Bên (O) chống bị đánh chay tới chết!
+const BURST = 16.7; // 1/6 cây nộ (16.7%): Nổ Tung Tách Hai Bên (O) chống bị đánh chay tới chết!
 // Combo đấm bốc của Mèo Cam, nhịp lấy theo GIF gốc (1 khung GIF = 4 bước). [bước, dáng, sát thương nếu là đòn]
 const BOX = [[0, 'idle'], [8, 'duck'], [16, 'wind'], [26, 'hookR', 5], [36, 'wind'], [46, 'upper', 5], [55, 'wind'], [60, 'hookR', 5], [70, 'duck'], [76, 'hookL', 5], [84, 'duck'], [88, 'upper', 5], [96, 'wind'], [100, 'hookL', 5], [109, 'wind'], [116, 'hay', 12], [130, 'idle']];
 // Mèo Cá: độ dài cánh tay ở bước t của chiêu Tay dài, và các bước con cá quét trúng khi Cá quay (mỗi vòng 12 bước)
@@ -185,7 +185,7 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
     return 1;
   }
   if (!o.ult) A.rage = Math.min(100, A.rage + dmg * .85);
-  D.rage = Math.min(100, D.rage + dmg * .82); // ăn đòn tích nộ hợp lý với mốc máu x2 & Nổ Tách [O] (1/2 cây nộ)
+  D.rage = Math.min(100, D.rage + dmg * .82); // ăn đòn tích nộ hợp lý với mốc máu x2 & Nổ Tách [O] (1/6 cây nộ)
   D.up = 0; D.mv = null; D.dash = 0; D.sh = 0; D.gd = 0; D.stun = o.ult ? Math.max(m.stun, 46) : m.stun; D.vx = dir * m.kb;
   if (m.slam && (D.y < -10 || D.fall) && D.hp > 0) {
     D.fall = true; D.vy = 11.5; D.vx = dir * 2.2; if (!D.bounced) D.bounce = 1;
@@ -1464,8 +1464,8 @@ function bot(lv, rnd = Math.random, show = false) {
     // Chống đứng nhìn nhau trong EvE: tăng bộ đếm nếu ở xa mà không có va chạm
     if (d > 195 && !A.mv && !D.mv) stale++; else stale = Math.max(0, stale - 2);
 
-    // 1. Nổ Tách [O] cắt combo dài (>=5 hit trong EvE, >=4 hit bình thường) để không đốt hết nộ!
-    if ((A.stun || A.fall) && A.combo >= (show ? 5 : 4) && (lv > 0 || show) && A.rage >= BURST && rnd() < (show ? .055 : lv === 2 ? .09 : .04)) {
+    // 1. Nổ Tách [O] cắt combo dài (>=5 hit trong EvE, >=4 hit bình thường) tốn 1/6 cây nộ!
+    if ((A.stun || A.fall) && A.combo >= (show ? 5 : 4) && (lv > 0 || show) && A.rage >= BURST && rnd() < (show ? .035 : lv === 2 ? .06 : .03)) {
       setQ([[2, { w:1 }]], 'burst');
     } else if (A.tired > 0) {
       setQ([], ''); return out(d < 155 ? { B:1 } : {});
@@ -1621,4 +1621,4 @@ function bot(lv, rnd = Math.random, show = false) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(1200, 480 + n * 65), pow:Math.min(1.65, 1 + n * .05), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt, placeTrap, addQinAura };
 
-const BAN = 'hcm-bvn-16';
+const BAN = 'hcm-bvn-17';

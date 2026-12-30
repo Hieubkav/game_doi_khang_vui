@@ -325,7 +325,7 @@
           { id:'jump',  keys:['K', 'K'],      name:'Nhảy & Double Jump', dmg:'0', rng:'Nhảy 2 tầng', frm:'Tức thì', tag:'Hủy đòn trên không', note:'K lần 1: Nhảy. K lần 2 trên không: Double Jump đổi hướng hoặc đuổi theo combo!', test:'djump' },
           { id:'airj',  keys:['Không', 'J', 'J', 'S/↓+J'], name:'Không Chiến Nảy Đất', dmg:`${jp.dmg}+${jp2.dmg}+${adive.dmg}`, rng:'88–96px · Air', frm:'3f startup', tag:'Ground Bounce', note:'2 đòn đầu giữ lơ lửng trên không, cú S/↓+J (hoặc J thứ 3) đập đối thủ nảy bật khỏi sàn!', test:'airj' },
           { id:'shunpo',keys:['L'],           name:'Shunpo / Tức Bộ', dmg:'0', rng:'Lướt xuyên người', frm:'8f bất tử', tag:'Hủy đòn: 15% Nộ', note:'Lướt tốc biến xuyên qua đối thủ/đạn. Bấm giữa lúc đánh trúng (tốn 15% nộ) để nối combo dài!', test:'shunpo' },
-          { id:'burst', keys:['O'],           name:'Nổ Tung Tách Hai Bên', dmg:'0', rng:'Xung kích 250px', frm:'22f bất tử', tag:'50% Nộ (1/2) · Cắt combo', note:'Tốn 1/2 cây nộ (50%). Dùng được NGAY CẢ KHI ĐANG BỊ ĐÁNH COMBO / CHOÁNG để đẩy bật 2 bên và xóa đạn!', test:'burst' },
+          { id:'burst', keys:['O'],           name:'Nổ Tung Tách Hai Bên', dmg:'0', rng:'Xung kích 250px', frm:'22f bất tử', tag:'16.7% Nộ (1/6) · Cắt combo', note:'Chỉ tốn 1/6 cây nộ (16.7%). Dùng được NGAY CẢ KHI ĐANG BỊ ĐÁNH COMBO / CHOÁNG để đẩy bật 2 bên và xóa đạn!', test:'burst' },
           { id:'ki',    keys:['Space'],       name:'Vận Chiêu Tăng Nộ', dmg:'0', rng:'+0.48 Nộ/khung', frm:'Giữ phím', tag:'Dễ bị Phá (+20%)', note:'Giữ Space khi an toàn để nạp nộ nhanh. Bị đánh lúc đang vận sẽ dính Phá Vận Nộ (+20% DMG)!', test:'ki' },
         ],
       },
@@ -348,7 +348,7 @@
       case 'djump': return { seq: [[2,{k:1,F:1}],[12,{F:1}],[2,{k:1,F:1}],[18,{}]] };
       case 'airj':  return { seq: [[2,{k:1,F:1}],[8,{F:1}],[2,{p:1,F:1}],[7,{F:1}],[2,{p:1,F:1}],[7,{F:1}],[2,{d:1,p:1}],[16,{}]] };
       case 'shunpo':return { seq: [[2,{g:1,F:1}],[12,{}]] };
-      case 'burst': return { needRage: 50, seq: [[2,{w:1}],[14,{}]] };
+      case 'burst': return { needRage: 17, seq: [[2,{w:1}],[14,{}]] };
       case 'ki':    return { seq: [[36,{c:1}],[4,{}]] };
       case 'sp':    return { seq: [[2,{s:1}],[22,{}]] };
       case 'spu':   return { seq: [[2,{u:1,s:1}],[22,{}]] };
