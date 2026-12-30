@@ -83,7 +83,7 @@
     tu:     { dmg:'~35 (7 đợt)', rng:'Rơi thẳng đầu', note:'6 dấu hỏi rơi đúng vị trí địch + dấu hỏi khổng lồ cuối.' },
     wukong: { dmg:'~33.8 (7 hit)', rng:'360px + Rơi trời', note:'6 phân thân 72 Biến hội đồng rồi giáng Gậy Như Ý khổng lồ!' },
     mao:    { dmg:'~34.2 (8 hit)', rng:'Sóng sáng 310px', note:'Mặt Trời Đỏ chói lòa 7 đợt + đóng dấu -9,999,999 Social Credit!' },
-    jesus:  { dmg:'~34 (7 hit)', rng:'Thánh Giá 360px', note:'Giáng Thánh Giá khổng lồ ghim địch, đóng liên hoàn 5 cây đinh vàng (2 tay, 2 chân, đinh chốt giữa) rồi nổ cột sáng cầu vồng AMEN!' },
+    jesus:  { dmg:'~68 gốc (x2 DMG · 11 đinh!)', rng:'Thánh Giá Khổng Lồ 380px', note:'Giáng Thánh Giá siêu khổng lồ ghim địch, đóng liên hoàn 11 cây đinh vàng (thời gian x1.5, sát thương x2!) rồi nổ cột sáng cầu vồng AMEN!' },
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
     khongminh: { dmg:'18 (+13 / mỗi đồ nổ!)', rng:'Hút Bát Quái 320px', note:'Đánh trần yếu (18 DMG) nhưng hút địch vào tâm vòng Bát Quái và KÍCH NỔ TẤT CẢ Cỏ/Phục Binh/Đèn Trời trên sân hội đồng (+13 DMG/món)!' },
     qin:    { dmg:'~36 (+6 khi MAX Rồng)', rng:'Đổi nền Biển Lửa Hàm Dương', note:'Biến toàn sân thành Biển Lửa Đốt Sách Chôn Nho: sách cổ bốc cháy bay xoáy kín nền trời, mở hố sụp rồi mưa sách lửa giáng liên hoàn!' },
@@ -268,7 +268,7 @@
       : id === 'mao'
       ? { dmg:'~44+ (ủi sàn)', rng:'Bơi ngửa tốc 12.2', note:'Bơi ngửa vượt sông Trường Giang 15km/65 phút ủi xuyên toàn bộ sàn đấu!' }
       : id === 'jesus'
-      ? { dmg:'~36–39 (ủi sàn)', rng:'Bàn Tiệc 12 Môn Đồ', note:'Dựng nguyên Bữa Tiệc Ly đầy bánh mì rượu vang & 12 môn đồ cổ vũ ủi xuyên sàn đấu + nổ cầu vồng 7 sắc!' }
+      ? { dmg:'~38.8 + Trói + XỈN 3.5s + -20% Nộ', rng:'Khống chế từ xa 480px', note:'Chúa đứng từ xa nâng Chén Thánh -> Bàn Tiệc Ly rơi trói địch vào ghế ăn tiệc -> Judas ôm túi chạy mất dép -> BILL 30$ đập mặt làm địch XỈN 3.5s (đảo phím) & mất 20% Nộ!' }
       : id === 'khongminh'
       ? { dmg:'18 (+14 / mỗi đồ nổ!)', rng:'Chiến thuyền toàn sân', note:'Chiến thuyền lửa Xích Bích quét sân và ĐỐT NỔ MỌI ĐỒ đang lưu trên bản đồ (+14 DMG mỗi món, tối đa 5 đồ ≈ 88 DMG gốc)!' }
       : id === 'qin'

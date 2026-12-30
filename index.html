@@ -275,7 +275,7 @@ const sharp = m => { if (!m || m.big) return; m.big = new Image(); m.big.onload 
 const SRC = { xanh:['mat-xanh', '#ffb27a'], do:['anh-do', '#9db8ff'], meo:['meo-choi', '#ffc9a8'], cam:['meo-cam', '#a9c4ff'], ca:['meo-ca', '#ffc4d6'], ly:['hai-ly', '#b9a8ff'], u:['meo-u', '#a9d4ff'], vang:['tho-vang', '#a8f0c0'], hong:['tho-hong', '#a9c4ff'], cho:['cho', '#ffc4d6'], gau:['gau', '#ffd9a8'], vit:['vit', '#ffe08a'], rach:['cho-rach', '#a9c4ff'], que:['que', '#a9d4ff'], ech:['ech-xanh', '#ffc4a0'], chill:['chill', '#b4c0ff'], ham:['hamster', '#a9d4ff'], ngua:['ngua', '#a9c4ff'], tu:['meo-ba-tu', '#a9c4ff'], wukong:['ton-ngo-khong', '#a9d4ff'], mao:['mao-trach-dong', '#9ec4ff'], jesus:['chua-gie-su', '#a8d6ff'], hcm:['ho-chi-minh', '#a8d6ff'], khongminh:['gia-cat-luong', '#ffb9a0'], qin:['tan-thuy-hoang', '#9ec4ff'] };
 const SH = {}, ALT = {}, WAIT = {}, THE = new Image(); THE.onload = () => thumbs(); THE.src = 'art/the.webp';
 function need(id) { // tải bộ hình của một nhân vật, giữ tối đa bốn bộ
-  if (!DWK.src) DWK.src = 'art/do-ngo-khong.webp'; if (id === 'mao' && !DWM.src) DWM.src = 'art/do-mao.webp'; if (id === 'jesus') { if (!DWJ.src) DWJ.src = 'art/do-gie-su.webp'; if (!DWJ2.src) DWJ2.src = 'art/do-gie-su-2.webp'; if (!DWJF.src) DWJF.src = 'art/do-gie-su-fat.webp'; loadJesusSfx(); } if (id === 'hcm' && !DWH.src) DWH.src = 'art/do-hcm.webp'; if (id === 'khongminh') { if (!DKM.src) DKM.src = 'art/do-khong-minh.webp'; if (!DKM2.src) DKM2.src = 'art/do-khong-minh-2.webp'; loadKmSfx(); } if (id === 'qin') { if (!DQ1.src) DQ1.src = 'art/do-tan-thuy-hoang.webp'; if (!DQ2.src) DQ2.src = 'art/do-tan-thuy-hoang-2.webp'; loadQinSfx(); } if (id === 'que' && !DAU.src) DAU.src = 'art/que-dau.webp'; if (id === 'tu') DBT.src ||= 'art/do-ba-tu.webp'; if (id === 'ngua' && !DNG.src) DNG.src = 'art/do-ngua.webp'; if (id === 'ham' && !DHA.src) DHA.src = 'art/do-hamster.webp'; if (id === 'rach' && !DOX.src) DOX.src = 'art/do-xom.webp'; if (!DCH.src && ['xanh', 'do', 'ly', 'u', 'vang', 'vit'].includes(id)) DCH.src = 'art/do-chieu.webp';
+  if (!DWK.src) DWK.src = 'art/do-ngo-khong.webp'; if (id === 'mao' && !DWM.src) DWM.src = 'art/do-mao.webp'; if (id === 'jesus') { if (!DWJ.src) DWJ.src = 'art/do-gie-su.webp'; if (!DWJ2.src) DWJ2.src = 'art/do-gie-su-2.webp'; if (!DWJF.src) DWJF.src = 'art/do-gie-su-fat.webp'; if (!DWJT.src) DWJT.src = 'art/do-gie-su-tiec.webp'; loadJesusSfx(); } if (id === 'hcm' && !DWH.src) DWH.src = 'art/do-hcm.webp'; if (id === 'khongminh') { if (!DKM.src) DKM.src = 'art/do-khong-minh.webp'; if (!DKM2.src) DKM2.src = 'art/do-khong-minh-2.webp'; loadKmSfx(); } if (id === 'qin') { if (!DQ1.src) DQ1.src = 'art/do-tan-thuy-hoang.webp'; if (!DQ2.src) DQ2.src = 'art/do-tan-thuy-hoang-2.webp'; loadQinSfx(); } if (id === 'que' && !DAU.src) DAU.src = 'art/que-dau.webp'; if (id === 'tu') DBT.src ||= 'art/do-ba-tu.webp'; if (id === 'ngua' && !DNG.src) DNG.src = 'art/do-ngua.webp'; if (id === 'ham' && !DHA.src) DHA.src = 'art/do-hamster.webp'; if (id === 'rach' && !DOX.src) DOX.src = 'art/do-xom.webp'; if (!DCH.src && ['xanh', 'do', 'ly', 'u', 'vang', 'vit'].includes(id)) DCH.src = 'art/do-chieu.webp';
   if (SH[id] || WAIT[id]) return; const i = WAIT[id] = new Image();
   i.onload = async () => { let b = i; try { b = await createImageBitmap(i); } catch {} SH[id] = b; delete WAIT[id]; const keep = cfg.c.map(k => CHARS[k]?.id); for (const k of Object.keys(SH)) if (Object.keys(SH).length > 4 && k !== id && !keep.includes(k)) { SH[k].close?.(); delete SH[k]; delete ALT[k]; } if (scr === 'select') cards(); };
   i.src = `art/${SRC[id][0]}.webp`;
@@ -677,24 +677,27 @@ function handle(e) {
     case 'jesus_var': playSfx('v_var', 1, true, 2); break; // Bỏ bảng chữ Sao kê che màn hình, giữ giọng thoại & đẩy mạnh hiệu ứng đóng đinh!
     case 'cross_drop': dust(e.x, 20); fx.push({ k:'ring', x:e.x, y:-20, t:0, life:28, r:150, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-20, t:0, life:22, r:100, col:'#fff' }); fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:34, w:120 }); shake = Math.max(shake, 14); flash = 7; playSfx('thunder', .72); noise(.26, 620, .85); tone(140, 44, .28, .16, 0, 'sawtooth'); break;
     case 'nail_hit': {
-      const pos = [[-48, -138, 1], [48, -138, -1], [-18, -72, 1], [18, -72, -1], [0, -104, 1]][e.n] || [0, -104, 1];
-      const nx = e.x + pos[0], ny = pos[1], last = e.n === 4;
+      const pos = [[-86,-202,1],[86,-202,-1],[-54,-202,1],[54,-202,-1],[-24,-184,1],[24,-184,-1],[-28,-112,1],[28,-112,-1],[-18,-66,1],[18,-66,-1],[0,-144,1]][e.n] || [0,-144,1];
+      const nx = e.x + pos[0], ny = pos[1], last = e.n === 10;
       spark(nx, ny, true, last ? '#fff' : '#ffd21f');
       fx.push({ k:'jhammer', x:nx, y:ny, d:pos[2], big:last, t:0, life:30 });
-      fx.push({ k:'ring', x:nx, y:ny, t:0, life:24, r:last ? 145 : 96, col:last ? '#ff4b2e' : '#ffd21f' });
-      fx.push({ k:'ring', x:nx, y:ny, t:0, life:18, r:last ? 95 : 60, col:'#fff' });
-      if (last) { fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:42, w:156 }); playSfx('thunder', .85); }
-      for (let i = 0; i < (last ? 14 : 9); i++) fx.push({ k:'jfeather', x:nx, y:ny, vx:(Math.random() - .5) * 7.5, vy:-2 - Math.random() * 5, t:0, life:48, col:['#fff','#ffd21f','#ff9ccb','#80e8ff'][i % 4] });
-      shake = Math.max(shake, last ? 14 : 10); flash = last ? 7 : 4;
-      tone(last ? 1240 : 940 + e.n * 55, 340, .12, .15, 0, 'square'); noise(.11, 3600, .52);
+      fx.push({ k:'ring', x:nx, y:ny, t:0, life:24, r:last ? 175 : 96, col:last ? '#ff4b2e' : '#ffd21f' });
+      fx.push({ k:'ring', x:nx, y:ny, t:0, life:18, r:last ? 115 : 60, col:'#fff' });
+      if (last) { fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:46, w:195 }); playSfx('thunder', .9); }
+      for (let i = 0; i < (last ? 16 : 8); i++) fx.push({ k:'jfeather', x:nx, y:ny, vx:(Math.random() - .5) * 8, vy:-2 - Math.random() * 5.5, t:0, life:48, col:['#fff','#ffd21f','#ff9ccb','#80e8ff'][i % 4] });
+      shake = Math.max(shake, last ? 16 : 10); flash = last ? 8 : 4;
+      tone(last ? 1320 : 880 + e.n * 42, 320, .12, .15, 0, 'square'); noise(.11, 3600, .52);
     } break;
     case 'jesus_boom': dust(e.x, 24); fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:92, w:260 }); fx.push({ k:'jrainbow', x:e.x, t:0, life:98 }); fx.push({ k:'jamen', x:e.x, t:0, life:96, s:'AMEN!' }); fx.push({ k:'ring', x:e.x, y:-76, t:0, life:46, r:230, col:'#fff5b8' }); fx.push({ k:'ring', x:e.x, y:-76, t:0, life:34, r:165, col:'#ffd21f' }); for (let i = 0; i < 32; i++) fx.push({ k:'jfeather', x:e.x + (Math.random() - .5) * 150, y:-70 - Math.random() * 110, vx:(Math.random() - .5) * 8.5, vy:-2.5 - Math.random() * 5.5, t:0, life:86, col:['#fff','#ffd21f','#ff9ccb','#80e8ff','#a8f0c0'][i % 5] }); shake = Math.max(shake, 17); flash = 9; playSfx('hallelujah', .95); break;
     case 'jesus_gate': flash = 6; playSfx('harp', .85); playSfx('v_gate', 1, true, 2); break;
     case 'jesus_scan': fx.push({ k:'pop', s:['XÉT DUYỆT HỒ SƠ…','PHÁT HIỆN SPAM CHIÊU!','TỘI NẶNG QUÁ CON ƠI!'][e.n] || 'CHECK!', x:e.x, y:-168, t:0, life:44, col:'#fff5b8' }); fx.push({ k:'ring', x:e.x, y:-120, t:0, life:26, r:90, col:'#80e8ff' }); tone(740 + e.n * 140, 880 + e.n * 140, .1, .08, 0, 'sine'); break;
     case 'jesus_reject': flash = 8; shake = Math.max(shake, 11); fx.push({ k:'jboot', x:e.x, t:0, life:52 }); fx.push({ k:'jamen', x:e.x, t:0, life:94, s:'❌ RỚT HỒ SƠ!', red:1 }); playSfx('thunder', .85); tone(155, 145, .36, .16, 0, 'sawtooth'); tone(116, 110, .36, .14, 0, 'square'); break;
     case 'jesus_gate_boom': dust(e.x, 20); fx.push({ k:'jrainbow', x:e.x, t:0, life:92 }); fx.push({ k:'ring', x:e.x, y:-18, t:0, life:42, r:210, col:'#ffd21f' }); for (let i = 0; i < 18; i++) fx.push({ k:'jfeather', x:e.x + (Math.random() - .5) * 120, y:-40 - Math.random() * 60, vx:(Math.random() - .5) * 7, vy:-3 - Math.random() * 5, t:0, life:76, col:['#ffd21f','#ff5a36','#80e8ff','#a8f0c0','#ff9ccb'][i % 5] }); shake = Math.max(shake, 16); flash = 9; playSfx('thunder', .9); break;
-    case 'jesus_supper': flash = 6; fx.push({ k:'hsay', s:'MỜI CẢ NHÀ ĂN TIỆC LY! DÔ 100%!', x:e.x, y:-164, t:0, life:136 }); playSfx('harp', .7); playSfx('v_supper', 1, true, 2); break;
-    case 'jesus_supper_boom': dust(e.x, 20); fx.push({ k:'jrainbow', x:e.x, t:0, life:98 }); fx.push({ k:'jamen', x:e.x, t:0, life:104, s:'CHÚC NGON MIỆNG!' }); for (let i = 0; i < 24; i++) fx.push({ k:'jfeather', x:e.x + (Math.random() - .5) * 140, y:-70 - Math.random() * 70, vx:(Math.random() - .5) * 8, vy:-3 - Math.random() * 5, t:0, life:84, col:['#ff5a36','#ffd21f','#80e8ff','#a8f0c0','#ff9ccb'][i % 5] }); shake = Math.max(shake, 16); flash = 9; playSfx('hallelujah', .95); break;
+    case 'jesus_supper': flash = 6; fx.push({ k:'ring', x:e.x, y:-92, t:0, life:26, r:130, col:'#ffd21f' }); fx.push({ k:'hsay', s:'MỜI CON NGỒI VÀO BÀN TIỆC LY! DÔ 100%!', x:e.x, y:-164, t:0, life:84 }); playSfx('harp', .82); playSfx('v_supper', 1, true, 2); break;
+    case 'jesus_supper_drop': dust(e.x, 18); fx.push({ k:'ring', x:e.x, y:-24, t:0, life:26, r:155, col:'#ffd21f' }); shake = Math.max(shake, 12); flash = 5; noise(.22, 680, .75); tone(160, 54, .22, .14, 0, 'sawtooth'); break;
+    case 'jesus_feast_hit': spark(e.x + (e.n % 2 ? 22 : -22), -72, true, '#ffd21f'); fx.push({ k:'ring', x:e.x, y:-64, t:0, life:18, r:84, col:e.n % 2 ? '#ff5a36' : '#ffd21f' }); shake = Math.max(shake, 7); tone(620 + e.n * 90, 880 + e.n * 90, .09, .09, 0, 'triangle'); break;
+    case 'jesus_judas': fx.push({ k:'pop', s:'CẢ BÀN CHUỒN RỒI! TRẢ TIỀN ĐI CON!', x:e.x, y:-156, t:0, life:58, col:'#ff8a73' }); tone(520, 980, .14, .1, 0, 'sawtooth'); tone(740, 1240, .14, .09, .06, 'triangle'); break;
+    case 'jesus_supper_boom': dust(e.x, 22); fx.push({ k:'jrainbow', x:e.x, t:0, life:98 }); fx.push({ k:'jamen', x:e.x, t:0, life:104, s:'BILL 30$ · -20% NỘ + XỈN!' }); for (let i = 0; i < 26; i++) fx.push({ k:'jfeather', x:e.x + (Math.random() - .5) * 150, y:-70 - Math.random() * 80, vx:(Math.random() - .5) * 8.5, vy:-3 - Math.random() * 5.5, t:0, life:86, col:['#ffd21f','#ff5a36','#80e8ff','#a8f0c0','#ff9ccb'][i % 5] }); shake = Math.max(shake, 16); flash = 9; playSfx('hallelujah', .95); break;
     case 'thud': dust(e.x, 9); shake = Math.max(shake, 5); noise(.16, 500, .6); break;
     case 'throw': tone(300, 640, .12, .09); break;
     case 'taunt': tone(700, 500, .08, .06); tone(500, 760, .1, .06, .08); break;
@@ -1178,6 +1181,7 @@ function drawKpiRocket(x, y, vx, vy) { // Vệ tinh năng suất ảo +99999% KP
 const DWJ = new Image(), dwj = (k, x, y, z, a = 0, d = 1, o = 1) => { if (!DWJ.naturalWidth) return; c.save(); c.globalAlpha *= o; c.translate(x, y); c.scale(d, 1); c.rotate(a); c.drawImage(DWJ, k % 2 * 400, (k >> 1) * 400, 400, 400, -z / 2, -z / 2, z, z); c.restore(); };
 const DWJ2 = new Image(), dwj2 = (k, x, y, z, a = 0, d = 1, o = 1) => { if (!DWJ2.naturalWidth) return; c.save(); c.globalAlpha *= o; c.translate(x, y); c.scale(d, 1); c.rotate(a); c.drawImage(DWJ2, k % 2 * 400, (k >> 1) * 400, 400, 400, -z / 2, -z / 2, z, z); c.restore(); };
 const DWJF = new Image(), dwjf = (k, x, y, z, a = 0, d = 1, o = 1) => { if (!DWJF.naturalWidth) return; c.save(); c.globalAlpha *= o; c.translate(x, y); c.scale(d, 1); c.rotate(a); c.drawImage(DWJF, k % 2 * 400, (k >> 1) * 400, 400, 400, -z / 2, -z / 2, z, z); c.restore(); };
+const DWJT = new Image(), dwjt = (k, x, y, z, a = 0, d = 1, o = 1) => { if (!DWJT.naturalWidth) return; c.save(); c.globalAlpha *= o; c.translate(x, y); c.scale(d, 1); c.rotate(a); c.drawImage(DWJT, k % 2 * 400, (k >> 1) * 400, 400, 400, -z / 2, -z / 2, z, z); c.restore(); };
 function drawNuocRuou(x, y, n, dir) { // n < 14: Ly nước lọc trong veo -> n >= 14: Chai rượu VANG comic xịn!
   if (n >= 14 && DWJ2.naturalWidth) { dwj2(0, x, y, 76, T * .18 * dir, dir); return; }
   c.save(); c.translate(x, y); c.rotate(T * .22 * dir);
@@ -1285,27 +1289,27 @@ function jesusUltNen(f, x, gy, ox) { // Nền vui vẻ cho cả 3 Tuyệt chiêu
   if (f.t < 8) return;
   const ux = f.ultX + ox;
   c.save();
-  if (f.mv === 'ult') { // I: Đóng Đinh Thánh Giá Siêu Hiệu Ứng — Bầu trời bão vàng + 12 tia hào quang xoay + Thánh Giá khổng lồ giáng trời!
-    const endT = f.did === 1 ? 128 : 54, k = Math.min(1, (f.t - 8) / 10) * Math.max(0, Math.min(1, (endT - f.t) / 10));
+  if (f.mv === 'ult') { // I: Đóng Đinh Thánh Giá KHỔNG LỒ (To hơn + x1.5 thời gian + 11 Đinh vàng!)
+    const endT = f.did === 1 ? 194 : 54, k = Math.min(1, (f.t - 8) / 10) * Math.max(0, Math.min(1, (endT - f.t) / 10));
     const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, `rgba(42,18,68,${.56 * k})`); g.addColorStop(.6, `rgba(180,95,28,${.38 * k})`); g.addColorStop(1, `rgba(255,222,120,${.32 * k})`);
+    g.addColorStop(0, `rgba(42,14,72,${.62 * k})`); g.addColorStop(.55, `rgba(195,98,26,${.42 * k})`); g.addColorStop(1, `rgba(255,224,118,${.36 * k})`);
     c.fillStyle = g; c.fillRect(-20, -20, W + 40, H + 40);
-    // 12 tia hào quang xoay rực rỡ quanh tâm Thánh Giá
-    c.save(); c.globalAlpha = .34 * k;
-    for (let i = 0; i < 12; i++) {
-      const a = i * (Math.PI / 6) + T * .014;
+    // 16 tia hào quang vàng xoay rực rỡ quanh tâm Thánh Giá khổng lồ
+    c.save(); c.globalAlpha = .38 * k;
+    for (let i = 0; i < 16; i++) {
+      const a = i * (Math.PI / 8) + T * .016;
       c.fillStyle = i % 2 ? '#fff5b8' : '#ffd21f';
-      c.beginPath(); c.moveTo(ux, gy - 118); c.lineTo(ux + Math.cos(a) * W, gy - 118 + Math.sin(a) * W); c.lineTo(ux + Math.cos(a + .12) * W, gy - 118 + Math.sin(a + .12) * W); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(ux, gy - 178); c.lineTo(ux + Math.cos(a) * W, gy - 178 + Math.sin(a) * W); c.lineTo(ux + Math.cos(a + .1) * W, gy - 178 + Math.sin(a + .1) * W); c.closePath(); c.fill();
     }
     c.restore();
-    // Vòng hào quang sáng rực sau Thánh Giá
-    c.save(); c.globalAlpha = .45 * k; c.strokeStyle = '#ffd21f'; c.lineWidth = 5;
-    c.beginPath(); c.arc(ux, gy - 134, 84 + Math.sin(T * .22) * 8, 0, 7); c.stroke();
+    c.save(); c.globalAlpha = .5 * k; c.strokeStyle = '#ffd21f'; c.lineWidth = 6;
+    c.beginPath(); c.arc(ux, gy - 182, 118 + Math.sin(T * .22) * 10, 0, 7); c.stroke();
     c.restore();
     c.globalAlpha = k;
     const drop = f.t < 22 ? (22 - f.t) / 10 : 0;
-    const jx = (f.t >= 22 && f.t < 28) || (f.did === 1 && [34, 46, 58, 70, 84].some(n => f.t >= n && f.t < n + 4)) ? (T % 2 ? 4 : -4) : 0;
-    dwj(0, ux + jx, gy - 128 - drop * 280, 312, 0, 1, k);
+    const nailTicks = [34, 46, 58, 70, 82, 94, 106, 118, 128, 138, 150];
+    const jx = (f.t >= 22 && f.t < 28) || (f.did === 1 && nailTicks.some(n => f.t >= n && f.t < n + 4)) ? (T % 2 ? 5 : -5) : 0;
+    dwj(0, ux + jx, gy - 178 - drop * 320, 448, 0, 1, k);
   } else if (f.mv === 'ultu') { // W+I: Cổng Thiên Đường trên mây + chùm sáng hút lên!
     const endT = f.did === 1 ? 116 : 52, k = Math.min(1, (f.t - 8) / 10) * Math.max(0, Math.min(1, (endT - f.t) / 10));
     c.fillStyle = `rgba(90,175,255,${.34 * k})`; c.fillRect(-20, -20, W + 40, H + 40);
@@ -1326,51 +1330,83 @@ function jesusUltNen(f, x, gy, ox) { // Nền vui vẻ cho cả 3 Tuyệt chiêu
       c.fillStyle = '#ffd21f'; c.fillRect(ux - 48, gyTop - 44, 96, 56); c.strokeRect(ux - 48, gyTop - 44, 96, 56);
       txtClamp(f.t >= 66 ? '❌ TỪ CHỐI!' : 'CỔNG THIÊN ĐƯỜNG', ux, gyTop - 48, 13, f.t >= 66 ? '#ff4b2e' : '#ffd21f');
     }
-  } else if (f.mv === 'ultd') { // S+I: Nền hoàng hôn ấm áp của Bữa Tiệc Ly!
-    const k = Math.min(1, (f.t - 8) / 10) * Math.max(0, Math.min(1, (118 - f.t) / 12));
-    c.fillStyle = `rgba(255,190,90,${.28 * k})`; c.fillRect(-20, -20, W + 40, H + 40);
+  } else if (f.mv === 'ultd') { // S+I: Nền Phục Hưng ấm áp + Bàn Tiệc Ly rơi từ xa khóa đối thủ tại ux!
+    const endT = f.did === 1 ? 124 : 52, k = Math.min(1, (f.t - 8) / 10) * Math.max(0, Math.min(1, (endT - f.t) / 12));
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, `rgba(68,26,18,${.52 * k})`); g.addColorStop(.6, `rgba(210,122,42,${.36 * k})`); g.addColorStop(1, `rgba(255,222,128,${.28 * k})`);
+    c.fillStyle = g; c.fillRect(-20, -20, W + 40, H + 40);
+    // Vòng khóa mục tiêu dưới chân đối thủ trước khi bàn rơi
+    if (f.t >= 8 && f.t < 22) {
+      c.save(); c.globalAlpha = .85 * k; c.strokeStyle = '#ffd21f'; c.lineWidth = 4;
+      c.beginPath(); c.ellipse(ux, gy - 4, 88 - (f.t - 8) * 1.4, 22, 0, 0, 7); c.stroke(); c.restore();
+    }
+    // Bàn Tiệc Ly 6 môn đồ phía sau đối thủ (t=14..82) — tới t=76 đám môn đồ chuồn lẹ để đối thủ trả bill!
+    if (f.t >= 14 && f.t < 86 && (f.t < 24 || f.did === 1)) {
+      DWJT.src ||= 'art/do-gie-su-tiec.webp';
+      const drop = f.t < 20 ? (20 - f.t) / 6 : 0;
+      const flee = f.t >= 76 ? (f.t - 76) / 10 : 0;
+      const bob = f.t >= 20 && f.t < 76 ? Math.sin(T * .55) * 6 : 0;
+      dwjt(0, ux - f.face * flee * 180, gy - 116 - drop * 260 + bob, 246, Math.sin(T * .22) * .04, 1, k * (1 - flee));
+    }
   }
   c.restore();
 }
-function jesusSupperFg(f, x, gy) { // Bữa Tiệc Ly Ủi Sàn: bàn dài trắng, bánh mì, rượu vang & đàn môn đồ cổ vũ!
-  if (f.t < 12 || f.t > 104) return;
-  const a = f.t > 94 ? (104 - f.t) / 10 : Math.min(1, (f.t - 12) / 6);
-  c.save(); c.globalAlpha = a; c.translate(x + f.face * 34, gy + 4); c.scale(f.face, 1);
-  for (let i = 0; i < 5; i++) {
-    const mx = -72 + i * 32, bob = Math.sin(T * .45 + i) * 4;
-    c.fillStyle = ['#ff9ccb','#80e8ff','#a8f0c0','#ffd89a','#cfc6ea'][i]; c.strokeStyle = INK; c.lineWidth = 3;
-    c.beginPath(); c.arc(mx, -66 + bob, 12, 0, 7); c.fill(); c.stroke();
-    c.fillStyle = '#fff8e4'; c.fillRect(mx - 10, -54 + bob, 20, 22); c.strokeRect(mx - 10, -54 + bob, 20, 22);
+function jesusSupperFg(f, x, gy, ox) { // Bữa Tiệc Ly Từ Xa: Chúa nâng Chén Thánh -> Mưa bánh mì/rượu -> Judas ôm túi chạy trốn -> BILL 30$ đập mặt!
+  DWJT.src ||= 'art/do-gie-su-tiec.webp';
+  const ux = f.ultX + ox;
+  // 1. Chúa đứng từ xa nâng Chén Thánh Vàng tỏa sáng (t=4..48)
+  if (f.t >= 4 && f.t < 48) {
+    const a = f.t < 10 ? (f.t - 4) / 6 : f.t > 38 ? (48 - f.t) / 10 : 1;
+    const cx = x + f.face * 32, cy = gy - 134 - Math.sin(T * .28) * 5;
+    c.save(); c.globalAlpha = .45 * a; c.fillStyle = '#ffd21f'; c.beginPath(); c.arc(cx, cy, 46 + Math.sin(T * .4) * 6, 0, 7); c.fill(); c.restore();
+    dwjt(2, cx, cy, 108, Math.sin(T * .2) * .08, f.face, a);
   }
-  c.fillStyle = '#fff8e4'; c.strokeStyle = INK; c.lineWidth = 4;
-  c.fillRect(-94, -44, 188, 42); c.strokeRect(-94, -44, 188, 42);
-  c.fillStyle = '#c4261d'; c.fillRect(-90, -40, 180, 9);
-  for (const bx of [-58, -10, 42]) drawBanhMi(bx, -56 + Math.sin(T * .35 + bx) * 5, Math.sin(T * .3 + bx) * .15);
-  for (const wx of [-34, 16, 66]) drawNuocRuou(wx, -60 + Math.cos(T * .35 + wx) * 5, 20, 1);
-  // Pháo giấy & bọt rượu bay tung tóe suốt đường ủi!
-  for (let i = 0; i < 6; i++) {
-    const q = (T * .05 + i / 6) % 1;
-    c.fillStyle = ['#ffd21f','#ff5a36','#80e8ff','#ff9ccb'][i % 4];
-    c.fillRect(-90 - q * 75, -18 - i * 11 - Math.sin(q * 6) * 10, 8, 5);
+  if (f.did !== 1) return;
+  // 2. Dây ánh sáng trói ghế & mưa bánh mì/rượu vang bay vào đối thủ đang bị ghim tại ux (t=20..76)
+  if (f.t >= 20 && f.t < 76) {
+    c.save(); c.strokeStyle = '#ffd21f'; c.lineWidth = 4; c.globalAlpha = .82;
+    c.beginPath(); c.ellipse(ux, gy - 44, 48, 16, 0, 0, 7); c.stroke();
+    c.beginPath(); c.ellipse(ux, gy - 18, 52, 14, 0, 0, 7); c.stroke(); c.restore();
+    for (let i = 0; i < 4; i++) {
+      const ang = T * .22 + i * 1.57, fx0 = ux + Math.cos(ang) * 78, fy0 = gy - 82 + Math.sin(ang * 1.3) * 28;
+      if (i % 2 === 0) drawBanhMi(fx0, fy0, ang * .3); else drawNuocRuou(fx0, fy0, 20, i < 2 ? 1 : -1);
+    }
   }
-  txt('BỮA TIỆC LY · DÔ 100%!', 0, -14, 13, '#ffd21f');
-  c.restore();
+  // 3. Plot Twist: Judas vác túi tiền chạy mất dép ngang màn hình (t=74..106)!
+  if (f.t >= 74 && f.t < 108) {
+    const q = (f.t - 74) / 34, jdir = -f.face || 1;
+    const jx = ux + jdir * (-40 + q * 360), jy = gy - 68 + Math.abs(Math.sin(q * 18)) * -14;
+    dwjt(3, jx, jy, 142, jdir * .06, jdir, Math.min(1, (108 - f.t) / 8));
+  }
+  // 4. Cuộn BILL 30$ khổng lồ rơi sầm dán thẳng mặt đối thủ (t=84..124)!
+  if (f.t >= 84 && f.t < 124) {
+    const drop = f.t < 94 ? (94 - f.t) / 10 : 0;
+    const a = f.t > 114 ? (124 - f.t) / 10 : 1;
+    const slap = f.t >= 94 && f.t < 100 ? 1.22 - (f.t - 94) * .036 : 1;
+    dwjt(1, ux, gy - 96 - drop * 260, 186 * slap, drop ? .25 : -.06, 1, a);
+  }
 }
-function jesusNailsFg(f, gy, ox) { // 5 chiếc đinh vàng rực rỡ đóng lần lượt lên Thánh Giá (2 tay, 2 chân, đinh chốt khổng lồ giữa)
-  if (f.did !== 1 || f.t < 34 || f.t > 106) return;
-  const ux = f.ultX + ox, a = f.t > 100 ? (106 - f.t) / 6 : 1;
+function jesusNailsFg(f, gy, ox) { // 11 chiếc đinh vàng rực rỡ đóng dồn dập khắp Thánh Giá khổng lồ (t=34..166)!
+  if (f.did !== 1 || f.t < 34 || f.t > 168) return;
+  const ux = f.ultX + ox, a = f.t > 160 ? (168 - f.t) / 8 : 1;
   const nails = [
-    [34, -48, -138, 56, .38, 1],
-    [46,  48, -138, 56, -.38, -1],
-    [58, -18,  -72, 54, .95, 1],
-    [70,  18,  -72, 54, -.95, -1],
-    [84,   0, -104, 72, 1.35, 1],
+    [34,  -86, -202, 58,  .36,  1],
+    [46,   86, -202, 58, -.36, -1],
+    [58,  -54, -202, 56,  .46,  1],
+    [70,   54, -202, 56, -.46, -1],
+    [82,  -24, -184, 54,  .62,  1],
+    [94,   24, -184, 54, -.62, -1],
+    [106, -28, -112, 56,  .88,  1],
+    [118,  28, -112, 56, -.88, -1],
+    [128, -18,  -66, 56, 1.05,  1],
+    [138,  18,  -66, 56,-1.05, -1],
+    [150,   0, -144, 92, 1.35,  1],
   ];
   for (const [at, dx, dy, sz, rot, dir] of nails) {
     if (f.t < at) continue;
-    const pop = Math.min(1, (f.t - at) / 3);
-    c.save(); c.globalAlpha = .42 * a; c.fillStyle = at === 84 ? '#ffea6a' : '#ffd21f';
-    c.beginPath(); c.arc(ux + dx, gy + dy, (at === 84 ? 26 : 16) * pop, 0, 7); c.fill(); c.restore();
+    const pop = Math.min(1, (f.t - at) / 3), big = at === 150;
+    c.save(); c.globalAlpha = .45 * a; c.fillStyle = big ? '#ffea6a' : '#ffd21f';
+    c.beginPath(); c.arc(ux + dx, gy + dy, (big ? 36 : 18) * pop, 0, 7); c.fill(); c.restore();
     dwj(1, ux + dx, gy + dy, sz * (1.35 - pop * .35), rot, dir, a);
   }
 }
@@ -2261,7 +2297,7 @@ function paint() {
     if (f.c.id === 'mao' && f.mv === 'spd' && f.t >= 3 && f.t <= 36) maoFurnaceFg(f, f.x + ox, gy);
     if (f.c.id === 'jesus' && f.mv === 'spu') jesusCheekFg(f, f.x + ox, gy + 5 + f.y);
     if (f.c.id === 'jesus' && f.mv === 'spd') jesusWaterFg(f, f.x + ox, gy);
-    if (f.c.id === 'jesus' && f.mv === 'ultd') jesusSupperFg(f, f.x + ox, gy);
+    if (f.c.id === 'jesus' && f.mv === 'ultd') jesusSupperFg(f, f.x + ox, gy, ox);
     if (f.revT > 0) jesusTombFg(f, f.x + ox, gy);
     if (f.c.id === 'jesus' && f.revived && !f.revT && f.hp > 0) { // Hào quang vàng nhấp nháy quanh Chúa sau khi kích hoạt Nội tại Phục Sinh!
       c.save(); c.strokeStyle = '#ffd21f'; c.lineWidth = 3; c.globalAlpha = .65 + Math.sin(T * .22) * .25;

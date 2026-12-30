@@ -23,7 +23,7 @@ const CHARS = [
   { id:'tu', name:'Mèo Ba Tư', hp:400, spd:2.7, back:2.3, dm:1.02, sp:'Quăng thùng', ult:'Ủa gì vậy trời', q:{ f:1, rx:1.02, dmg:1.03 } },
   { id:'wukong', name:'Tôn Ngộ Không', hp:424, spd:3.3, back:2.8, dm:.86, sp:'Như Ý phóng gậy', ult:'72 Biến: Đại Náo Thiên Cung', q:{ f:2, rx:1.12, dmg:1.08 } },
   { id:'mao', name:'Mao Trạch Đông', hp:432, spd:2.8, back:2.4, dm:.96, sp:'Nồi Cơm Chung', ult:'Mặt Trời Đỏ (-9999 Credit)', ultu:'Đấu Tố Đại Tự Báo', ultd:'Bơi Trường Giang (15km/65p)', q:{ f:1, rx:1.05, dmg:1.06 } },
-  { id:'jesus', name:'Chúa Giê-su', hp:356, spd:2.9, back:2.5, dm:.84, sp:'Biến Nước Thành Rượu', ult:'Check Var Tội Lỗi & Đóng Đinh', ultu:'Cổng Thiên Đường: Rớt Hồ Sơ', ultd:'Bữa Tiệc Ly Ủi Sàn', q:{ f:1, rx:1.06, dmg:1.06 } },
+  { id:'jesus', name:'Chúa Giê-su', hp:356, spd:2.9, back:2.5, dm:.84, sp:'Biến Nước Thành Rượu', ult:'Đóng Đinh Thánh Giá Khổng Lồ', ultu:'Cổng Thiên Đường: Rớt Hồ Sơ', ultd:'Bữa Tiệc Ly: Bill 30$!', q:{ f:1, rx:1.06, dmg:1.06 } },
   { id:'hcm', name:'Bác Hồ Chí Minh', hp:440, spd:2.9, back:2.5, dm:.78, sp:'Nói 29 thứ tiếng', ult:'Tuyên Ngôn Độc Lập', ultu:'5 Điều Bác Hồ Dạy', ultd:'Ra Đi Tìm Đường Cứu Nước', q:{ f:1, rx:1.06, dmg:1.06 } },
   { id:'khongminh', name:'Gia Cát Lượng', hp:376, spd:2.35, back:2.0, dm:.85, sp:'Quạt Gió Đông', ult:'Bát Quái Trận Đồ', ultu:'Không Thành Kế', ultd:'Đại Hỏa Công Xích Bích', q:{ f:-1, rx:.96, dmg:.72 } },
   { id:'qin', name:'Tần Thủy Hoàng', hp:436, spd:2.75, back:2.35, dm:.82, sp:'Tần Kiếm & Vệ Kiếm', ult:'Đốt Sách Chôn Nho', ultu:'Nhất Thống · Vạn Kiếm Quy Tông', ultd:'Lăng Mộ Thủy Ngân & Binh Mã Dũng', q:{ f:1, rx:1.06, dmg:1.04 } },
@@ -346,7 +346,7 @@ function shunpo(w, A, cancel = false) {
 
 const lan = f => f.c.id === 'u' && f.mv === 'ult' && f.t > 14 && f.t < 122 && f.n < 5; // đang lăn thì đi xuyên qua đối thủ
 const dao = f => f.did === 1 && f.c.id === 'chill' && f.mv === 'ult'; // Chill Guy đang tản bộ: đi xuyên qua đối thủ
-const pass = f => lan(f) || dao(f) || f.sh > 0 || (f.c.id === 'wukong' && f.mv === 'ult' && f.t >= 70) || (f.c.id === 'hcm' && f.mv === 'ultd' && f.t >= 20 && f.t < 96) || (f.c.id === 'mao' && f.mv === 'ultd' && f.t >= 18 && f.t < 96) || (f.c.id === 'jesus' && f.mv === 'ultd' && f.t >= 18 && f.t < 94) || (f.c.id === 'qin' && f.mv === 'ultd' && f.t >= 18 && f.t < 96) || (f.mv === 'ultu' && f.c.id !== 'hcm' && f.c.id !== 'mao' && f.c.id !== 'jesus' && f.c.id !== 'khongminh' && f.c.id !== 'qin' && f.t >= 12 && f.t < 88);
+const pass = f => lan(f) || dao(f) || f.sh > 0 || (f.c.id === 'wukong' && f.mv === 'ult' && f.t >= 70) || (f.c.id === 'hcm' && f.mv === 'ultd' && f.t >= 20 && f.t < 96) || (f.c.id === 'mao' && f.mv === 'ultd' && f.t >= 18 && f.t < 96) || (f.c.id === 'qin' && f.mv === 'ultd' && f.t >= 18 && f.t < 96) || (f.mv === 'ultu' && f.c.id !== 'hcm' && f.c.id !== 'mao' && f.c.id !== 'jesus' && f.c.id !== 'khongminh' && f.c.id !== 'qin' && f.t >= 12 && f.t < 88);
 const dung = (A, D) => { if (A.did === 1 && D.hp > 0) { D.y = 0; D.vy = 0; D.fall = false; } }; // giữ đối thủ đứng để dính trọn chuỗi
 const het = (A, k, m) => { // bước kết thúc đòn
   if (A.c.id === 'khongminh') {
@@ -366,9 +366,9 @@ const het = (A, k, m) => { // bước kết thúc đòn
   if (k === 'spd' && A.c.id === 'hcm') return 48;
   if (k === 'spd' && A.c.id === 'mao') return 36;
   if (k === 'ultu') return A.c.id === 'hcm' || A.c.id === 'mao' ? 122 : A.c.id === 'jesus' ? (A.did === 1 ? 118 : 54) : 112;
-  if (k === 'ultd') return A.c.id === 'hcm' || A.c.id === 'mao' ? 124 : A.c.id === 'jesus' ? 120 : 114;
+  if (k === 'ultd') return A.c.id === 'hcm' || A.c.id === 'mao' ? 124 : A.c.id === 'jesus' ? (A.did === 1 ? 128 : 54) : 114;
   if (k !== 'ult') return m.end; const id = A.c.id, d = A.did;
-  return id === 'hcm' ? 124 : id === 'wukong' ? 132 : id === 'mao' ? 124 : id === 'jesus' ? (d === 1 ? 130 : 56) : id === 'tu' ? 122 : id === 'ngua' ? (d === 1 ? 128 : 104) : id === 'ham' ? (d === 1 ? 132 : 100) : id === 'chill' ? (d === 1 ? 134 : 62) : id === 'cam' ? (d === 1 ? 136 : 58) : id === 'u' ? (A.n > 4 ? Math.min(126, A.ht + 24) : 126) : id === 'vang' ? (d === 1 ? 112 : d === 2 ? A.ht + 22 : 72) : id === 'hong' ? 94 : id === 'rach' || id === 'que' || id === 'ech' ? 118 : id === 'vit' ? (d === 1 ? 128 : 68) : id === 'cho' || id === 'gau' ? (d === 1 ? 116 : 56) : m.end;
+  return id === 'hcm' ? 124 : id === 'wukong' ? 132 : id === 'mao' ? 124 : id === 'jesus' ? (d === 1 ? 196 : 56) : id === 'tu' ? 122 : id === 'ngua' ? (d === 1 ? 128 : 104) : id === 'ham' ? (d === 1 ? 132 : 100) : id === 'chill' ? (d === 1 ? 134 : 62) : id === 'cam' ? (d === 1 ? 136 : 58) : id === 'u' ? (A.n > 4 ? Math.min(126, A.ht + 24) : 126) : id === 'vang' ? (d === 1 ? 112 : d === 2 ? A.ht + 22 : 72) : id === 'hong' ? 94 : id === 'rach' || id === 'que' || id === 'ech' ? 118 : id === 'vit' ? (d === 1 ? 128 : 68) : id === 'cho' || id === 'gau' ? (d === 1 ? 116 : 56) : m.end;
 };
 function lao(w, A, D, t, dx) {
   const bark = A.c.id === 'cho' ? 'bark' : 'swing'; if (t === 14) ev(w, bark); if (t >= 16 && t <= 30 && !A.did && dx > 52) A.vx = A.face * 10;
@@ -386,9 +386,10 @@ function act(w, A, D, e) {
       if (A.did === 1 && D.hp > 0) {
         A.inv = Math.max(A.inv, 2);
         D.stun = Math.max(D.stun, 34);
-        if (A.c.id === 'jesus' && k === 'ult' && A.t >= 22 && A.t < 102) { D.x = A.ultX; D.y = -46; D.vx = 0; D.vy = 0; D.fall = false; }
+        if (A.c.id === 'jesus' && k === 'ult' && A.t >= 22 && A.t < 162) { D.x = A.ultX; D.y = -68; D.vx = 0; D.vy = 0; D.fall = false; }
         else if (A.c.id === 'jesus' && k === 'ultu' && A.t >= 20 && A.t < 66) { D.x = A.ultX; D.vx = 0; D.vy = 0; D.fall = false; }
-        else if ((A.c.id === 'vang' && k === 'ult' && A.t <= 92) || ((A.c.id === 'hcm' || A.c.id === 'mao' || A.c.id === 'jesus' || A.c.id === 'qin') && k === 'ultd' && A.t <= 92)) { D.x = Math.max(46, Math.min(STAGE - 46, D.x + (A.x + A.face * 88 - D.x) * .25)); D.vx = 0; }
+        else if (A.c.id === 'jesus' && k === 'ultd' && A.t >= 20 && A.t < 94) { D.x = A.ultX; D.y = 0; D.vx = 0; D.vy = 0; D.fall = false; }
+        else if ((A.c.id === 'vang' && k === 'ult' && A.t <= 92) || ((A.c.id === 'hcm' || A.c.id === 'mao' || A.c.id === 'qin') && k === 'ultd' && A.t <= 92)) { D.x = Math.max(46, Math.min(STAGE - 46, D.x + (A.x + A.face * 88 - D.x) * .25)); D.vx = 0; }
       }
       return;
     }
@@ -870,26 +871,33 @@ function act(w, A, D, e) {
           land(w, A, D, { dmg:15, stun:46, kb:13, lift:11, big:1, sp:1 }, { ult:1, y:D.y - 66 });
         }
       }
-    } else if (A.c.id === 'jesus') { // S+I: Bữa Tiệc Ly Ủi Sàn — dựng bàn tiệc dài đầy bánh mì rượu vang & 12 môn đồ rồi ủi bay đối thủ + nổ cầu vồng!
-      if (t === 1) A.ht = 0;
-      if (t === 10) ev(w, 'jesus_supper', { x:A.x, face:A.face, who:idx(w, A) });
-      if (t >= 18 && t < 90) {
-        A.inv = Math.max(A.inv, 2);
-        A.vx = A.face * (A.did === 1 ? 6.6 : 11.4);
-      }
-      if (!A.did && t >= 18 && t < 78 && dx > -24 && dx < 134 && D.y > -104) {
-        A.did = land(w, A, D, { dmg:7, stun:46, kb:0, big:1, sp:1 }, { ult:1, y:D.y - 60 }); A.ht = t;
+    } else if (A.c.id === 'jesus') { // S+I: Bữa Tiệc Ly Từ Xa (Khống chế từ xa 480px): Chúa nâng Chén Thánh -> Bàn Tiệc Ly rơi trói địch -> Ép ăn uống -> Judas ôm túi chạy trốn -> BILL 30$ đập mặt nổ cầu vồng + XỈN 3.5s + TRỪ 20% NỘ!
+      if (t === 1) { A.ultX = Math.max(88, Math.min(STAGE - 88, D.x)); A.ht = 0; }
+      if (t === 10) ev(w, 'jesus_supper', { x:A.x, ux:A.ultX, face:A.face, who:idx(w, A) });
+      if (t === 20) {
+        A.ultX = Math.max(88, Math.min(STAGE - 88, D.x));
+        ev(w, 'jesus_supper_drop', { x:A.ultX });
+        if (Math.abs(D.x - A.x) < 480) {
+          A.did = land(w, A, D, { dmg:6, stun:46, kb:0, big:1, sp:1 }, { ult:1, y:D.y - 60 });
+        }
       }
       if (A.did === 1) {
-        if (t <= 90 && D.hp > 0) { D.x = Math.max(46, Math.min(STAGE - 46, D.x + (A.x + A.face * 92 - D.x) * .5)); D.vx = 0; }
-        if (t > A.ht && t < 90 && (t - A.ht) % 10 === 0) {
-          dung(A, D);
-          land(w, A, D, { dmg:3.5, stun:46, kb:0, sp:1 }, { ult:1, y:D.y - 56 });
+        A.inv = Math.max(A.inv, 2);
+        if (t >= 20 && t < 94 && D.hp > 0) { D.x = A.ultX; D.y = 0; D.vx = 0; D.vy = 0; D.fall = false; D.stun = 38; }
+        if (t === 32 || t === 44 || t === 56 || t === 68) {
+          ev(w, 'jesus_feast_hit', { x:A.ultX, n:(t - 32) / 12 });
+          land(w, A, D, { dmg:4.2, stun:44, kb:0, sp:1 }, { ult:1, y:-62 });
         }
-        if (t === 92) {
-          ev(w, 'jesus_supper_boom', { x:D.x });
+        if (t === 76) ev(w, 'jesus_judas', { x:A.ultX, face:A.face });
+        if (t === 94) {
+          ev(w, 'jesus_supper_boom', { x:A.ultX });
           dung(A, D);
-          land(w, A, D, { dmg:15, stun:46, kb:13, lift:11, big:1, sp:1 }, { ult:1, y:D.y - 66 });
+          const z = land(w, A, D, { dmg:16, stun:46, kb:11, lift:10, big:1, sp:1 }, { ult:1, y:-68 });
+          if (z === 1 && D.hp > 0) {
+            D.drunk = Math.max(D.drunk || 0, 210); // XỈN 3.5 giây đảo phím trái/phải!
+            D.rage = Math.max(0, D.rage - 20); // Trả tiền BILL 30$: mất 20% Nộ!
+            ev(w, 'drunk', { x:D.x, y:D.y - 98, who:idx(w, D) });
+          }
         }
       }
     } else if (A.c.id === 'qin') { // S+I Tần Thủy Hoàng: LĂNG MỘ THỦY NGÂN & BINH MÃ DŨNG — Sân chìm xuống Địa Cung có sông Thủy Ngân phát sáng + tích +1 Thực Thể Bay Nền (tồn tại 15s)!
@@ -1026,28 +1034,29 @@ function act(w, A, D, e) {
           land(w, A, D, { dmg:12.5, stun:34, kb:11, lift:10, big:1, sp:1 }, { ult:1, y:D.y - 72 });
         }
       }
-    } else if (A.c.id === 'jesus') { // Tuyệt chiêu I: Đóng Đinh Thánh Giá Siêu Hiệu Ứng — Thánh Giá khổng lồ giáng trời -> 5 phát búa vàng đóng đinh liên hoàn (2 tay, 2 chân, đinh chốt giữa) -> cột sáng cầu vồng AMEN!
+    } else if (A.c.id === 'jesus') { // Tuyệt chiêu I: Đóng Đinh Thánh Giá KHỔNG LỒ (To hơn + x1.5 thời gian + 11 Đinh vàng + x2 DMG!)
       if (t === 1) A.ultX = D.x;
       if (t === 10) { ev(w, 'jesus_ult', { x:A.x, who:idx(w, A) }); ev(w, 'jesus_var', { x:D.x, who:idx(w, A) }); }
       if (t === 22) {
         A.ultX = Math.max(76, Math.min(STAGE - 76, D.x));
         ev(w, 'cross_drop', { x:A.ultX });
-        if (Math.abs(D.x - A.x) < 360) {
-          A.did = land(w, A, D, { dmg:3, stun:42, kb:0, sp:1 }, { ult:1, y:D.y - 72 });
+        if (Math.abs(D.x - A.x) < 380) {
+          A.did = land(w, A, D, { dmg:6, stun:44, kb:0, sp:1 }, { ult:1, y:D.y - 72 });
         }
       }
       if (A.did === 1) {
         A.inv = Math.max(A.inv, 2);
-        if (t >= 22 && t < 102 && D.hp > 0) { D.x = A.ultX; D.y = -48; D.vx = 0; D.vy = 0; D.fall = false; D.stun = 34; }
-        const NAILS = [34, 46, 58, 70, 84];
+        if (t >= 22 && t < 162 && D.hp > 0) { D.x = A.ultX; D.y = -68; D.vx = 0; D.vy = 0; D.fall = false; D.stun = 38; }
+        const NAILS = [34, 46, 58, 70, 82, 94, 106, 118, 128, 138, 150];
         const ni = NAILS.indexOf(t);
         if (ni >= 0) {
+          const isLast = ni === NAILS.length - 1;
           ev(w, 'nail_hit', { x:A.ultX, n:ni });
-          land(w, A, D, { dmg:3.2, stun:38, kb:0, big:1, sp:1 }, { ult:1, y:ni < 2 ? -136 : ni < 4 ? -72 : -104 });
+          land(w, A, D, { dmg:isLast ? 6 : 3.2, stun:40, kb:0, big:1, sp:1 }, { ult:1, y:ni < 6 ? -188 : ni < 10 ? -94 : -140 });
         }
-        if (t === 102) {
+        if (t === 162) {
           ev(w, 'jesus_boom', { x:A.ultX });
-          land(w, A, D, { dmg:15, stun:34, kb:12, lift:11, big:1, sp:1 }, { ult:1, y:-76 });
+          land(w, A, D, { dmg:24, stun:38, kb:13, lift:12, big:1, sp:1 }, { ult:1, y:-88 });
         }
       }
     } else if (A.c.id === 'qin') { // I Tần Thủy Hoàng: ĐỐT SÁCH CHÔN NHO — Đổi nền sang Biển Lửa Hàm Dương + tích +1 Thực Thể Bay Nền (tồn tại 15s)!
@@ -1681,4 +1690,4 @@ function bot(lv, rnd = Math.random, show = false) {
 const trum = (k, n) => ({ ...CHARS[k], name:'Trùm ' + CHARS[k].name, hp:Math.min(1200, 480 + n * 65), pow:Math.min(1.65, 1 + n * .05), lv:Math.min(2, n / 3 | 0), boss:1 }); // lv: độ khôn của máy cầm trùm
 if (typeof module !== 'undefined') module.exports = { CHARS, MV, mvOf, bodyH, world, step, bot, pose, trum, gayL, BURST, isUlt, placeTrap, addQinAura };
 
-const BAN = 'hcm-bvn-20';
+const BAN = 'hcm-bvn-21';
