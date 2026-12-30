@@ -260,7 +260,7 @@ function act(w, A, D, e) {
       if (t === 2) ev(w, 'jesus_cheek', { x:A.x, y:A.y - 96, face:A.face });
       if (A.did === 2) { A.vx *= .8; }
       else {
-        if (t === 19) { A.vy = -8.4; A.y = -1; A.vx = A.face * 4.4; ev(w, 'jesus_sp', { x:A.x, y:A.y }); }
+        if (t === 19) { A.vy = -8.4; A.y = -1; A.vx = A.face * 4.4; ev(w, 'jesus_ascend', { x:A.x, y:A.y }); }
         if (t > 19) A.vx *= .94;
         if ((t === 20 || t === 25) && dx > -24 && dx < 108 && Math.abs((A.y - 54) - (D.y - 54)) < 76) {
           const last = t === 25;
