@@ -3,5 +3,9 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/phong-tap", "destination": "/index.html" },
+    { "source": "/phong-tap/:slug", "destination": "/index.html" }
+  ]
 }

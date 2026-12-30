@@ -24,7 +24,8 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  const isLab = urlPath === '/phong-tap' || urlPath.startsWith('/phong-tap/');
+  const rel = (urlPath === '/' || isLab) ? 'index.html' : urlPath.replace(/^\/+/, '');
   const fullPath = path.resolve(ROOT, rel);
 
   if (!fullPath.startsWith(ROOT)) {

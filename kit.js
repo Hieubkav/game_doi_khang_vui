@@ -256,5 +256,37 @@
     }
   }
 
-  window.KIT = { getKit, testSeqFor };
+  // Slug URL chuẩn /phong-tap/<slug> cho đủ 23 nhân vật (hỗ trợ thêm alias tên ngắn/không dấu)
+  const SLUGS = {
+    xanh:'mat-xanh', do:'anh-do', meo:'meo-choi', cam:'meo-cam', ca:'meo-ca', ly:'hai-ly',
+    u:'meo-u', vang:'tho-vang', hong:'tho-hong', cho:'cho-chi', gau:'gau-truc', vit:'vit-mai-dao',
+    rach:'cho-rach', que:'que-cuoi-e', ech:'ech-xanh', chill:'chill-guy', ham:'hamster-hai-ngon',
+    ngua:'ngua-dua-tuong', tu:'meo-ba-tu', wukong:'ton-ngo-khong', mao:'mao-trach-dong',
+    jesus:'chua-gie-su', hcm:'ho-chi-minh',
+  };
+  const ALIASES = {
+    'bac-ho-chi-minh':'hcm', 'bac-ho':'hcm', 'ho-chi-minh':'hcm',
+    'ngo-khong':'wukong', 'te-thien':'wukong', 'sun-wukong':'wukong',
+    'gie-su':'jesus', 'chua-jesus':'jesus',
+    'mao-ze-dong':'mao', 'mao-zedong':'mao',
+    'hamster':'ham', 'ngua':'ngua', 'vit':'vit', 'gau':'gau', 'chill':'chill',
+  };
+  const normSlug = s => String(s || '').trim().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  function slugOf(ch) {
+    if (typeof ch === 'number') ch = CHARS[ch] || CHARS[0];
+    else if (typeof ch === 'string') ch = CHARS.find(x => x.id === ch) || CHARS[0];
+    return SLUGS[ch.id] || normSlug(ch.name) || ch.id;
+  }
+  function findCharBySlug(raw) {
+    const q = normSlug(raw);
+    if (!q) return -1;
+    if (ALIASES[q]) return CHARS.findIndex(c => c.id === ALIASES[q]);
+    let i = CHARS.findIndex(c => SLUGS[c.id] === q || c.id === q || normSlug(c.name) === q);
+    if (i >= 0) return i;
+    return CHARS.findIndex(c => (SLUGS[c.id] || '').includes(q) || normSlug(c.name).includes(q));
+  }
+
+  window.KIT = { getKit, testSeqFor, slugOf, findCharBySlug, SLUGS };
 })();

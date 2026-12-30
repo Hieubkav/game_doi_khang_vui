@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <title>Meme đối kháng</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -198,7 +199,7 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 <script>
 'use strict'; // giữ các hàm dưới đây trong khối, không đè lên hàm trùng tên của sim.js
 {
-const $ = i => document.getElementById(i), cv = $('c'), c = cv.getContext('2d', { alpha:false }) || cv.getContext('2d'), FT = 'Bungee,Impact,sans-serif', INK = '#1a0f0d', LINK = location.origin + location.pathname;
+const $ = i => document.getElementById(i), cv = $('c'), c = cv.getContext('2d', { alpha:false }) || cv.getContext('2d'), FT = 'Bungee,Impact,sans-serif', INK = '#1a0f0d', LINK = location.origin + '/';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('mdk-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('mdk-' + k, JSON.stringify(v)); } catch {} } };
 const MAPS = [{ id:'cho-dem', name:'Chợ đêm', h:.835, p:'30%' }, { id:'san-thuong', name:'Sân thượng', h:.775, p:'50%' }, { id:'tiem-net', name:'Tiệm net', h:.8, p:'35%' }, { id:'ruong', name:'Ruộng bậc thang', h:.79, p:'42%' }];
@@ -391,7 +392,7 @@ function netOut() { // gửi ngay sau khi tính khung, để phím vừa bấm �
 }
 
 /* ---------- Chọn meme và map ---------- */
-function home() { lob?.stop(); net = null; rb = null; fin = null; w = null; if (cfg.kind === 'net') cfg.kind = 'bot'; document.body.classList.remove('play'); try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch {} go('home'); netUI(); if (performance.now() - hoi > 20000) banMoi(); }
+function home() { lob?.stop(); net = null; rb = null; fin = null; w = null; demoQ = []; if (cfg.kind === 'net') cfg.kind = 'bot'; document.body.classList.remove('play'); document.title = 'Meme đối kháng'; try { if (location.hash || location.pathname !== '/') history.replaceState(null, '', '/'); } catch {} go('home'); netUI(); if (performance.now() - hoi > 20000) banMoi(); }
 function select() { act = cfg.kind === 'net' ? cfg.side : 0; go('select'); sharp(MAPS[cfg.m]); $('sPing').textContent = ''; fin = null; w = null; rb = null; $('end').hidden = true; if (cfg.kind !== 'net') { cfg.side = 0; cfg.c = cfg.c.map((v, i) => v < 0 ? 1 - cfg.c[1 - i] : v); cfg.names = cfg.kind === 'two' ? ['Người 1', 'Người 2'] : [nick(), cfg.kind === 'train' ? 'Bao cát' : cfg.kind === 'boss' ? 'Trùm đầu tiên' : 'Máy']; } if (boss) cfg.c[1] = boss.k0; boss = null; selUI(); }
 let act = 0; // bên đang chọn meme
 const tagOf = i => cfg.kind === 'net' ? (i === cfg.side ? 'Bạn' : 'Đối thủ') : cfg.kind === 'two' ? 'P' + (i + 1) : i ? (cfg.kind === 'train' ? 'Bao cát' : cfg.kind === 'boss' ? 'Trùm đầu' : 'Máy') : 'Bạn';
@@ -420,7 +421,7 @@ function dims(r) { const a = r.width / Math.max(1, r.height); let x, y; if (a > 
 const guessW = () => dims({ width:innerWidth, height:innerHeight - (isT() && innerHeight > innerWidth ? 204 : 0) })[0];
 function size() { if (scr !== 'fight') return; [W, H] = dims($('stage').getBoundingClientRect()); const b = $('stage').getBoundingClientRect(); R = Math.max(1, Math.min(b.width * Math.min(devicePixelRatio || 1, 1.25), 1280) / W); cv.width = Math.round(W * R); cv.height = Math.round(H * R); if (w && cfg.kind !== 'net') w.view = W; }
 const ro = new ResizeObserver(size); ro.observe($('stage'));
-function start() { wake(); wins = [0, 0]; round = 1; fin = null; demoQ = []; moveBan = null; for (const o of [inp, lat, edge]) { o[0] = {}; o[1] = {}; } bots = [null, cfg.kind === 'bot' ? bot(+$('lv').value) : null]; boss = cfg.kind === 'boss' ? { n:0, hp:null, k0:boss ? boss.k0 : cfg.c[1] } : null; go('fight'); $('swap').hidden = cfg.kind === 'net'; setGuideOpen(cfg.kind === 'train' && innerWidth >= 900); amb.length = 0; size(); w = null; vsT = cfg.kind === 'train' ? 0 : 110; newRound(); [196, 262, 330, 392].forEach((f, i) => tone(f, f, .16, .1, i * .12, 'sawtooth')); }
+function start() { wake(); wins = [0, 0]; round = 1; fin = null; demoQ = []; moveBan = null; for (const o of [inp, lat, edge]) { o[0] = {}; o[1] = {}; } bots = [null, cfg.kind === 'bot' ? bot(+$('lv').value) : null]; boss = cfg.kind === 'boss' ? { n:0, hp:null, k0:boss ? boss.k0 : cfg.c[1] } : null; go('fight'); $('swap').hidden = cfg.kind === 'net'; if (cfg.kind === 'train') syncLabUrl(cfg.c[0], false); setGuideOpen(cfg.kind === 'train' && innerWidth >= 900); amb.length = 0; size(); w = null; vsT = cfg.kind === 'train' ? 0 : 110; newRound(); [196, 262, 330, 392].forEach((f, i) => tone(f, f, .16, .1, i * .12, 'sawtooth')); }
 function newRound() {
   const old = w && round > 1 ? (rb ? rb.end : w).f.map(f => f.rage) : null, C = cfg.c.map(i => CHARS[i]); if (boss) { cfg.c[1] = (boss.k0 + boss.n * 5) % CHARS.length; C[1] = trum(cfg.c[1], boss.n); bots[1] = bot(C[1].lv); cfg.names[1] = C[1].name; } // mỗi trùm là một meme khác, trâu và khôn dần
   w = world(C[0], C[1], cfg.kind === 'net' ? net.view : W); if (old) w.f.forEach((f, i) => f.rage = old[i]); if (boss) { w.time = 120 * 60; w.f[1].rage = 0; if (boss.hp != null) w.f[0].hp = boss.hp; }
@@ -1201,8 +1202,11 @@ function kitContentHtml(chIdx, { live = false, grid = false } = {}) {
     const dmLabel = ['Bao cát: Tự do', 'Bao cát: Đỡ đứng', 'Bao cát: Đỡ ngồi'][dummyMode];
     html += `<div class="gdbg">
       <button type="button" data-dbg="box" aria-pressed="${debugBox}">Hitbox: ${debugBox ? 'BẬT' : 'TẮT'}</button>
-      ${cfg.kind === 'train' ? `<button type="button" data-dbg="rage">Đầy Nộ (100%)</button><button type="button" data-dbg="near">Áp sát thử đòn</button><button type="button" data-dbg="dummy">${dmLabel}</button>` : `<button type="button" data-dbg="near">Đóng [Tab]</button>`}
+      ${cfg.kind === 'train' ? `<button type="button" data-dbg="rage">Đầy Nộ (100%)</button><button type="button" data-dbg="near">Áp sát thử đòn</button><button type="button" data-dbg="dummy">${dmLabel}</button><button type="button" data-dbg="link" style="grid-column:1/-1;background:var(--y)">Copy link: /phong-tap/${KIT.slugOf(ch)}</button>` : `<button type="button" data-dbg="near">Đóng [Tab]</button>`}
     </div>`;
+  } else if (!live) {
+    const slug = KIT.slugOf(ch);
+    html += `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a href="/phong-tap/${slug}" data-lab="${chIdx}" style="display:inline-block;padding:8px 14px;background:var(--y);color:var(--ink);border:3px solid var(--ink);border-radius:7px;font-weight:800;font-size:13.5px;text-decoration:none;box-shadow:0 3px 0 var(--ink)">▶ Mở phòng tập ấn thử chiêu (/phong-tap/${slug})</a></div>`;
   }
   for (const g of kit.groups) {
     html += `<div class="gsec"><h4>${g.title}</h4><div class="${grid ? 'ggrid' : 'gsec'}">`;
@@ -1320,10 +1324,43 @@ $('kClose').onclick = () => $('kmodal').hidden = true;
 $('kmodal').onclick = e => { if (e.target === $('kmodal')) $('kmodal').hidden = true; };
 $('gbtn').onclick = e => { setGuideOpen(!guideOpen); e.currentTarget.blur(); };
 $('gClose').onclick = () => setGuideOpen(false);
+function syncLabUrl(chIdx, push = false) {
+  const ch = CHARS[chIdx] || CHARS[0], path = '/phong-tap/' + KIT.slugOf(ch);
+  document.title = `Phòng tập: ${ch.name} · Meme đối kháng`;
+  try {
+    if (location.pathname !== path || location.hash) (push ? history.pushState : history.replaceState).call(history, null, '', path);
+  } catch {}
+}
+function enterLab(chIdx, pushUrl = true) {
+  const idx = chIdx >= 0 && chIdx < CHARS.length ? chIdx : mePick();
+  lob?.stop(); net = null; rb = null; boss = null;
+  cfg.kind = 'train'; cfg.side = 0;
+  cfg.c[0] = idx;
+  if (cfg.c[1] === idx || cfg.c[1] < 0) cfg.c[1] = (idx + 1) % CHARS.length;
+  cfg.names = [CHARS[idx].name, 'Bao cát'];
+  cfg.map = cfg.m === 4 ? 0 : cfg.m;
+  store.set('me', idx);
+  $('kmodal').hidden = true;
+  syncLabUrl(idx, pushUrl);
+  start();
+  setGuideOpen(true);
+}
+function routePath() {
+  const m = /^\/phong-tap(?:\/([^/?#]+))?\/?$/.exec(location.pathname);
+  if (!m) return false;
+  const idx = m[1] ? KIT.findCharBySlug(decodeURIComponent(m[1])) : mePick();
+  enterLab(idx >= 0 ? idx : mePick(), false);
+  return true;
+}
+$('howKitBody').onclick = $('kbody').onclick = e => {
+  const a = e.target.closest('a[data-lab]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); enterLab(+a.dataset.lab, true);
+};
 $('gPick').onchange = e => {
   if (cfg.kind !== 'train') return;
-  cfg.c[0] = +e.target.value; store.set('me', cfg.c[0]);
-  demoQ = []; newRound(); syncGuide(); e.target.blur();
+  cfg.c[0] = +e.target.value; cfg.names[0] = CHARS[cfg.c[0]].name; store.set('me', cfg.c[0]);
+  demoQ = []; syncLabUrl(cfg.c[0], false); newRound(); syncGuide(); e.target.blur();
 };
 $('gbody').onclick = e => {
   const dbg = e.target.closest('button[data-dbg]');
@@ -1338,6 +1375,10 @@ $('gbody').onclick = e => {
       toast('Đã kéo sát bao cát (dx = 76px)!');
     }
     else if (k === 'dummy') { dummyMode = (dummyMode + 1) % 3; syncGuide(); }
+    else if (k === 'link') {
+      const url = LINK + 'phong-tap/' + KIT.slugOf(CHARS[cfg.c[0]]);
+      navigator.clipboard?.writeText(url).then(() => toast('Đã copy: ' + url), () => toast(url));
+    }
     dbg.blur(); return;
   }
   const mv = e.target.closest('button[data-mv]');
@@ -1362,8 +1403,13 @@ $('gbody').onclick = e => {
 };
 
 /* ---------- Trang chủ ---------- */
-$('vs').innerHTML = CHARS.map((h, i) => `<article><canvas width="400" height="400" data-v="${h.id}"></canvas><div><h2>${h.name}</h2><p>${['Đời vả cho xanh mặt nhưng trong túi lúc nào cũng thủ sẵn cục gạch. Chọc nó điên lên là nó lăn ra ăn vạ ngay tại chỗ, đứng gần chỉ có nước ăn đòn theo.', 'Ăn đấm tới tấp mà mặt vẫn cười tươi như không có chuyện gì. Bình thường hay thả tim từ xa làm màu, tới lúc căng là réo cả làng kéo sang ủi phẳng sân.', 'Nhỏ con, chạy lẹ nhưng tay ngắn tũn. Khỏi cần né cho mệt — cứ giơ mặt ra hứng trọn đòn rồi vả ngược lại, đủ nộ thì xả nguyên tia sáng chân lý chói mù mắt.', 'Hoàng thượng hệ võ đài, mặt hầm hầm như sắp đòi nợ. Chuyên cúi người né đòn rồi móc thẳng vào cằm, mà lỡ dính cú đầu trong chuỗi 7 đấm thì cứ xác định ngồi xem phim.', 'Mặt ngơ ngơ tưởng hiền lắm, ai ngờ thò tay dài ngoằng lôi cổ từ đầu bên kia sàn. Lúc sung sức còn ôm nguyên con cá khổng lồ quay như chong chóng. (Vẽ theo sticker của tác giả rednote ID 873196841.)', 'Hệ "thôi xin đấy", ném gạch hay bắn tim tới cũng xua tay trả về nơi sản xuất hết. Không thích đấm đá tay chân, giàu thì cứ gọi mưa cọc tiền thả vỡ đầu đối thủ cho nhàn.', 'Đi hơi chậm vì nặng vía, nhưng đòn nào ra đòn nấy đau điếng. Hay quăng bánh cá nảy tưng tưng phá nhịp, tới lúc tức mình là cuộn tròn biến thành xe lu cán qua cán lại.', 'Năng lượng dư thừa không biết xả đâu, cứ nhảy xoay vòng phi thẳng vào mặt người ta. Nóng máu lên là nhảy lên lái hẳn con xe tải vàng ủi không phanh.', 'Mặt liệt như mất kết nối với thế giới, đứng từ xa chỉ tay một phát cũng dính đòn. Đừng thấy nó im ỉm mà áp sát — nó gồng lên nổ hào quang là bay màu cả khúc.', 'Mắt lác nhìn hai bên nhưng tông thì chưa bao giờ trượt. Lái xe trượt lao thẳng như mất phanh, còn khi đứt xích là hoá chó điên lao vào cắn không cho thở.', 'Mặt đúng kiểu chán chẳng buồn nói chuyện, chỉ thích giải quyết bằng bạt tai. Tát lẻ đã rát mà vào chuỗi vả liên hoàn thì đối thủ chỉ biết đứng im nghe tiếng gió.', 'Ngồi mài dao cả ngày mà mặt tỉnh bơ, hỏi gì cũng im. Đứng xa thì chém gió bay tới tận nơi, còn khi nó bảo mài xong rồi đó thì chạy lẹ, không là ăn nguyên chuỗi dao phay.', 'Áo rách tả tơi, mặt mũi bất cần đời. Ném chiếc dép tổ ong bay ra rồi còn vòng về, né một lần chưa xong. Càng gần hết máu đánh càng đau, còn nó chìa bát ra xin là cả xóm quăng nồi niêu gạo mắm tới giúp.', 'Tay chân như que tăm mà cái đầu chà bá. Đánh trúng cũng cười, ăn đòn cũng cười. Phun chữ LOL càng bay xa càng to, đủ nộ thì cái đầu phồng lên cười thẳng vô mặt tới khi đối thủ nằm luôn.', 'Mặt đểu quanh năm, tay đấm nhanh tới mức chỉ thấy vệt mờ. Ăn đòn là nước mắt chảy ròng ròng, nhưng đừng vội mừng: chọc đủ nộ thì mặt nó đỏ như gạch, há miệng thét một phát là bay hết loa phường.', 'Hai tay đút túi quần từ đầu trận tới cuối trận. Ai đánh cứ đánh, nó lững thững đi xuyên qua rồi hích vai một cái. Đủ nộ thì đeo tai nghe bật lofi, cả sàn đấu chậm lại cho nó tản bộ đá dạo. (Nhân vật gốc của họa sĩ Phillip Banks.)', 'Mặt ngơ như không biết gì, tay thì lúc nào cũng giơ hai ngón. Hai má trữ đầy hạt hướng dương, phồng lên là phun liên thanh. Đủ nộ thì rủ chụp hình: đếm 1, 2, 3, nháy đèn lia lịa rồi in đối thủ thành tấm ảnh. Có nằm đo đất cũng phải peace cái đã.', 'Đi đâu cũng vác theo bức tường để dựa. Tóc mái che hết mắt, hất một cái là đối thủ bay ra xa, gạch đá cũng rớt theo. Đủ nộ thì suy: đứng dựa tường ôm trán, mây buồn trôi tới đầu đối thủ mưa cho ướt nhẹp, xong tặng thêm cú sét.', 'Đi đánh nhau mà vẫn đem theo thùng giấy để ngồi. Chọc tức là quăng luôn cái thùng úp lên đầu đối thủ. Đủ nộ thì giơ hai tay lên trời hỏi ủa gì vậy trời, dấu hỏi từ trên trời rớt xuống bôm bốp. (Nhân vật gốc: Persian Cat Room Guardian của nghệ nhân AnyaBoz.)', 'Tề Thiên Đại Thánh ghé sân đấu meme vác sẵn Gậy Như Ý. Đánh combo mượt tay kiểu Bleach vs Naruto: hất tung lên trời nối không chiến, đập nảy đất rồi lướt Tức Bộ ép góc. Bấm U phóng gậy dài, W+U cưỡi Cân Đẩu Vân phi kích, S+U nện vỡ giáp. Đủ nộ là nhổ lông thổi 72 Biến phân thân hội đồng rồi giáng Gậy Như Ý khổng lồ từ trên trời xuống!', 'Mặt điềm tĩnh vẫy tay chào nhưng bộ 7 chiêu đậm chất meme lịch sử: U ném Nồi Cơm Chung Công Xã hút nộ địch "chia đều tập thể", W+U gõ xoong đuổi chim sẻ kéo theo báo ứng châu chấu, S+U dựng Lò Thép Sân Sau nện cục gang phế phẩm vỡ giáp, Air U phóng Vệ Tinh +99999% KPI. Đủ nộ có 3 tuyệt chiêu cực thâm: I Mặt Trời Đỏ đóng dấu -9,999,999 Social Credit, W+I Đấu Tố Đại Tự Báo phá Tứ Cựu, S+I Bơi Ngửa Sông Trường Giang 15km/65 phút phá kỷ lục thế giới!', 'Áo choàng trắng tinh khôi, vòng hào quang vàng lơ lửng trên đầu nhưng đánh combo thì cực gắt. Bấm U phóng Thánh Giá Ánh Sáng, W+U thăng thiên nối không chiến, S+U gọi cột sáng phá giáp, O nổ tung tách hai bên. Đủ nộ là tung tuyệt chiêu Đóng Đinh Lên Thánh Giá gõ 3 phát búa vàng BỐP-BỐP-BỐP rồi dội cột ánh sáng thiên đường nổ tung sàn đấu!', 'Áo kaki giản dị, dép cao su, gậy trúc và nụ cười hiền từ nhưng bộ chiêu thức cực kỳ đa dạng: U nói 29 thứ tiếng bắn liên hoàn sóng chữ, W+U Hoa Sen Vàng hất tung, S+U thong thả hút thuốc lá hồi máu, Air U thả Mưa Cánh Sen. Đủ nộ có trọn 3 tuyệt chiêu lịch sử khác hẳn nhau: I đọc Tuyên Ngôn Độc Lập ("Đồng bào nghe tôi nói có rõ không?"), W+I giáng 5 Điều Bác Hồ Dạy, và S+I lái tàu Bến Nhà Rồng 1911 Ra Đi Tìm Đường Cứu Nước!'][i]}</p><button type="button" class="vsKitBtn" data-vskit="${i}">Xem bộ chiêu &amp; combo</button></div></article>`).join('');
-$('vs').onclick = e => { const b = e.target.closest('button[data-vskit]'); if (!b) return; renderHowKit(+b.dataset.vskit); location.hash = '#cach-danh'; setTimeout(() => $('howKit').scrollIntoView({ behavior:'smooth', block:'start' }), 60); };
+$('vs').innerHTML = CHARS.map((h, i) => `<article><canvas width="400" height="400" data-v="${h.id}"></canvas><div><h2>${h.name}</h2><p>${['Đời vả cho xanh mặt nhưng trong túi lúc nào cũng thủ sẵn cục gạch. Chọc nó điên lên là nó lăn ra ăn vạ ngay tại chỗ, đứng gần chỉ có nước ăn đòn theo.', 'Ăn đấm tới tấp mà mặt vẫn cười tươi như không có chuyện gì. Bình thường hay thả tim từ xa làm màu, tới lúc căng là réo cả làng kéo sang ủi phẳng sân.', 'Nhỏ con, chạy lẹ nhưng tay ngắn tũn. Khỏi cần né cho mệt — cứ giơ mặt ra hứng trọn đòn rồi vả ngược lại, đủ nộ thì xả nguyên tia sáng chân lý chói mù mắt.', 'Hoàng thượng hệ võ đài, mặt hầm hầm như sắp đòi nợ. Chuyên cúi người né đòn rồi móc thẳng vào cằm, mà lỡ dính cú đầu trong chuỗi 7 đấm thì cứ xác định ngồi xem phim.', 'Mặt ngơ ngơ tưởng hiền lắm, ai ngờ thò tay dài ngoằng lôi cổ từ đầu bên kia sàn. Lúc sung sức còn ôm nguyên con cá khổng lồ quay như chong chóng. (Vẽ theo sticker của tác giả rednote ID 873196841.)', 'Hệ "thôi xin đấy", ném gạch hay bắn tim tới cũng xua tay trả về nơi sản xuất hết. Không thích đấm đá tay chân, giàu thì cứ gọi mưa cọc tiền thả vỡ đầu đối thủ cho nhàn.', 'Đi hơi chậm vì nặng vía, nhưng đòn nào ra đòn nấy đau điếng. Hay quăng bánh cá nảy tưng tưng phá nhịp, tới lúc tức mình là cuộn tròn biến thành xe lu cán qua cán lại.', 'Năng lượng dư thừa không biết xả đâu, cứ nhảy xoay vòng phi thẳng vào mặt người ta. Nóng máu lên là nhảy lên lái hẳn con xe tải vàng ủi không phanh.', 'Mặt liệt như mất kết nối với thế giới, đứng từ xa chỉ tay một phát cũng dính đòn. Đừng thấy nó im ỉm mà áp sát — nó gồng lên nổ hào quang là bay màu cả khúc.', 'Mắt lác nhìn hai bên nhưng tông thì chưa bao giờ trượt. Lái xe trượt lao thẳng như mất phanh, còn khi đứt xích là hoá chó điên lao vào cắn không cho thở.', 'Mặt đúng kiểu chán chẳng buồn nói chuyện, chỉ thích giải quyết bằng bạt tai. Tát lẻ đã rát mà vào chuỗi vả liên hoàn thì đối thủ chỉ biết đứng im nghe tiếng gió.', 'Ngồi mài dao cả ngày mà mặt tỉnh bơ, hỏi gì cũng im. Đứng xa thì chém gió bay tới tận nơi, còn khi nó bảo mài xong rồi đó thì chạy lẹ, không là ăn nguyên chuỗi dao phay.', 'Áo rách tả tơi, mặt mũi bất cần đời. Ném chiếc dép tổ ong bay ra rồi còn vòng về, né một lần chưa xong. Càng gần hết máu đánh càng đau, còn nó chìa bát ra xin là cả xóm quăng nồi niêu gạo mắm tới giúp.', 'Tay chân như que tăm mà cái đầu chà bá. Đánh trúng cũng cười, ăn đòn cũng cười. Phun chữ LOL càng bay xa càng to, đủ nộ thì cái đầu phồng lên cười thẳng vô mặt tới khi đối thủ nằm luôn.', 'Mặt đểu quanh năm, tay đấm nhanh tới mức chỉ thấy vệt mờ. Ăn đòn là nước mắt chảy ròng ròng, nhưng đừng vội mừng: chọc đủ nộ thì mặt nó đỏ như gạch, há miệng thét một phát là bay hết loa phường.', 'Hai tay đút túi quần từ đầu trận tới cuối trận. Ai đánh cứ đánh, nó lững thững đi xuyên qua rồi hích vai một cái. Đủ nộ thì đeo tai nghe bật lofi, cả sàn đấu chậm lại cho nó tản bộ đá dạo. (Nhân vật gốc của họa sĩ Phillip Banks.)', 'Mặt ngơ như không biết gì, tay thì lúc nào cũng giơ hai ngón. Hai má trữ đầy hạt hướng dương, phồng lên là phun liên thanh. Đủ nộ thì rủ chụp hình: đếm 1, 2, 3, nháy đèn lia lịa rồi in đối thủ thành tấm ảnh. Có nằm đo đất cũng phải peace cái đã.', 'Đi đâu cũng vác theo bức tường để dựa. Tóc mái che hết mắt, hất một cái là đối thủ bay ra xa, gạch đá cũng rớt theo. Đủ nộ thì suy: đứng dựa tường ôm trán, mây buồn trôi tới đầu đối thủ mưa cho ướt nhẹp, xong tặng thêm cú sét.', 'Đi đánh nhau mà vẫn đem theo thùng giấy để ngồi. Chọc tức là quăng luôn cái thùng úp lên đầu đối thủ. Đủ nộ thì giơ hai tay lên trời hỏi ủa gì vậy trời, dấu hỏi từ trên trời rớt xuống bôm bốp. (Nhân vật gốc: Persian Cat Room Guardian của nghệ nhân AnyaBoz.)', 'Tề Thiên Đại Thánh ghé sân đấu meme vác sẵn Gậy Như Ý. Đánh combo mượt tay kiểu Bleach vs Naruto: hất tung lên trời nối không chiến, đập nảy đất rồi lướt Tức Bộ ép góc. Bấm U phóng gậy dài, W+U cưỡi Cân Đẩu Vân phi kích, S+U nện vỡ giáp. Đủ nộ là nhổ lông thổi 72 Biến phân thân hội đồng rồi giáng Gậy Như Ý khổng lồ từ trên trời xuống!', 'Mặt điềm tĩnh vẫy tay chào nhưng bộ 7 chiêu đậm chất meme lịch sử: U ném Nồi Cơm Chung Công Xã hút nộ địch "chia đều tập thể", W+U gõ xoong đuổi chim sẻ kéo theo báo ứng châu chấu, S+U dựng Lò Thép Sân Sau nện cục gang phế phẩm vỡ giáp, Air U phóng Vệ Tinh +99999% KPI. Đủ nộ có 3 tuyệt chiêu cực thâm: I Mặt Trời Đỏ đóng dấu -9,999,999 Social Credit, W+I Đấu Tố Đại Tự Báo phá Tứ Cựu, S+I Bơi Ngửa Sông Trường Giang 15km/65 phút phá kỷ lục thế giới!', 'Áo choàng trắng tinh khôi, vòng hào quang vàng lơ lửng trên đầu nhưng đánh combo thì cực gắt. Bấm U phóng Thánh Giá Ánh Sáng, W+U thăng thiên nối không chiến, S+U gọi cột sáng phá giáp, O nổ tung tách hai bên. Đủ nộ là tung tuyệt chiêu Đóng Đinh Lên Thánh Giá gõ 3 phát búa vàng BỐP-BỐP-BỐP rồi dội cột ánh sáng thiên đường nổ tung sàn đấu!', 'Áo kaki giản dị, dép cao su, gậy trúc và nụ cười hiền từ nhưng bộ chiêu thức cực kỳ đa dạng: U nói 29 thứ tiếng bắn liên hoàn sóng chữ, W+U Hoa Sen Vàng hất tung, S+U thong thả hút thuốc lá hồi máu, Air U thả Mưa Cánh Sen. Đủ nộ có trọn 3 tuyệt chiêu lịch sử khác hẳn nhau: I đọc Tuyên Ngôn Độc Lập ("Đồng bào nghe tôi nói có rõ không?"), W+I giáng 5 Điều Bác Hồ Dạy, và S+I lái tàu Bến Nhà Rồng 1911 Ra Đi Tìm Đường Cứu Nước!'][i]}</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><a class="vsKitBtn" style="margin-top:0;display:inline-flex;align-items:center;text-decoration:none;border:3px solid var(--ink);border-radius:6px;box-shadow:0 4px 0 var(--ink);font-weight:700" href="/phong-tap/${KIT.slugOf(h)}" data-vslab="${i}">▶ Phòng tập thử chiêu</a><button type="button" class="vsKitBtn" style="margin-top:0;background:var(--w);color:var(--ink)" data-vskit="${i}">Xem bộ chiêu</button></div></div></article>`).join('');
+$('vs').onclick = e => {
+  const lab = e.target.closest('a[data-vslab]');
+  if (lab && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); enterLab(+lab.dataset.vslab, true); return; }
+  const b = e.target.closest('button[data-vskit]'); if (!b) return;
+  renderHowKit(+b.dataset.vskit); location.hash = '#cach-danh'; setTimeout(() => $('howKit').scrollIntoView({ behavior:'smooth', block:'start' }), 60);
+};
 renderHowKit(howChar);
 $('mapl').innerHTML = MAPS.map(m => `<li style="background-image:url(art/map-${m.id}.webp);--p:${m.p}">${m.name}</li>`).join('');
 const moves = () => $('moves').innerHTML = LIST.map(([n, k]) => `<tr><td>${n}</td><td>${k.map(q => q === '+' || q === '/' ? ` ${q} ` : `<kbd class="${q}">${(isT() ? TK : KEY)[q] || q}</kbd>`).join('')}</td></tr>`).join('');
@@ -1378,7 +1424,7 @@ $('bCopy').onclick = copy(() => LINK + '#phong-' + $('code').textContent.toLower
 const TIN = ['dan-meme', 'san-dau', 'cach-danh', 'app']; // các trang thông tin, mở bằng #tên để nút Back của trình duyệt chạy đúng
 const hash = () => { const m = /^#phong-([a-z0-9]{5})$/.exec(location.hash); if (m && (scr === 'home' || scr === 'xem')) return joinRoom(m[1]);
   const t = TIN.find(k => location.hash === '#' + k); if (t && (scr === 'home' || scr === 'xem')) { go('xem'); $('tin').scrollTop = 0; for (const e of $('tin').querySelectorAll('[data-t]')) e.classList.toggle('on', e.dataset.t === t); for (const a of $('tin').querySelectorAll('header a')) a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } else if (!t && scr === 'xem') go('home'); };
-$('tX').onclick = () => { history.pushState(null, '', location.pathname + location.search); hash(); }; addEventListener('hashchange', hash);
+$('tX').onclick = () => { history.pushState(null, '', '/'); hash(); }; addEventListener('hashchange', hash); addEventListener('popstate', () => { if (!routePath()) { if (scr === 'fight' && cfg.kind === 'train') home(); else hash(); } });
 $('again').onclick = () => { wake(); stopVoice(); if (cfg.kind === 'net') { net = newSel(net.n + 1, { n:net.n, r:round, h:rb.packet() }); cfg.c[1 - cfg.side] = -1; select(); } else start(); }; $('swap').onclick = () => { stopVoice(); select(); }; $('back').onclick = () => { stopVoice(); home(); }; $('quit').onclick = () => { stopVoice(); cfg.kind === 'net' ? home() : select(); };
 const mt = () => { $('mute').textContent = muted ? 'Bật tiếng' : 'Tắt tiếng'; $('mute').setAttribute('aria-pressed', muted); }; mt(); $('mute').onclick = e => { wake(); muted = !muted; if (muted) stopVoice(); store.set('mute', muted); mt(); e.currentTarget.blur(); };
 const vt = () => { $('vbtn').textContent = voiceOn ? 'Voice EN: ON' : 'Voice EN: OFF'; $('vbtn').setAttribute('aria-pressed', voiceOn); }; vt(); $('vbtn').onclick = e => { wake(); voiceOn = !voiceOn; if (!voiceOn) stopVoice(); else speak('Voice ready!', { prio:2 }); store.set('voice', voiceOn); vt(); e.currentTarget.blur(); };
@@ -1412,7 +1458,7 @@ function pump() { const n = performance.now(); acc = Math.min(68, acc + n - last
 function loop() { requestAnimationFrame(loop); pump(); if (scr === 'fight') { if (vsT > 0 !== loop.vs) $('tools').classList.toggle('off', loop.vs = vsT > 0); draw(); if (w) { const r = w.f[cfg.side].rage, on = r >= 100, kw = r >= BURST; if (on !== loop.on) $('bX').classList.toggle('rdy', loop.on = on); if (kw !== loop.kw) $('bW').classList.toggle('kdy', loop.kw = kw); } } else if (scr === 'select' && T % 8 < 2) cards(); }
 // Chỉ chạy worker nền khi đang đấu online (giảm tải CPU lúc chơi offline)
 try { const wk = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),32)']))); wk.onmessage = () => { if (cfg.kind === 'net' && performance.now() - last > 50) pump(); }; } catch {}
-requestAnimationFrame(loop); hash(); connect(); thumbs();
+requestAnimationFrame(loop); if (!routePath()) hash(); connect(); thumbs();
 // Lúc rảnh thì tải sẵn các bộ hình vào bộ nhớ đệm của trình duyệt (chưa mở ảnh ra), để lúc chọn nhân vật hiện ngay
 setTimeout(async () => { for (const id in SRC) { try { await fetch(`art/${SRC[id][0]}.webp`); } catch {} } }, 4000); document.fonts?.load('20px Bungee');
 window.__t = { get room() { return room; }, set cham(v) { cham = v; }, get w() { return w; }, get cfg() { return cfg; }, get rb() { return rb; }, get lob() { return lob; }, get net() { return net; }, get fin() { return fin; }, tick, press, draw, start, set hold(v) { hold = v; } };
