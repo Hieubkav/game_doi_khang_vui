@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <base href="/">
 <title>Meme đối kháng</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--red:#c4261d;--dk:#7d120e;--y:#ffd21f;--w:#fff8e4;--ink:#1a0f0d;--bl:#2257c9;--night:#131a3a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}html{scroll-behavior:smooth;touch-action:manipulation}
+html,body{height:100%;overscroll-behavior:none}html{scroll-behavior:smooth;touch-action:manipulation}
 body{margin:0;background:var(--night);color:var(--w);font:500 16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 [hidden]{display:none!important}
 h1,h2,h3,.g{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
@@ -120,14 +123,61 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 .pl .actrow{display:grid;grid-template-columns:1fr auto;gap:6px}.pl .actrow button{min-height:40px;padding:6px 8px;font-size:13.5px}
 .vsKitBtn{margin-top:12px;min-height:38px;padding:6px 12px;font-size:13.5px;background:var(--ink);color:var(--y)}
 @media(max-width:899px){#guide{position:fixed;inset:48px 8px 8px;width:auto;max-width:none;border:4px solid var(--ink);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.6)}#kbody .ggrid,#howKitBody .ggrid{grid-template-columns:1fr}}
-#pad{display:none;touch-action:none;user-select:none;-webkit-user-select:none;padding:14px 16px 26px;justify-content:space-between;align-items:center;background:var(--red);border-top:6px solid var(--ink)}
-#stick{width:158px;height:158px;border-radius:50%;background:var(--dk);border:4px solid var(--ink);position:relative;touch-action:none;flex:none}
-#nub{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:var(--ink);border:4px solid #55302a;pointer-events:none}
-#btns{display:grid;grid-template-columns:repeat(3,64px);gap:8px}#btns button{height:58px;border-radius:16px;padding:0;font-size:13px;touch-action:none}#btns [data-k=p]{background:#ff8a73;border-radius:50%;height:64px}#btns [data-k=k]{background:#8cc5ff;border-radius:50%;height:64px}#btns [data-k=g]{background:#a8f0c0;border-radius:50%;height:64px}#btns [data-k=s]{background:#ffd89a;height:46px}#btns [data-k=x]{height:46px;background:#5b2a25;color:#e8c9c3}#btns [data-k=w]{height:46px;background:#3a4a5e;color:#c9d8e8}#btns [data-k=c]{grid-column:1/-1;height:38px;background:#fff09a}#btns .rdy{background:var(--y)!important;color:var(--ink)!important}#btns .kdy{background:#80e8ff!important;color:var(--ink)!important}
-#fight,#fight canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#tools button,#end button{touch-action:manipulation}
-.touch #pad{display:flex}body.eve #pad{display:none!important}
+#pad{display:none;touch-action:none;user-select:none;-webkit-user-select:none;padding:12px max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));justify-content:space-between;align-items:center;background:var(--red);border-top:6px solid var(--ink)}
+#stickZone{padding:12px;margin:-12px;touch-action:none;flex:none;display:grid;place-items:center}
+#stick{width:148px;height:148px;border-radius:50%;background:radial-gradient(circle,rgba(46,24,20,.92),rgba(26,15,13,.88));border:4px solid rgba(255,210,31,.65);position:relative;touch-action:none;flex:none;box-shadow:inset 0 0 18px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.45)}
+#stick i{position:absolute;font:700 13px/1 sans-serif;color:rgba(255,248,228,.45);pointer-events:none;transition:color .08s,transform .08s}
+#stick .du{top:8px;left:50%;transform:translateX(-50%)}#stick .dd{bottom:8px;left:50%;transform:translateX(-50%)}#stick .dl{left:9px;top:50%;transform:translateY(-50%)}#stick .dr{right:9px;top:50%;transform:translateY(-50%)}
+#stick i.on{color:var(--y);text-shadow:0 0 8px rgba(255,210,31,.9)}
+#nub{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd87a,#c97a28 65%,#55302a);border:4px solid var(--ink);pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.55)}
+/* Bố cục nút bấm cong theo vòng ngón cái phải (chuẩn game đối kháng mobile!) */
+#btns{display:grid;grid-template-columns:repeat(3,62px);grid-template-rows:44px 62px 62px;gap:8px;align-items:center;justify-items:center}
+#btns button{width:100%;height:100%;border-radius:16px;padding:0;font:800 12.5px/1.05 "Be Vietnam Pro",sans-serif;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-width:3px;box-shadow:0 4px 0 var(--ink),0 5px 12px rgba(0,0,0,.35);transition:transform .06s,filter .06s}
+#btns button small{font:700 9.5px/1 monospace;opacity:.75}
+#btns button.held{transform:translateY(3px) scale(.93)!important;box-shadow:0 1px 0 var(--ink)!important;filter:brightness(1.16)}
+#btns [data-k=c]{grid-column:1;grid-row:1;background:#fff09a;border-radius:14px}
+#btns [data-k=w]{grid-column:2;grid-row:1;background:#3a4a5e;color:#c9d8e8;border-radius:14px}
+#btns [data-k=x]{grid-column:3;grid-row:1;background:#5b2a25;color:#e8c9c3;border-radius:14px}
+#btns [data-k=g]{grid-column:1;grid-row:2;background:#a8f0c0;border-radius:50%;width:58px;height:58px}
+#btns [data-k=s]{grid-column:2;grid-row:2;background:#ffd89a;border-radius:50%;width:62px;height:62px}
+#btns [data-k=k]{grid-column:3;grid-row:2;background:#8cc5ff;border-radius:50%;width:62px;height:62px}
+#btns [data-k=p]{grid-column:2/span 2;grid-row:3;background:#ff8a73;border-radius:999px;height:60px;font-size:15px}
+#btns .rdy{background:var(--y)!important;color:var(--ink)!important;box-shadow:0 0 14px rgba(255,210,31,.85),0 4px 0 var(--ink)!important}
+#btns .kdy{background:#80e8ff!important;color:var(--ink)!important;box-shadow:0 0 12px rgba(128,232,255,.75),0 4px 0 var(--ink)!important}
+#rotTip{display:none;position:absolute;left:50%;top:48px;transform:translateX(-50%);z-index:5;background:rgba(26,15,13,.88);color:var(--y);border:2px solid var(--y);border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:700;white-space:nowrap;align-items:center;gap:8px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+#rotTip button{min-height:0;padding:1px 6px;font-size:11px;border-width:2px;box-shadow:none;background:var(--y);color:var(--ink)}
+#rotTip #rotX{background:transparent;color:#ffe6b3;border:0;padding:0 4px;font-size:14px}
+.touch #rotTip.show{display:inline-flex}
+#fight,#fight canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#tools button,#end button,#rotTip button{touch-action:manipulation}
+.touch #pad{display:flex}body.eve #pad,.touch #fight:has(#tools.off) #pad,.touch #fight:has(#end:not([hidden])) #pad,.touch #fight:has(#tools.off) #rotTip,.touch #fight:has(#end:not([hidden])) #rotTip{display:none!important}
+@media(max-width:410px) and (orientation:portrait){
+  #pad{padding:10px max(8px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+  #stick{width:124px;height:124px}#nub{width:52px;height:52px;margin:-26px}
+  #btns{grid-template-columns:repeat(3,54px);grid-template-rows:40px 54px 54px;gap:6px}
+  #btns [data-k=g]{width:50px;height:50px}#btns [data-k=s],#btns [data-k=k]{width:54px;height:54px}#btns [data-k=p]{height:52px;font-size:13.5px}
+}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:var(--ink);border:3px solid var(--y);border-radius:8px;padding:12px 18px;font-weight:700;width:max-content;max-width:calc(100vw - 32px)}
-@media(orientation:landscape) and (max-height:520px){.touch #pad{position:absolute;inset:auto 0 0;padding:0 14px 32px;border:0;background:none;pointer-events:none;z-index:2}.touch #pad>*{pointer-events:auto;opacity:.8}#stick{width:128px;height:128px}#btns{grid-template-columns:repeat(3,56px);gap:6px}#btns button{height:50px;font-size:12px}#btns [data-k=s],#btns [data-k=x],#btns [data-k=w]{height:40px}.touch #fight:has(#end:not([hidden])) #pad{display:none}#hero{min-height:470px;padding-top:58px}#ros{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#maps button{height:44px}#mid{gap:8px}#select{gap:8px 14px;padding:8px 14px 12px}#select h2{font-size:24px}.pl canvas{min-height:80px}.pl div{padding:6px 10px 8px;gap:4px}.pl b{font-size:16px}#bar .go{min-height:48px;font-size:18px}}
+/* Tối ưu ĐIỆN THOẠI XOAY NGANG (Landscape Gaming Mode: toàn màn hình, tay cầm nổi bán trong suốt tránh tai thỏ!) */
+@media(orientation:landscape) and (max-height:620px){
+  .touch #rotTip{display:none!important}
+  .touch #tools{top:max(4px,env(safe-area-inset-top));gap:4px;opacity:.76}
+  .touch #tools button{min-height:28px;padding:3px 7px;font-size:11px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
+  .touch #pad{position:absolute;inset:auto 0 0;padding:0 max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border:0;background:none;pointer-events:none;z-index:4;align-items:flex-end}
+  .touch #pad>*{pointer-events:auto}
+  .touch #stick{width:132px;height:132px;background:radial-gradient(circle,rgba(36,18,16,.52),rgba(20,10,10,.44));border-color:rgba(255,210,31,.58)}
+  .touch #nub{width:54px;height:54px;margin:-27px;opacity:.92}
+  .touch #btns{grid-template-columns:repeat(3,58px);grid-template-rows:38px 56px 56px;gap:7px;opacity:.88}
+  .touch #btns [data-k=g]{width:52px;height:52px}
+  .touch #btns [data-k=s],.touch #btns [data-k=k]{width:56px;height:56px}
+  .touch #btns [data-k=p]{height:54px;font-size:14px}
+  .touch #btns button{font-size:11.5px;box-shadow:0 3px 0 rgba(26,15,13,.85)}
+  #hero{min-height:100svh;padding-top:52px;padding-bottom:18px}#ros{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#maps button{height:40px;font-size:11px}#mid{gap:6px}#select{gap:8px 12px;padding:6px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}#select h2{font-size:20px}.pl canvas{min-height:66px}.pl div{padding:5px 8px 6px;gap:3px}.pl b{font-size:14px}.pl small{font-size:11px;min-height:0}.pl .actrow button{min-height:32px;font-size:12px}#bar .go{min-height:42px;font-size:17px}#bar select{min-height:42px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:390px){
+  .touch #stick{width:116px;height:116px}.touch #nub{width:48px;height:48px;margin:-24px}
+  .touch #btns{grid-template-columns:repeat(3,52px);grid-template-rows:34px 50px 48px;gap:5px}
+  .touch #btns [data-k=g]{width:46px;height:46px}.touch #btns [data-k=s],.touch #btns [data-k=k]{width:50px;height:50px}.touch #btns [data-k=p]{height:46px}
+}
 @media(max-width:860px){nav{gap:16px;padding:8px 16px;font-size:15px}#tin header{gap:8px;padding:10px}#tin header div{gap:0}#tin header a{font-size:12px;padding:12px 7px}#hero{min-height:min(100svh,860px);padding:76px 20px 24px}#hero h1{font-size:clamp(38px,12.2vw,100px)}#hero img,#hero .r{height:auto;bottom:min(330px,46%)}#hero .l{width:min(48vw,330px);right:auto;left:2px}#hero .r{width:min(37vw,260px);left:auto;right:4px}#vs{grid-template-columns:minmax(0,1fr)}#vs article,#vs article:nth-child(odd),#vs article:nth-child(even){padding:28px 20px;grid-template-columns:130px 1fr}#mapx ul{grid-template-columns:1fr 1fr}#mapx li{height:44vw}#how .in{grid-template-columns:minmax(0,1fr)}#apps .ds{grid-template-columns:minmax(0,1fr)}#apps article,#apps article:nth-child(n){min-height:0;padding:28px 20px 0;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:start}#apps .hinh{border-width:4px 4px 0;border-radius:16px 16px 0 0}}
 @media(max-width:860px) and (min-height:521px){#select{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(236px,1fr) auto auto;gap:12px;padding:12px 12px 0}#select header button{width:auto}#select header i{display:none}#mid{grid-column:1/-1;grid-row:3}#maps button{height:58px;font-size:11px}#ros{grid-template-columns:repeat(4,minmax(0,1fr))}#ros .q{grid-column:1/-1;min-height:46px}#ros b{font-size:13px}#bar{position:sticky;bottom:0;padding:4px 0 16px}.pl div{padding:8px}.pl b{font-size:16px}.pl .row{gap:6px}.pl .row button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i{animation:none}}
@@ -182,13 +232,13 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 
 <section class="scr" id="fight">
   <div id="arena">
-    <div id="stage"><canvas id="c" aria-label="Sàn đấu"></canvas><div id="tools"><button id="quit">Thoát</button><button id="spdBtn" hidden>Tốc độ: 1x</button><button id="rndBtn" hidden>🎲 Kèo mới</button><button id="gbtn" aria-pressed="false">Chiêu [Tab]</button><button id="mute" aria-pressed="false">Tắt tiếng</button><button id="vbtn" aria-pressed="true">Giọng nói: Bật</button></div><div id="end" hidden><button id="again">Tái đấu</button><button id="eveRnd" hidden>🎲 Kèo ngẫu nhiên</button><button id="swap">Đổi meme / map</button><button id="back">Về sảnh</button></div></div>
+    <div id="stage"><canvas id="c" aria-label="Sàn đấu"></canvas><div id="tools"><button id="quit">Thoát</button><button id="fsBtn" hidden>⛶ Toàn màn</button><button id="spdBtn" hidden>Tốc độ: 1x</button><button id="rndBtn" hidden>🎲 Kèo mới</button><button id="gbtn" aria-pressed="false">Chiêu [Tab]</button><button id="mute" aria-pressed="false">Tắt tiếng</button><button id="vbtn" aria-pressed="true">Giọng nói: Bật</button></div><div id="rotTip">↻ Xoay ngang máy bấm đã hơn <button type="button" id="rotFs">Xoay ngang</button><button type="button" id="rotX" aria-label="Đóng">✕</button></div><div id="end" hidden><button id="again">Tái đấu</button><button id="eveRnd" hidden>🎲 Kèo ngẫu nhiên</button><button id="swap">Đổi meme / map</button><button id="back">Về sảnh</button></div></div>
     <aside id="guide" hidden>
       <header><h3 id="gTitle">Bảng chiêu</h3><select id="gPick" aria-label="Đổi tướng nhanh" hidden></select><button id="gClose" title="Đóng (Tab)">✕</button></header>
       <div id="gbody"></div>
     </aside>
   </div>
-  <div id="pad"><div id="stick" aria-label="Cần điều khiển"><div id="nub"></div></div><div id="btns"><button data-k="s">Chiêu</button><button data-k="x" id="bX">Nộ</button><button data-k="w" id="bW">Nổ tách</button><button data-k="p">Đấm</button><button data-k="k">Nhảy</button><button data-k="g">Lướt</button><button data-k="c">Vận nộ</button></div></div>
+  <div id="pad"><div id="stickZone"><div id="stick" aria-label="Cần điều khiển"><i class="du">▲</i><i class="dd">▼</i><i class="dl">◄</i><i class="dr">►</i><div id="nub"></div></div></div><div id="btns"><button data-k="c">Vận nộ<small>GIỮ</small></button><button data-k="w" id="bW">Nổ tách<small>1/6 NỘ</small></button><button data-k="x" id="bX">Nộ<small>100%</small></button><button data-k="g">Lướt<small>TỐC BIẾN</small></button><button data-k="s">Chiêu<small>U</small></button><button data-k="k">Nhảy<small>x2</small></button><button data-k="p">ĐẤM<small>COMBO</small></button></div></div>
 </section>
 <div id="kmodal" hidden><div id="kbox"><header><h3 id="kTitle">Bảng chiêu</h3><select id="kPick" aria-label="Chọn tướng"></select><button id="kClose">Đóng</button></header><div id="kbody"></div></div></div>
 <div id="toast" role="status" hidden></div>
@@ -423,7 +473,7 @@ const LIST = [
   ['Tuyệt chiêu 3 — Mặt đất (100% Nộ)', ['S/↓', '+', 'x']],
 ];
 const KEY = { p:'J', k:'K', g:'L', s:'U', x:'I', w:'O', c:'Space' }, TK = { p:'Đấm', k:'Nhảy', g:'Lướt', s:'Chiêu', x:'Nộ', w:'Nổ tách', c:'Vận nộ' }, isT = () => document.body.classList.contains('touch');
-const go = s => { scr = s; document.body.dataset.s = s; if (s !== 'fight') document.activeElement?.blur(); document.querySelector('meta[name=viewport]').content = 'width=device-width,initial-scale=1' + (s === 'fight' ? ',maximum-scale=1,user-scalable=no' : ''); };
+const go = s => { scr = s; document.body.dataset.s = s; if (s !== 'fight') document.activeElement?.blur(); document.querySelector('meta[name=viewport]').content = 'width=device-width,initial-scale=1,viewport-fit=cover' + (s === 'fight' ? ',maximum-scale=1,user-scalable=no' : ''); syncOrientUI(); };
 let tt = 0; const toast = s => { $('toast').textContent = s; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 4200); };
 const nick = () => ($('nick').value.trim() || 'Báo thủ').slice(0, 14);
 
@@ -2614,14 +2664,79 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { const m = keyOf(e.code); if (!m) return; const [i, k] = m, s = held[i].get(k); if (s) { s.delete(e.code); if (s.size === 0) press(i, k, false); } else press(i, k, false); });
 addEventListener('blur', () => { inp[0] = {}; inp[1] = {}; held[0].clear(); held[1].clear(); });
-const touch = () => { if (!isT()) { document.body.classList.add('touch'); moves(); } }; if (matchMedia('(pointer:coarse)').matches) touch(); addEventListener('pointerdown', e => { if (e.pointerType === 'touch') touch(); }); moves();
-const stick = $('stick'); let sid = null;
-const mv = e => { if (e.pointerId !== sid) return; const r = stick.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y), a = Math.atan2(y, x), on = d > 16, q = Math.min(1, 42 / (d || 1)); $('nub').style.transform = `translate(${x * q}px,${y * q}px)`; const cs = Math.cos(a), sn = Math.sin(a); for (const [k, v] of [['r', cs > .42], ['l', cs < -.42], ['d', sn > .42], ['u', sn < -.55]]) press(0, k, on && v); };
-const off = e => { if (e.pointerId !== sid) return; sid = null; $('nub').style.transform = ''; for (const k of 'lrud') press(0, k, false); };
-stick.onpointerdown = e => { e.preventDefault(); sid = e.pointerId; stick.setPointerCapture(sid); mv(e); }; stick.onpointermove = mv; stick.onpointerup = stick.onpointercancel = off;
-document.querySelectorAll('#btns button').forEach(b => { b.onpointerdown = e => { e.preventDefault(); press(0, b.dataset.k, true); }; b.onpointerup = b.onpointercancel = b.onpointerleave = () => press(0, b.dataset.k, false); }); $('pad').oncontextmenu = e => e.preventDefault();
+const touch = () => { if (!isT()) { document.body.classList.add('touch'); $('fsBtn').hidden = false; moves(); syncOrientUI(); } }; if (matchMedia('(pointer:coarse)').matches) touch(); addEventListener('pointerdown', e => { if (e.pointerType === 'touch') touch(); }); moves();
+let rotDismissed = false;
+function syncOrientUI() {
+  const port = innerHeight > innerWidth + 40;
+  $('rotTip')?.classList.toggle('show', !rotDismissed && isT() && scr === 'fight' && port && cfg.kind !== 'eve' && !fat && !fin);
+  if ($('fsBtn')) $('fsBtn').textContent = document.fullscreenElement ? '✕ Thu nhỏ' : '⛶ Toàn màn';
+}
+async function toggleLandscapeFs() {
+  try {
+    if (document.fullscreenElement) { await document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen({ navigationUI:'hide' });
+      try { await screen.orientation?.lock?.('landscape'); } catch {}
+    } else {
+      toast('Hãy xoay ngang điện thoại (tắt khóa xoay màn hình) để chơi full màn hình cực đã!');
+    }
+  } catch {
+    toast('Xoay ngang điện thoại (tắt khóa xoay) để bấm nút rộng thoáng nhất nha!');
+  }
+  syncOrientUI(); setTimeout(size, 120);
+}
+$('fsBtn').onclick = e => { toggleLandscapeFs(); e.currentTarget.blur(); };
+$('rotFs').onclick = e => { toggleLandscapeFs(); e.currentTarget.blur(); };
+$('rotX').onclick = e => { rotDismissed = true; syncOrientUI(); e.currentTarget.blur(); };
+addEventListener('orientationchange', () => { syncOrientUI(); setTimeout(size, 140); });
+addEventListener('resize', syncOrientUI);
+document.addEventListener('fullscreenchange', () => { syncOrientUI(); setTimeout(size, 100); });
+// Chạm màn hình trên điện thoại để bỏ qua Fatality sau 1.5s (vì điện thoại không có phím Space/ESC)
+$('stage').addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && fat && fat.t > 90 && !e.target.closest('#tools,#end,#guide')) endFatality(); });
+
+const stick = $('stick'), stickZone = $('stickZone'); let sid = null;
+const dEls = { u:stick.querySelector('.du'), d:stick.querySelector('.dd'), l:stick.querySelector('.dl'), r:stick.querySelector('.dr') };
+const mv = e => {
+  if (e.pointerId !== sid) return;
+  const r = stick.getBoundingClientRect(), maxR = r.width * .32;
+  const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+  const d = Math.hypot(x, y), a = Math.atan2(y, x), on = d > 14, q = Math.min(1, maxR / (d || 1));
+  $('nub').style.transform = `translate(${x * q}px,${y * q}px)`;
+  const cs = Math.cos(a), sn = Math.sin(a);
+  const dirs = [['r', on && cs > .38], ['l', on && cs < -.38], ['d', on && sn > .42], ['u', on && sn < -.50]];
+  for (const [k, v] of dirs) { press(0, k, v); dEls[k]?.classList.toggle('on', v); }
+};
+const off = e => {
+  if (e.pointerId !== sid) return;
+  sid = null; $('nub').style.transform = '';
+  for (const k of 'lrud') { press(0, k, false); dEls[k]?.classList.remove('on'); }
+};
+stickZone.onpointerdown = e => { e.preventDefault(); if (sid !== null) return; sid = e.pointerId; try { stickZone.setPointerCapture(sid); } catch {} mv(e); };
+stickZone.onpointermove = mv; stickZone.onpointerup = stickZone.onpointercancel = off;
+// Bắt pointer riêng từng nút bấm (đa điểm 100%, không bị trượt tay nhả nhầm khi giữ Vận nộ hoặc nối combo nhanh!)
+const btnResets = [];
+document.querySelectorAll('#btns button').forEach(b => {
+  let pid = null;
+  const clr = () => { pid = null; b.classList.remove('held'); };
+  btnResets.push(clr);
+  const rel = e => { if (e.pointerId !== pid) return; clr(); press(0, b.dataset.k, false); };
+  b.onpointerdown = e => {
+    e.preventDefault(); if (pid !== null) return;
+    pid = e.pointerId; try { b.setPointerCapture(pid); } catch {}
+    b.classList.add('held'); press(0, b.dataset.k, true);
+    if (e.pointerType === 'touch') try { navigator.vibrate?.(b.dataset.k === 'x' || b.dataset.k === 'w' ? 18 : 9); } catch {}
+  };
+  b.onpointerup = b.onpointercancel = rel;
+});
+const touchReset = () => {
+  sid = null; $('nub').style.transform = '';
+  for (const k of 'lrud') dEls[k]?.classList.remove('on');
+  btnResets.forEach(fn => fn());
+};
+addEventListener('blur', touchReset);
+$('pad').oncontextmenu = e => e.preventDefault();
 // Màn đánh: bấm nhanh, bấm lệch ra khe giữa các nút hay hai ngón cùng chạm đều không được phóng to. Nút Thoát, Tắt tiếng, Tái đấu, Bảng chiêu… vẫn cần cú chạm thường nên chừa ra.
-for (const e of ['touchstart', 'touchmove', 'touchend']) $('fight').addEventListener(e, v => { if (v.cancelable && (v.touches.length > 1 || !v.target.closest?.('#tools,#end,#guide'))) v.preventDefault(); }, { passive:false });
+for (const e of ['touchstart', 'touchmove', 'touchend']) $('fight').addEventListener(e, v => { if (v.cancelable && (v.touches.length > 1 || !v.target.closest?.('#tools,#end,#guide,#rotTip'))) v.preventDefault(); }, { passive:false });
 for (const e of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(e, v => { if (scr === 'fight') v.preventDefault(); }, { passive:false });
 
 /* ---------- Nhịp chạy (ổn định 60fps, không dồn khung gây giật) ---------- */
