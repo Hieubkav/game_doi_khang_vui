@@ -255,7 +255,7 @@ function spr(g, id, n, x, y, face, o = {}) {
 
 /* ---------- Âm thanh 8 bit, SFX thật nén siêu nhẹ (WebAudio Zero-Lag) & Giọng nói ---------- */
 let ac = null, noiseBuf = null, muted = store.get('mute', false), voiceOn = store.get('voice', true);
-const JESUS_SFX = ['bell','camera','chant','hallelujah','hallelujah_fat','harp','splash','thunder','v_buffet','v_cheek','v_fat_baptize','v_fat_selfie','v_fat_verdict','v_fatality','v_gate','v_karma','v_quote','v_revive','v_supper','v_tomb','v_var','v_water','v_wine'];
+const JESUS_SFX = ['bell','camera','chant','hallelujah','hallelujah_fat','harp','splash','thunder','v_buffet','v_cheek','v_fat_baptize','v_fat_selfie','v_fatality','v_gate','v_karma','v_quote','v_revive','v_supper','v_tomb','v_var','v_water','v_wine'];
 const SFX_RAW = {}, SFX_BUF = {}, SFX_WAIT = {};
 let curVoiceSrc = null, curVoiceGain = null, curVoicePrio = 0, sfxWarmed = false;
 function fetchSfx(k) {
@@ -621,38 +621,35 @@ function startFatality(who, isTrain = false) {
   const mid = Math.max(180, Math.min(STAGE - 180, (A.x + D.x) / 2));
   const dir = D.x >= A.x ? 1 : -1;
   A.x = mid - dir * 86; D.x = mid + dir * 78; A.face = dir; D.face = -dir;
-  // Fatality dài trọn 30 giây (1800 khung hình 60fps) chia 5 hồi siêu troll, thoại nói thong thả không bao giờ cắt chữ!
-  fat = { who, vic, id:A.c.id, t:0, max:1800, title:FATALITIES[A.c.id], vicName:cfg.names[vic] || D.c.name, train:isTrain, snaps:0 };
+  // Fatality gọn gàng 20 giây (1200 khung hình 60fps) chia 4 hồi siêu troll, thoại nói thong thả không bao giờ cắt chữ!
+  fat = { who, vic, id:A.c.id, t:0, max:1200, title:FATALITIES[A.c.id], vicName:cfg.names[vic] || D.c.name, train:isTrain, snaps:0 };
   flash = 8; shake = 8;
   playSfx('bell', .85); playSfx('v_quote', 1, true, 4);
 }
 function tickFatality() {
   const f = fat, t = ++f.t, A = w.f[f.who], D = w.f[f.vic];
   if (f.id === 'jesus') {
-    // Hồi 1 (0.0 – 4.0s · t=0..240): v_quote 3.36s xong sạch ở t=202
-    if (t === 150) { flash = 7; shake = 10; playSfx('thunder', .85); for (let i = 0; i < 14; i++) fx.push({ k:'jfeather', x:A.x + (Math.random() - .5) * 140, y:-60 - Math.random() * 80, vx:(Math.random() - .5) * 6, vy:-2 - Math.random() * 4, t:0, life:68, col:['#ffd21f','#fff','#80e8ff'][i % 3] }); }
-    // Hồi 2 (4.0 – 10.2s · t=240..612): v_fat_baptize 5.60s (t=245..581)
-    if (t === 245) { playSfx('splash', .95); playSfx('v_fat_baptize', 1, true, 4); shake = 7; flash = 4; }
-    if (t === 380) { playSfx('harp', .8); for (let i = 0; i < 18; i++) fx.push({ k:'jfeather', x:D.x + (Math.random() - .5) * 80, y:-70 - Math.random() * 50, vx:(Math.random() - .5) * 6, vy:-2 - Math.random() * 5, t:0, life:64, col:['#80e8ff','#fff','#ffd21f','#ff9ccb'][i % 4] }); }
-    if (t === 495) { playSfx('splash', .8); shake = 5; for (let i = 0; i < 12; i++) fx.push({ k:'p', x:D.x + (Math.random() - .5) * 50, y:-80 - Math.random() * 40, vx:(Math.random() - .5) * 7, vy:-3 - Math.random() * 4, t:0, life:34, col:i % 2 ? '#80e8ff' : '#fff' }); }
-    // Hồi 3 (10.2 – 17.2s · t=612..1032): v_fat_verdict 6.48s (t=615..1004)
-    if (t === 615) { playSfx('bell', .85); playSfx('v_fat_verdict', 1, true, 4); shake = 5; }
-    if (t === 795) { playSfx('thunder', .9); flash = 7; shake = 12; }
-    if (t === 900) { playSfx('bell', .95); D.down = 999; dust(D.x, 18); shake = 11; flash = 6; }
-    // Hồi 4 (17.2 – 23.1s · t=1032..1386): v_fat_selfie 5.41s (t=1035..1360)
-    if (t === 1035) { playSfx('v_fat_selfie', 1, true, 4); playSfx('harp', .65); }
-    if (t === 1140 || t === 1225 || t === 1310) {
+    // Hồi 1 (0.0 – 3.5s · t=0..210): v_quote 3.36s xong sạch ở t=202
+    if (t === 115) { flash = 7; shake = 10; playSfx('thunder', .85); for (let i = 0; i < 14; i++) fx.push({ k:'jfeather', x:A.x + (Math.random() - .5) * 140, y:-60 - Math.random() * 80, vx:(Math.random() - .5) * 6, vy:-2 - Math.random() * 4, t:0, life:64, col:['#ffd21f','#fff','#80e8ff'][i % 3] }); }
+    // Hồi 2 (3.5 – 9.3s · t=210..558): v_fat_baptize 5.60s (t=215..551) — Đổ nước thánh + mọc cánh + đóng dấu Check Var!
+    if (t === 215) { playSfx('splash', .95); playSfx('v_fat_baptize', 1, true, 4); shake = 7; flash = 4; }
+    if (t === 315) { playSfx('harp', .8); for (let i = 0; i < 16; i++) fx.push({ k:'jfeather', x:D.x + (Math.random() - .5) * 80, y:-70 - Math.random() * 50, vx:(Math.random() - .5) * 6, vy:-2 - Math.random() * 5, t:0, life:58, col:['#80e8ff','#fff','#ffd21f','#ff9ccb'][i % 4] }); }
+    if (t === 470) { playSfx('thunder', .9); flash = 7; shake = 11; }
+    // Hồi 3 (9.3 – 15.0s · t=558..900): Bia mộ R.I.P. + Hồn bay + v_fat_selfie 5.41s (t=565..890) + 3 phát chụp ảnh!
+    if (t === 558) { playSfx('bell', .95); D.down = 999; dust(D.x, 18); shake = 11; flash = 6; }
+    if (t === 565) { playSfx('v_fat_selfie', 1, true, 4); playSfx('harp', .65); }
+    if (t === 660 || t === 740 || t === 820) {
       f.snaps++;
       flash = 9; shake = 4; playSfx('camera', 1);
       const lb = f.snaps === 1 ? 'TÁCH! #1 ✌' : f.snaps === 2 ? 'TÁCH! #2 📸' : 'ĐĂNG STORY NÈ! 🔥';
-      fx.push({ k:'pop', s:lb, x:A.x, y:-148, t:0, life:56, col:'#ffd21f' });
+      fx.push({ k:'pop', s:lb, x:A.x, y:-148, t:0, life:52, col:'#ffd21f' });
     }
-    // Hồi 5 (23.1 – 30.0s · t=1386..1800): v_fatality 6.58s (t=1388..1783) + Hallelujah 4.42s (t=1520..1785) chốt đúng 30s!
-    if (t === 1388) { playSfx('v_fatality', 1, true, 4); flash = 6; }
-    if (t === 1520) { playSfx('hallelujah_fat', .95); flash = 8; shake = 11; }
-    if (t === 1660) { playSfx('harp', .8); flash = 5; }
-    if (t >= 1400 && t <= 1770 && t % 22 === 0) {
-      for (let i = 0; i < 6; i++) fx.push({ k:'jfeather', x:(A.x + D.x) / 2 + (Math.random() - .5) * 320, y:-40 - Math.random() * 160, vx:(Math.random() - .5) * 6, vy:-2 - Math.random() * 4, t:0, life:74, col:['#ffd21f','#ff5a36','#80e8ff','#a8f0c0','#ff9ccb','#fff'][i % 6] });
+    // Hồi 4 (15.0 – 20.0s · t=900..1200): v_fatality (~4.2s) + Hallelujah (4.42s) chốt đúng 20.0s!
+    if (t === 905) { playSfx('v_fatality', 1, true, 4); flash = 6; }
+    if (t === 925) { playSfx('hallelujah_fat', .95); flash = 8; shake = 11; }
+    if (t === 1070) { playSfx('harp', .75); flash = 4; }
+    if (t >= 910 && t <= 1175 && t % 20 === 0) {
+      for (let i = 0; i < 6; i++) fx.push({ k:'jfeather', x:(A.x + D.x) / 2 + (Math.random() - .5) * 320, y:-40 - Math.random() * 160, vx:(Math.random() - .5) * 6, vy:-2 - Math.random() * 4, t:0, life:70, col:['#ffd21f','#ff5a36','#80e8ff','#a8f0c0','#ff9ccb','#fff'][i % 6] });
     }
   }
   anim();
@@ -1078,15 +1075,15 @@ function jesusNailsFg(f, gy, ox) { // 3 chiếc đinh vàng hoạt hình ghim l�
   if (f.t >= 60) dwj(1, ux + 44, gy - 134, 52, -.35, -1, a);
   if (f.t >= 78) dwj(1, ux, gy - 64, 54, 1.35, 1, a);
 }
-function drawFatality(ox, gy) { // Hoạt cảnh Fatality 30 giây (5 hồi siêu troll, không cắt chữ!)
+function drawFatality(ox, gy) { // Hoạt cảnh Fatality gọn gàng 20 giây (4 hồi siêu troll, không cắt chữ!)
   const f = fat, t = f.t, A = w.f[f.who], D = w.f[f.vic];
   const ax = A.x + ox, dx = D.x + ox, dir = A.face;
-  const sec = Math.min(30, Math.floor(t / 60)), secStr = String(sec).padStart(2, '0');
+  const sec = Math.min(20, Math.floor(t / 60)), secStr = String(sec).padStart(2, '0');
   c.save();
   const g = c.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, 'rgba(72,26,122,.64)'); g.addColorStop(.55, 'rgba(255,155,95,.34)'); g.addColorStop(1, 'rgba(255,222,120,.24)');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
-  // Luồng sáng thiên đường quét nhẹ trong suốt 30s
+  // Luồng sáng thiên đường quét nhẹ trong suốt 20s
   c.save(); c.globalAlpha = .16;
   for (let i = 0; i < 5; i++) {
     c.fillStyle = i % 2 ? '#fff5b8' : '#ffd21f';
@@ -1095,21 +1092,21 @@ function drawFatality(ox, gy) { // Hoạt cảnh Fatality 30 giây (5 hồi siê
   }
   c.restore();
 
-  // Hồi 1 (0.0 – 4.0s · t=0..240): Khai màn sấm sét "Mày thì biết cái Chúa gì?!"
-  if (t < 240) {
+  // Hồi 1 (0.0 – 3.5s · t=0..210): Khai màn sấm sét "Mày thì biết cái Chúa gì?!"
+  if (t < 210) {
     const sc = t < 14 ? 1.9 - (t / 14) * .9 : 1;
-    const fade = t > 214 ? (240 - t) / 26 : 1;
+    const fade = t > 188 ? (210 - t) / 22 : 1;
     c.save(); c.globalAlpha = fade; c.translate(W / 2, H * .34); c.scale(sc, sc);
     txt('⚡ MÀY THÌ BIẾT CÁI CHÚA GÌ?! ⚡', 0, 0, 24, '#ffd21f', 'center', '#7d120e', W * .92);
     txt('FATALITY · ' + f.title, 0, 28, 15, '#fff', 'center', INK, W * .9);
-    if (t >= 150) txt('CHUẨN BỊ RỬA TỘI NÀO CON!', 0, 56, 14, '#80e8ff', 'center', INK, W * .88);
+    if (t >= 115) txt('CHUẨN BỊ RỬA TỘI NÀO CON!', 0, 56, 14, '#80e8ff', 'center', INK, W * .88);
     c.restore();
   }
 
-  // Hồi 2 (4.0 – 10.2s · t=240..612): Đổ xô nước thánh rửa tội + mọc cánh thiên thần!
-  if (t >= 240 && t < 612) {
-    const p = Math.min(1, (t - 240) / 36);
-    const fade = t > 586 ? (612 - t) / 26 : 1;
+  // Hồi 2 (3.5 – 9.3s · t=210..558): Đổ xô nước thánh rửa tội + mọc cánh thiên thần + Biên bản Check Var!
+  if (t >= 210 && t < 558) {
+    const p = Math.min(1, (t - 210) / 30);
+    const fade = t > 536 ? (558 - t) / 22 : 1;
     const bx = ax + dir * 56, by = gy - 118 + Math.sin(T * .16) * 4;
     c.save(); c.globalAlpha = fade;
     if (DWJF.naturalWidth) {
@@ -1120,47 +1117,44 @@ function drawFatality(ox, gy) { // Hoạt cảnh Fatality 30 giây (5 hồi siê
       c.beginPath(); c.moveTo(-18, -16); c.lineTo(18, -16); c.lineTo(13, 18); c.lineTo(-13, 18); c.closePath(); c.fill(); c.stroke();
       c.restore();
     }
-    if (t >= 256 && t < 584) {
+    if (t >= 224 && t < 536) {
       c.strokeStyle = '#80e8ff'; c.lineWidth = 13 + Math.sin(T * .5) * 2; c.lineCap = 'round';
       c.beginPath(); c.moveTo(bx + dir * 24, by + 8); c.quadraticCurveTo((bx + dx) / 2, by - 22, dx, gy - 78); c.stroke();
       c.strokeStyle = '#fff'; c.lineWidth = 4.5; c.stroke();
-      txtClamp('💧 RỬA TỘI ĐI CON! · +100% THANH TẨY 💧', W / 2, H * .22, 18, '#80e8ff', INK);
+      if (t < 395) txtClamp('💧 RỬA TỘI ĐI CON! · +100% THANH TẨY 💧', W / 2, H * .22, 18, '#80e8ff', INK);
     }
-    if (t >= 380) {
-      const wg = Math.min(1, (t - 380) / 18);
+    if (t >= 315) {
+      const wg = Math.min(1, (t - 315) / 16);
       if (DWJF.naturalWidth) dwjf(2, dx, gy - 104 + Math.sin(T * .38) * 5, 136 * wg, Math.sin(T * .25) * .07);
       else { c.strokeStyle = '#ffd21f'; c.lineWidth = 4; c.beginPath(); c.ellipse(dx, gy - 128, 22 * wg, 6 * wg, .18, 0, 7); c.stroke(); }
-      txtClamp('MỌC CÁNH THIÊN THẦN RỒI KÌA!', dx, gy - 166, 13.5, '#ffd21f', INK);
     }
-    c.restore();
-  }
-
-  // Hồi 3 (10.2 – 17.2s · t=612..1032): Biên bản Check Var Độ Gà + đóng dấu HẾT CỨU!
-  if (t >= 612 && t < 1032) {
-    const inK = Math.min(1, (t - 612) / 16), outK = t > 1004 ? (1032 - t) / 28 : 1;
-    c.save(); c.globalAlpha = inK * outK; c.translate(W / 2, H * .34 - (1 - inK) * 60); c.rotate(-.02);
-    const rw = Math.min(340, W - 28), rh = 132;
-    c.fillStyle = '#fff8e4'; c.strokeStyle = INK; c.lineWidth = 5;
-    c.fillRect(-rw / 2, -rh / 2, rw, rh); c.strokeRect(-rw / 2, -rh / 2, rw, rh);
-    txt('BIÊN BẢN CHECK VAR ĐỘ GÀ', 0, -38, 17, '#c4261d', 'center', '#fff8e4', rw - 20);
-    c.font = '700 12.5px "Be Vietnam Pro",sans-serif'; c.fillStyle = INK; c.textAlign = 'left';
-    const lx = -rw / 2 + 18;
-    c.fillText('• Kỹ năng né đòn . . . . . . . . . . 0 / 10', lx, -12, rw - 36);
-    c.fillText('• Độ gà trận này . . . . . . . . . VÔ CỰC', lx, 8, rw - 36);
-    c.fillText('• Tội danh . . . . . . . . DÁM BẬT CHÚA!', lx, 28, rw - 36);
-    if (t >= 795) {
-      const st = t < 809 ? 2.0 - (t - 795) / 14 : 1;
-      c.save(); c.translate(0, 46); c.rotate(-.07); c.scale(st, st);
-      c.fillStyle = '#c4261d'; c.fillRect(-130, -16, 260, 32); c.strokeRect(-130, -16, 260, 32);
-      txt('❌ HẾT CỨU! PHONG ẤN!', 0, 7, 15, '#ffd21f', 'center', INK, 246);
+    // Biên bản Check Var trượt xuống ở nửa sau Hồi 2 (t=395..558) + đóng dấu HẾT CỨU ở t=470!
+    if (t >= 395) {
+      const inK = Math.min(1, (t - 395) / 14);
+      c.save(); c.translate(W / 2, H * .29 - (1 - inK) * 48); c.rotate(-.02);
+      const rw = Math.min(324, W - 28), rh = 112;
+      c.fillStyle = '#fff8e4'; c.strokeStyle = INK; c.lineWidth = 5;
+      c.fillRect(-rw / 2, -rh / 2, rw, rh); c.strokeRect(-rw / 2, -rh / 2, rw, rh);
+      txt('BIÊN BẢN CHECK VAR ĐỘ GÀ', 0, -32, 16, '#c4261d', 'center', '#fff8e4', rw - 20);
+      c.font = '700 12px "Be Vietnam Pro",sans-serif'; c.fillStyle = INK; c.textAlign = 'left';
+      const lx = -rw / 2 + 16;
+      c.fillText('• Độ gà trận này . . . . . . . . VÔ CỰC', lx, -6, rw - 32);
+      c.fillText('• Tội danh . . . . . . . DÁM BẬT CHÚA!', lx, 14, rw - 32);
+      if (t >= 470) {
+        const st = t < 482 ? 1.9 - (t - 470) / 13 : 1;
+        c.save(); c.translate(0, 38); c.rotate(-.07); c.scale(st, st);
+        c.fillStyle = '#c4261d'; c.fillRect(-124, -15, 248, 30); c.strokeRect(-124, -15, 248, 30);
+        txt('❌ HẾT CỨU! PHONG ẤN!', 0, 7, 14.5, '#ffd21f', 'center', INK, 236);
+        c.restore();
+      }
       c.restore();
     }
     c.restore();
   }
 
-  // Bia mộ R.I.P. hiện từ t=900 đến hết 30s!
-  if (t >= 900) {
-    const pop = Math.min(1, (t - 900) / 14), tx = dx + dir * 6;
+  // Bia mộ R.I.P. hiện từ t=558 đến hết 20s!
+  if (t >= 558) {
+    const pop = Math.min(1, (t - 558) / 12), tx = dx + dir * 6;
     c.save(); c.translate(tx, gy + 4); c.scale(1, pop);
     if (DWJF.naturalWidth) {
       dwjf(1, 0, -64, 140);
@@ -1176,26 +1170,25 @@ function drawFatality(ox, gy) { // Hoạt cảnh Fatality 30 giây (5 hồi siê
     c.restore();
   }
 
-  // Hồi 4 (17.2 – 23.1s · t=1032..1386): Hồn thiên thần bay chậm lên trời & Chúa chụp 3 tấm selfie đăng story!
-  if (t >= 975 && t < 1640) {
-    const q = Math.min(1, (t - 975) / 560);
+  // Hồi 3 (9.3 – 15.0s · t=558..900): Hồn thiên thần bay lên trời & Chúa chụp 3 tấm selfie đăng story!
+  if (t >= 570 && t < 1090) {
+    const q = Math.min(1, (t - 570) / 480);
     const sy = gy - 82 - q * 165 + Math.sin(T * .16) * 6;
     c.save(); c.globalAlpha = Math.max(0, .86 * (1 - Math.max(0, q - .72) * 3.5));
     if (DWJF.naturalWidth) dwjf(2, dx, sy - 66 + Math.sin(T * .35) * 4, 126, Math.sin(T * .2) * .06);
     spr(c, D.c.id, FR[D.c.id].hurt, dx, sy, D.face, { s:.76, alt:alt(f.vic) });
     c.restore();
-    if (t < 1386) {
-      const cry = t < 1120 ? 'TÔI ĐÃ CỐ HẾT SỨC…' : t < 1255 ? 'KÈO NÀY BỊ LAG MÀ…' : 'LẦN SAU CHỪA RỒI CHÚA ƠI…';
+    if (t < 900) {
+      const cry = t < 690 ? 'TÔI ĐÃ CỐ HẾT SỨC…' : t < 795 ? 'KÈO NÀY BỊ LAG MÀ…' : 'LẦN SAU CHỪA RỒI CHÚA ƠI…';
       txtClamp(cry, dx, Math.max(54, sy - 116), 13.5, '#cfe8ff', INK);
     }
   }
-  if (t >= 1045 && t < 1396) {
+  if (t >= 575 && t < 910) {
     const px = ax + dir * 42, py = gy - 98 + Math.sin(T * .2) * 2;
     c.fillStyle = '#1a0f0d'; c.strokeStyle = '#ffd21f'; c.lineWidth = 3;
     c.fillRect(px - 10, py - 16, 20, 32); c.strokeRect(px - 10, py - 16, 20, 32);
     c.fillStyle = '#80e8ff'; c.fillRect(px - 7, py - 12, 14, 22);
     if (f.snaps > 0) {
-      // Khung Polaroid kỷ niệm nhỏ nổi trên đầu khi chụp đủ ảnh!
       const sx = W / 2, sy = H * .26, rot = f.snaps === 2 ? .06 : -.06;
       c.save(); c.translate(sx, sy); c.rotate(rot);
       c.fillStyle = '#fff8e4'; c.strokeStyle = INK; c.lineWidth = 4;
@@ -1207,10 +1200,9 @@ function drawFatality(ox, gy) { // Hoạt cảnh Fatality 30 giây (5 hồi siê
     }
   }
 
-  // Hồi 5 (23.1 – 30.0s · t=1386..1800): Hallelujah cầu vồng rực rỡ + Con dấu Fatality!
-  if (t >= 1386) {
-    const q5 = Math.min(1, (t - 1386) / 40), sc = t < 1404 ? 2.0 - (t - 1386) / 18 : 1;
-    // Cầu vồng khổng lồ phía sau
+  // Hồi 4 (15.0 – 20.0s · t=900..1200): Hallelujah cầu vồng rực rỡ + Con dấu Fatality!
+  if (t >= 900) {
+    const q5 = Math.min(1, (t - 900) / 36), sc = t < 918 ? 2.0 - (t - 900) / 18 : 1;
     c.save(); c.globalAlpha = .72 * q5;
     const cols = ['#ff4b2e','#ff9d3b','#ffd21f','#6ee878','#66f0ff','#7b8dff','#d68cff'];
     cols.forEach((col, ci) => { c.strokeStyle = col; c.lineWidth = 8; c.beginPath(); c.arc(W / 2, gy + 8, Math.max(40, 210 - ci * 8), Math.PI, 0); c.stroke(); });
@@ -1225,10 +1217,10 @@ function drawFatality(ox, gy) { // Hoạt cảnh Fatality 30 giây (5 hồi siê
     c.restore();
   }
 
-  // Hai thanh điện ảnh widescreen trên/dưới + đồng hồ 00:XX / 00:30 + gợi ý bỏ qua!
+  // Hai thanh điện ảnh widescreen trên/dưới + đồng hồ 00:XX / 00:20 + gợi ý bỏ qua!
   c.fillStyle = INK; c.fillRect(0, 0, W, 24); c.fillRect(0, H - 24, W, 24);
   c.fillStyle = '#ffd21f'; c.fillRect(0, 24, W, 3); c.fillRect(0, H - 27, W, 3);
-  txt(`FATALITY · 00:${secStr} / 00:30`, W - 12, 17, 11.5, '#ffd21f', 'right', INK);
+  txt(`FATALITY · 00:${secStr} / 00:20`, W - 12, 17, 11.5, '#ffd21f', 'right', INK);
   txt(f.title.toUpperCase(), 12, 17, 11.5, '#fff', 'left', INK, W - 165);
   if (t > 60) txt('Bấm [SPACE] hoặc [ESC] để bỏ qua', W - 12, H - 8, 11, '#cfe8ff', 'right', INK);
   c.restore();
