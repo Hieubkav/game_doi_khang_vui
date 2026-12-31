@@ -32,7 +32,7 @@
   };
 
   const SPU_INFO = {
-    wukong: { name:'Định Thân Pháp ("ĐỊNH!")', dmg:'3.5 + Khóa 1.3s (1.8s MAX)', rng:'215–255px · CD 5.5s', frm:'9/26f', note:'Giơ tay hét "ĐỊNH!" khóa cứng đối thủ đứng đơ tại chỗ (CD 5.5s -> lúc hồi chiêu đổi thành Cân Đẩu Vân Phi Kích)! Địch đang ĐỊNH là thời điểm vàng để Ăn Đào / Đập Miếu / Phá Định x1.5!' },
+    wukong: { name:'Định Thân Pháp ("ĐỊNH!")', dmg:'3.5 · Xuyên Đỡ · Tượng Đá 1.6s (2.2s MAX)', rng:'360–420px · CD 5s', frm:'7–14/26f', note:'Giơ tay hét "ĐỊNH!" phóng sóng phù chú XUYÊN ĐỠ hóa đối thủ thành TƯỢNG ĐÁ bất động nguyên tư thế (kể cả giữa trời)! Lúc đó ung dung ăn Đào Tiên (S+U), đập Miếu Thổ Địa (Air U) hoặc vung Gậy Phá Tượng x1.5 (địch chỉ có thể bấm O Nổ Tách để thoát!). Đang CD tự đổi Cân Đẩu Vân Phi Kích!' },
     mao:    { name:'Gõ Xoong Đuổi Chim Sẻ', dmg:'14.5 (4 hit)', rng:'110px + Đạn bồi', frm:'7/14 + 12/19f', note:'Gõ xoong hất tung + chim sẻ bay loạn + đàn châu chấu cắn bồi sát thương rất cao!' },
     jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ ăn sét trời kèm câu "MÀY THÌ BIẾT CÁI CHÚA GÌ?!" + Chúa hồi +8 HP & +20% Nộ!' },
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },

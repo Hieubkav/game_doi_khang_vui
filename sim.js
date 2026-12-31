@@ -72,7 +72,7 @@ const mvOf = (c, k) => { const b = MV[k]; if (!b.dmg || k === 'slap') return b; 
 const SCALE = [1]; for (let i = 1; i < 16; i++) SCALE.push(SCALE[i - 1] * .89);
 const STAGE = 1000, G = .55;
 
-const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, dj:0, jk:0, ut:0, drunk:0, revived:0, revT:0, lastSp:'', spam:0, spamT:0, tired:0, spamMul:1, kmCd:0, oil:0, kmSlow:0, burn:0, shock:0, pullWind:0, qinAura:0, qinAuraT:0, qinSpdT:0, qinBg:0, qinBgT:0, ultArm:0, wkQi:0, wkEyeT:0, wkFreeze:0, wkFreezeCd:0, wkPeachCd:0, wkShrine:0, wkFreezeMode:0 });
+const mk = (c, x, face) => ({ c, x, y:0, vx:0, vy:0, face, hp:c.hp, rage:0, mv:null, t:0, did:0, stun:0, bs:0, down:0, fall:false, inv:0, combo:0, cdmg:0, jug:0, duck:false, dash:0, nap:0, walk:0, tok:[], pv:{}, inp:{}, name:'', sh:0, shDir:1, shCd:0, airSh:0, airSp:0, gd:0, bounce:0, bounced:0, ultX:500, ch:0, dirU:0, dirD:0, jt:0, dj:0, jk:0, ut:0, drunk:0, revived:0, revT:0, lastSp:'', spam:0, spamT:0, tired:0, spamMul:1, kmCd:0, oil:0, kmSlow:0, burn:0, shock:0, pullWind:0, qinAura:0, qinAuraT:0, qinSpdT:0, qinBg:0, qinBgT:0, ultArm:0, wkQi:0, wkEyeT:0, wkFreeze:0, wkFreezeMax:0, wkFreezePose:'', wkFreezeCd:0, wkPeachCd:0, wkShrine:0, wkFreezeMode:0 });
 const SPAM_MV = new Set(['sp', 'spu', 'spd', 'spa', 'up', 'sj']);
 const world = (a, b, view = 640) => ({ t:0, stop:0, dark:0, f:[mk(a, STAGE/2 - 85, 1), mk(b, STAGE/2 + 85, -1)], pr:[], traps:[], trapSeq:0, ev:[], time:300 * 60, over:false, view });
 const KM_MAX_TRAPS = 5;
@@ -195,8 +195,8 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
   }
   const dir = o.dir || Math.sign(D.x - A.x) || A.face;
   const away = dir > 0 ? D.inp.r : D.inp.l, low = !!D.inp.d;
-  // Chuẩn BVN: giữ S (ngồi thủ) HOẶC giữ lùi ← đều đỡ được đòn (trừ lúc đang vận nộ Space)! Đòn phá giáp (m.gb) hoặc thanh thủ đầy 100 sẽ VỠ GIÁP!
-  const guarding = D.y === 0 && !D.mv && !D.stun && !D.ch && !D.wkFreeze && (away || low) && !(m.lv === 'low' && !low) && !(m.lv === 'high' && low && !away);
+  // Chuẩn BVN: giữ S (ngồi thủ) HOẶC giữ lùi ← đều đỡ được đòn (trừ lúc đang vận nộ Space hoặc đòn phép xuyên đỡ m.ub)! Đòn phá giáp (m.gb) hoặc thanh thủ đầy 100 sẽ VỠ GIÁP!
+  const guarding = !m.ub && D.y === 0 && !D.mv && !D.stun && !D.ch && !D.wkFreeze && (away || low) && !(m.lv === 'low' && !low) && !(m.lv === 'high' && low && !away);
   if (guarding) {
     D.gd = Math.min(100, D.gd + (m.gb ? 100 : m.big || m.sp ? 24 : 12));
     if (D.gd >= 100) { // Vỡ giáp (Guard Break kiểu BVN!)
@@ -341,7 +341,9 @@ function doJump(w, A, raw, cancel = false) {
 function burst(w, A, D) {
   A.rage = Math.max(0, A.rage - BURST);
   const dir = Math.sign(D.x - A.x) || A.face;
-  A.y = Math.min(A.y, -1); A.vx = -dir * 7.8; A.vy = -3.8; A.fall = false; A.stun = 0; A.bs = 0; A.down = 0; A.mv = null; A.duck = false; A.bounce = 0; A.gd = 0; A.ch = 0; A.sh = 0; A.tired = 0; A.spam = 0; A.spamT = 0; A.lastSp = ''; A.spamMul = 1; A.wkFreeze = 0;
+  const wasFrzB = A.wkFreeze > 0;
+  A.y = Math.min(A.y, -1); A.vx = -dir * 7.8; A.vy = -3.8; A.fall = false; A.stun = 0; A.bs = 0; A.down = 0; A.mv = null; A.duck = false; A.bounce = 0; A.gd = 0; A.ch = 0; A.sh = 0; A.tired = 0; A.spam = 0; A.spamT = 0; A.lastSp = ''; A.spamMul = 1; A.wkFreeze = 0; A.wkFreezeMax = 0;
+  if (wasFrzB) ev(w, 'wukong_stone_break', { x:A.x, y:A.y - 54, who:idx(w, A) });
   A.inv = 22; A.shCd = 28; A.face = dir;
   for (const p of w.pr) if (p.o === D && !MUA(p) && Math.abs(p.x - A.x) < 230) p.life = 0;
   if (D.hp > 0 && Math.abs(D.x - A.x) < 250 && Math.abs(D.y - A.y) < 170) {
@@ -432,25 +434,32 @@ function act(w, A, D, e) {
   const t = ++A.t;
   if (k === 'spu') { // W+U: Binh Mã Dũng Xuất Chinh (qin) / Cài Bụi Phục Binh (khongminh) / Gõ Xoong (mao) / Chìa Má (jesus) / Phi Không Kích
     const wk = A.c.id === 'wukong', mao = A.c.id === 'mao', js = A.c.id === 'jesus', hcm = A.c.id === 'hcm', km = A.c.id === 'khongminh', qin = A.c.id === 'qin', hi = wk || mao || js || hcm;
-    if (wk) { // W+U Tôn Ngộ Không: ĐỊNH THÂN PHÁP ("ĐỊNH!") — Khóa cứng đối thủ tại chỗ 1.3s (1.8s khi MAX Hỏa Nhãn) để Ăn Đào / Đập Miếu / Xả Ult chắc chắn 100%! (Khi đang CD 5.5s sẽ nhảy Cân Đẩu Vân Phi Kích để nút không bị chết!)
+    if (wk) { // W+U Tôn Ngộ Không: ĐỊNH THÂN PHÁP ("ĐỊNH!") — Phép thuật XUYÊN ĐỠ hóa đối thủ thành TƯỢNG ĐÁ bất động 1.6s (2.2s khi MAX Hỏa Nhãn) để Ăn Đào / Đập Miếu / Xả Ult chắc chắn 100%!
       if (t === 1) A.wkFreezeMode = A.wkFreezeCd <= 0 ? 1 : 0;
       if (A.wkFreezeMode) {
         A.vx *= .72;
-        if (t === 9) {
-          const eye = A.wkEyeT > 0, rng = eye ? 255 : 215;
-          ev(w, 'wukong_freeze_cast', { x:A.x + A.face * 42, face:A.face, eye, who:idx(w, A) });
-          if (dx > -20 && dx < rng && Math.abs(D.y - A.y) < 115 && D.inv <= 0 && D.down <= 0 && D.hp > 0 && !(isUlt(D.mv) && D.ultArm)) {
-            A.wkFreezeCd = 330; // Hồi chiêu 5.5 giây chống khóa vô hạn
-            const hit = land(w, A, D, { dmg:3.5, stun:20, kb:0, sp:1, hy:-68 });
+        const eye = A.wkEyeT > 0, rng = eye ? 420 : 360;
+        if (t === 7) ev(w, 'wukong_freeze_cast', { x:A.x + A.face * 42, face:A.face, rng, eye, who:idx(w, A) });
+        if (!A.did && t >= 7 && t <= 14) {
+          if (dx > -36 && dx < rng && Math.abs(D.y - A.y) < 165 && D.inv <= 0 && D.down <= 0 && D.hp > 0 && !(isUlt(D.mv) && D.ultArm)) {
+            const freezePose = pose(w, D);
+            const hit = land(w, A, D, { dmg:3.5, stun:0, kb:0, sp:1, ub:1, hy:-68 });
             if (hit === 1 && D.hp > 0) {
-              D.wkFreeze = eye ? 108 : 78; // Đứng cứng đơ 1.3s (1.8s khi MAX Hỏa Nhãn!)
-              D.vx = 0; D.vy = 0; D.fall = false; D.stun = 0; D.ch = 0; D.mv = null;
-              ev(w, 'wukong_freeze_hit', { x:D.x, y:D.y - 72, eye, who:idx(w, D) });
+              const dur = eye ? 132 : 96; // Hóa tượng đá cứng đơ 1.6s (2.2s khi MAX Hỏa Nhãn!)
+              D.wkFreeze = dur; D.wkFreezeMax = dur;
+              D.wkFreezePose = freezePose === 'ko' || freezePose === 'down' ? 'hurt' : freezePose;
+              D.vx = 0; D.vy = 0; D.fall = false; D.stun = 0; D.bs = 0; D.ch = 0; D.mv = null; D.duck = false;
+              A.wkFreezeCd = 300; // Hồi chiêu 5.0 giây khi trúng
+              w.stop = Math.max(w.stop, 6); // Hitstop "CẠCH!" cảm giác đông cứng thời gian tức thì!
+              ev(w, 'wukong_freeze_hit', { x:D.x, y:D.y - 72, eye, dur, who:idx(w, D) });
               if (eye) ev(w, 'wukong_clone', { x:D.x, y:D.y, dir:A.face, who:idx(w, A) });
+              A.did = 1;
+            } else if (hit === 2) {
+              A.wkFreezeCd = 120; A.did = 2;
             }
-            A.did = hit;
           }
         }
+        if (t === 15 && !A.did) A.wkFreezeCd = 110; // Trượt chỉ hồi ngắn ~1.8s để đỡ cụt hứng
       } else { // Đang hồi chiêu Định Thân -> tự đổi sang Cân Đẩu Vân Phi Kích hất tung nối không chiến!
         if (t === 5) { A.vy = -8.6; A.y = -1; A.vx = A.face * 5.2; ev(w, 'cloud', { x:A.x, y:A.y }); }
         if (t > 5) A.vx *= .94;
@@ -1516,10 +1525,14 @@ function stepF(w, A, D, raw) {
   if (alive && e.w && A.rage >= BURST && A.shCd <= 0 && A.down <= 0 && !isUlt(A.mv)) {
     burst(w, A, D); A.q = []; return;
   }
-  // Đang bị ĐỊNH THÂN PHÁP của Ngộ Không: đứng cứng đơ tại chỗ (kể cả giữa không trung!), chỉ có thể bấm O Nổ Tách để thoát!
+  // Đang bị ĐỊNH THÂN PHÁP của Ngộ Không: hóa tượng đá cứng đơ tại chỗ (kể cả giữa không trung!), chỉ có thể bấm O Nổ Tách để thoát!
   if (A.wkFreeze > 0) {
     A.wkFreeze--; A.vx = 0; A.vy = 0; A.ch = 0; A.mv = null; A.q = [];
-    if (A.wkFreeze === 0 && A.y < 0) A.fall = true;
+    if (A.wkFreeze === 0) {
+      A.wkFreezeMax = 0;
+      ev(w, 'wukong_stone_break', { x:A.x, y:A.y - 54, who:idx(w, A) });
+      if (A.y < 0) A.fall = true;
+    }
     return;
   }
 
@@ -1730,7 +1743,7 @@ function step(w, i0, i1) {
 }
 
 function pose(w, f) { // dáng cần vẽ
-  if (f.wkFreeze > 0) return 'hurt';
+  if (f.wkFreeze > 0) return f.wkFreezePose || 'hurt';
   if (f.down || (f.hp <= 0 && f.y === 0)) return 'ko'; if (f.fall || f.stun) return 'hurt'; if (f.bs) return 'block'; if (f.sh > 0) return 'dash';
   if (f.ch > 0) return 'crouch';
   if (f.mv === 'spu') return f.c.id === 'khongminh' ? (f.t < 18 ? 'crouch' : f.t < 30 ? 'throw' : 'idle') : f.c.id === 'jesus' ? (f.t < 19 ? 'win' : f.t % 8 < 4 ? 'upper' : 'kick') : f.c.id === 'wukong' && f.wkFreezeMode ? (f.t < 9 ? 'tw' : f.t < 20 ? 'ult' : 'win') : (f.t < 5 ? 'crouch' : f.t % 8 < 4 ? 'upper' : 'kick');
@@ -1911,7 +1924,7 @@ function bot(lv, rnd = Math.random, show = false) {
           else if (A.wkPeachCd <= 0 && A.wkEyeT <= 0 && rnd() < .48) setQ([[2, { d:1, s:1 }], [22, {}]], 'spd');
           else if (d < 165 && rnd() < .52) setQ([[2, { k:1, F:1 }], [8, { F:1 }], [2, { s:1 }], [18, {}]], 'spa');
           else setQ([[2, { s:1 }], [18, {}]], 'sp');
-        } else if (A.wkFreezeCd <= 0 && d < (A.wkEyeT > 0 ? 235 : 195) && canRep('spu') && rnd() < .68) {
+        } else if (A.wkFreezeCd <= 0 && d < (A.wkEyeT > 0 ? 390 : 330) && canRep('spu') && rnd() < .68) {
           setQ([[2, { u:1, s:1 }], [16, {}]], 'spu');
         } else if (A.wkPeachCd <= 0 && A.wkEyeT <= 0 && d > 130 && canRep('spd') && rnd() < .52) {
           setQ([[2, { d:1, s:1 }], [22, {}]], 'spd');
