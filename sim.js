@@ -60,8 +60,8 @@ const BURST = 16.7; // 1/6 cây nộ (16.7%): Nổ Tung Tách Hai Bên (O) chố
 const BOX = [[0, 'idle'], [8, 'duck'], [16, 'wind'], [26, 'hookR', 5], [36, 'wind'], [46, 'upper', 5], [55, 'wind'], [60, 'hookR', 5], [70, 'duck'], [76, 'hookL', 5], [84, 'duck'], [88, 'upper', 5], [96, 'wind'], [100, 'hookL', 5], [109, 'wind'], [116, 'hay', 12], [130, 'idle']];
 // Mèo Cá: độ dài cánh tay ở bước t của chiêu Tay dài, và các bước con cá quét trúng khi Cá quay (mỗi vòng 12 bước)
 const armL = t => t < 14 || t > 32 ? 0 : t <= 20 ? (t - 13) * 33 : t <= 23 ? 231 : (32 - t) * 25;
-// Tôn Ngộ Không: độ dài Gậy Như Ý phóng vung to toàn màn hình ở bước t của chiêu sp (tối đa 560px!)
-const gayL = t => t < 8 || t > 26 ? 0 : t <= 13 ? (t - 7) * 94 : t <= 19 ? 560 : (26 - t) * 80;
+// Tôn Ngộ Không: độ dài Gậy Như Ý phóng vung bổ khổng lồ toàn màn hình ở bước t của chiêu sp (tối đa 640px!)
+const gayL = t => t < 8 || t > 26 ? 0 : t <= 12 ? (t - 7) * 128 : t <= 20 ? 640 : (26 - t) * 106;
 const SPIN = [20, 32, 44, 56, 68, 80, 92];
 const LECH = [0, -34, 30, 0, 38, -26, 14, -38, 24, 0]; // Mưa tiền: cọc tiền thứ n rơi lệch bao nhiêu so với đối thủ
 const SONG = [14,14,13,12,11,10,8,6,4,2,0,-3,-5,-7,-9,-10,-12,-13,-14,-14,-14,-14,-13,-12,-11,-9,-7,-5,-3,-1,1,3,6,8,9,11,12,13,14,14,14,13,13,12,10,9,7,5,2,0,-2,-4,-6,-8,-10,-11,-13,-13,-14,-14,-14,-13,-12,-11,-10,-8,-6,-4,-2,1,3,5,7,9,10,12,13,14,14,14,14,13,12,11,9,7,5,3,1,-1,-4,-6,-8,-9,-11,-12,-13,-14,-14,-14,-13,-13]; // 14*cos(n*.16) làm tròn; ghi sẵn vì mỗi trình duyệt tính cos có thể lệch chút xíu
@@ -754,21 +754,22 @@ function act(w, A, D, e) {
     else if (A.c.id === 'mao') { // Nồi Cơm Chung Công Xã (1958): ném bát cơm sắt tráng men, trúng địch thì "CHIA ĐỀU NỘ" (hút 12% nộ của địch cho tập thể!)
       if (t === 11) { w.pr.push({ k:'batcom', o:A, x:A.x + A.face * 48, y:-72, vx:A.face * 7.6, vy:0, g:0, r:19, life:115, m:{ dmg:8.2, stun:24, kb:3.4, lift:4.2, big:1, sp:1 } }); ev(w, 'mao_sp', { x:A.x + A.face * 48 }); }
     }
-    else if (A.c.id === 'wukong') { // U Tôn Ngộ Không: Như Ý Phóng Gậy VUNG TO TOÀN MÀN HÌNH (phá sạch đạn; đập trúng địch đang ĐỊNH THÂN -> PHÁ ĐỊNH THÂN x1.5 CHÍ MẠNG +1 Tiên Lực! Tầng 2+ gọi Phân Thân; MAX Hỏa Nhãn bắn thêm 2 tia lửa mắt vàng!)
-      const eye = A.wkEyeT > 0, reach = gayL(t) + (eye ? 100 : 30);
+    else if (A.c.id === 'wukong') { // U Tôn Ngộ Không: Như Ý Phóng Gậy VUNG ĐẬP KHỔNG LỒ TOÀN MÀN HÌNH (phá sạch đạn; đập trúng địch đang ĐỊNH THÂN -> PHÁ ĐỊNH CHÍ MẠNG x1.5 +1 Tiên Lực! Tầng 2+ gọi Phân Thân; MAX Hỏa Nhãn bắn thêm 2 tia lửa mắt vàng!)
+      const eye = A.wkEyeT > 0, reach = gayL(t) + (eye ? 110 : 40);
       if (t === 8) ev(w, 'wukong_sp', { x:A.x + A.face * 40, eye, face:A.face, who:idx(w, A) });
+      if (t === 12) ev(w, 'wukong_sp_slam', { x:A.x + A.face * 180, x0:A.x, face:A.face, L:reach, eye, who:idx(w, A) });
       if (eye && t === 11) {
         w.pr.push({ k:'wk_eye', o:A, x:A.x + A.face * 38, y:-84, vx:A.face * 12.5, vy:0, g:0, r:16, life:62, m:{ dmg:4.5, stun:22, kb:3.2, lift:2.4, sp:1 } });
         w.pr.push({ k:'wk_eye', o:A, x:A.x + A.face * 38, y:-62, vx:A.face * 11.5, vy:0, g:0, r:14, life:62, m:{ dmg:3.5, stun:20, kb:2.6, sp:1 } });
       }
-      if ((A.wkQi || 0) >= 2 && t === 13 && dx > -10 && dx < 420) {
+      if ((A.wkQi || 0) >= 2 && t === 13 && dx > -10 && dx < 460) {
         ev(w, 'wukong_clone', { x:D.x, y:D.y, dir:A.face, who:idx(w, A) });
       }
-      if (t >= 8 && t <= 22) for (const p of w.pr) if (p.o === D && !MUA(p) && p.life > 0 && (p.x - A.x) * A.face > -10 && (p.x - A.x) * A.face < reach + 8) { p.life = 0; ev(w, 'block', { x:p.x, y:p.y }); }
-      if (!A.did && t >= 9 && t <= 20 && dx > -14 && dx < reach && -68 > D.y - bodyH(D) - 34 && -68 < D.y + 24) {
+      if (t >= 8 && t <= 22) for (const p of w.pr) if (p.o === D && !MUA(p) && p.life > 0 && (p.x - A.x) * A.face > -10 && (p.x - A.x) * A.face < reach + 16) { p.life = 0; ev(w, 'block', { x:p.x, y:p.y }); }
+      if (!A.did && t >= 10 && t <= 20 && dx > -14 && dx < reach && -68 > D.y - bodyH(D) - 46 && -68 < D.y + 28) {
         const wasFrz = D.wkFreeze > 0;
         if (wasFrz) D.wkFreeze = 0;
-        A.did = land(w, A, D, { dmg:wasFrz ? 13.5 : (eye ? 10.5 : 9), stun:wasFrz ? 32 : 24, kb:wasFrz ? 7.8 : 4.6, lift:wasFrz ? 7.4 : 4.8, big:1, sp:1, hy:-68 });
+        A.did = land(w, A, D, { dmg:wasFrz ? 13.5 : (eye ? 10.5 : 9), stun:wasFrz ? 32 : 26, kb:wasFrz ? 8.2 : 5.2, lift:wasFrz ? 7.8 : 5.4, big:1, sp:1, hy:-68 });
         if (wasFrz && A.did === 1) {
           ev(w, 'wukong_shatter', { x:D.x, y:D.y - 68, who:idx(w, A) });
           addWkQi(w, A, 1);
