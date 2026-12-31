@@ -60,8 +60,8 @@ const BURST = 16.7; // 1/6 cây nộ (16.7%): Nổ Tung Tách Hai Bên (O) chố
 const BOX = [[0, 'idle'], [8, 'duck'], [16, 'wind'], [26, 'hookR', 5], [36, 'wind'], [46, 'upper', 5], [55, 'wind'], [60, 'hookR', 5], [70, 'duck'], [76, 'hookL', 5], [84, 'duck'], [88, 'upper', 5], [96, 'wind'], [100, 'hookL', 5], [109, 'wind'], [116, 'hay', 12], [130, 'idle']];
 // Mèo Cá: độ dài cánh tay ở bước t của chiêu Tay dài, và các bước con cá quét trúng khi Cá quay (mỗi vòng 12 bước)
 const armL = t => t < 14 || t > 32 ? 0 : t <= 20 ? (t - 13) * 33 : t <= 23 ? 231 : (32 - t) * 25;
-// Tôn Ngộ Không: độ dài Gậy Như Ý phóng ra ở bước t của chiêu sp
-const gayL = t => t < 8 || t > 26 ? 0 : t <= 13 ? (t - 7) * 44 : t <= 19 ? 264 : (26 - t) * 38;
+// Tôn Ngộ Không: độ dài Gậy Như Ý phóng vung to toàn màn hình ở bước t của chiêu sp (tối đa 560px!)
+const gayL = t => t < 8 || t > 26 ? 0 : t <= 13 ? (t - 7) * 94 : t <= 19 ? 560 : (26 - t) * 80;
 const SPIN = [20, 32, 44, 56, 68, 80, 92];
 const LECH = [0, -34, 30, 0, 38, -26, 14, -38, 24, 0]; // Mưa tiền: cọc tiền thứ n rơi lệch bao nhiêu so với đối thủ
 const SONG = [14,14,13,12,11,10,8,6,4,2,0,-3,-5,-7,-9,-10,-12,-13,-14,-14,-14,-14,-13,-12,-11,-9,-7,-5,-3,-1,1,3,6,8,9,11,12,13,14,14,14,13,13,12,10,9,7,5,2,0,-2,-4,-6,-8,-10,-11,-13,-13,-14,-14,-14,-13,-12,-11,-10,-8,-6,-4,-2,1,3,5,7,9,10,12,13,14,14,14,14,13,12,11,9,7,5,3,1,-1,-4,-6,-8,-9,-11,-12,-13,-14,-14,-14,-13,-13]; // 14*cos(n*.16) làm tròn; ghi sẵn vì mỗi trình duyệt tính cos có thể lệch chút xíu
@@ -373,7 +373,7 @@ function shunpo(w, A, cancel = false) {
 
 const lan = f => f.c.id === 'u' && f.mv === 'ult' && f.t > 14 && f.t < 122 && f.n < 5; // đang lăn thì đi xuyên qua đối thủ
 const dao = f => f.did === 1 && f.c.id === 'chill' && f.mv === 'ult'; // Chill Guy đang tản bộ: đi xuyên qua đối thủ
-const pass = f => lan(f) || dao(f) || f.sh > 0 || (f.c.id === 'wukong' && ((f.mv === 'ult' && f.t >= 70) || (f.mv === 'ultd' && f.t >= 18 && f.t < 82))) || (f.c.id === 'hcm' && f.mv === 'ultd' && f.t >= 20 && f.t < 96) || (f.c.id === 'mao' && f.mv === 'ultd' && f.t >= 18 && f.t < 96) || (f.c.id === 'khongminh' && f.mv === 'ultd' && f.t >= 18 && f.t < 94) || (f.c.id === 'qin' && f.mv === 'ultd' && f.t >= 18 && f.t < 96) || (f.mv === 'ultu' && f.c.id !== 'hcm' && f.c.id !== 'mao' && f.c.id !== 'jesus' && f.c.id !== 'khongminh' && f.c.id !== 'qin' && f.c.id !== 'wukong' && f.t >= 12 && f.t < 88);
+const pass = f => lan(f) || dao(f) || f.sh > 0 || (f.c.id === 'wukong' && ((f.mv === 'ult' && f.t >= 70) || (f.mv === 'ultd' && f.t >= 10 && f.t < 82))) || (f.c.id === 'hcm' && f.mv === 'ultd' && f.t >= 20 && f.t < 96) || (f.c.id === 'mao' && f.mv === 'ultd' && f.t >= 18 && f.t < 96) || (f.c.id === 'khongminh' && f.mv === 'ultd' && f.t >= 18 && f.t < 94) || (f.c.id === 'qin' && f.mv === 'ultd' && f.t >= 18 && f.t < 96) || (f.mv === 'ultu' && f.c.id !== 'hcm' && f.c.id !== 'mao' && f.c.id !== 'jesus' && f.c.id !== 'khongminh' && f.c.id !== 'qin' && f.c.id !== 'wukong' && f.t >= 12 && f.t < 88);
 const dung = (A, D) => { if (A.did === 1 && D.hp > 0) { D.y = 0; D.vy = 0; D.fall = false; } }; // giữ đối thủ đứng để dính trọn chuỗi
 const het = (A, k, m) => { // bước kết thúc đòn
   if (A.c.id === 'khongminh') {
@@ -424,7 +424,7 @@ function act(w, A, D, e) {
         else if (A.c.id === 'jesus' && k === 'ultu' && A.t >= 20 && A.t < 66) { D.x = A.ultX; D.vx = 0; D.vy = 0; D.fall = false; }
         else if (A.c.id === 'jesus' && k === 'ultd' && A.t >= 20 && A.t < 94) { D.x = A.ultX; D.y = 0; D.vx = 0; D.vy = 0; D.fall = false; }
         else if (A.c.id === 'wukong' && k === 'ultu' && A.t >= 20 && A.t < 88) { D.x = A.ultX; D.y = 0; D.vx = 0; D.vy = 0; D.fall = false; }
-        else if ((A.c.id === 'vang' && k === 'ult' && A.t <= 92) || ((A.c.id === 'hcm' || A.c.id === 'mao' || A.c.id === 'khongminh' || A.c.id === 'qin') && k === 'ultd' && A.t <= 92) || (A.c.id === 'wukong' && k === 'ultd' && A.t <= 76)) { D.x = Math.max(46, Math.min(STAGE - 46, D.x + (A.x + A.face * 88 - D.x) * .25)); D.vx = 0; }
+        else if ((A.c.id === 'vang' && k === 'ult' && A.t <= 92) || ((A.c.id === 'hcm' || A.c.id === 'mao' || A.c.id === 'khongminh' || A.c.id === 'qin') && k === 'ultd' && A.t <= 92)) { D.x = Math.max(46, Math.min(STAGE - 46, D.x + (A.x + A.face * 88 - D.x) * .25)); D.vx = 0; }
       }
       return;
     }
@@ -754,21 +754,21 @@ function act(w, A, D, e) {
     else if (A.c.id === 'mao') { // Nồi Cơm Chung Công Xã (1958): ném bát cơm sắt tráng men, trúng địch thì "CHIA ĐỀU NỘ" (hút 12% nộ của địch cho tập thể!)
       if (t === 11) { w.pr.push({ k:'batcom', o:A, x:A.x + A.face * 48, y:-72, vx:A.face * 7.6, vy:0, g:0, r:19, life:115, m:{ dmg:8.2, stun:24, kb:3.4, lift:4.2, big:1, sp:1 } }); ev(w, 'mao_sp', { x:A.x + A.face * 48 }); }
     }
-    else if (A.c.id === 'wukong') { // U Tôn Ngộ Không: Như Ý Phóng Gậy (phá sạch đạn; đập trúng địch đang ĐỊNH THÂN -> PHÁ ĐỊNH THÂN x1.5 CHÍ MẠNG +1 Tiên Lực! Tầng 2+ gọi Phân Thân; MAX Hỏa Nhãn bắn thêm 2 tia lửa mắt vàng!)
-      const eye = A.wkEyeT > 0, reach = gayL(t) + (eye ? 54 : 24);
-      if (t === 8) ev(w, 'wukong_sp', { x:A.x + A.face * 40, eye, who:idx(w, A) });
+    else if (A.c.id === 'wukong') { // U Tôn Ngộ Không: Như Ý Phóng Gậy VUNG TO TOÀN MÀN HÌNH (phá sạch đạn; đập trúng địch đang ĐỊNH THÂN -> PHÁ ĐỊNH THÂN x1.5 CHÍ MẠNG +1 Tiên Lực! Tầng 2+ gọi Phân Thân; MAX Hỏa Nhãn bắn thêm 2 tia lửa mắt vàng!)
+      const eye = A.wkEyeT > 0, reach = gayL(t) + (eye ? 100 : 30);
+      if (t === 8) ev(w, 'wukong_sp', { x:A.x + A.face * 40, eye, face:A.face, who:idx(w, A) });
       if (eye && t === 11) {
         w.pr.push({ k:'wk_eye', o:A, x:A.x + A.face * 38, y:-84, vx:A.face * 12.5, vy:0, g:0, r:16, life:62, m:{ dmg:4.5, stun:22, kb:3.2, lift:2.4, sp:1 } });
         w.pr.push({ k:'wk_eye', o:A, x:A.x + A.face * 38, y:-62, vx:A.face * 11.5, vy:0, g:0, r:14, life:62, m:{ dmg:3.5, stun:20, kb:2.6, sp:1 } });
       }
-      if ((A.wkQi || 0) >= 2 && t === 13 && dx > -10 && dx < 280) {
+      if ((A.wkQi || 0) >= 2 && t === 13 && dx > -10 && dx < 420) {
         ev(w, 'wukong_clone', { x:D.x, y:D.y, dir:A.face, who:idx(w, A) });
       }
       if (t >= 8 && t <= 22) for (const p of w.pr) if (p.o === D && !MUA(p) && p.life > 0 && (p.x - A.x) * A.face > -10 && (p.x - A.x) * A.face < reach + 8) { p.life = 0; ev(w, 'block', { x:p.x, y:p.y }); }
-      if (!A.did && t >= 9 && t <= 20 && dx > -14 && dx < reach && -68 > D.y - bodyH(D) - 12 && -68 < D.y + 14) {
+      if (!A.did && t >= 9 && t <= 20 && dx > -14 && dx < reach && -68 > D.y - bodyH(D) - 34 && -68 < D.y + 24) {
         const wasFrz = D.wkFreeze > 0;
         if (wasFrz) D.wkFreeze = 0;
-        A.did = land(w, A, D, { dmg:wasFrz ? 13.5 : (eye ? 10.5 : 9), stun:wasFrz ? 32 : 24, kb:wasFrz ? 7.8 : 4.4, lift:wasFrz ? 7.4 : 4.6, big:1, sp:1, hy:-68 });
+        A.did = land(w, A, D, { dmg:wasFrz ? 13.5 : (eye ? 10.5 : 9), stun:wasFrz ? 32 : 24, kb:wasFrz ? 7.8 : 4.6, lift:wasFrz ? 7.4 : 4.8, big:1, sp:1, hy:-68 });
         if (wasFrz && A.did === 1) {
           ev(w, 'wukong_shatter', { x:D.x, y:D.y - 68, who:idx(w, A) });
           addWkQi(w, A, 1);
@@ -1086,30 +1086,52 @@ function act(w, A, D, e) {
           land(w, A, D, { dmg:14, stun:46, kb:13, lift:11, big:1, sp:1 }, { ult:1, y:D.y - 66 });
         }
       }
-    } else if (A.c.id === 'wukong') { // S+I Tôn Ngộ Không: CÂN ĐẨU VÂN 108.000 DẶM · NGŨ HÀNH SƠN! — Rồ ga Cân Đẩu Vân tông xuyên sân đấu -> Bàn Tay Phật Tổ / Ngũ Hành Sơn giáng từ trời đè bẹp + dán bùa vàng!
-      if (t === 1) { A.ht = 0; addWkQi(w, A, 1); }
+    } else if (A.c.id === 'wukong') { // S+I Tôn Ngộ Không: CÂN ĐẨU VÂN BAY LÊN TRỜI 108.000 DẶM · RỚT ĐẤT & NGŨ HÀNH SƠN! (Bay vọt lên mây bất tử không bị phá chiêu dễ -> rớt sầm xuống đất húc địch -> Ngũ Hành Sơn giáng trời!)
+      if (t === 1) { A.ht = 0; A.ultX = Math.max(82, Math.min(STAGE - 82, D.x)); addWkQi(w, A, 1); }
       if (t === 10) ev(w, 'wukong_mountain', { x:A.x, face:A.face, who:idx(w, A) });
-      if (t >= 18 && t < 76) {
+      // Giai đoạn 1 (t=10..22): Cưỡi Cân Đẩu Vân bay thẳng vọt lên trời cao (y=-156), bất tử tránh bị đòn đất phá chiêu!
+      if (t >= 10 && t < 22) {
         A.inv = Math.max(A.inv, 2);
-        A.vx = A.face * (A.did === 1 ? 7.6 : 13.4);
-        if (t % 12 === 0) ev(w, 'cloud', { x:A.x - A.face * 24, y:0 });
+        A.y = Math.max(-156, A.y - 14); A.vy = 0;
+        if (t === 12) ev(w, 'cloud', { x:A.x, y:A.y });
       }
-      if (!A.did && t >= 18 && t < 70 && dx > -24 && dx < 142 && D.y > -104) {
-        D.wkFreeze = 0;
-        A.did = land(w, A, D, { dmg:7, stun:46, kb:0, big:1, sp:1 }, { ult:1, y:D.y - 60 }); A.ht = t;
-      }
-      if (A.did === 1) {
-        if (t <= 76 && D.hp > 0) { D.x = Math.max(54, Math.min(STAGE - 54, D.x + (A.x + A.face * 88 - D.x) * .5)); D.vx = 0; }
-        if (t > A.ht && t < 76 && (t - A.ht) % 10 === 0) {
+      // Giai đoạn 2 (t=22..60): Bay vút 108.000 dặm trên tầng mây cao áp sát thẳng trên đầu đối thủ + thả 3 luồng gió mây đánh khóa địch!
+      if (t >= 22 && t < 60) {
+        A.inv = Math.max(A.inv, 2);
+        A.y = -156 + Math.sin(t * .35) * 6; A.vy = 0;
+        A.ultX = Math.max(82, Math.min(STAGE - 82, D.x));
+        A.x += (A.ultX - A.x) * .22;
+        A.face = D.x >= A.x ? 1 : -1;
+        if (t % 12 === 0) ev(w, 'cloud', { x:A.x - A.face * 22, y:A.y });
+        if ((t === 30 || t === 42 || t === 54) && Math.abs(D.x - A.x) < 165) {
+          D.wkFreeze = 0;
           dung(A, D);
-          land(w, A, D, { dmg:3.2, stun:46, kb:0, sp:1 }, { ult:1, y:D.y - 58 });
+          const z = land(w, A, D, { dmg:3.8, stun:40, kb:0, sp:1 }, { ult:1, y:D.y - 72 });
+          if (z) A.did = z;
         }
       }
-      if (t === 76) A.ultX = Math.max(82, Math.min(STAGE - 82, D.x));
+      // Giai đoạn 3 (t=60..72): Từ trên trời RỚT SẦM XUỐNG MẶT ĐẤT đập tung sàn + hất đối thủ đứng gọn chuẩn bị ăn Ngũ Hành Sơn!
+      if (t >= 60 && t < 72) {
+        A.inv = Math.max(A.inv, 2);
+        A.y = Math.min(0, A.y + 16); A.vy = 0;
+        A.x += (A.ultX - A.x) * .25;
+      }
+      if (t === 72) {
+        A.y = 0; A.vy = 0; A.ultX = Math.max(82, Math.min(STAGE - 82, D.x));
+        ev(w, 'wukong_slam', { x:A.x });
+        if (Math.abs(D.x - A.x) < 175) {
+          D.wkFreeze = 0;
+          dung(A, D);
+          const z = land(w, A, D, { dmg:7.5, stun:44, kb:0, big:1, sp:1 }, { ult:1, y:D.y - 60 });
+          if (z) A.did = z;
+        }
+      }
+      // Giai đoạn 4 (t=74..90): Ngộ Không nhảy lùi tránh ra -> Ngũ Hành Sơn khổng lồ giáng sầm xuống đè bẹp đối thủ!
+      if (t >= 74 && t < 86) { A.vx = -A.face * 5.2; }
       if (t === 90) {
         const eye = A.wkEyeT > 0;
         ev(w, 'wukong_mountain_slam', { x:A.ultX, eye, who:idx(w, A) });
-        if (A.did === 1 || Math.abs(D.x - A.ultX) < 185) {
+        if (A.did === 1 || Math.abs(D.x - A.ultX) < 195) {
           dung(A, D);
           land(w, A, D, { dmg:eye ? 20 : 16, stun:44, kb:13, lift:11.5, big:1, sp:1 }, { ult:1, y:-60 });
         }
@@ -1223,7 +1245,7 @@ function act(w, A, D, e) {
       if (t === 88) ev(w, 'wukong_big', { x:A.ultX });
       if (t === 100) {
         ev(w, 'wukong_boom', { x:A.ultX, eye });
-        if (Math.abs(D.x - A.ultX) < 160) {
+        if (Math.abs(D.x - A.ultX) < 260) {
           dung(A, D);
           land(w, A, D, { dmg:eye ? 18 : 14.5, stun:36, kb:12.5, lift:11, big:1, sp:1 }, { ult:1, y:D.y - 66 });
         }
@@ -1558,7 +1580,7 @@ function stepF(w, A, D, raw) {
   if (A.mv && A.mv !== was) A.q = isUlt(A.mv) ? [] : A.q.slice(1);
   A.x += isUlt(A.mv) ? A.vx * .26 : A.vx;
   if (A.y < 0) A.jt = (A.jt || 0) + 1; else A.jt = 0;
-  if ((A.y < 0 || A.vy < 0) && A.sh <= 0 && !(A.c.id === 'wukong' && A.mv === 'ult' && A.t >= 70) && !(A.c.id === 'khongminh' && A.mv === 'ultu' && A.t >= 10 && A.t < 138) && !(A.mv === 'ultu' && A.c.id !== 'hcm' && A.c.id !== 'mao' && A.c.id !== 'jesus' && A.c.id !== 'khongminh' && A.c.id !== 'qin' && A.c.id !== 'wukong' && A.t >= 12 && A.t < 88)) { A.y += A.vy; A.vy += G; }
+  if ((A.y < 0 || A.vy < 0) && A.sh <= 0 && !(A.c.id === 'wukong' && ((A.mv === 'ult' && A.t >= 70) || (A.mv === 'ultd' && A.t >= 10 && A.t < 74))) && !(A.c.id === 'khongminh' && A.mv === 'ultu' && A.t >= 10 && A.t < 138) && !(A.mv === 'ultu' && A.c.id !== 'hcm' && A.c.id !== 'mao' && A.c.id !== 'jesus' && A.c.id !== 'khongminh' && A.c.id !== 'qin' && A.c.id !== 'wukong' && A.t >= 12 && A.t < 88)) { A.y += A.vy; A.vy += G; }
   if (A.y >= 0) {
     const f = A.fall;
     if (f && A.bounce && A.hp > 0) { // Ground Bounce (nảy đất từ Air S+J / Air U!)
@@ -1714,7 +1736,7 @@ function pose(w, f) { // dáng cần vẽ
   if (f.mv === 'spd') return f.c.id === 'khongminh' ? (f.t < 18 ? 'crouch' : f.t < 30 ? 'throw' : 'idle') : f.c.id === 'hcm' ? (f.t % 14 < 7 ? 'idle' : 'breath') : f.c.id === 'jesus' ? (f.t < 6 ? 'crouch' : 'walk') : f.c.id === 'qin' ? (f.t < 12 ? 'crouch' : f.t < 24 ? 'upper' : 'idle') : f.c.id === 'wukong' ? (f.t < 12 ? 'crouch' : f.t < 24 ? 'throw' : 'win') : (f.t < 11 ? 'tw' : f.t < 20 ? 'punch' : 'idle');
   if (f.mv === 'spa') return f.c.id === 'qin' ? (f.t < 9 ? 'tw' : 'win') : (f.t < 6 ? 'tw' : 'kick');
   if (f.mv === 'ultu') return f.c.id === 'hcm' || f.c.id === 'mao' || f.c.id === 'jesus' || f.c.id === 'khongminh' || f.c.id === 'qin' ? (f.t < 104 ? 'ult' : 'win') : f.c.id === 'wukong' ? (f.t < 88 ? 'ult' : 'win') : (f.t < 12 ? 'crouch' : f.t < 78 ? 'jump' : f.t < 96 ? 'upper' : 'win');
-  if (f.mv === 'ultd') return f.c.id === 'hcm' || f.c.id === 'mao' || f.c.id === 'jesus' || f.c.id === 'khongminh' || f.c.id === 'qin' ? (f.t < 18 ? 'tw' : f.t < 102 ? 'ult' : 'win') : f.c.id === 'wukong' ? (f.t < 18 ? 'tw' : f.t < 76 ? 'dash' : f.t < 104 ? 'ult' : 'win') : (f.t < 18 ? 'crouch' : f.t < 98 ? 'ult' : 'win');
+  if (f.mv === 'ultd') return f.c.id === 'hcm' || f.c.id === 'mao' || f.c.id === 'jesus' || f.c.id === 'khongminh' || f.c.id === 'qin' ? (f.t < 18 ? 'tw' : f.t < 102 ? 'ult' : 'win') : f.c.id === 'wukong' ? (f.t < 10 ? 'crouch' : f.t < 60 ? 'jump' : f.t < 74 ? 'sweep' : f.t < 104 ? 'ult' : 'win') : (f.t < 18 ? 'crouch' : f.t < 98 ? 'ult' : 'win');
   if (f.mv === 'ult') switch (f.c.id) {
     case 'qin': return f.t < 104 ? 'ult' : 'win';
     case 'khongminh': return f.t < 104 ? 'ult' : 'win';

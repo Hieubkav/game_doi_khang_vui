@@ -23,7 +23,7 @@
     ham:    { dmg:'11 (5 hạt)', rng:'Liên thanh · CD 1.7s', frm:'13–29/34f', note:'Phun 5 hạt hướng dương liên thanh, sau đó nhét lại vô má (100f hồi chiêu).' },
     ngua:   { dmg:'8.5', rng:'126px · Quét đạn', frm:'10–15/34f', note:'Hất tóc quét rớt mọi đạn thường đang bay tới + đẩy lùi mạnh.' },
     tu:     { dmg:'7.5', rng:'Úp thùng choáng 38f', frm:'14/34f', note:'Quăng thùng giấy, trúng sẽ úp lên đầu gây choáng siêu lâu (38f) dễ nối combo!' },
-    wukong: { dmg:'9 (x1.5 Phá Định)', rng:'Phóng gậy 288px + Tia Mắt', frm:'9–20/34f', note:'Phóng Gậy Như Ý phá sạch đạn! Trúng địch đang ĐỊNH THÂN -> PHÁ ĐỊNH CHÍ MẠNG x1.5 +1 Tiên Lực! Tầng 2+ gọi Phân Thân; MAX Hỏa Nhãn bắn thêm 2 tia lửa mắt vàng!' },
+    wukong: { dmg:'9 (x1.5 Phá Định)', rng:'Vung gậy toàn màn 590px!', frm:'9–20/34f', note:'Phóng vung Gậy Như Ý TO TOÀN MÀN HÌNH phá sạch đạn! Trúng địch đang ĐỊNH THÂN -> PHÁ ĐỊNH CHÍ MẠNG x1.5 +1 Tiên Lực! Tầng 2+ gọi Phân Thân; MAX Hỏa Nhãn bắn thêm 2 tia lửa mắt vàng!' },
     mao:    { dmg:'8.2', rng:'Tầm xa · Hút 12% nộ', frm:'11/34f', note:'Ném bát cơm công xã: trúng địch sẽ hút 12% nộ "chia đều tập thể"!' },
     jesus:  { dmg:'8 + XỈN 2.5s', rng:'Nước → Rượu Vang', frm:'11/34f', note:'Ném ly nước lọc giữa đường hóa chai rượu vang đỏ: trúng địch làm XỈN (đảo ngược phím A↔D suốt 2.5 giây)!' },
     hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
@@ -311,7 +311,7 @@
       : id === 'qin'
       ? { dmg:'~40 (ủi sàn)', rng:'Đổi nền Địa Cung Thủy Ngân', note:'Đánh chìm sân đấu xuống Lăng Mộ Ngầm có Sông Thủy Ngân bạc chảy cuồn cuộn dưới sàn, lái Chiến Xa Đồng + Binh Mã Dũng kẹp nát địch!' }
       : id === 'wukong'
-      ? { dmg:'~39 (+4 DMG khi MAX Hỏa Nhãn)', rng:'Cân Đẩu Vân 108.000 Dặm + Ngũ Hành Sơn', note:'Rồ ga Cân Đẩu Vân Turbo tông đối thủ xuyên sân đấu -> trời mở Phật Quang giáng Bàn Tay Phật Tổ / Ngũ Hành Sơn đè bẹp kèm bùa "ÚM MA NI BÁT MÊ HỒNG!"' }
+      ? { dmg:'~39 (+4 DMG khi MAX Hỏa Nhãn)', rng:'Bay trời Cân Đẩu Vân -> Rớt đất + Ngũ Hành Sơn', note:'Cưỡi Cân Đẩu Vân BAY VỌT LÊN TRỜI 108.000 dặm (bất tử không bị phá chiêu dưới đất!) -> lao rớt sầm xuống mặt đất húc địch -> gọi Ngũ Hành Sơn giáng trời đè bẹp kèm bùa "ÚM MA NI BÁT MÊ HỒNG!"' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
 
     const dmText = `Hệ số DMG x${(ch.dm || 1).toFixed(2)}`;
