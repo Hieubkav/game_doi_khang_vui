@@ -24,7 +24,7 @@
     ngua:   { dmg:'8.5', rng:'126px · Quét đạn', frm:'10–15/34f', note:'Hất tóc quét rớt mọi đạn thường đang bay tới + đẩy lùi mạnh.' },
     tu:     { dmg:'7.5', rng:'Úp thùng choáng 38f', frm:'14/34f', note:'Quăng thùng giấy, trúng sẽ úp lên đầu gây choáng siêu lâu (38f) dễ nối combo!' },
     wukong: { dmg:'9 (x1.5 Phá Định)', rng:'Vung gậy toàn màn 590px!', frm:'9–20/34f', note:'Phóng vung Gậy Như Ý TO TOÀN MÀN HÌNH phá sạch đạn! Trúng địch đang ĐỊNH THÂN -> PHÁ ĐỊNH CHÍ MẠNG x1.5 +1 Tiên Lực! Tầng 2+ gọi Phân Thân; MAX Hỏa Nhãn bắn thêm 2 tia lửa mắt vàng!' },
-    mao:    { dmg:'8.2', rng:'Tầm xa · Hút 12% nộ', frm:'11/34f', note:'Ném bát cơm công xã: trúng địch sẽ hút 12% nộ "chia đều tập thể"!' },
+    mao:    { dmg:'7.6 (X2 khi thấp máu)', rng:'Tầm xa · Hút Nộ/HP · Nổ Lò', frm:'11/34f', note:'Ném Bát Cơm Sắt hút 12% Nộ (bắn trúng Lò Thép S+U sẽ KÍCH NỔ GANG NÓNG + ĐỐT!). Ưu đãi thấp máu hơn: ném ĐÚP 2 bát, hút 18% Nộ + hồi +10 HP!' },
     jesus:  { dmg:'8 + XỈN 2.5s', rng:'Nước → Rượu Vang', frm:'11/34f', note:'Ném ly nước lọc giữa đường hóa chai rượu vang đỏ: trúng địch làm XỈN (đảo ngược phím A↔D suốt 2.5 giây)!' },
     hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
     khongminh: { dmg:'2.5 · Nổ lan x1→x5!', rng:'Sóng âm 330px · Đẩy x2', frm:'16/42f · Chậm', note:'Quạt sóng âm đẩy lùi x2 (giữ lùi+U để hút ngược)! Thổi trúng đồ trên sân sẽ KÍCH NỔ LAN CẢ BẢN ĐỒ và NHÂN DAME TOÀN BỘ VỤ NỔ x1→x5 theo số đồ trên sân!' },
@@ -33,7 +33,7 @@
 
   const SPU_INFO = {
     wukong: { name:'Định Thân Pháp ("ĐỊNH!")', dmg:'3.5 · Xuyên Đỡ · Tượng Đá 1.6s (2.2s MAX)', rng:'360–420px · CD 5s', frm:'7–14/26f', note:'Giơ tay hét "ĐỊNH!" phóng sóng phù chú XUYÊN ĐỠ hóa đối thủ thành TƯỢNG ĐÁ bất động nguyên tư thế (kể cả giữa trời)! Lúc đó ung dung ăn Đào Tiên (S+U), đập Miếu Thổ Địa (Air U) hoặc vung Gậy Phá Tượng x1.5 (địch chỉ có thể bấm O Nổ Tách để thoát!). Đang CD tự đổi Cân Đẩu Vân Phi Kích!' },
-    mao:    { name:'Gõ Xoong Đuổi Chim Sẻ', dmg:'14.5 (4 hit)', rng:'110px + Đạn bồi', frm:'7/14 + 12/19f', note:'Gõ xoong hất tung + chim sẻ bay loạn + đàn châu chấu cắn bồi sát thương rất cao!' },
+    mao:    { name:'Gõ Xoong Đuổi Chim Sẻ → Bão Châu Chấu', dmg:'13.2 (X2 khi thấp máu)', rng:'112–136px + 1→2 Đợt Châu Chấu', frm:'7/14 + 16/22f', note:'Gõ xoong đồng KENG KENG hất tung + Chim Sẻ bay loạn + Châu Chấu cắn bồi. Ưu đãi thấp máu hơn: tầm rộng hơn & gọi liền 2 đợt Bão Châu Chấu liên hoàn!' },
     jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ ăn sét trời kèm câu "MÀY THÌ BIẾT CÁI CHÚA GÌ?!" + Chúa hồi +8 HP & +20% Nộ!' },
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
     khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (20 nổ · x1→x5)', rng:'Hất tung cao + Chậm 3.5s', frm:'18/38f · Chậm', note:'Lưu MÃI trên sân! Địch chạm hoặc Quạt thổi sẽ PHÁT NỔ NGAY (20 DMG, HẤT TUNG CỰC CAO + LÀM CHẬM 3.5s), cộng dồn x1→x5 khi Quạt kích nổ nhiều đồ!' },
@@ -43,7 +43,7 @@
 
   const SPD_INFO = {
     wukong: { name:'Trộm Đào Tiên · Ném Phá Giáp', dmg:'8.5–10.5 · Vỡ Giáp', rng:'+10/+18 HP · +1 Tiên Lực', frm:'10/18 · 34f · CD 5s', note:'Cắn Quả Đào Tiên hồi +10 HP (+18 HP khi MAX), +14–20% Nộ & +1 tầng Tiên Lực (bị đánh trước khung 10 sẽ rớt đào!), rồi ném Đào Tiên vỡ giáp 100%!' },
-    mao:    { name:'Lò Thép Sân Sau', dmg:'10.5', rng:'146px · Vỡ Giáp', frm:'14–22/36f', note:'Dựng lò đất nện cục gang phế phẩm vỡ giáp 100%, hất tung nối K nhảy theo.' },
+    mao:    { name:'Lò Luyện Thép Sân Sau 1958', dmg:'9.5 (Nổ Lò 10.5 · X2)', rng:'Công trình 6s · Vỡ Giáp', frm:'6/14–22/36f', note:'Dựng Lò Đất lưu 6s trên sân + nện gang vỡ giáp 100% (đứng gần hồi Nộ; bắn U trúng Lò hoặc địch đánh vào sẽ NỔ GANG + ĐỐT 3.5s!). Ưu đãi thấp máu hơn: bất tử đầu chiêu + Đốt 3.5s!' },
     jesus:  { name:'Đi Bộ Trên Mặt Nước', dmg:'10', rng:'Lướt sóng 146px · Vỡ Giáp', frm:'11–19/30f', note:'Trượt sóng ung dung trên mặt nước làm cá nhảy tung tóe, phá vỡ 100% giáp và hất tung nối K nhảy theo!' },
     hcm:    { name:'Hút Thuốc Lá Hồi Máu', dmg:'5 (hơi cuối)', rng:'Hồi +30 HP · CD 3.5s', frm:'12/26/40 · 48f', note:'Rít 3 hơi hồi tối đa +30 HP (bị đánh là ngắt chiêu!). Hơi thứ 3 nhả khói vỡ giáp gần.' },
     khongminh: { name:'Rải Bãi Cỏ Khô & Dầu Lửa', dmg:'1 (17 nổ · x1→x5)', rng:'ĐỐT 4s + Cháy lan', frm:'18/38f · Chậm', note:'Lưu MÃI trên sàn! Địch chạm hoặc Quạt thổi sẽ NỔ LỬA NGAY (17 DMG + hiệu ứng ĐỐT rút máu 4s), cộng dồn x1→x5 khi Quạt kích nổ nhiều đồ!' },
@@ -53,7 +53,7 @@
 
   const SPA_INFO = {
     wukong: { name:'72 Biến: Miếu Thổ Địa (Cắm Cột Cờ!)', dmg:'9.2 / 13 Phản Bẫy (13.5 Phá Đá)', rng:'Đập đất + Bẫy Phản Đòn · +1 Tiên Lực', frm:'8/74f', note:'Biến thành Miếu Thổ Địa cắm cột cờ ĐUÔI KHỈ rơi sầm đập đất (Phá Tượng Đá x1.5) rồi NGỒI GIẢ VỜ LÀM MIẾU THẬT dụ địch gõ cửa! Địch đánh vào miếu -> BÙM! Ngộ Không xổ ra táng hất tung +6 HP +16% Nộ +1 Tiên Lực! (Bấm J/U/K để chủ động bật ra sớm!)' },
-    mao:    { name:'Phóng Vệ Tinh +99999% KPI', dmg:'8.5', rng:'Tên lửa chéo · Nảy đất', frm:'8/24f', note:'Phóng tên lửa lúa chỉ tiêu ảo rơi chéo xuống, đập nảy đất cực an toàn.' },
+    mao:    { name:'Phóng Vệ Tinh +999,999% KPI', dmg:'8.2 (X2: 2 Tên Lửa)', rng:'Tên lửa lúa · Nảy đất', frm:'7/24f', note:'Phóng Tên Lửa Bông Lúa KPI lao chéo đập nảy đất (Ground Bounce). Ưu đãi thấp máu hơn: Khai khống sản lượng bắn liền 2 tên lửa song song!' },
     jesus:  { name:'Hóa 5 Bánh Mì 2 Cá', dmg:'10.4 (4 món)', rng:'Mưa Buffet · Nảy đất', frm:'6/9/12/15 · 24f', note:'Lơ lửng phát quà bánh mì & cá nướng rơi chéo rải thảm, miếng cuối đập nảy đất (Ground Bounce)!' },
     hcm:    { name:'Mưa Cánh Sen Vàng', dmg:'10.9 (3 bông)', rng:'3 bông chéo · Nảy đất', frm:'7/10/13 · 24f', note:'Lơ lửng thả 3 bông sen vàng liên tiếp, bông cuối đập nảy đất (Ground Bounce)!' },
     khongminh: { name:'Treo Đèn Trời Khổng Minh', dmg:'2 (13–15 nổ · x1→x5)', rng:'ĐỐT 3.5s + Hất tung', frm:'14/30f · Chậm', note:'Treo MÃI trên không! Địch chạm hoặc Quạt thổi rơi nổ 13–15 DMG (kèm ĐỐT 3.5s + HẤT TUNG), lan lửa cả bản đồ và nhân x1→x5 theo tổng số đồ!' },
@@ -82,7 +82,7 @@
     ngua:   { dmg:'~36.1 (10 hit)', rng:'Mây đuổi + Sét', note:'Mây buồn trôi bám đầu mưa liên tục rồi giáng sét cuối.' },
     tu:     { dmg:'~35 (7 đợt)', rng:'Rơi thẳng đầu', note:'6 dấu hỏi rơi đúng vị trí địch + dấu hỏi khổng lồ cuối.' },
     wukong: { dmg:'~36 (100 Phân Thân + Gậy 13.500 cân)', rng:'Nam Thiên Môn · +1 Tiên Lực', note:'Đổi nền Nam Thiên Môn + nhạc Kinh Kịch: thổi lông gọi ĐẠI QUÂN 100 PHÂN THÂN (108 khi MAX Hỏa Nhãn!) xếp hàng bủa vây mỗi con lao vào đập 1 cái -> Sư Huynh cưỡi mây giáng Gậy Như Ý 13.500 cân chốt sổ!' },
-    mao:    { dmg:'~34.2 (8 hit)', rng:'Sóng sáng 310px', note:'Mặt Trời Đỏ chói lòa 7 đợt + đóng dấu -9,999,999 Social Credit!' },
+    mao:    { dmg:'~30 (X2 khi thấp máu!)', rng:'Mặt Trời Đỏ + Con Dấu Sắt', note:'Đổi nền Tranh Cổ Động + nhạc Red Sun in the Sky: 6 đợt hào quang trừ điểm Credit + Con Dấu Sắt giáng nứt sàn! Ưu đãi thấp máu hơn: X2 DMG + "TỊCH THU ĐỊA CHỦ" hút máu chia đều về cho Mao!' },
     jesus:  { dmg:'~68 gốc (x2 DMG · 11 đinh!)', rng:'Thánh Giá Khổng Lồ 380px', note:'Giáng Thánh Giá siêu khổng lồ ghim địch, đóng liên hoàn 11 cây đinh vàng (thời gian x1.5, sát thương x2!) rồi nổ cột sáng cầu vồng AMEN!' },
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
     khongminh: { dmg:'18 (+13/đồ) + Giật 5s', rng:'Mưa Sấm + Bát Quái 320px', note:'Gọi MƯA RÀO & SẤM CHỚP, hút địch vào Bát Quái kích nổ toàn bộ đồ hội đồng (+13/món) và gắn hiệu ứng ĐIỆN GIẬT 5 GIÂY (giật khựng liên tục)!' },
@@ -115,6 +115,41 @@
         seq: [[2, { d:1, p:1 }], [8, {}], ...tap('p', 6), [2, { u:1, s:1 }], [14, {}], [2, { k:1, F:1 }], [5, { F:1 }], [2, { s:1 }], [18, {}]],
       },
     ];
+
+    if (id === 'mao') {
+      return [
+        {
+          name: 'Liên Hoàn 1958: Dựng Lò Luyện Thép → Bắn Nồi Cơm Nổ Lò!',
+          tag: 'Nổ Gang + Đốt 3.5s · 0% Nộ',
+          keys: ['S/↓+U', 'U'],
+          note: 'Dựng Lò Thép Sân Sau vỡ giáp 100% rồi ném ngay Bát Cơm (U) xuyên vào Lò -> KÍCH NỔ GANG NÓNG + ĐỐT 3.5s (nhân đôi sát thương khi Mao thấp máu hơn địch)!',
+          seq: [[2, { d:1, s:1 }], [34, {}], [2, { s:1 }], [24, {}]],
+        },
+        {
+          name: 'Trừ Tứ Hại → Không Chiến Tên Lửa KPI Nảy Đất',
+          tag: '6–9 HIT · X2 Khi Thấp Máu',
+          keys: ['W/↑+U', 'K', 'Không+U'],
+          note: 'Gõ Xoong hất tung kèm Bão Châu Chấu -> K nhảy theo phóng Tên Lửa Bông Lúa KPI đập nảy sàn!',
+          seq: [[2, { u:1, s:1 }], [16, {}], [2, { k:1, F:1 }], [8, { F:1 }], [2, { s:1 }], [22, {}]],
+        },
+        {
+          name: 'Mặt Trời Đỏ (Red Sun) · Tịch Thu Tài Sản Địa Chủ!',
+          tag: 'X2 DMG + Hút Máu · 100% Nộ',
+          keys: ['I'],
+          note: 'Xả khi Mao thấp máu hơn địch để ăn trọn X2 DAME + Con Dấu Sắt "TỊCH THU ĐỊA CHỦ" chia đều hút máu về cho Mao!',
+          needRage: 100,
+          seq: [[2, { x:1 }], [16, {}]],
+        },
+        {
+          name: 'Đấu Tố Đại Tự Báo · Búa Tạ Công Nghiệp',
+          tag: 'Trói Xuyên Đỡ · 100% Nộ',
+          keys: ['W/↑+I'],
+          note: 'Bắc Loa Phóng Thanh dán giấy Đại Tự Báo trói địch đội mũ chóp -> 4 khối Tứ Cựu -> Búa Tạ Công Nghiệp bổ nứt sàn!',
+          needRage: 100,
+          seq: [[2, { u:1, x:1 }], [16, {}]],
+        },
+      ];
+    }
 
     if (id === 'wukong') {
       return [
@@ -288,7 +323,7 @@
     const ultuMeta = id === 'hcm'
       ? { dmg:'~35.8 (5 bảng)', rng:'Khóa theo địch', note:'5 Điều Bác Hồ Dạy lần lượt giáng từ trên trời xuống đè địch, bảng 5 nổ Sao Vàng!' }
       : id === 'mao'
-      ? { dmg:'~35 (5 khối)', rng:'Khóa theo địch', note:'Dán Đại Tự Báo & giáng 4 khối Phá Tứ Cựu liên hoàn từ trên trời!' }
+      ? { dmg:'~34 (X2 khi thấp máu!)', rng:'Dán Giấy Trói + Búa Tạ', note:'Bắc Loa Phóng Thanh dán Đại Tự Báo trói cứng địch + đội mũ chóp giấy -> 4 khối đá Tứ Cựu -> Búa Tạ Công Nghiệp bổ sầm nứt đất! (X2 DMG khi thấp máu hơn địch!)' }
       : id === 'jesus'
       ? { dmg:'~31.5 (5 hit)', rng:'Cổng Thiên Đường 380px', note:'Hút địch bay lên mây xét duyệt ở Cổng Thiên Đường -> báo RỚT HỒ SƠ -> đạp chiếc ủng vàng rơi sầm nổ cầu vồng!' }
       : id === 'khongminh'
@@ -303,7 +338,7 @@
     const ultdMeta = id === 'hcm'
       ? { dmg:'~44+ (ủi sàn)', rng:'Tàu Bến Nhà Rồng', note:'Còi tàu 1911 vang lên, lái tàu viễn dương rẽ sóng ủi xuyên sân rồi bùng nổ Sao Vàng!' }
       : id === 'mao'
-      ? { dmg:'~44+ (ủi sàn)', rng:'Bơi ngửa tốc 12.2', note:'Bơi ngửa vượt sông Trường Giang 15km/65 phút ủi xuyên toàn bộ sàn đấu!' }
+      ? { dmg:'~38 (X2 + Hút Nộ khi thấp máu!)', rng:'Sóng Thần Trường Giang 60 FPS', note:'Sóng sông Trường Giang tràn ngập sàn: Mao nằm ngửa lướt mượt 60 FPS cuốn địch xoay mòng mòng qua 3 phao kỷ lục 15km/65 phút! (Ưu đãi thấp máu hơn: X2 DMG + hút Nộ!)' }
       : id === 'jesus'
       ? { dmg:'~38.8 + Trói + XỈN 3.5s + -20% Nộ', rng:'Khống chế từ xa 480px', note:'Chúa đứng từ xa nâng Chén Thánh -> Bàn Tiệc Ly rơi trói địch vào ghế ăn tiệc -> Judas ôm túi chạy mất dép -> BILL 30$ đập mặt làm địch XỈN 3.5s (đảo phím) & mất 20% Nộ!' }
       : id === 'khongminh'
@@ -324,7 +359,7 @@
       meo:    'NỘI TẠI · MẶT DÀY PHẢN ĐÒN: Đòn thường ra nhanh -2f; bấm U giơ mặt hứng trọn đòn/đạn miễn sát thương, +22% Nộ rồi tát trả cực đau!',
       ly:     'NỘI TẠI · THÔI XIN ĐẤY: Bấm U xua tay dội ngược mọi đạn thường của đối thủ bay trả về nơi sản xuất!',
       hcm:    'NỘI TẠI · BÌNH TĨNH HỒI SỨC: Chiêu S/↓+U Hút Thuốc Lá rít 3 hơi hồi tối đa +30 HP (hồi chiêu 3.5s, bị đánh sẽ ngắt chiêu).',
-      mao:    'NỘI TẠI · CHIA ĐỀU TẬP THỂ: Chiêu U Nồi Cơm Chung trúng đối thủ sẽ hút 12% Nộ chuyển sang cho bản thân!',
+      mao:    'NỘI TẠI · CHIA ĐỀU TẬP THỂ (SỐ MÁU TƯƠNG ĐỐI): Khi % HP của Mao THẤP HƠN đối thủ ("Địa Chủ Giàu Máu"), Mao lập tức kích hoạt ƯU ĐÃI VÔ SẢN: X2 SÁT THƯƠNG toàn bộ đòn/chiêu cho tới khi kéo máu bằng nhau, đồng thời cường hóa mọi chiêu (U ném 2 bát + hồi HP, W+U gọi 2 đợt Châu Chấu, S+U Lò Thép đỏ rực bất tử đầu chiêu + Đốt, Air U bắn 2 Tên Lửa KPI, Ult I hút máu chia đều)! Kèm bộ âm thanh Loa Phát Thanh thật & Fatality 20s.',
       wukong: 'NỘI TẠI · 72 BIẾN & HỎA NHÃN KIM TINH (0→3 Tầng): Khóa địch bằng W+U ĐỊNH THÂN rồi Ăn Đào (S+U), đập Miếu Thổ Địa (Air U), Phá Định (U x1.5) hoặc Thế Thân Phân Thân (O) để tích Tiên Lực (0→3). Đạt 3/3 (hoặc xả W+I Lò Bát Quái) bùng HỎA NHÃN KIM TINH 12s: +14% tốc độ, U bắn 2 tia mắt vàng, W+U khóa 2.2s + gọi Phân Thân, cường hóa cả 3 Tuyệt chiêu! Kèm bộ âm thanh thật & Fatality 20s.',
       ham:    'NỘI TẠI · MÁ ĐẦY HẠT: Bấm U phun 5 hạt hướng dương liên thanh, sau đó nhét hạt lại vô má (hồi chiêu 1.7s).',
       tu:     'NỘI TẠI · ÚP THÙNG CHOÁNG LÂU: Quăng thùng giấy (U) trúng sẽ úp lên đầu làm địch choáng siêu lâu (38f) dễ mở combo!',
