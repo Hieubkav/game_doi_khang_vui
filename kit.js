@@ -85,7 +85,7 @@
     mao:    { dmg:'~34.2 (8 hit)', rng:'Sóng sáng 310px', note:'Mặt Trời Đỏ chói lòa 7 đợt + đóng dấu -9,999,999 Social Credit!' },
     jesus:  { dmg:'~68 gốc (x2 DMG · 11 đinh!)', rng:'Thánh Giá Khổng Lồ 380px', note:'Giáng Thánh Giá siêu khổng lồ ghim địch, đóng liên hoàn 11 cây đinh vàng (thời gian x1.5, sát thương x2!) rồi nổ cột sáng cầu vồng AMEN!' },
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
-    khongminh: { dmg:'18 (+13/đồ) + ⚡ Giật 5s', rng:'Mưa Sấm + Bát Quái 320px', note:'Gọi MƯA RÀO & SẤM CHỚP, hút địch vào Bát Quái kích nổ toàn bộ đồ hội đồng (+13/món) và gắn hiệu ứng ĐIỆN GIẬT 5 GIÂY (giật khựng liên tục)!' },
+    khongminh: { dmg:'18 (+13/đồ) + Giật 5s', rng:'Mưa Sấm + Bát Quái 320px', note:'Gọi MƯA RÀO & SẤM CHỚP, hút địch vào Bát Quái kích nổ toàn bộ đồ hội đồng (+13/món) và gắn hiệu ứng ĐIỆN GIẬT 5 GIÂY (giật khựng liên tục)!' },
     qin:    { dmg:'~36 (+6 khi MAX Rồng)', rng:'Đổi nền Biển Lửa Hàm Dương', note:'Biến toàn sân thành Biển Lửa Đốt Sách Chôn Nho: sách cổ bốc cháy bay xoáy kín nền trời, mở hố sụp rồi mưa sách lửa giáng liên hoàn!' },
   };
 
@@ -290,13 +290,13 @@
       : id === 'mao'
       ? { dmg:'~35 (5 khối)', rng:'Khóa theo địch', note:'Dán Đại Tự Báo & giáng 4 khối Phá Tứ Cựu liên hoàn từ trên trời!' }
       : id === 'jesus'
-      ? { dmg:'~31.5 (5 hit)', rng:'Cổng Thiên Đường 380px', note:'Hút địch bay lên mây xét duyệt ở Cổng Thiên Đường -> báo ❌ RỚT HỒ SƠ -> đạp chiếc ủng vàng rơi sầm nổ cầu vồng!' }
+      ? { dmg:'~31.5 (5 hit)', rng:'Cổng Thiên Đường 380px', note:'Hút địch bay lên mây xét duyệt ở Cổng Thiên Đường -> báo RỚT HỒ SƠ -> đạp chiếc ủng vàng rơi sầm nổ cầu vồng!' }
       : id === 'khongminh'
       ? { dmg:'~13.2 (6 đợt đẩy lùi) + Chậm 4.5s', rng:'Lầu Thành Cao · Bày FULL 5 đồ!', note:'Leo lên Lầu Thành Cổ cao ngất gảy 6 đợt Cổ Cầm ĐẨY LÙI ĐỊCH RA XA (kể cả khi đỡ!), làm chậm 55% suốt 4.5s và tự rải miễn phí FULL 5 ĐỒ (2 Cỏ + 2 Phục Binh + 1 Đèn Trời) sẵn sàng kích nổ x5!' }
       : id === 'qin'
       ? { dmg:'~38 (6 hit)', rng:'Đổi nền Đại Điện + Rồng Bay', note:'Đổi toàn nền sang Đại Điện Hắc Kim 1998 rực sấm chớp, Hắc Kim Chân Long bay vòng kín trời, phóng 12 Kiếm Đồng + Ấn Ngọc Truyền Quốc giáng trời!' }
       : id === 'wukong'
-      ? { dmg:'~41 + 🔥 Cháy 4s + Bật MAX Hỏa Nhãn!', rng:'Lò 10 Tấn Xuyên Đỡ · 49 Ngày', note:'Giáng Lò Bát Quái 10 tấn đập nứt sàn (xuyên đỡ!) úp gọn đối thủ -> nấu áp suất nhảy tưng tưng 1→49 ngày lên 9.999°C -> bắn 2 tia Hỏa Nhãn đá tung nắp lò bay lên trời & BẬT THẲNG MAX HỎA NHÃN 12s!' }
+      ? { dmg:'~41 + Cháy 4s + Bật MAX Hỏa Nhãn!', rng:'Lò 10 Tấn Xuyên Đỡ · 49 Ngày', note:'Giáng Lò Bát Quái 10 tấn đập nứt sàn (xuyên đỡ!) úp gọn đối thủ -> nấu áp suất nhảy tưng tưng 1→49 ngày lên 9.999°C -> bắn 2 tia Hỏa Nhãn đá tung nắp lò bay lên trời & BẬT THẲNG MAX HỎA NHÃN 12s!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
 
     const ultdName = ch.ultd || 'Địa Chấn Cực Đại';
@@ -307,7 +307,7 @@
       : id === 'jesus'
       ? { dmg:'~38.8 + Trói + XỈN 3.5s + -20% Nộ', rng:'Khống chế từ xa 480px', note:'Chúa đứng từ xa nâng Chén Thánh -> Bàn Tiệc Ly rơi trói địch vào ghế ăn tiệc -> Judas ôm túi chạy mất dép -> BILL 30$ đập mặt làm địch XỈN 3.5s (đảo phím) & mất 20% Nộ!' }
       : id === 'khongminh'
-      ? { dmg:'18 (+14/đồ) + 5 Đèn rơi + 🔥 CHÁY 10s', rng:'Xe Lăn Turbo + Mưa 5 Đèn Trời', note:'Ngồi Xe Lăn Gỗ ĐỘ LỬA TURBO phóng drift xuyên sân kéo theo chiến thuyền lửa & gọi 5 ĐÈN TRỜI KHỔNG MINH rơi rợp trời nổ lửa, đốt nổ mọi đồ (+14/món) & để lại hiệu ứng CHÁY 10 GIÂY!' }
+      ? { dmg:'18 (+14/đồ) + 5 Đèn rơi + CHÁY 10s', rng:'Xe Lăn Turbo + Mưa 5 Đèn Trời', note:'Ngồi Xe Lăn Gỗ ĐỘ LỬA TURBO phóng drift xuyên sân kéo theo chiến thuyền lửa & gọi 5 ĐÈN TRỜI KHỔNG MINH rơi rợp trời nổ lửa, đốt nổ mọi đồ (+14/món) & để lại hiệu ứng CHÁY 10 GIÂY!' }
       : id === 'qin'
       ? { dmg:'~40 (ủi sàn)', rng:'Đổi nền Địa Cung Thủy Ngân', note:'Đánh chìm sân đấu xuống Lăng Mộ Ngầm có Sông Thủy Ngân bạc chảy cuồn cuộn dưới sàn, lái Chiến Xa Đồng + Binh Mã Dũng kẹp nát địch!' }
       : id === 'wukong'
@@ -317,25 +317,25 @@
     const dmText = `Hệ số DMG x${(ch.dm || 1).toFixed(2)}`;
     const qText = ch.q ? `${dmText} · ${ch.q.f < 0 ? `Ra đòn chậm +${-ch.q.f}f` : `Ra đòn nhanh -${ch.q.f}f`} · Tầm x${ch.q.rx}` : `${dmText} · Khung đòn chuẩn`;
     const PASSIVES = {
-      qin:    '⭐ NỘI TẠI · THIÊN MỆNH THỦY HOÀNG: Mỗi lần xả TUYỆT CHIÊU (I / W+I / S+I) tích +1 THỰC THỂ BAY VÒNG QUANH NỀN (tối đa 4: Kiếm Đồng → Ấn Ngọc → Bầu Thủy Ngân → Hắc Kim Chân Long), tồn tại tối đa 15 giây (xả thêm Ult sẽ làm mới 15s)! Khi có thực thể bay nền, chiêu U bắn thêm Vệ Kiếm từ trời & tầng 4 cường hóa Ult! Kèm giọng cười gốc phim 1998 & Fatality 20s.',
-      khongminh: '⭐ NỘI TẠI · TỨ LUÂN XA & KỲ MÔN TRẬN ĐỊA: Lướt (L), chạy nhanh & S+J đều ngồi XE LĂN GỖ drift cực mượt (đòn J giảm ½ dame), bày tối đa 5 đạo cụ vĩnh viễn (Cỏ→Đốt, Phục Binh→Hất+Chậm, Đèn→Đốt+Hất). Bấm U sóng âm đẩy x2 & kích nổ lan cả map x1→x5!',
-      jesus:  '⭐ NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
-      rach:   '⭐ NỘI TẠI · NGHÈO RÁCH: Dưới 30% máu kích ruồi bay quanh đầu và tăng +15% toàn bộ sát thương!',
-      meo:    '⭐ NỘI TẠI · MẶT DÀY PHẢN ĐÒN: Đòn thường ra nhanh -2f; bấm U giơ mặt hứng trọn đòn/đạn miễn sát thương, +22% Nộ rồi tát trả cực đau!',
-      ly:     '⭐ NỘI TẠI · THÔI XIN ĐẤY: Bấm U xua tay dội ngược mọi đạn thường của đối thủ bay trả về nơi sản xuất!',
-      hcm:    '⭐ NỘI TẠI · BÌNH TĨNH HỒI SỨC: Chiêu S/↓+U Hút Thuốc Lá rít 3 hơi hồi tối đa +30 HP (hồi chiêu 3.5s, bị đánh sẽ ngắt chiêu).',
-      mao:    '⭐ NỘI TẠI · CHIA ĐỀU TẬP THỂ: Chiêu U Nồi Cơm Chung trúng đối thủ sẽ hút 12% Nộ chuyển sang cho bản thân!',
-      wukong: '⭐ NỘI TẠI · 72 BIẾN & HỎA NHÃN KIM TINH (0→3 Tầng): Khóa địch bằng W+U ĐỊNH THÂN rồi Ăn Đào (S+U), đập Miếu Thổ Địa (Air U), Phá Định (U x1.5) hoặc Thế Thân Phân Thân (O) để tích Tiên Lực (0→3). Đạt 3/3 (hoặc xả W+I Lò Bát Quái) bùng HỎA NHÃN KIM TINH 12s: +14% tốc độ, U bắn 2 tia mắt vàng, W+U khóa 1.8s + gọi Phân Thân, cường hóa cả 3 Tuyệt chiêu! Kèm bộ âm thanh thật & Fatality 20s.',
-      ham:    '⭐ NỘI TẠI · MÁ ĐẦY HẠT: Bấm U phun 5 hạt hướng dương liên thanh, sau đó nhét hạt lại vô má (hồi chiêu 1.7s).',
-      tu:     '⭐ NỘI TẠI · ÚP THÙNG CHOÁNG LÂU: Quăng thùng giấy (U) trúng sẽ úp lên đầu làm địch choáng siêu lâu (38f) dễ mở combo!',
-      ngua:   '⭐ NỘI TẠI · HẤT TÓC QUÉT ĐẠN: Đòn thường nhanh -1f (+8% DMG) và chiêu U hất tóc chém rớt mọi đạn thường bay tới.',
-      ech:    '⭐ NỘI TẠI · ĐẤM KHÔNG KỊP NHÌN: Đòn thường nhanh -2f (+8% DMG) và chiêu U bất tử đầu chiêu đấm liên thanh 5 hit.',
-      cam:    '⭐ NỘI TẠI · NÉ ĐÒN MÓC HÀM: Đòn thường nhanh -2f (+8% DMG) và chiêu U cúi né bất tử (khung 2–15) trước khi móc hàm.',
-      chill:  '⭐ NỘI TẠI · KỆ ĐỜI XUYÊN ĐÒN: Chiêu U bất tử đi xuyên qua đòn đánh của đối thủ (khung 3–20) rồi hích vai đẩy văng.',
+      qin:    'NỘI TẠI · THIÊN MỆNH THỦY HOÀNG: Mỗi lần xả TUYỆT CHIÊU (I / W+I / S+I) tích +1 THỰC THỂ BAY VÒNG QUANH NỀN (tối đa 4: Kiếm Đồng → Ấn Ngọc → Bầu Thủy Ngân → Hắc Kim Chân Long), tồn tại tối đa 15 giây (xả thêm Ult sẽ làm mới 15s)! Khi có thực thể bay nền, chiêu U bắn thêm Vệ Kiếm từ trời & tầng 4 cường hóa Ult! Kèm giọng cười gốc phim 1998 & Fatality 20s.',
+      khongminh: 'NỘI TẠI · TỨ LUÂN XA & KỲ MÔN TRẬN ĐỊA: Lướt (L), chạy nhanh & S+J đều ngồi XE LĂN GỖ drift cực mượt (đòn J giảm ½ dame), bày tối đa 5 đạo cụ vĩnh viễn (Cỏ→Đốt, Phục Binh→Hất+Chậm, Đèn→Đốt+Hất). Bấm U sóng âm đẩy x2 & kích nổ lan cả map x1→x5!',
+      jesus:  'NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
+      rach:   'NỘI TẠI · NGHÈO RÁCH: Dưới 30% máu kích ruồi bay quanh đầu và tăng +15% toàn bộ sát thương!',
+      meo:    'NỘI TẠI · MẶT DÀY PHẢN ĐÒN: Đòn thường ra nhanh -2f; bấm U giơ mặt hứng trọn đòn/đạn miễn sát thương, +22% Nộ rồi tát trả cực đau!',
+      ly:     'NỘI TẠI · THÔI XIN ĐẤY: Bấm U xua tay dội ngược mọi đạn thường của đối thủ bay trả về nơi sản xuất!',
+      hcm:    'NỘI TẠI · BÌNH TĨNH HỒI SỨC: Chiêu S/↓+U Hút Thuốc Lá rít 3 hơi hồi tối đa +30 HP (hồi chiêu 3.5s, bị đánh sẽ ngắt chiêu).',
+      mao:    'NỘI TẠI · CHIA ĐỀU TẬP THỂ: Chiêu U Nồi Cơm Chung trúng đối thủ sẽ hút 12% Nộ chuyển sang cho bản thân!',
+      wukong: 'NỘI TẠI · 72 BIẾN & HỎA NHÃN KIM TINH (0→3 Tầng): Khóa địch bằng W+U ĐỊNH THÂN rồi Ăn Đào (S+U), đập Miếu Thổ Địa (Air U), Phá Định (U x1.5) hoặc Thế Thân Phân Thân (O) để tích Tiên Lực (0→3). Đạt 3/3 (hoặc xả W+I Lò Bát Quái) bùng HỎA NHÃN KIM TINH 12s: +14% tốc độ, U bắn 2 tia mắt vàng, W+U khóa 2.2s + gọi Phân Thân, cường hóa cả 3 Tuyệt chiêu! Kèm bộ âm thanh thật & Fatality 20s.',
+      ham:    'NỘI TẠI · MÁ ĐẦY HẠT: Bấm U phun 5 hạt hướng dương liên thanh, sau đó nhét hạt lại vô má (hồi chiêu 1.7s).',
+      tu:     'NỘI TẠI · ÚP THÙNG CHOÁNG LÂU: Quăng thùng giấy (U) trúng sẽ úp lên đầu làm địch choáng siêu lâu (38f) dễ mở combo!',
+      ngua:   'NỘI TẠI · HẤT TÓC QUÉT ĐẠN: Đòn thường nhanh -1f (+8% DMG) và chiêu U hất tóc chém rớt mọi đạn thường bay tới.',
+      ech:    'NỘI TẠI · ĐẤM KHÔNG KỊP NHÌN: Đòn thường nhanh -2f (+8% DMG) và chiêu U bất tử đầu chiêu đấm liên thanh 5 hit.',
+      cam:    'NỘI TẠI · NÉ ĐÒN MÓC HÀM: Đòn thường nhanh -2f (+8% DMG) và chiêu U cúi né bất tử (khung 2–15) trước khi móc hàm.',
+      chill:  'NỘI TẠI · KỆ ĐỜI XUYÊN ĐÒN: Chiêu U bất tử đi xuyên qua đòn đánh của đối thủ (khung 3–20) rồi hích vai đẩy văng.',
     };
     const passive = PASSIVES[id] || (ch.q
-      ? `⭐ NỘI TẠI · LẸ TAY HƠN NGƯỜI: Đòn thường ra nhanh hơn -${ch.q.f} khung, tầm đánh x${ch.q.rx}, sát thương x${ch.q.dmg}.`
-      : '⭐ NỘI TẠI · KHUNG ĐÒN CHUẨN: Chỉ số cân bằng (1.0x), dễ làm quen chuỗi combo hất tung & không chiến.');
+      ? `NỘI TẠI · LẸ TAY HƠN NGƯỜI: Đòn thường ra nhanh hơn -${ch.q.f} khung, tầm đánh x${ch.q.rx}, sát thương x${ch.q.dmg}.`
+      : 'NỘI TẠI · KHUNG ĐÒN CHUẨN: Chỉ số cân bằng (1.0x), dễ làm quen chuỗi combo hất tung & không chiến.');
 
     const groups = [
       {

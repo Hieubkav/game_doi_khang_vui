@@ -10,6 +10,7 @@ Tài liệu này khóa các nguyên tắc kiến trúc và cảm giác đánh (g
   * Nhóm nhân vật lịch sử / thần thoại / tôn giáo (`jesus`, `khongminh`, `mao`, `wukong`, `hcm`, `qin` và các tướng cùng hệ sau này) **KHÔNG phải nhân vật meme**.
   * Chất hài của nhóm này đến từ **tương phản**: hình ảnh, ánh sáng sân khấu và trọng lượng vật lý nghiêm túc như điện ảnh × tình huống/chiêu thức mặn chát.
 * **Ứng dụng vật lý theo tư duy (Filament PBR/Lighting Mindset)**: Mượn tư duy ánh sáng, bóng đổ, chất liệu bề mặt và động lượng từ các engine PBR như Google Filament rồi giả lập siêu nhẹ ngay trên 2D Canvas.
+* **Cấm nhét emoji màu vô tri (`🔥`, `🐒`, `⭐`, `💥`, `🛡️`, `🤖`...) vào UI/HUD/Canvas**: Toàn bộ chữ hiển thị trong trận đấu, pop-up chiêu thức, HUD nội tại, nút bấm và bảng chiêu phải dùng chữ thuần sắc nét hoặc đồ họa Canvas/SVG tự vẽ — tuyệt đối không dán icon emoji vô tri.
 
 ---
 

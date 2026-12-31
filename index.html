@@ -205,7 +205,7 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
   <div id="cta">
     <button class="go" id="bFind">Tìm kèo online</button>
     <button class="go" id="bBot">Solo với máy</button>
-    <div class="two"><button id="bRoom">Rủ bạn solo</button><button id="bBoss">Đánh boss</button><button id="bTrain">Tập combo</button><button id="bTwo">2 người 1 phím</button><button id="bEve" style="grid-column:1/-1;background:var(--y);color:var(--ink)">🤖 Máy đấu Máy (EvE)</button></div>
+    <div class="two"><button id="bRoom">Rủ bạn solo</button><button id="bBoss">Đánh boss</button><button id="bTrain">Tập combo</button><button id="bTwo">2 người 1 phím</button><button id="bEve" style="grid-column:1/-1;background:var(--y);color:var(--ink)">Máy đấu Máy (EvE)</button></div>
     <label id="me">Tên bạn <input id="nick" maxlength="14" autocomplete="off"></label>
     <div id="stat">Đang nối mạng…</div>
   </div>
@@ -245,7 +245,7 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
 
 <section class="scr" id="fight">
   <div id="arena">
-    <div id="stage"><canvas id="c" aria-label="Sàn đấu"></canvas><div id="tools"><button id="quit">Thoát</button><button id="fsBtn" hidden>⛶ Toàn màn</button><button id="spdBtn" hidden>Tốc độ: 1x</button><button id="rndBtn" hidden>🎲 Kèo mới</button><button id="gbtn" aria-pressed="false">Chiêu [Tab]</button><button id="mute" aria-pressed="false">Tắt tiếng</button><button id="vbtn" aria-pressed="true">Giọng nói: Bật</button></div><div id="rotTip">↻ Xoay ngang máy bấm đã hơn <button type="button" id="rotFs">Xoay ngang</button><button type="button" id="rotX" aria-label="Đóng">✕</button></div><div id="end" hidden><button id="again">Tái đấu</button><button id="eveRnd" hidden>🎲 Kèo ngẫu nhiên</button><button id="swap">Đổi meme / map</button><button id="back">Về sảnh</button></div></div>
+    <div id="stage"><canvas id="c" aria-label="Sàn đấu"></canvas><div id="tools"><button id="quit">Thoát</button><button id="fsBtn" hidden>⛶ Toàn màn</button><button id="spdBtn" hidden>Tốc độ: 1x</button><button id="rndBtn" hidden>Kèo mới</button><button id="gbtn" aria-pressed="false">Chiêu [Tab]</button><button id="mute" aria-pressed="false">Tắt tiếng</button><button id="vbtn" aria-pressed="true">Giọng nói: Bật</button></div><div id="rotTip">↻ Xoay ngang máy bấm đã hơn <button type="button" id="rotFs">Xoay ngang</button><button type="button" id="rotX" aria-label="Đóng">✕</button></div><div id="end" hidden><button id="again">Tái đấu</button><button id="eveRnd" hidden>Kèo ngẫu nhiên</button><button id="swap">Đổi meme / map</button><button id="back">Về sảnh</button></div></div>
     <aside id="guide" hidden>
       <header><h3 id="gTitle">Bảng chiêu</h3><select id="gPick" aria-label="Đổi tướng nhanh" hidden></select><button id="gClose" title="Đóng (Tab)">✕</button></header>
       <div id="gbody"></div>
@@ -720,7 +720,7 @@ function randomEveMatch() {
   const n = CHARS.length, a = (Math.random() * n) | 0, b = (a + 1 + ((Math.random() * (n - 1)) | 0)) % n;
   cfg.kind = 'eve'; cfg.c = [a, b]; cfg.map = (Math.random() * MAPS.length) | 0;
   stopVoice(); start();
-  toast(`🤖 Kèo mới: ${CHARS[a].name} vs ${CHARS[b].name}!`);
+  toast(`Kèo mới: ${CHARS[a].name} vs ${CHARS[b].name}!`);
 }
 function newRound() {
   const old = w && round > 1 ? (rb ? rb.end : w).f.map(f => f.rage) : null, C = cfg.c.map(i => CHARS[i]); if (boss) { cfg.c[1] = (boss.k0 + boss.n * 5) % CHARS.length; C[1] = trum(cfg.c[1], boss.n); bots[1] = bot(C[1].lv); cfg.names[1] = C[1].name; } // mỗi trùm là một meme khác, trâu và khôn dần
@@ -774,21 +774,21 @@ function handle(e) {
       playWk('staff_clang', .88);
     } break;
     case 'wukong_freeze_cast': fx.push({ k:'wkfreeze_wave', x:e.x, face:e.face || 1, rng:e.rng || 360, eye:!!e.eye, t:0, life:14 }); fx.push({ k:'ring', x:e.x, y:-72, t:0, life:18, r:88, col:'#ffd21f' }); playWk('freeze', .95); playWk('v_freeze', 1, true, 2); break;
-    case 'wukong_freeze_hit': spark(e.x, e.y, true, '#ffd21f', 0, 'metal'); for (let i = 0; i < 6; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 44, y:e.y + (Math.random() - .5) * 40, vx:(Math.random() - .5) * 6, vy:-2.5 - Math.random() * 4, r:5 + Math.random() * 4, rot:Math.random() * 6, vr:(Math.random() - .5) * .35, t:0, life:24, col:i % 2 ? '#98a3ad' : '#646e78' }); fx.push({ k:'smoke', x:e.x, y:e.y + 12, t:0, life:20, col:'#d8e0e6' }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:26, r:124, col:'#ffd21f' }); fx.push({ k:'pop', s:e.eye ? '🗿 ĐỊNH! HÓA TƯỢNG ĐÁ 2.2s' : '🗿 ĐỊNH! HÓA TƯỢNG ĐÁ 1.6s', x:e.x, y:e.y - 52, t:0, life:48, col:'#ffd21f' }); flash = 5; shake = Math.max(shake, 8); kickCam(0, 5); playWk('monkey_laugh', .88); break;
+    case 'wukong_freeze_hit': spark(e.x, e.y, true, '#ffd21f', 0, 'metal'); for (let i = 0; i < 6; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 44, y:e.y + (Math.random() - .5) * 40, vx:(Math.random() - .5) * 6, vy:-2.5 - Math.random() * 4, r:5 + Math.random() * 4, rot:Math.random() * 6, vr:(Math.random() - .5) * .35, t:0, life:24, col:i % 2 ? '#98a3ad' : '#646e78' }); fx.push({ k:'smoke', x:e.x, y:e.y + 12, t:0, life:20, col:'#d8e0e6' }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:26, r:124, col:'#ffd21f' }); fx.push({ k:'pop', s:e.eye ? 'ĐỊNH! HÓA TƯỢNG ĐÁ 2.2s' : 'ĐỊNH! HÓA TƯỢNG ĐÁ 1.6s', x:e.x, y:e.y - 52, t:0, life:48, col:'#ffd21f' }); flash = 5; shake = Math.max(shake, 8); kickCam(0, 5); playWk('monkey_laugh', .88); break;
     case 'wukong_stone_break': for (let i = 0; i < 10; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 42, y:e.y + (Math.random() - .5) * 48, vx:(Math.random() - .5) * 9, vy:-3.5 - Math.random() * 5, r:6 + Math.random() * 5, rot:Math.random() * 6, vr:(Math.random() - .5) * .45, t:0, life:28, col:i % 3 ? '#8d98a3' : '#58616b' }); fx.push({ k:'smoke', x:e.x, y:e.y, t:0, life:18, col:'#d8e0e6' }); noise(.12, 1200, .45); break;
-    case 'wukong_shatter': spark(e.x, e.y, true, '#ffea6a', 0, 'metal'); for (let i = 0; i < 16; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 52, y:e.y + (Math.random() - .5) * 54, vx:(Math.random() - .5) * 14, vy:-4.5 - Math.random() * 8, r:6 + Math.random() * 7, rot:Math.random() * 6, vr:(Math.random() - .5) * .55, t:0, life:34, col:i % 3 === 0 ? '#ffd21f' : i % 2 ? '#a5b0ba' : '#5f6973' }); fx.push({ k:'smoke', x:e.x, y:e.y, t:0, life:24, col:'#e2e8ed' }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:24, r:148, col:'#ff4b2e' }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:18, r:102, col:'#ffd21f' }); fx.push({ k:'pop', s:'💥 VỠ TƯỢNG ĐÁ! x1.5', x:e.x, y:e.y - 54, t:0, life:46, col:'#ffd21f' }); flash = 7; shake = Math.max(shake, 13); kickCam(0, 10); playWk('staff_clang', .98); break;
-    case 'wukong_peach_eat': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:82, col:'#ff9ccb' }); fx.push({ k:'pop', s:e.gain > 0 ? `🍑 +${e.gain} HP · +${e.rg}% NỘ` : `🍑 +${e.rg}% NỘ · +1 TIÊN LỰC`, x:e.x, y:e.y - 34, t:0, life:40, col:'#ffd21f' }); playWk('peach_bite', .95); playWk('v_peach', .95, true, 1); break;
+    case 'wukong_shatter': spark(e.x, e.y, true, '#ffea6a', 0, 'metal'); for (let i = 0; i < 16; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 52, y:e.y + (Math.random() - .5) * 54, vx:(Math.random() - .5) * 14, vy:-4.5 - Math.random() * 8, r:6 + Math.random() * 7, rot:Math.random() * 6, vr:(Math.random() - .5) * .55, t:0, life:34, col:i % 3 === 0 ? '#ffd21f' : i % 2 ? '#a5b0ba' : '#5f6973' }); fx.push({ k:'smoke', x:e.x, y:e.y, t:0, life:24, col:'#e2e8ed' }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:24, r:148, col:'#ff4b2e' }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:18, r:102, col:'#ffd21f' }); fx.push({ k:'pop', s:'VỠ TƯỢNG ĐÁ! x1.5', x:e.x, y:e.y - 54, t:0, life:46, col:'#ffd21f' }); flash = 7; shake = Math.max(shake, 13); kickCam(0, 10); playWk('staff_clang', .98); break;
+    case 'wukong_peach_eat': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:82, col:'#ff9ccb' }); fx.push({ k:'pop', s:e.gain > 0 ? `+${e.gain} HP · +${e.rg}% NỘ` : `+${e.rg}% NỘ · +1 TIÊN LỰC`, x:e.x, y:e.y - 34, t:0, life:40, col:'#ffd21f' }); playWk('peach_bite', .95); playWk('v_peach', .95, true, 1); break;
     case 'wukong_peach_throw': playWk('staff_whoosh', .75); break;
-    case 'wukong_shrine_cast': fx.push({ k:'smoke', x:e.x, y:e.y, t:0, life:24, col:'#fff5ba' }); fx.push({ k:'pop', s:'🛕 72 BIẾN: MIẾU THỔ ĐỊA!', x:e.x, y:e.y - 46, t:0, life:34, col:'#ffd21f' }); playWk('poof', .95); playWk('v_shrine', .95, true, 1); break;
+    case 'wukong_shrine_cast': fx.push({ k:'smoke', x:e.x, y:e.y, t:0, life:24, col:'#fff5ba' }); fx.push({ k:'pop', s:'72 BIẾN: MIẾU THỔ ĐỊA!', x:e.x, y:e.y - 46, t:0, life:34, col:'#ffd21f' }); playWk('poof', .95); playWk('v_shrine', .95, true, 1); break;
     case 'wukong_shrine_slam': dust(e.x, 14); kickCam(0, 12); fx.push({ k:'wkcrack', x:e.x, w:170, t:0, life:34 }); fx.push({ k:'ring', x:e.x, y:-12, t:0, life:22, r:118, col:'#ffd21f' }); fx.push({ k:'smoke', x:e.x, y:-22, t:0, life:22, col:'#fff5ba' }); shake = Math.max(shake, 11); flash = 4; playWk('staff_clang', .92); break;
-    case 'wukong_shrine_sit': fx.push({ k:'pop', s:'🛕 MIẾU THẬT ĐÓ · GÕ CỬA XEM!', x:e.x, y:-126, t:0, life:34, col:'#fff4b0' }); break;
+    case 'wukong_shrine_sit': fx.push({ k:'pop', s:'MIẾU THẬT ĐÓ · GÕ CỬA XEM!', x:e.x, y:-126, t:0, life:34, col:'#fff4b0' }); break;
     case 'wukong_shrine_pop': fx.push({ k:'smoke', x:e.x, y:-42, t:0, life:22, col:'#fff5ba' }); for (let i = 0; i < 6; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 44, y:-44, vx:(Math.random() - .5) * 8, vy:-3 - Math.random() * 5, r:5 + Math.random() * 4, rot:Math.random() * 6, vr:(Math.random() - .5) * .4, t:0, life:26, col:i % 2 ? '#c93828' : '#ffd21f' }); playWk('poof', .88); break;
-    case 'wukong_shrine_trap': spark(e.x, e.y, true, '#ffd21f', 0, 'metal'); for (let i = 0; i < 12; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 54, y:-48, vx:(Math.random() - .5) * 13, vy:-5 - Math.random() * 8, r:6 + Math.random() * 5, rot:Math.random() * 6, vr:(Math.random() - .5) * .5, t:0, life:34, col:i % 3 === 0 ? '#ffd21f' : i % 2 ? '#c93828' : '#8a949e' }); fx.push({ k:'ring', x:e.x, y:-48, t:0, life:24, r:155, col:'#ffd21f' }); fx.push({ k:'smoke', x:e.x, y:-42, t:0, life:24, col:'#fff5ba' }); fx.push({ k:'pop', s:'😂 BỊ LỪA RỒI! MIẾU GIẢ ĐẤY!', x:e.x, y:-128, t:0, life:52, col:'#ffd21f' }); flash = 7; shake = Math.max(shake, 14); kickCam(0, -11); playWk('monkey_laugh', 1); playWk('staff_clang', .95); break;
-    case 'wukong_qi': fx.push({ k:'ring', x:e.x, y:-66, t:0, life:18, r:72 + e.lv * 16, col:'#ffd21f' }); fx.push({ k:'pop', s:`⭐ TIÊN LỰC ${e.lv}/3`, x:e.x, y:-126, t:0, life:32, col:'#ffd21f' }); playWk('poof', .75); break;
-    case 'wukong_fireeyes': flash = 8; shake = Math.max(shake, 10); fx.push({ k:'ring', x:e.x, y:-70, t:0, life:30, r:165, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-70, t:0, life:22, r:115, col:'#ff4b2e' }); fx.push({ k:'pop', s:'🔥 MAX HỎA NHÃN KIM TINH! (12s)', x:e.x, y:-136, t:0, life:54, col:'#ffd21f' }); playWk('fire_eyes', .95); playWk('gong', .88); playWk('v_fireeyes', 1, true, 2); break;
+    case 'wukong_shrine_trap': spark(e.x, e.y, true, '#ffd21f', 0, 'metal'); for (let i = 0; i < 12; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 54, y:-48, vx:(Math.random() - .5) * 13, vy:-5 - Math.random() * 8, r:6 + Math.random() * 5, rot:Math.random() * 6, vr:(Math.random() - .5) * .5, t:0, life:34, col:i % 3 === 0 ? '#ffd21f' : i % 2 ? '#c93828' : '#8a949e' }); fx.push({ k:'ring', x:e.x, y:-48, t:0, life:24, r:155, col:'#ffd21f' }); fx.push({ k:'smoke', x:e.x, y:-42, t:0, life:24, col:'#fff5ba' }); fx.push({ k:'pop', s:'BỊ LỪA RỒI! MIẾU GIẢ ĐẤY!', x:e.x, y:-128, t:0, life:52, col:'#ffd21f' }); flash = 7; shake = Math.max(shake, 14); kickCam(0, -11); playWk('monkey_laugh', 1); playWk('staff_clang', .95); break;
+    case 'wukong_qi': fx.push({ k:'ring', x:e.x, y:-66, t:0, life:18, r:72 + e.lv * 16, col:'#ffd21f' }); fx.push({ k:'pop', s:`TIÊN LỰC ${e.lv}/3`, x:e.x, y:-126, t:0, life:32, col:'#ffd21f' }); playWk('poof', .75); break;
+    case 'wukong_fireeyes': flash = 8; shake = Math.max(shake, 10); fx.push({ k:'ring', x:e.x, y:-70, t:0, life:30, r:165, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-70, t:0, life:22, r:115, col:'#ff4b2e' }); fx.push({ k:'pop', s:'MAX HỎA NHÃN KIM TINH! (12s)', x:e.x, y:-136, t:0, life:54, col:'#ffd21f' }); playWk('fire_eyes', .95); playWk('gong', .88); playWk('v_fireeyes', 1, true, 2); break;
     case 'wukong_eye_end': fx.push({ k:'smoke', x:e.x, y:-72, t:0, life:20, col:'#ffe39a' }); fx.push({ k:'pop', s:'HẾT HỎA NHÃN!', x:e.x, y:-118, t:0, life:28, col:'#ffe39a' }); break;
     case 'wukong_slam': dust(e.x, 10); kickCam(0, 10); fx.push({ k:'ring', x:e.x, y:-10, t:0, life:18, r:96, col:'#ffd21f' }); shake = Math.max(shake, 9); playWk('staff_clang', .95); break;
-    case 'wukong_ult': flash = 7; fx.push({ k:'ring', x:e.x, y:-64, t:0, life:24, r:130, col:'#ffd21f' }); fx.push({ k:'pop', s:`🐒 BIẾN! ${e.max || 100} PHÂN THÂN HỘI ĐỒNG!`, x:e.x, y:-136, t:0, life:46, col:'#ffd21f' }); playWk('opera_bgm', .9); playWk('v_ult', 1, true, 2); break;
+    case 'wukong_ult': flash = 7; fx.push({ k:'ring', x:e.x, y:-64, t:0, life:24, r:130, col:'#ffd21f' }); fx.push({ k:'pop', s:`BIẾN! ${e.max || 100} PHÂN THÂN HỘI ĐỒNG!`, x:e.x, y:-136, t:0, life:46, col:'#ffd21f' }); playWk('opera_bgm', .9); playWk('v_ult', 1, true, 2); break;
     case 'wukong_clone': fx.push({ k:'wkclone', x:e.x - e.dir * 52, y:e.y, dir:e.dir, alt:alt(e.who), t:0, life:16 }); fx.push({ k:'smoke', x:e.x - e.dir * 52, y:e.y - 54, t:0, life:16, col:'#fff5ba' }); playWk(e.burst ? 'monkey_laugh' : 'poof', .82); if (e.burst) playWk('v_clone', .95, true, 1); break;
     case 'wukong_swarm_hit': { // Hàng trăm con khỉ xếp hàng mỗi con lao vào đập 1 cái cực vui!
       const poses = [6, 7, 10, 5, 11, 8], d = e.dir || 1, n = e.n || 0;
@@ -797,7 +797,7 @@ function handle(e) {
       fx.push({ k:'wkclone', x:e.x + d * 68, y:n % 3 === 1 ? -46 : 0, vx:d * 2.6, vy:-1.8, dir:-d, poseN:poses[(n + 2) % poses.length], sc:.82, alt:alt(e.who), t:0, life:12 });
       fx.push({ k:'star', x:e.x + (Math.random() - .5) * 36, y:-58 + (Math.random() - .5) * 44, t:0, life:8, r:20 + (n % 3) * 5, col:n % 2 ? '#ffd21f' : '#ff7b24' });
       if (n % 3 === 0) fx.push({ k:'smoke', x:e.x - d * 48, y:-52, t:0, life:12, col:'#fff5ba' });
-      const quips = { 0:'🐒 #1 TỚI LƯỢT TAO!', 5:'🐒 #28 XẾP HÀNG ĐI!', 10:'🐒 #52 CHEN KHÔNG NỔI!', 15:'🐒 #76 ĐỂ TAO ĐẬP 1 PHÁT!', 20:`🐒 #${e.max || 100} CHỐT SỔ!!` };
+      const quips = { 0:'#1 TỚI LƯỢT TAO!', 5:'#28 XẾP HÀNG ĐI!', 10:'#52 CHEN KHÔNG NỔI!', 15:'#76 ĐỂ TAO ĐẬP 1 PHÁT!', 20:`#${e.max || 100} CHỐT SỔ!!` };
       if (quips[n]) fx.push({ k:'pop', s:quips[n], x:e.x, y:-134, t:0, life:32, col:'#ffd21f' });
       shake = Math.max(shake, 5.5); kickCam(d * 3.4, 2.4);
       if (n % 5 === 0) playWk('monkey_laugh', .62);
@@ -806,7 +806,7 @@ function handle(e) {
     } break;
     case 'wukong_big': fx.push({ k:'pop', s:'TRÁNH RA! SƯ HUYNH CHỐT 13.500 CÂN!', x:e.x, y:-150, t:0, life:34, col:'#ffd21f' }); playWk('gong', .92); break;
     case 'wukong_boom': dust(e.x, 26); kickCam(0, 16); fx.push({ k:'wkcrack', x:e.x, w:280, big:1, t:0, life:58 }); fx.push({ k:'ring', x:e.x, y:-16, t:0, life:30, r:230, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-16, t:0, life:24, r:165, col:'#ff4b2e' }); for (let i = 0; i < 14; i++) fx.push({ k:'p', x:e.x + (Math.random() - .5) * 180, y:-8, vx:(Math.random() - .5) * 14, vy:-5 - Math.random() * 8, g:.56, t:0, life:32, col:i % 3 ? '#5a3a24' : '#ffd21f' }); shake = Math.max(shake, 22); flash = 9; playWk('staff_clang', 1); playWk('mountain_slam', 1); break;
-    case 'wukong_furnace': flash = 6; shake = Math.max(shake, 7); fx.push({ k:'pop', s:'🔥 LÒ BÁT QUÁI 10 TẤN GIÁNG THẾ!', x:e.x, y:-136, t:0, life:36, col:'#ffd21f' }); playWk('furnace', .95); playWk('v_furnace', 1, true, 2); break;
+    case 'wukong_furnace': flash = 6; shake = Math.max(shake, 7); fx.push({ k:'pop', s:'LÒ BÁT QUÁI 10 TẤN GIÁNG THẾ!', x:e.x, y:-136, t:0, life:36, col:'#ffd21f' }); playWk('furnace', .95); playWk('v_furnace', 1, true, 2); break;
     case 'wukong_furnace_slam': { // SẦM! Lò đồng 10 tấn rơi đập nứt mặt đất úp gọn đối thủ!
       dust(e.x, 24); kickCam(0, 16); shake = Math.max(shake, 16); flash = 6;
       fx.push({ k:'wkcrack', x:e.x, w:250, big:1, t:0, life:54 });
@@ -818,21 +818,21 @@ function handle(e) {
     } break;
     case 'wukong_furnace_hit': {
       const n = e.n || 0;
-      const days = ['🔥 NGÀY 7: HƠI NÓNG RỒI ĐÓ!', '🔥 NGÀY 16: THÊM TÍ THAN NỮA!', '😂 NGÀY 25: SẮP CHÍN RỒI!', '🔥 NGÀY 34: LÒ SẮP BUNG NẮP!', '⚠️ NGÀY 42: 9.999°C QUÁ ÁP SUẤT!', '💥 NGÀY 49: ĐẾN GIỜ RA LÒ!!'];
+      const days = ['NGÀY 7: HƠI NÓNG RỒI ĐÓ!', 'NGÀY 16: THÊM TÍ THAN NỮA!', 'NGÀY 25: SẮP CHÍN RỒI!', 'NGÀY 34: LÒ SẮP BUNG NẮP!', 'NGÀY 42: 9.999°C QUÁ ÁP SUẤT!', 'NGÀY 49: ĐẾN GIỜ RA LÒ!!'];
       fx.push({ k:'kmfire', x:e.x + (n % 2 ? 24 : -24), big:n >= 4 ? 1 : 0, t:0, life:28 });
       fx.push({ k:'ring', x:e.x, y:-58, t:0, life:18, r:92 + n * 16, col:n >= 4 ? '#ffd21f' : '#ff5a2a' });
       fx.push({ k:'smoke', x:e.x + (n % 2 ? 56 : -56), y:-112, t:0, life:20, col:'#fff5dc' });
-      fx.push({ k:'pop', s:days[n] || '🔥 LUYỆN ĐAN!', x:e.x, y:-144 - (n % 2) * 14, t:0, life:34, col:n >= 4 ? '#ff5a2a' : '#ffd21f' });
+      fx.push({ k:'pop', s:days[n] || 'LUYỆN ĐAN!', x:e.x, y:-144 - (n % 2) * 14, t:0, life:34, col:n >= 4 ? '#ff5a2a' : '#ffd21f' });
       for (let i = 0; i < 4; i++) fx.push({ k:'mspk', x:e.x + (Math.random() - .5) * 70, y:-40 - Math.random() * 60, vx:(Math.random() - .5) * 11, vy:-4 - Math.random() * 6, t:0, life:20, col:i % 2 ? '#ffd21f' : '#ff6a2b' });
       shake = Math.max(shake, 7 + n * 1.6); kickCam((n % 2 ? 1 : -1) * (2 + n * .7), 6 + n * 1.4);
       playWk('staff_clang', .65 + n * .06);
       if (n === 2) playWk('monkey_laugh', .88);
     } break;
-    case 'wukong_furnace_charge': flash = 5; spark(e.x, -90, true, '#ffd21f', 0, 'metal'); fx.push({ k:'pop', s:'👁️ HỎA NHÃN KIM TINH · ĐÁ BUNG LÒ!', x:e.ux, y:-156, t:0, life:36, col:'#ffd21f' }); playWk('fire_eyes', .95); break;
+    case 'wukong_furnace_charge': flash = 5; spark(e.x, -90, true, '#ffd21f', 0, 'metal'); fx.push({ k:'pop', s:'HỎA NHÃN KIM TINH · ĐÁ BUNG LÒ!', x:e.ux, y:-156, t:0, life:36, col:'#ffd21f' }); playWk('fire_eyes', .95); break;
     case 'wukong_furnace_boom': dust(e.x, 28); kickCam(0, 18); fx.push({ k:'wkcrack', x:e.x, w:300, big:1, t:0, life:60 }); fx.push({ k:'wklid', x:e.x, y:-128, vx:3.5, vy:-14.5, rot:0, vr:.32, t:0, life:52 }); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:54 }); fx.push({ k:'ring', x:e.x, y:-60, t:0, life:36, r:240, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-60, t:0, life:28, r:175, col:'#ff4b2e' }); for (let i = 0; i < 14; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 90, y:-48, vx:(Math.random() - .5) * 16, vy:-6 - Math.random() * 9, r:6 + Math.random() * 6, rot:Math.random() * 6, vr:(Math.random() - .5) * .55, t:0, life:34, col:i % 3 === 0 ? '#ffd21f' : i % 2 ? '#c95b28' : '#5e3d28' }); fx.push({ k:'jamen', x:e.x, t:0, life:80, s:'NỔ LÒ BÁT QUÁI! HỎA NHÃN!' }); shake = Math.max(shake, 22); flash = 10; playWk('furnace', 1); playWk('mountain_slam', 1); playWk('fire_eyes', .95); break;
     case 'wukong_mountain': flash = 7; shake = Math.max(shake, 9); playWk('cloud_turbo', .96); playWk('v_mountain', 1, true, 2); break;
-    case 'wukong_sky_grab': spark(e.x, e.y, true, '#ffd21f', 0, 'metal'); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:120, col:'#ffd21f' }); fx.push({ k:'smoke', x:e.x, y:e.y + 18, t:0, life:22, col:'#fff5ba' }); fx.push({ k:'pop', s:'☁️ ĐI LÊN TRỜI CHƠI NÀO!', x:e.x, y:e.y - 52, t:0, life:42, col:'#ffd21f' }); flash = 5; shake = Math.max(shake, 8); kickCam(0, -8); playWk('monkey_laugh', .92); break;
-    case 'wukong_sky_throw': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:20, r:130, col:'#ff6a2b' }); fx.push({ k:'pop', s:'🚀 RỚT XUỐNG ĐẤT NÀO!!', x:e.x, y:e.y - 44, t:0, life:38, col:'#ffea6a' }); flash = 4; kickCam(0, 6); playWk('staff_whoosh', 1); break;
+    case 'wukong_sky_grab': spark(e.x, e.y, true, '#ffd21f', 0, 'metal'); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:120, col:'#ffd21f' }); fx.push({ k:'smoke', x:e.x, y:e.y + 18, t:0, life:22, col:'#fff5ba' }); fx.push({ k:'pop', s:'ĐI LÊN TRỜI CHƠI NÀO!', x:e.x, y:e.y - 52, t:0, life:42, col:'#ffd21f' }); flash = 5; shake = Math.max(shake, 8); kickCam(0, -8); playWk('monkey_laugh', .92); break;
+    case 'wukong_sky_throw': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:20, r:130, col:'#ff6a2b' }); fx.push({ k:'pop', s:'RỚT XUỐNG ĐẤT NÀO!!', x:e.x, y:e.y - 44, t:0, life:38, col:'#ffea6a' }); flash = 4; kickCam(0, 6); playWk('staff_whoosh', 1); break;
     case 'wukong_sky_slam': dust(e.x, 26); kickCam(0, 16); fx.push({ k:'wkcrack', x:e.x, w:260, big:1, t:0, life:56 }); fx.push({ k:'ring', x:e.x, y:-14, t:0, life:28, r:210, col:'#ff6a2b' }); fx.push({ k:'ring', x:e.x, y:-14, t:0, life:22, r:145, col:'#ffd21f' }); for (let i = 0; i < 14; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 120, y:-10, vx:(Math.random() - .5) * 14, vy:-5 - Math.random() * 8, r:6 + Math.random() * 6, rot:Math.random() * 6, vr:(Math.random() - .5) * .5, t:0, life:32, col:i % 3 === 0 ? '#ffd21f' : '#7b6852' }); shake = Math.max(shake, 20); flash = 8; playWk('staff_clang', 1); playWk('mountain_slam', .9); break;
     case 'wukong_mountain_slam': dust(e.x, 26); kickCam(0, 16); fx.push({ k:'wkcrack', x:e.x, w:270, big:1, t:0, life:60 }); fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:46, w:190 }); fx.push({ k:'ring', x:e.x, y:-20, t:0, life:38, r:235, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-20, t:0, life:28, r:165, col:'#ff4b2e' }); fx.push({ k:'jamen', x:e.x, t:0, life:88, s:'ÚM MA NI BÁT MÊ HỒNG!' }); for (let i = 0; i < 12; i++) fx.push({ k:'p', x:e.x + (Math.random() - .5) * 160, y:-8, vx:(Math.random() - .5) * 12, vy:-5 - Math.random() * 7, g:.56, t:0, life:32, col:i % 3 ? '#6b4c2e' : '#ffd21f' }); shake = Math.max(shake, 20); flash = 9; playWk('mountain_slam', 1); playWk('gong', .92); break;
     case 'mao_sp': fx.push({ k:'ring', x:e.x, y:-70, t:0, life:14, r:52, col:'#ff4b2e' }); tone(523, 784, .12, .09, 0, 'triangle'); noise(.08, 2200, .2); break;
@@ -858,7 +858,7 @@ function handle(e) {
     case 'jesus_water': dust(e.x, 8); fx.push({ k:'ring', x:e.x, y:-8, t:0, life:22, r:78, col:'#66f0ff' }); fx.push({ k:'pop', s:'ĐI TRÊN NƯỚC!', x:e.x, y:-126, t:0, life:32, col:'#80e8ff' }); playSfx('splash', .8); playSfx('v_water', .95, true, 1); break;
     case 'jesus_buffet': fx.push({ k:'pop', s:'FREE BUFFET!', x:e.x, y:e.y - 26, t:0, life:36, col:'#ffd21f' }); playSfx('harp', .65); playSfx('v_buffet', .95, true, 1); break;
     case 'jesus_tomb': dust(e.x, 14); flash = 6; shake = Math.max(shake, 9); fx.push({ k:'pop', s:'3 NGÀY SAU…', x:e.x, y:-144, t:0, life:64, col:'#fff5b8' }); playSfx('bell', .9); playSfx('v_tomb', 1, true, 3); break;
-    case 'jesus_revive': dust(e.x, 18); flash = 9; shake = Math.max(shake, 14); fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:46, w:170 }); fx.push({ k:'ring', x:e.x, y:-64, t:0, life:32, r:200, col:'#ffd21f' }); fx.push({ k:'pop', s:'✨ PHỤC SINH! ✨', x:e.x, y:-146, t:0, life:58, col:'#ffd21f' }); for (let i = 0; i < 14; i++) fx.push({ k:'jfeather', x:e.x + (Math.random() - .5) * 90, y:-70 - Math.random() * 60, vx:(Math.random() - .5) * 5, vy:-2 - Math.random() * 4, t:0, life:55, col:['#fff','#ffd21f','#ff9ccb','#80e8ff','#a8f0c0'][i % 5] }); playSfx('hallelujah', .95); playSfx('v_revive', 1, true, 3); break;
+    case 'jesus_revive': dust(e.x, 18); flash = 9; shake = Math.max(shake, 14); fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:46, w:170 }); fx.push({ k:'ring', x:e.x, y:-64, t:0, life:32, r:200, col:'#ffd21f' }); fx.push({ k:'pop', s:'PHỤC SINH!', x:e.x, y:-146, t:0, life:58, col:'#ffd21f' }); for (let i = 0; i < 14; i++) fx.push({ k:'jfeather', x:e.x + (Math.random() - .5) * 90, y:-70 - Math.random() * 60, vx:(Math.random() - .5) * 5, vy:-2 - Math.random() * 4, t:0, life:55, col:['#fff','#ffd21f','#ff9ccb','#80e8ff','#a8f0c0'][i % 5] }); playSfx('hallelujah', .95); playSfx('v_revive', 1, true, 3); break;
     case 'jesus_slam': dust(e.x, 10); fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:22, w:96 }); fx.push({ k:'ring', x:e.x, y:-14, t:0, life:18, r:96, col:'#66f0ff' }); shake = Math.max(shake, 9); playSfx('splash', .7); break;
     case 'jesus_ult': flash = 7; shake = Math.max(shake, 6); playSfx('chant', .82); break;
     case 'jesus_var': playSfx('v_var', 1, true, 2); break; // Bỏ bảng chữ Sao kê che màn hình, giữ giọng thoại & đẩy mạnh hiệu ứng đóng đinh!
@@ -879,7 +879,7 @@ function handle(e) {
     case 'jesus_boom': dust(e.x, 24); kickCam(0, 14); fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:92, w:260 }); fx.push({ k:'jrainbow', x:e.x, t:0, life:98 }); fx.push({ k:'jamen', x:e.x, t:0, life:96, s:'AMEN!' }); fx.push({ k:'ring', x:e.x, y:-76, t:0, life:46, r:230, col:'#fff5b8' }); fx.push({ k:'ring', x:e.x, y:-76, t:0, life:34, r:165, col:'#ffd21f' }); for (let i = 0; i < 32; i++) fx.push({ k:'jfeather', x:e.x + (Math.random() - .5) * 150, y:-70 - Math.random() * 110, vx:(Math.random() - .5) * 8.5, vy:-2.5 - Math.random() * 5.5, t:0, life:86, col:['#fff','#ffd21f','#ff9ccb','#80e8ff','#a8f0c0'][i % 5] }); shake = Math.max(shake, 17); flash = 9; playSfx('hallelujah', .95); break;
     case 'jesus_gate': flash = 6; playSfx('harp', .85); playSfx('v_gate', 1, true, 2); break;
     case 'jesus_scan': fx.push({ k:'pop', s:['XÉT DUYỆT HỒ SƠ…','PHÁT HIỆN SPAM CHIÊU!','TỘI NẶNG QUÁ CON ƠI!'][e.n] || 'CHECK!', x:e.x, y:-168, t:0, life:44, col:'#fff5b8' }); fx.push({ k:'ring', x:e.x, y:-120, t:0, life:26, r:90, col:'#80e8ff' }); tone(740 + e.n * 140, 880 + e.n * 140, .1, .08, 0, 'sine'); break;
-    case 'jesus_reject': flash = 8; shake = Math.max(shake, 11); fx.push({ k:'jboot', x:e.x, t:0, life:52 }); fx.push({ k:'jamen', x:e.x, t:0, life:94, s:'❌ RỚT HỒ SƠ!', red:1 }); playSfx('thunder', .85); tone(155, 145, .36, .16, 0, 'sawtooth'); tone(116, 110, .36, .14, 0, 'square'); break;
+    case 'jesus_reject': flash = 8; shake = Math.max(shake, 11); fx.push({ k:'jboot', x:e.x, t:0, life:52 }); fx.push({ k:'jamen', x:e.x, t:0, life:94, s:'RỚT HỒ SƠ!', red:1 }); playSfx('thunder', .85); tone(155, 145, .36, .16, 0, 'sawtooth'); tone(116, 110, .36, .14, 0, 'square'); break;
     case 'jesus_gate_boom': dust(e.x, 20); kickCam(0, 14); fx.push({ k:'jrainbow', x:e.x, t:0, life:92 }); fx.push({ k:'ring', x:e.x, y:-18, t:0, life:42, r:210, col:'#ffd21f' }); for (let i = 0; i < 18; i++) fx.push({ k:'jfeather', x:e.x + (Math.random() - .5) * 120, y:-40 - Math.random() * 60, vx:(Math.random() - .5) * 7, vy:-3 - Math.random() * 5, t:0, life:76, col:['#ffd21f','#ff5a36','#80e8ff','#a8f0c0','#ff9ccb'][i % 5] }); shake = Math.max(shake, 16); flash = 9; playSfx('thunder', .9); break;
     case 'jesus_supper': flash = 6; fx.push({ k:'ring', x:e.x, y:-92, t:0, life:26, r:130, col:'#ffd21f' }); fx.push({ k:'hsay', s:'MỜI CON NGỒI VÀO BÀN TIỆC LY! DÔ 100%!', x:e.x, y:-164, t:0, life:84 }); playSfx('harp', .82); playSfx('v_supper', 1, true, 2); break;
     case 'jesus_supper_drop': dust(e.x, 18); kickCam(0, 12); fx.push({ k:'ring', x:e.x, y:-24, t:0, life:26, r:155, col:'#ffd21f' }); shake = Math.max(shake, 12); flash = 5; noise(.22, 680, .75); tone(160, 54, .22, .14, 0, 'sawtooth'); break;
@@ -919,8 +919,8 @@ function handle(e) {
     case 'haha': for (let i = 0; i < e.n; i++) { const f = 620 - i % 3 * 90; tone(f, f * .72, .09, .1, i * (e.n > 3 ? .13 : .1), 'square'); } break;
     case 'heart': [784, 988, 1175].forEach((f, i) => tone(f, f, .07, .08, i * .05)); break;
     case 'burst': dust(e.x, 14); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:195, col:e.id === 'hcm' ? '#ffd21f' : '#80e8ff' }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:16, r:130, col:e.id === 'hcm' ? '#ff4b2e' : '#ffffff' }); fx.push({ k:'smoke', x:e.x, y:e.y, t:0, life:22, col:'#fff5ba' }); fx.push({ k:'pop', s:'NỔ TÁCH!', x:e.x, y:e.y - 66, t:0, life:34, col:'#80e8ff' }); shake = Math.max(shake, 11); flash = 6; noise(.28, 1100, .82); tone(260, 52, .3, .18, 0, 'sawtooth'); tone(740, 1480, .14, .1, .03, 'triangle'); break;
-    case 'ult_armor_on': fx.push({ k:'ring', x:e.x, y:e.y + 30, t:0, life:28, r:135, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:e.y + 30, t:0, life:20, r:92, col:'#fff' }); fx.push({ k:'pop', s:'🛡️ SIÊU GIÁP CHIÊU CUỐI!', x:e.x, y:e.y - 18, t:0, life:44, col:'#ffd21f' }); tone(520, 980, .16, .11, 0, 'triangle'); tone(780, 1320, .18, .09, .05, 'sine'); break;
-    case 'ult_armor_hit': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:16, r:68, col:'#ffd21f' }); fx.push({ k:'pop', s:'🛡️ KHÔNG THỂ PHÁ!', x:e.x, y:e.y - 34, t:0, life:26, col:'#ffd21f' }); tone(880, 460, .09, .1, 0, 'square'); break;
+    case 'ult_armor_on': fx.push({ k:'ring', x:e.x, y:e.y + 30, t:0, life:28, r:135, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:e.y + 30, t:0, life:20, r:92, col:'#fff' }); fx.push({ k:'pop', s:'SIÊU GIÁP CHIÊU CUỐI!', x:e.x, y:e.y - 18, t:0, life:44, col:'#ffd21f' }); tone(520, 980, .16, .11, 0, 'triangle'); tone(780, 1320, .18, .09, .05, 'sine'); break;
+    case 'ult_armor_hit': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:16, r:68, col:'#ffd21f' }); fx.push({ k:'pop', s:'KHÔNG THỂ PHÁ!', x:e.x, y:e.y - 34, t:0, life:26, col:'#ffd21f' }); tone(880, 460, .09, .1, 0, 'square'); break;
     case 'spam_warn': fx.push({ k:'pop', s:e.lv >= 2 ? 'SPAM VỪA THÔI! -55%' : 'NHÀM! -25%', x:e.x, y:e.y - (e.lv >= 2 ? 10 : 0), t:0, life:e.lv >= 2 ? 42 : 34, col:e.lv >= 2 ? '#ff4b2e' : '#ff9d3b' }); tone(e.lv >= 2 ? 420 : 360, e.lv >= 2 ? 210 : 290, e.lv >= 2 ? .14 : .09, e.lv >= 2 ? .09 : .06, 0, e.lv >= 2 ? 'sawtooth' : 'triangle'); break;
     case 'exhausted': fx.push({ k:'smoke', x:e.x, y:(e.y || 0) - 64, t:0, life:28, col:'#f2f2f2' }); fx.push({ k:'pop', s:'MỆT RỒI! ĐỔI CHIÊU ĐÊ!', x:e.x, y:(e.y || 0) - 128, t:0, life:56, col:'#d68cff' }); shake = Math.max(shake, 5); tone(320, 110, .35, .12, 0, 'triangle'); noise(.22, 1200, .28); break;
     case 'ki': fx.push({ k:'ring', x:e.x, y:-20, t:0, life:16, r:62, col:e.id === 'hcm' ? '#ffd21f' : '#80e8ff' }); for (let i = 0; i < 4; i++) fx.push({ k:'p', x:e.x + (Math.random() - .5) * 56, y:-8 - Math.random() * 44, vx:0, vy:-3.2 - Math.random() * 2, g:-.04, noBounce:1, t:0, life:20, col:e.id === 'hcm' ? '#ffd21f' : '#9fd0ff' }); tone(180, 360, .18, .055, 0, 'sine'); tone(360, 540, .16, .03, .03, 'triangle'); break;
@@ -947,17 +947,17 @@ function handle(e) {
     case 'km_fire': dust(e.x, 12); fx.push({ k:'kmfire', x:e.x, big:0, t:0, life:36 }); fx.push({ k:'ring', x:e.x, y:-34, t:0, life:24, r:96, col:'#ff5a2a' }); if (e.chain > 0 && !(e.mul > 1)) fx.push({ k:'pop', s:`CHÁY LAN x${e.chain + 1}!`, x:e.x, y:-120, t:0, life:34, col:'#ff9d3b' }); shake = Math.max(shake, 9 + (e.mul || 1)); flash = 4; playKm('fire', .92); playKm('v_fire', 1, true, 2); break;
     case 'km_bush_fire': dust(e.x, 16); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:42 }); fx.push({ k:'kmambush', x:e.x, dir:1, t:0, life:28 }); fx.push({ k:'ring', x:e.x, y:-42, t:0, life:28, r:125, col:'#ff4b2e' }); if (!(e.mul > 1)) fx.push({ k:'pop', s:'HỎA CÔNG PHỤC BINH!', x:e.x, y:-128, t:0, life:38, col:'#ffd21f' }); shake = Math.max(shake, 12 + (e.mul || 1)); flash = 6; playKm('fire', .95); playKm('gong', .7); playKm('v_fire', 1, true, 2); break;
     case 'km_lantern_boom': fx.push({ k:'kmfire', x:e.x, y:e.y, big:0, t:0, life:30 }); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:86, col:'#ff9d3b' }); shake = Math.max(shake, 8); flash = 4; playKm('fire', .85); break;
-    case 'km_map_spread': fx.push({ k:'pop', s:e.mul > 1 ? `🔥 GIÓ ĐÔNG LAN CẢ MAP · DAME x${e.mul}!` : '🔥 GIÓ ĐÔNG LAN CẢ BẢN ĐỒ!', x:e.x, y:-142, t:0, life:52, col:'#ffd21f' }); shake = Math.max(shake, 12); flash = 6; playKm('fire', .95); playKm('wind', .92); playKm('v_fire', 1, true, 2); break;
+    case 'km_map_spread': fx.push({ k:'pop', s:e.mul > 1 ? `GIÓ ĐÔNG LAN CẢ MAP · DAME x${e.mul}!` : 'GIÓ ĐÔNG LAN CẢ BẢN ĐỒ!', x:e.x, y:-142, t:0, life:52, col:'#ffd21f' }); shake = Math.max(shake, 12); flash = 6; playKm('fire', .95); playKm('wind', .92); playKm('v_fire', 1, true, 2); break;
     case 'km_spread_fx': dust(e.x, 8); fx.push({ k:'kmfire', x:e.x, big:0, t:0, life:28 }); fx.push({ k:'ring', x:e.x, y:-26, t:0, life:18, r:72, col:'#ff6a2a' }); shake = Math.max(shake, 5); if (e.n % 18 === 1) playKm('fire', .65); break;
     case 'km_bagua': flash = 7; shake = Math.max(shake, 8); playKm('storm', .94); playKm('gong', .9); playKm('v_bagua', 1, true, 2); break;
     case 'km_thunder': flash = 6; shake = Math.max(shake, 10); fx.push({ k:'kmbolt', x:e.x, t:0, life:22 }); fx.push({ k:'ring', x:e.x, y:-18, t:0, life:22, r:118, col:'#80f4ff' }); playSfx('thunder', .72); tone(980, 180, .14, .1, 0, 'sawtooth'); break;
     case 'km_bagua_boom': dust(e.x, 20); kickCam(0, 14); fx.push({ k:'kmbolt', x:e.x, t:0, life:30 }); fx.push({ k:'ring', x:e.x, y:-58, t:0, life:36, r:205, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-58, t:0, life:28, r:145, col:'#66f0ff' }); shake = Math.max(shake, 15); flash = 8; playKm('gong', .95); playKm('drum', .82); playSfx('thunder', .88); break;
-    case 'km_emptycity': flash = 5; fx.push({ k:'pop', s:'🏯 KHÔNG THÀNH KẾ · LÊN THÀNH GẢY ĐÀN!', x:e.x, y:-210, t:0, life:64, col:'#ffd21f' }); playKm('guqin', .96); playKm('v_emptycity', 1, true, 2); break;
+    case 'km_emptycity': flash = 5; fx.push({ k:'pop', s:'KHÔNG THÀNH KẾ · LÊN THÀNH GẢY ĐÀN!', x:e.x, y:-210, t:0, life:64, col:'#ffd21f' }); playKm('guqin', .96); playKm('v_emptycity', 1, true, 2); break;
     case 'km_guqin_wave': fx.push({ k:'ring', x:e.x, y:e.y ?? -186, t:0, life:36, r:280, col:e.n % 2 ? '#ffd21f' : '#80e8ff' }); fx.push({ k:'ring', x:e.x, y:e.y ?? -186, t:0, life:28, r:175, col:'#fff5ba' }); if (e.n > 0) playKm('guqin_short', .55); tone(440 + (e.n % 5) * 66, 660 + (e.n % 5) * 88, .18, .06, 0, 'triangle'); break;
     case 'burn_tick': fx.push({ k:'kmfire', x:e.x, y:e.y + 18, big:0, t:0, life:16 }); fx.push({ k:'p', x:e.x, y:e.y, vx:(Math.random() - .5) * 3, vy:-2.6, t:0, life:18, col:'#ff5a2a' }); tone(320, 180, .06, .04, 0, 'sawtooth'); break;
-    case 'shock_apply': fx.push({ k:'kmbolt', x:e.x, t:0, life:24 }); fx.push({ k:'pop', s:'⚡ ĐIỆN GIẬT 5s!', x:e.x, y:e.y - 38, t:0, life:46, col:'#66f0ff' }); flash = 5; shake = Math.max(shake, 8); tone(1400, 320, .14, .11, 0, 'square'); break;
+    case 'shock_apply': fx.push({ k:'kmbolt', x:e.x, t:0, life:24 }); fx.push({ k:'pop', s:'ĐIỆN GIẬT 5s!', x:e.x, y:e.y - 38, t:0, life:46, col:'#66f0ff' }); flash = 5; shake = Math.max(shake, 8); tone(1400, 320, .14, .11, 0, 'square'); break;
     case 'shock_tick': spark(e.x, e.y, false, '#66f0ff'); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:14, r:52, col:'#66f0ff' }); shake = Math.max(shake, 4); tone(1240, 480, .08, .07, 0, 'square'); break;
-    case 'km_chibi': flash = 7; shake = Math.max(shake, 9); fx.push({ k:'pop', s:'🛞 TỨ LUÂN XA TURBO · ĐẠI HỎA CÔNG!', x:e.x, y:-142, t:0, life:52, col:'#ffd21f' }); playKm('drum', .92); playKm('wind', .8); playKm('v_chibi', 1, true, 2); break;
+    case 'km_chibi': flash = 7; shake = Math.max(shake, 9); fx.push({ k:'pop', s:'TỨ LUÂN XA TURBO · ĐẠI HỎA CÔNG!', x:e.x, y:-142, t:0, life:52, col:'#ffd21f' }); playKm('drum', .92); playKm('wind', .8); playKm('v_chibi', 1, true, 2); break;
     case 'km_wheel': dust(e.x, 8); fx.push({ k:'kmwheel', x:e.x, dir:e.dir || -1, t:0, life:26 }); tone(220, 480, .1, .06, 0, 'sawtooth'); break;
     case 'km_chibi_wave': fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:40 }); fx.push({ k:'ring', x:e.x, y:-26, t:0, life:24, r:115, col:'#ff5a2a' }); shake = Math.max(shake, 8); playKm('fire', .72); break;
     case 'km_chibi_trap': dust(e.x, 14); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:48 }); fx.push({ k:'ring', x:e.x, y:-40, t:0, life:30, r:155, col:'#ffd21f' }); shake = Math.max(shake, 13); flash = 6; playKm('fire', .95); playKm('gong', .78); break;
@@ -1357,7 +1357,7 @@ function wukongUltNen(f, x, gy, ox) { // Nền điện ảnh riêng cho CẢ 3 T
         c.globalAlpha = k;
         const maxM = f.wkEyeT > 0 ? 108 : 100;
         const curM = Math.min(maxM, Math.max(1, Math.round(((f.t - 15) / 61) * maxM)));
-        txt(`🐒 ĐẠI QUÂN ${maxM} PHÂN THÂN · CON THỨ #${curM} ĐANG ĐÁNH!`, W / 2, 52, 16, '#ffd21f', 'center', INK, W * .94);
+        txt(`ĐẠI QUÂN ${maxM} PHÂN THÂN · CON THỨ #${curM} ĐANG ĐÁNH!`, W / 2, 52, 16, '#ffd21f', 'center', INK, W * .94);
       }
     }
     c.globalAlpha = .72 * k; c.fillStyle = '#fff5cc';
@@ -1374,7 +1374,7 @@ function wukongUltNen(f, x, gy, ox) { // Nền điện ảnh riêng cho CẢ 3 T
       c.globalAlpha = k;
       const day = Math.min(49, Math.max(1, Math.round(((f.t - 20) / 66) * 49)));
       const deg = Math.min(9999, Math.round(450 + heat * 9549));
-      txt(`🔥 LÒ BÁT QUÁI · NGÀY ${day}/49 · ${deg.toLocaleString('en-US')}°C!`, W / 2, 52, 16, day >= 40 && T % 6 < 3 ? '#ff5a2a' : '#ffd21f', 'center', INK, W * .94);
+      txt(`LÒ BÁT QUÁI · NGÀY ${day}/49 · ${deg.toLocaleString('en-US')}°C!`, W / 2, 52, 16, day >= 40 && T % 6 < 3 ? '#ff5a2a' : '#ffd21f', 'center', INK, W * .94);
     }
   } else if (f.mv === 'ultd') { // S+I: Mây 108.000 Dặm + Tầng mây trôi vùn vụt khi vác địch lên trời + Hào quang Phật Tổ Ngũ Hành Sơn!
     c.fillStyle = `rgba(105,64,12,${.42 * k})`; c.fillRect(-20, -20, W + 40, H + 40);
@@ -1629,7 +1629,7 @@ function wkShrineDraw(f, x, y) { // 72 Biến Miếu Thổ Địa CẮM CỘT C�
       const ix = x + f.face * (14 + i * 10), iy = y - 34;
       c.beginPath(); c.moveTo(ix, iy); c.quadraticCurveTo(ix + Math.sin(T * .2 + i) * 10, iy - 24, ix - Math.sin(T * .18 + i) * 8, iy - 48); c.stroke();
     }
-    txt('🛕 GÕ CỬA XEM!', x, y - 132, 13, '#ffd21f');
+    txt('GÕ CỬA XEM!', x, y - 132, 13, '#ffd21f');
   }
   c.restore();
 }
@@ -1981,10 +1981,10 @@ function jesusUltNen(f, x, gy, ox) { // Nền vui vẻ cho cả 3 Tuyệt chiêu
     const gyTop = 76;
     if (DWJ2.naturalWidth) {
       dwj2(2, ux, gyTop, 174, f.t >= 66 ? Math.sin(T * 1.1) * .06 : 0, 1, k);
-      txtClamp(f.t >= 66 ? '❌ TỪ CHỐI!' : 'CỔNG THIÊN ĐƯỜNG', ux, 24, 14, f.t >= 66 ? '#ff4b2e' : '#ffd21f');
+      txtClamp(f.t >= 66 ? 'TỪ CHỐI!' : 'CỔNG THIÊN ĐƯỜNG', ux, 24, 14, f.t >= 66 ? '#ff4b2e' : '#ffd21f');
     } else {
       c.fillStyle = '#ffd21f'; c.fillRect(ux - 48, gyTop - 44, 96, 56); c.strokeRect(ux - 48, gyTop - 44, 96, 56);
-      txtClamp(f.t >= 66 ? '❌ TỪ CHỐI!' : 'CỔNG THIÊN ĐƯỜNG', ux, gyTop - 48, 13, f.t >= 66 ? '#ff4b2e' : '#ffd21f');
+      txtClamp(f.t >= 66 ? 'TỪ CHỐI!' : 'CỔNG THIÊN ĐƯỜNG', ux, gyTop - 48, 13, f.t >= 66 ? '#ff4b2e' : '#ffd21f');
     }
   } else if (f.mv === 'ultd') { // S+I: Nền Phục Hưng ấm áp + Bàn Tiệc Ly rơi từ xa khóa đối thủ tại ux!
     const endT = f.did === 1 ? 124 : 52, k = Math.min(1, (f.t - 8) / 10) * Math.max(0, Math.min(1, (endT - f.t) / 12));
@@ -2769,7 +2769,7 @@ function kmDebuffFg(f, x, y) {
       const ox0 = Math.sin(T * .7 + i * 2.1) * 28, oy0 = -24 - i * 26;
       c.beginPath(); c.moveTo(x + ox0 - 14, y + oy0); c.lineTo(x + ox0, y + oy0 - 10); c.lineTo(x + ox0 + 8, y + oy0 + 4); c.lineTo(x + ox0 + 18, y + oy0 - 8); c.stroke();
     }
-    txtClamp(`⚡ GIẬT ${(f.shock / 60).toFixed(1)}s`, x, dy, 12, '#66f0ff', INK); dy -= 15;
+    txtClamp(`GIẬT ${(f.shock / 60).toFixed(1)}s`, x, dy, 12, '#66f0ff', INK); dy -= 15;
   }
   if (f.burn > 0) { // Hiệu ứng ĐỐT: lửa cháy bập bùng quanh người!
     c.fillStyle = T % 6 < 3 ? 'rgba(255,90,30,.75)' : 'rgba(255,200,50,.78)';
@@ -2777,12 +2777,12 @@ function kmDebuffFg(f, x, y) {
       const fh = 22 + ((T * 3 + i * 11) % 14);
       c.beginPath(); c.ellipse(x + i * 18, y - 34 - fh * .3, 9, fh * .55, 0, 0, 7); c.fill();
     }
-    txtClamp(`🔥 ĐỐT ${(f.burn / 60).toFixed(1)}s`, x, dy, 12, '#ff8a45', INK); dy -= 15;
+    txtClamp(`ĐỐT ${(f.burn / 60).toFixed(1)}s`, x, dy, 12, '#ff8a45', INK); dy -= 15;
   }
   if (f.kmSlow > 0) {
     c.strokeStyle = '#80e8ff'; c.lineWidth = 2.5;
     c.beginPath(); c.ellipse(x, y - 54, 34 + Math.sin(T * .2) * 3, 10, 0, 0, 7); c.stroke();
-    txtClamp('🐢 CHẬM -55%', x, dy, 12, '#80e8ff', INK);
+    txtClamp('CHẬM -55%', x, dy, 12, '#80e8ff', INK);
   } else if (f.oil > 0) {
     c.fillStyle = 'rgba(130,68,18,.7)';
     c.beginPath(); c.ellipse(x, y + 2, 26, 5, 0, 0, 7); c.fill();
@@ -3228,19 +3228,19 @@ function hud() {
     if (f.gd > 12) { const gw = Math.min(84, bw * .4) | 0, gx = i ? x : x + bw - gw, gy2 = mobLand ? 41 : 28; c.fillStyle = INK; c.fillRect(gx - 1, gy2, gw + 2, 5); c.fillStyle = f.gd > 70 ? '#ff4b2e' : '#80e8ff'; c.fillRect(gx, gy2 + 1, gw * f.gd / 100 | 0, 3); }
     // Hiển thị trạng thái Nội Tại Phục Sinh của Chúa Giê-su ngay dưới thanh máu!
     if (f.c.id === 'jesus') {
-      const pTxt = !i && revTestT > 0 ? `✨ PHỤC SINH · hồi sau ${Math.ceil(revTestT / 60)}s` : f.revT > 0 ? '🪦 3 NGÀY SAU…' : f.revived ? '✨ ĐÃ PHỤC SINH' : '⭐ PHỤC SINH: SẴN SÀNG';
+      const pTxt = !i && revTestT > 0 ? `PHỤC SINH · hồi sau ${Math.ceil(revTestT / 60)}s` : f.revT > 0 ? '3 NGÀY SAU…' : f.revived ? 'ĐÃ PHỤC SINH' : 'PHỤC SINH: SẴN SÀNG';
       txt(pTxt, i ? W - m : m, 60, 10.5, f.revived ? '#ffd21f' : '#a8f0c0', i ? 'right' : 'left', INK);
     } else if (f.c.id === 'khongminh') {
       const cnt = (w.traps || []).filter(tr => tr.alive && tr.o === f).length;
       const cdTxt = f.kmCd > 0 ? ` · Hồi ${(f.kmCd / 60).toFixed(1)}s` : ' · Sẵn sàng';
-      txt(`⭐ TRẬN ĐỊA: ${cnt}/5${cdTxt}`, i ? W - m : m, 60, 10.5, cnt > 0 ? '#ffd21f' : '#80e8ff', i ? 'right' : 'left', INK);
+      txt(`TRẬN ĐỊA: ${cnt}/5${cdTxt}`, i ? W - m : m, 60, 10.5, cnt > 0 ? '#ffd21f' : '#80e8ff', i ? 'right' : 'left', INK);
     } else if (f.c.id === 'qin') {
       const lv = f.qinAura || 0, sec = Math.ceil((f.qinAuraT || 0) / 60);
-      const sTxt = lv >= 4 ? `🐉 MAX RỒNG ĐEN (4/4 · ${sec}s)` : lv > 0 ? `⭐ THỰC THỂ BAY NỀN: ${lv}/4 · ${sec}s` : `⭐ THỰC THỂ: 0/4 (Xả Nộ +1 · 15s)${f.qinSpdT > 0 ? ' · CUỒNG TỐC!' : ''}`;
+      const sTxt = lv >= 4 ? `MAX RỒNG ĐEN (4/4 · ${sec}s)` : lv > 0 ? `THỰC THỂ BAY NỀN: ${lv}/4 · ${sec}s` : `THỰC THỂ: 0/4 (Xả Nộ +1 · 15s)${f.qinSpdT > 0 ? ' · CUỒNG TỐC!' : ''}`;
       txt(sTxt, i ? W - m : m, 60, 10.5, lv >= 4 ? '#ff4b2e' : lv >= 1 ? '#ffd21f' : '#ffe39a', i ? 'right' : 'left', INK);
     } else if (f.c.id === 'wukong') {
       const qi = f.wkQi || 0, esec = Math.ceil((f.wkEyeT || 0) / 60), fcd = f.wkFreezeCd > 0 ? `Định ${(f.wkFreezeCd / 60).toFixed(1)}s` : 'Định OK';
-      const wTxt = f.wkEyeT > 0 ? `🔥 HỎA NHÃN KIM TINH (${esec}s) · ${fcd}` : `⭐ TIÊN LỰC 72 BIẾN: ${qi}/3 · ${fcd}`;
+      const wTxt = f.wkEyeT > 0 ? `HỎA NHÃN KIM TINH (${esec}s) · ${fcd}` : `TIÊN LỰC 72 BIẾN: ${qi}/3 · ${fcd}`;
       txt(wTxt, i ? W - m : m, 60, 10.5, f.wkEyeT > 0 ? '#ff4b2e' : qi >= 2 ? '#ffd21f' : '#ffe39a', i ? 'right' : 'left', INK);
     }
     const q = cb[i];
@@ -3248,7 +3248,7 @@ function hud() {
   });
   const sec = Math.max(0, Math.ceil(w.time / 60)), tm = cfg.kind === 'train' ? '∞' : `${sec / 60 | 0}:${String(sec % 60).padStart(2, '0')}`;
   c.fillStyle = INK; c.fillRect(W / 2 - 29, 8, 58, 30); txt(tm, W / 2, 31, cfg.kind === 'train' ? 24 : 19, sec <= 15 && cfg.kind !== 'train' && T % 20 < 10 ? '#ff5940' : '#fff');
-  if (cfg.kind === 'eve') txt(`🤖 EvE · AI ${['GÀ', 'VỪA', 'GẮT'][+$('lv').value] || 'GẮT'}${eveSpd > 1 ? ' · ' + eveSpd + 'x' : ''}`, W / 2, H - 8, 11, '#ffd21f', 'center', INK);
+  if (cfg.kind === 'eve') txt(`EvE · AI ${['GÀ', 'VỪA', 'GẮT'][+$('lv').value] || 'GẮT'}${eveSpd > 1 ? ' · ' + eveSpd + 'x' : ''}`, W / 2, H - 8, 11, '#ffd21f', 'center', INK);
   if (cfg.kind === 'train' && hist.length) hist.slice(-Math.min(12, W / 30 | 0)).forEach((k, i) => { const x = 22 + i * 25, y = 152; c.fillStyle = INK; c.fillRect(x - 11, y - 11, 22, 22); txt(({ l:'←', r:'→', u:'↑', d:'↓', p:isT() ? '●' : 'J', k:isT() ? '●' : 'K', g:isT() ? '»' : 'L', s:isT() ? '◆' : 'U', x:isT() ? '★' : 'I', w:isT() ? '◎' : 'O', c:'SP' })[k] || k, x, y + 5, 13, k === 'p' ? '#ff9d8a' : k === 'k' ? '#9fd0ff' : k === 'g' ? '#a8f0c0' : k === 's' ? '#ffd89a' : k === 'x' ? '#ffd21f' : k === 'w' ? '#80e8ff' : k === 'c' ? '#fff09a' : '#fff'); });
 }
 function drawCombo(q, i, m) {
@@ -3307,7 +3307,7 @@ function kitContentHtml(chIdx, { live = false, grid = false } = {}) {
     const dmLabel = ['Bao cát: Tự do', 'Bao cát: Đỡ đứng', 'Bao cát: Đỡ ngồi'][dummyMode];
     html += `<div class="gdbg">
       <button type="button" data-dbg="box" aria-pressed="${debugBox}">Hitbox: ${debugBox ? 'BẬT' : 'TẮT'}</button>
-      ${cfg.kind === 'train' ? `<button type="button" data-dbg="rage">Đầy Nộ (100%)</button><button type="button" data-dbg="near">Áp sát thử đòn</button><button type="button" data-dbg="dummy">${dmLabel}</button>${ch.id === 'jesus' ? `<button type="button" data-dbg="revive" style="grid-column:1/-1;background:#7c3aed;color:#fff">🪦 Thử Nội Tại: Chết thử &amp; Phục Sinh (15s)</button>` : ''}${ch.id === 'khongminh' ? `<button type="button" data-dbg="kmset" style="grid-column:1/-1;background:#0f766e;color:#fff">🌿 Bày sẵn 3 đồ (Cỏ · Phục Binh · Đèn Trời)</button>` : ''}${ch.id === 'qin' ? `<button type="button" data-dbg="qinset" style="grid-column:1/-1;background:#7d120e;color:#ffd21f">🐉 Bật MAX 4 Thực Thể Bay Nền + Tường Thành</button>` : ''}${ch.id === 'wukong' ? `<button type="button" data-dbg="wkset" style="grid-column:1/-1;background:#b45309;color:#fff5cc">🔥 Bật MAX Hỏa Nhãn Kim Tinh + Hồi Định Thân</button>` : ''}${FATALITIES[ch.id] ? `<button type="button" data-dbg="fat" style="grid-column:1/-1;background:#ff4b2e;color:#fff">⚡ Thử Fatality: ${FATALITIES[ch.id]}</button>` : ''}<button type="button" data-dbg="link" style="grid-column:1/-1;background:var(--y)">Copy link: /phong-tap/${KIT.slugOf(ch)}</button>` : `<button type="button" data-dbg="near">Đóng [Tab]</button>`}
+      ${cfg.kind === 'train' ? `<button type="button" data-dbg="rage">Đầy Nộ (100%)</button><button type="button" data-dbg="near">Áp sát thử đòn</button><button type="button" data-dbg="dummy">${dmLabel}</button>${ch.id === 'jesus' ? `<button type="button" data-dbg="revive" style="grid-column:1/-1;background:#7c3aed;color:#fff">Thử Nội Tại: Chết thử &amp; Phục Sinh (15s)</button>` : ''}${ch.id === 'khongminh' ? `<button type="button" data-dbg="kmset" style="grid-column:1/-1;background:#0f766e;color:#fff">Bày sẵn 3 đồ (Cỏ · Phục Binh · Đèn Trời)</button>` : ''}${ch.id === 'qin' ? `<button type="button" data-dbg="qinset" style="grid-column:1/-1;background:#7d120e;color:#ffd21f">Bật MAX 4 Thực Thể Bay Nền + Tường Thành</button>` : ''}${ch.id === 'wukong' ? `<button type="button" data-dbg="wkset" style="grid-column:1/-1;background:#b45309;color:#fff5cc">Bật MAX Hỏa Nhãn Kim Tinh + Hồi Định Thân</button>` : ''}${FATALITIES[ch.id] ? `<button type="button" data-dbg="fat" style="grid-column:1/-1;background:#ff4b2e;color:#fff">Thử Fatality: ${FATALITIES[ch.id]}</button>` : ''}<button type="button" data-dbg="link" style="grid-column:1/-1;background:var(--y)">Copy link: /phong-tap/${KIT.slugOf(ch)}</button>` : `<button type="button" data-dbg="near">Đóng [Tab]</button>`}
     </div>`;
   } else if (!live) {
     const slug = KIT.slugOf(ch);
