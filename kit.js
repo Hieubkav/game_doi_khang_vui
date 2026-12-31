@@ -81,7 +81,7 @@
     ham:    { dmg:'~36.4 (7 hit)', rng:'Flash 270px', note:'Đếm 3-2-1 nháy đèn làm đứng hình rồi in thành ảnh Polaroid.' },
     ngua:   { dmg:'~36.1 (10 hit)', rng:'Mây đuổi + Sét', note:'Mây buồn trôi bám đầu mưa liên tục rồi giáng sét cuối.' },
     tu:     { dmg:'~35 (7 đợt)', rng:'Rơi thẳng đầu', note:'6 dấu hỏi rơi đúng vị trí địch + dấu hỏi khổng lồ cuối.' },
-    wukong: { dmg:'~35 (6→8 Phân Thân + Gậy 13.500 cân)', rng:'Nam Thiên Môn · +1 Tiên Lực', note:'Đổi nền Nam Thiên Môn + nhạc Kinh Kịch: gọi 6 phân thân (8 khi MAX Hỏa Nhãn!) hội đồng 2 bên rồi cưỡi Cân Đẩu Vân giáng Gậy Như Ý 13.500 cân!' },
+    wukong: { dmg:'~36 (100 Phân Thân + Gậy 13.500 cân)', rng:'Nam Thiên Môn · +1 Tiên Lực', note:'Đổi nền Nam Thiên Môn + nhạc Kinh Kịch: thổi lông gọi ĐẠI QUÂN 100 PHÂN THÂN (108 khi MAX Hỏa Nhãn!) xếp hàng bủa vây mỗi con lao vào đập 1 cái -> Sư Huynh cưỡi mây giáng Gậy Như Ý 13.500 cân chốt sổ!' },
     mao:    { dmg:'~34.2 (8 hit)', rng:'Sóng sáng 310px', note:'Mặt Trời Đỏ chói lòa 7 đợt + đóng dấu -9,999,999 Social Credit!' },
     jesus:  { dmg:'~68 gốc (x2 DMG · 11 đinh!)', rng:'Thánh Giá Khổng Lồ 380px', note:'Giáng Thánh Giá siêu khổng lồ ghim địch, đóng liên hoàn 11 cây đinh vàng (thời gian x1.5, sát thương x2!) rồi nổ cột sáng cầu vồng AMEN!' },
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
@@ -296,7 +296,7 @@
       : id === 'qin'
       ? { dmg:'~38 (6 hit)', rng:'Đổi nền Đại Điện + Rồng Bay', note:'Đổi toàn nền sang Đại Điện Hắc Kim 1998 rực sấm chớp, Hắc Kim Chân Long bay vòng kín trời, phóng 12 Kiếm Đồng + Ấn Ngọc Truyền Quốc giáng trời!' }
       : id === 'wukong'
-      ? { dmg:'~39 + 🔥 Cháy 4s + Bật MAX Hỏa Nhãn!', rng:'Lò Bát Quái 400px', note:'Úp Lò Bát Quái nướng Tam Muội Chân Hỏa 6 hit liên hoàn -> Ngộ Không đá bay nắp lò, BẬT THẲNG MAX HỎA NHÃN KIM TINH (3/3 · 12s) và bắn 2 tia mắt vàng nổ tung lò!' }
+      ? { dmg:'~41 + 🔥 Cháy 4s + Bật MAX Hỏa Nhãn!', rng:'Lò 10 Tấn Xuyên Đỡ · 49 Ngày', note:'Giáng Lò Bát Quái 10 tấn đập nứt sàn (xuyên đỡ!) úp gọn đối thủ -> nấu áp suất nhảy tưng tưng 1→49 ngày lên 9.999°C -> bắn 2 tia Hỏa Nhãn đá tung nắp lò bay lên trời & BẬT THẲNG MAX HỎA NHÃN 12s!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
 
     const ultdName = ch.ultd || 'Địa Chấn Cực Đại';
