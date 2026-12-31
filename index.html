@@ -514,7 +514,7 @@ function speak(text, { rate = .96, pitch = 1, vol = .9, prio = 1 } = {}) {
 
 /* ---------- Trạng thái ---------- */
 // W, H là toạ độ trong game; R là số điểm ảnh thật cho mỗi đơn vị, để hình nét theo màn hình
-let W = 640, H = 360, R = 1, scr = 'home', T = 0, w = null, bots = [null, null], wins = [0, 0], round = 1, fx = [], shake = 0, msg = null, ghost = [], koT = 0, fin = null, camx = 500, cb = [null, null], ult = null, slow = 0, flash = 0, hist = [], show = [100, 100], vsT = 0, hold = false, boss = null, debugBox = false, dummyMode = 0, demoQ = [], moveBan = null, guideOpen = false, fat = null, revTestT = 0, eveSpd = 1; // fat: Fatality, revTestT: đếm 15s thử nội tại Phục Sinh trong phòng tập, eveSpd: tốc độ xem EvE (1x / 1.5x / 2x)
+let W = 640, H = 360, R = 1, scr = 'home', T = 0, w = null, bots = [null, null], wins = [0, 0], round = 1, fx = [], shake = 0, msg = null, ghost = [], koT = 0, fin = null, camx = 500, camy = 0, cb = [null, null], ult = null, slow = 0, flash = 0, hist = [], show = [100, 100], vsT = 0, hold = false, boss = null, debugBox = false, dummyMode = 0, demoQ = [], moveBan = null, guideOpen = false, fat = null, revTestT = 0, eveSpd = 1; // fat: Fatality, revTestT: đếm 15s thử nội tại Phục Sinh trong phòng tập, eveSpd: tốc độ xem EvE (1x / 1.5x / 2x)
 // Trạng thái vật lý hiển thị thuần client (KHÔNG sửa sim.js để giữ chuẩn Rollback Online)
 const vfxSt = [{ py:0, sq:0, flash:0, fcol:'#fff', pmv:null }, { py:0, sq:0, flash:0, fcol:'#fff', pmv:null }];
 const camKick = { x:0, y:0, vx:0, vy:0 };
@@ -726,7 +726,7 @@ function newRound() {
   const old = w && round > 1 ? (rb ? rb.end : w).f.map(f => f.rage) : null, C = cfg.c.map(i => CHARS[i]); if (boss) { cfg.c[1] = (boss.k0 + boss.n * 5) % CHARS.length; C[1] = trum(cfg.c[1], boss.n); bots[1] = bot(C[1].lv); cfg.names[1] = C[1].name; } // mỗi trùm là một meme khác, trâu và khôn dần
   w = world(C[0], C[1], cfg.kind === 'net' ? net.view : W); if (old) w.f.forEach((f, i) => f.rage = old[i]); if (boss) { w.time = 120 * 60; w.f[1].rage = 0; if (boss.hp != null) w.f[0].hp = boss.hp; }
   if (cfg.kind === 'net') { if (rb) net.prev = { n:net.n, r:round - 1, h:rb.packet() }; net.ow ??= 95; net.dl = Math.max(2, Math.min(6, 2 + Math.floor((net.ow - 50) / 45))); slip = [0, 0]; rb = rollback(w, cfg.side, handle, net.dl); } // mạng càng trễ thì phím càng hoãn thêm vài khung, đổi lại ít bị tua lại
-  fx = []; ghost = []; sm.p = null; koT = 0; ult = null; fat = null; revTestT = 0; cb = [null, null]; flash = slow = stall = 0; camx = 500; show = w.f.map(f => f.hp); hist = []; $('end').hidden = true; resetVfxPhys(); msg = { s:cfg.kind === 'train' ? 'Phòng tập' : boss ? 'Trùm ' + (boss.n + 1) : 'Hiệp ' + round, t:0 };
+  fx = []; ghost = []; sm.p = null; koT = 0; ult = null; fat = null; revTestT = 0; cb = [null, null]; flash = slow = stall = 0; camx = 500; camy = 0; show = w.f.map(f => f.hp); hist = []; $('end').hidden = true; resetVfxPhys(); msg = { s:cfg.kind === 'train' ? 'Phòng tập' : boss ? 'Trùm ' + (boss.n + 1) : 'Hiệp ' + round, t:0 };
 }
 const spark = (x, y, big, col = '#ffd21f', dir = 0, mat = 'toon') => {
   fx.push({ k:'star', x, y, t:0, life:big ? 14 : 10, r:big ? 38 : 24, col });
@@ -780,7 +780,10 @@ function handle(e) {
     case 'wukong_peach_eat': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:82, col:'#ff9ccb' }); fx.push({ k:'pop', s:e.gain > 0 ? `🍑 +${e.gain} HP · +${e.rg}% NỘ` : `🍑 +${e.rg}% NỘ · +1 TIÊN LỰC`, x:e.x, y:e.y - 34, t:0, life:40, col:'#ffd21f' }); playWk('peach_bite', .95); playWk('v_peach', .95, true, 1); break;
     case 'wukong_peach_throw': playWk('staff_whoosh', .75); break;
     case 'wukong_shrine_cast': fx.push({ k:'smoke', x:e.x, y:e.y, t:0, life:24, col:'#fff5ba' }); fx.push({ k:'pop', s:'🛕 72 BIẾN: MIẾU THỔ ĐỊA!', x:e.x, y:e.y - 46, t:0, life:34, col:'#ffd21f' }); playWk('poof', .95); playWk('v_shrine', .95, true, 1); break;
-    case 'wukong_shrine_slam': dust(e.x, 14); kickCam(0, 12); fx.push({ k:'ring', x:e.x, y:-12, t:0, life:22, r:118, col:'#ffd21f' }); fx.push({ k:'smoke', x:e.x, y:-22, t:0, life:22, col:'#fff5ba' }); shake = Math.max(shake, 11); flash = 4; playWk('staff_clang', .92); playWk('monkey_laugh', .75); break;
+    case 'wukong_shrine_slam': dust(e.x, 14); kickCam(0, 12); fx.push({ k:'wkcrack', x:e.x, w:170, t:0, life:34 }); fx.push({ k:'ring', x:e.x, y:-12, t:0, life:22, r:118, col:'#ffd21f' }); fx.push({ k:'smoke', x:e.x, y:-22, t:0, life:22, col:'#fff5ba' }); shake = Math.max(shake, 11); flash = 4; playWk('staff_clang', .92); break;
+    case 'wukong_shrine_sit': fx.push({ k:'pop', s:'🛕 MIẾU THẬT ĐÓ · GÕ CỬA XEM!', x:e.x, y:-126, t:0, life:34, col:'#fff4b0' }); break;
+    case 'wukong_shrine_pop': fx.push({ k:'smoke', x:e.x, y:-42, t:0, life:22, col:'#fff5ba' }); for (let i = 0; i < 6; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 44, y:-44, vx:(Math.random() - .5) * 8, vy:-3 - Math.random() * 5, r:5 + Math.random() * 4, rot:Math.random() * 6, vr:(Math.random() - .5) * .4, t:0, life:26, col:i % 2 ? '#c93828' : '#ffd21f' }); playWk('poof', .88); break;
+    case 'wukong_shrine_trap': spark(e.x, e.y, true, '#ffd21f', 0, 'metal'); for (let i = 0; i < 12; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 54, y:-48, vx:(Math.random() - .5) * 13, vy:-5 - Math.random() * 8, r:6 + Math.random() * 5, rot:Math.random() * 6, vr:(Math.random() - .5) * .5, t:0, life:34, col:i % 3 === 0 ? '#ffd21f' : i % 2 ? '#c93828' : '#8a949e' }); fx.push({ k:'ring', x:e.x, y:-48, t:0, life:24, r:155, col:'#ffd21f' }); fx.push({ k:'smoke', x:e.x, y:-42, t:0, life:24, col:'#fff5ba' }); fx.push({ k:'pop', s:'😂 BỊ LỪA RỒI! MIẾU GIẢ ĐẤY!', x:e.x, y:-128, t:0, life:52, col:'#ffd21f' }); flash = 7; shake = Math.max(shake, 14); kickCam(0, -11); playWk('monkey_laugh', 1); playWk('staff_clang', .95); break;
     case 'wukong_qi': fx.push({ k:'ring', x:e.x, y:-66, t:0, life:18, r:72 + e.lv * 16, col:'#ffd21f' }); fx.push({ k:'pop', s:`⭐ TIÊN LỰC ${e.lv}/3`, x:e.x, y:-126, t:0, life:32, col:'#ffd21f' }); playWk('poof', .75); break;
     case 'wukong_fireeyes': flash = 8; shake = Math.max(shake, 10); fx.push({ k:'ring', x:e.x, y:-70, t:0, life:30, r:165, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-70, t:0, life:22, r:115, col:'#ff4b2e' }); fx.push({ k:'pop', s:'🔥 MAX HỎA NHÃN KIM TINH! (12s)', x:e.x, y:-136, t:0, life:54, col:'#ffd21f' }); playWk('fire_eyes', .95); playWk('gong', .88); playWk('v_fireeyes', 1, true, 2); break;
     case 'wukong_eye_end': fx.push({ k:'smoke', x:e.x, y:-72, t:0, life:20, col:'#ffe39a' }); fx.push({ k:'pop', s:'HẾT HỎA NHÃN!', x:e.x, y:-118, t:0, life:28, col:'#ffe39a' }); break;
@@ -793,6 +796,9 @@ function handle(e) {
     case 'wukong_furnace_hit': fx.push({ k:'kmfire', x:e.x + (e.n % 2 ? 18 : -18), big:0, t:0, life:26 }); fx.push({ k:'ring', x:e.x, y:-54, t:0, life:18, r:92, col:'#ff5a2a' }); shake = Math.max(shake, 7); playWk('staff_clang', .62); break;
     case 'wukong_furnace_boom': dust(e.x, 22); kickCam(0, 16); fx.push({ k:'kmfire', x:e.x, big:1, t:0, life:52 }); fx.push({ k:'ring', x:e.x, y:-60, t:0, life:36, r:215, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-60, t:0, life:28, r:155, col:'#ff4b2e' }); shake = Math.max(shake, 17); flash = 9; playWk('furnace', 1); playWk('fire_eyes', .95); break;
     case 'wukong_mountain': flash = 7; shake = Math.max(shake, 9); playWk('cloud_turbo', .96); playWk('v_mountain', 1, true, 2); break;
+    case 'wukong_sky_grab': spark(e.x, e.y, true, '#ffd21f', 0, 'metal'); fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:22, r:120, col:'#ffd21f' }); fx.push({ k:'smoke', x:e.x, y:e.y + 18, t:0, life:22, col:'#fff5ba' }); fx.push({ k:'pop', s:'☁️ ĐI LÊN TRỜI CHƠI NÀO!', x:e.x, y:e.y - 52, t:0, life:42, col:'#ffd21f' }); flash = 5; shake = Math.max(shake, 8); kickCam(0, -8); playWk('monkey_laugh', .92); break;
+    case 'wukong_sky_throw': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:20, r:130, col:'#ff6a2b' }); fx.push({ k:'pop', s:'🚀 RỚT XUỐNG ĐẤT NÀO!!', x:e.x, y:e.y - 44, t:0, life:38, col:'#ffea6a' }); flash = 4; kickCam(0, 6); playWk('staff_whoosh', 1); break;
+    case 'wukong_sky_slam': dust(e.x, 26); kickCam(0, 16); fx.push({ k:'wkcrack', x:e.x, w:260, big:1, t:0, life:56 }); fx.push({ k:'ring', x:e.x, y:-14, t:0, life:28, r:210, col:'#ff6a2b' }); fx.push({ k:'ring', x:e.x, y:-14, t:0, life:22, r:145, col:'#ffd21f' }); for (let i = 0; i < 14; i++) fx.push({ k:'stone_chunk', x:e.x + (Math.random() - .5) * 120, y:-10, vx:(Math.random() - .5) * 14, vy:-5 - Math.random() * 8, r:6 + Math.random() * 6, rot:Math.random() * 6, vr:(Math.random() - .5) * .5, t:0, life:32, col:i % 3 === 0 ? '#ffd21f' : '#7b6852' }); shake = Math.max(shake, 20); flash = 8; playWk('staff_clang', 1); playWk('mountain_slam', .9); break;
     case 'wukong_mountain_slam': dust(e.x, 26); kickCam(0, 16); fx.push({ k:'wkcrack', x:e.x, w:270, big:1, t:0, life:60 }); fx.push({ k:'jbeam', x:e.x, y:0, t:0, life:46, w:190 }); fx.push({ k:'ring', x:e.x, y:-20, t:0, life:38, r:235, col:'#ffd21f' }); fx.push({ k:'ring', x:e.x, y:-20, t:0, life:28, r:165, col:'#ff4b2e' }); fx.push({ k:'jamen', x:e.x, t:0, life:88, s:'ÚM MA NI BÁT MÊ HỒNG!' }); for (let i = 0; i < 12; i++) fx.push({ k:'p', x:e.x + (Math.random() - .5) * 160, y:-8, vx:(Math.random() - .5) * 12, vy:-5 - Math.random() * 7, g:.56, t:0, life:32, col:i % 3 ? '#6b4c2e' : '#ffd21f' }); shake = Math.max(shake, 20); flash = 9; playWk('mountain_slam', 1); playWk('gong', .92); break;
     case 'mao_sp': fx.push({ k:'ring', x:e.x, y:-70, t:0, life:14, r:52, col:'#ff4b2e' }); tone(523, 784, .12, .09, 0, 'triangle'); noise(.08, 2200, .2); break;
     case 'mao_share': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:20, r:74, col:'#ffd21f' }); fx.push({ k:'pop', s:e.amt > 0 ? `CHIA ĐỀU NỘ +${e.amt}%!` : 'CỦA CHUNG HẾT!', x:e.x, y:e.y - 26, t:0, life:38, col:'#ffd21f' }); [587, 784, 1047].forEach((f, i) => tone(f, f, .09, .07, i * .035, 'triangle')); break;
@@ -1297,18 +1303,27 @@ function wukongUltNen(f, x, gy, ox) { // Nền điện ảnh riêng cho CẢ 3 T
       const px = (i * 83 + T * 3) % (W + 40) - 20, py = H - ((i * 59 + T * 6) % (H + 20));
       c.fillRect(px, py, 6, 12);
     }
-  } else if (f.mv === 'ultd') { // S+I: Mây 108.000 Dặm + Hào quang Phật Tổ Ngũ Hành Sơn!
-    c.fillStyle = `rgba(105,64,12,${.46 * k})`; c.fillRect(-20, -20, W + 40, H + 40);
+  } else if (f.mv === 'ultd') { // S+I: Mây 108.000 Dặm + Tầng mây trôi vùn vụt khi vác địch lên trời + Hào quang Phật Tổ Ngũ Hành Sơn!
+    c.fillStyle = `rgba(105,64,12,${.42 * k})`; c.fillRect(-20, -20, W + 40, H + 40);
     c.globalAlpha = .34 * k;
     for (let i = 0; i < 10; i++) {
       const a = i * Math.PI / 5 - T * .018;
       c.fillStyle = i % 2 ? '#ffe56e' : '#ff9d2e';
       c.beginPath(); c.moveTo(W * .5, 24); c.lineTo(W * .5 + Math.cos(a) * W, 24 + Math.sin(a) * W); c.lineTo(W * .5 + Math.cos(a + .14) * W, 24 + Math.sin(a + .14) * W); c.fill();
     }
-    if (f.t < 78) {
+    // Tầng mây trắng lướt vùn vụt tạo ảo giác độ cao tầng bình lưu khi bay Cân Đẩu Vân!
+    if (f.t >= 20 && f.t < 96) {
+      c.globalAlpha = .52 * k; c.fillStyle = '#fff9df';
+      for (let i = 0; i < 8; i++) {
+        const cx2 = ((i * 150 + T * (f.wkGrab === 1 ? -9 : -4) * f.face) % (W + 220) + (W + 220)) % (W + 220) - 110;
+        const cy2 = ((i * 67 + T * (f.wkGrab === 1 ? 6.5 : 1.5)) % (H + 90)) - 30;
+        c.beginPath(); c.ellipse(cx2, cy2, 46 + (i % 3) * 18, 14 + (i % 2) * 6, 0, 0, 7); c.fill();
+      }
+    }
+    if (f.t < 86) {
       c.globalAlpha = k;
-      const miles = Math.min(108000, Math.round(Math.max(0, f.t - 14) / 62 * 108000));
-      txt(`CÂN ĐẨU VÂN TURBO · ${miles.toLocaleString('en-US')} DẶM!`, W / 2, 52, 16, '#ffd21f', 'center', INK, W * .92);
+      const miles = Math.min(108000, Math.round(Math.max(0, f.t - 10) / 62 * 108000));
+      txt(`CÂN ĐẨU VÂN · ${miles.toLocaleString('en-US')} DẶM!`, W / 2, 52, 16, '#ffd21f', 'center', INK, W * .92);
     }
   }
   c.restore();
@@ -1377,29 +1392,46 @@ function wukongUltFx(f, x, gy, ox) { // Tiền cảnh cho cả 3 Tuyệt chiêu 
         c.restore();
       }
     }
-  } else if (f.mv === 'ultd') { // S+I: Cân Đẩu Vân BAY VỌT LÊN TRỜI 108.000 DẶM -> RỚT SẦM ĐẤT -> Ngũ Hành Sơn giáng trời!
-    if (f.t >= 10 && f.t < 74) {
-      const cy = gy + f.y + 4;
-      dwk(1, x, cy, 152, Math.sin(T * .4) * .08, f.face, 1);
-      c.save(); c.strokeStyle = 'rgba(255,235,140,.88)'; c.lineWidth = 3;
-      for (let i = 0; i < 4; i++) {
-        if (f.t < 22) { // Vệt tốc độ bay thẳng lên trời!
-          const ly = cy + 16 + ((T * 8 + i * 20) % 52);
-          c.beginPath(); c.moveTo(x - 24 + i * 16, ly); c.lineTo(x - 24 + i * 16, ly + 26); c.stroke();
-        } else if (f.t >= 60) { // Vệt gió lao sầm từ trời xuống đất!
-          const ly = cy - 46 - ((T * 10 + i * 18) % 48);
-          c.beginPath(); c.moveTo(x - 24 + i * 16, ly); c.lineTo(x - 24 + i * 16, ly - 28); c.stroke();
-        } else { // Vệt gió lướt ngang 108.000 dặm trên mây!
-          const lx = x - f.face * (44 + ((T * 10 + i * 24) % 58));
-          c.beginPath(); c.moveTo(lx, cy - 18 - i * 14); c.lineTo(lx - f.face * 34, cy - 18 - i * 14); c.stroke();
-        }
+  } else if (f.mv === 'ultd') { // S+I: Cân Đẩu Vân VÁC ĐỐI THỦ LÊN TRỜI 108.000 DẶM -> QUĂNG CẮM ĐẦU XUỐNG ĐẤT -> Ngũ Hành Sơn!
+    if (f.t >= 8 && f.t < 114) {
+      const cy = gy + f.y + 6, tilt = f.t < 28 ? .08 * f.face : f.t < 72 ? Math.sin(T * .22) * .08 : f.t < 86 ? -.1 * f.face : .05 * f.face;
+      // Đuôi mây vàng-trắng bồng bềnh nối mượt sau Cân Đẩu Vân
+      c.save(); c.globalCompositeOperation = 'lighter';
+      for (let i = 1; i <= 4; i++) {
+        c.fillStyle = `rgba(255,244,185,${(.48 - i * .09).toFixed(2)})`;
+        c.beginPath(); c.ellipse(x - f.face * (i * 22), cy + Math.sin(T * .3 + i) * 4, 34 - i * 4, 13 - i * 1.5, 0, 0, 7); c.fill();
       }
       c.restore();
+      dwk(1, x, cy, 158, tilt, f.face, Math.min(1, (114 - f.t) / 10));
+      // Vệt gió tốc độ mềm mại quanh quỹ đạo bay
+      if (f.t < 88) {
+        c.save(); c.strokeStyle = 'rgba(255,240,165,.82)'; c.lineWidth = 2.6;
+        for (let i = 0; i < 4; i++) {
+          if (f.wkGrab === 1) { // Đang vác địch bay vọt lên trời!
+            const lx = x - 34 + i * 22, ly = cy + 12 + ((T * 9 + i * 22) % 58);
+            c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx, ly + 28); c.stroke();
+          } else {
+            const lx = x - f.face * (44 + ((T * 10 + i * 24) % 58));
+            c.beginPath(); c.moveTo(lx, cy - 16 - i * 12); c.lineTo(lx - f.face * 34, cy - 16 - i * 12); c.stroke();
+          }
+        }
+        c.restore();
+      }
     }
-    if (f.t >= 76 && f.t < 122) {
+    // Vệt sao băng lửa ma sát khí quyển bọc quanh đối thủ đang lao cắm đầu xuống đất!
+    if (f.wkGrab === 2) {
+      const vic = w.f[f === w.f[0] ? 1 : 0], vx2 = vic.x + ox, vy2 = gy + vic.y - 42;
+      c.save(); c.globalCompositeOperation = 'lighter';
+      c.fillStyle = 'rgba(255,120,30,.68)';
+      c.beginPath(); c.moveTo(vx2, vy2 + 44); c.lineTo(vx2 - 34, vy2 - 76); c.lineTo(vx2 + 34, vy2 - 76); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,245,180,.92)';
+      c.beginPath(); c.moveTo(vx2, vy2 + 36); c.lineTo(vx2 - 14, vy2 - 48); c.lineTo(vx2 + 14, vy2 - 48); c.closePath(); c.fill();
+      c.restore();
+    }
+    if (f.t >= 84 && f.t < 124) {
       const ux = f.ultX + ox;
-      if (f.t < 90) {
-        const q = (f.t - 76) / 14, fallQ = Math.pow(q, 2.1);
+      if (f.t < 98) {
+        const q = (f.t - 84) / 14, fallQ = Math.pow(q, 2.1);
         c.save();
         c.fillStyle = `rgba(10,5,8,${.18 + q * .5})`;
         c.beginPath(); c.ellipse(ux, gy + 4, 42 + q * 125, 10 + q * 10, 0, 0, 7); c.fill();
@@ -1408,13 +1440,49 @@ function wukongUltFx(f, x, gy, ox) { // Tiền cảnh cho cả 3 Tuyệt chiêu 
         c.restore();
         dwk2(3, ux, -260 + fallQ * (gy + 148), 315, 0, 1, 1);
       } else {
-        const a = Math.min(1, (122 - f.t) / 12), slamT = f.t - 90, jx = !calm && slamT < 10 ? (T % 2 ? 7 : -7) : 0;
+        const a = Math.min(1, (124 - f.t) / 12), slamT = f.t - 98, jx = !calm && slamT < 10 ? (T % 2 ? 7 : -7) : 0;
         c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(10,5,8,.52)'; c.beginPath(); c.ellipse(ux + jx, gy + 5, 148, 16, 0, 0, 7); c.fill(); c.restore();
         dwk2(3, ux + jx, gy - 114, 332, 0, 1, a);
         glint(ux + jx, gy - 166, 24, a * .92, '#fff7cc');
       }
     }
   }
+}
+function wkShrineDraw(f, x, y) { // 72 Biến Miếu Thổ Địa CẮM CỘT CỜ ĐUÔI KHỈ!
+  DWK2.src ||= 'art/do-ngo-khong-2.webp';
+  const sit = f.wkShrine === 2;
+  c.save();
+  // 1. Cột cờ ĐUÔI KHỈ cắm dựng sau mái miếu ngoe nguẩy khả nghi (tích Nhị Lang Thần!)
+  const wag = Math.sin(T * (sit ? .28 : .5)) * (sit ? 12 : 6);
+  const bx = x - f.face * 34, by = y - 62;
+  c.strokeStyle = INK; c.lineWidth = 9; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx - f.face * 18, by - 36, bx - f.face * 8 + wag, by - 68); c.stroke();
+  c.strokeStyle = '#c97a2b'; c.lineWidth = 5; c.stroke();
+  // Lá cờ nhỏ đỏ-vàng buộc trên chóp đuôi khỉ!
+  const tx = bx - f.face * 8 + wag, ty = by - 68;
+  c.fillStyle = '#d62828'; c.strokeStyle = INK; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(tx, ty); c.lineTo(tx - f.face * 26, ty + 7 + Math.sin(T * .4) * 3); c.lineTo(tx - f.face * 3, ty + 16); c.closePath(); c.fill(); c.stroke();
+  // 2. Ngôi Miếu Thổ Địa (lúc ngồi bẫy có nhịp thở nhún khả nghi + vòng phản đòn vàng + khói hương!)
+  const bob = sit ? Math.sin(T * .35) * 2.5 : 0;
+  if (sit) {
+    c.save(); c.strokeStyle = 'rgba(255,210,31,.75)'; c.lineWidth = 3; c.setLineDash([7, 5]);
+    c.beginPath(); c.ellipse(x, y - 48, 62 + Math.sin(T * .3) * 3, 56, 0, 0, 7); c.stroke(); c.setLineDash([]);
+    c.restore();
+  } else { // Đang rơi từ trên trời xuống -> vệt gió 2 bên mái miếu!
+    c.strokeStyle = 'rgba(255,244,185,.82)'; c.lineWidth = 3;
+    for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(x + sd * 56, y - 92); c.lineTo(x + sd * 56, y - 134); c.stroke(); }
+  }
+  dwk2(2, x, y - 56 + bob, sit ? 148 : 138, sit ? Math.sin(T * .25) * .03 : .08 * f.face, f.face, 1);
+  if (sit) {
+    // 2 làn khói hương uốn lượn bay lên trước cửa miếu
+    c.strokeStyle = 'rgba(255,255,245,.75)'; c.lineWidth = 2.5;
+    for (let i = 0; i < 2; i++) {
+      const ix = x + f.face * (14 + i * 10), iy = y - 34;
+      c.beginPath(); c.moveTo(ix, iy); c.quadraticCurveTo(ix + Math.sin(T * .2 + i) * 10, iy - 24, ix - Math.sin(T * .18 + i) * 8, iy - 48); c.stroke();
+    }
+    txt('🛕 GÕ CỬA XEM!', x, y - 132, 13, '#ffd21f');
+  }
+  c.restore();
 }
 function wkFreezeFg(f, x, y) { // TƯỢNG ĐÁ ĐỊNH THÂN PHÁP: Bệ đá bám chân + Lá bùa vàng chữ ĐỊNH + Thanh thời gian đếm ngược!
   const maxT = f.wkFreezeMax || 96, pct = Math.max(0, Math.min(1, f.wkFreeze / maxT));
@@ -2840,7 +2908,7 @@ function layer(m, cut, k) {
 const sm = { p:null, a:1 };
 function draw() { if (!w) return; if (!rb && !sm.p) return paint(); const k = w.f.map(f => [f.x, f.y]); w.f.forEach((f, i) => { if (rb) f.x += slip[i]; const q = sm.p?.[i]; if (q && sm.a < 1 && Math.abs(q[0] - k[i][0]) < 60) { f.x += (q[0] - k[i][0]) * (1 - sm.a); f.y += (q[1] - k[i][1]) * (1 - sm.a); } }); try { paint(); } finally { w.f.forEach((f, i) => { f.x = k[i][0]; f.y = k[i][1]; }); } }
 function paint() {
-  if (!w) return; const [A, B] = w.f, gy = H - Math.min(58, H * .17), lim = W / 2, m = MAPS[cfg.map], ml = MAP_LIT[m.id] || MAP_LIT.ruong; sharp(m); camx += ((A.x + B.x) / 2 - camx) * .2; const cx = Math.max(lim - 60, Math.min(STAGE + 60 - lim, camx)), ox = W / 2 - cx, sh = calm ? 0 : shake, sx = ((Math.random() - .5) * sh + (calm ? 0 : camKick.x)) | 0, sy = ((Math.random() - .5) * sh + (calm ? 0 : camKick.y)) | 0;
+  if (!w) return; const [A, B] = w.f, skyF = A.c.id === 'wukong' && A.mv === 'ultd' && A.y < -45 ? A : B.c.id === 'wukong' && B.mv === 'ultd' && B.y < -45 ? B : null; camy += ((skyF ? Math.min(115, (-skyF.y - 45) * .6) : 0) - camy) * .16; const gy = H - Math.min(58, H * .17) + (calm ? 0 : camy), lim = W / 2, m = MAPS[cfg.map], ml = MAP_LIT[m.id] || MAP_LIT.ruong; sharp(m); camx += ((A.x + B.x) / 2 - camx) * .2; const cx = Math.max(lim - 60, Math.min(STAGE + 60 - lim, camx)), ox = W / 2 - cx, sh = calm ? 0 : shake, sx = ((Math.random() - .5) * sh + (calm ? 0 : camKick.x)) | 0, sy = ((Math.random() - .5) * sh + (calm ? 0 : camKick.y)) | 0;
   c.setTransform(R, 0, 0, R, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.setTransform(R, 0, 0, R, sx * R, sy * R); c.imageSmoothingEnabled = true; const dark = w.dark > 0 || isUlt(A.mv) || isUlt(B.mv), dl = stageLight(ox, gy);
   // nền trôi chậm hơn sàn để có chiều sâu
   const hy = gy - 24, cut = Math.round(m.h * 698), k = Math.max(.8, (hy + 12) / cut), bx = W / 2 - 620 * k + (500 - cx) * .4; if (m.im.naturalWidth) { const L = layer(m, cut, k); c.drawImage(L.bg, bx, hy - cut * k, 1240 * k, (cut + 1) * k); c.save(); c.translate(bx, hy - cut * k); c.scale(k, k); ambient(m); c.restore(); c.drawImage(L.fl, ox - 120, hy, 1240, 697 - cut); }
@@ -2894,7 +2962,7 @@ function paint() {
   const order = A.mv || B.down ? [B, A] : [A, B];
   for (const f of order) { const p = pose(w, f), i = w.f.indexOf(f), o = {}; if (f.c.id === 'ech' && f.mv === 'ult') { if (f.t < 14) o.rot = Math.sin(T * 1.7) * .03; else if (f.t < 104) { o.sx = 1.16 + Math.sin(T * 1.9) * .03; o.sy = 1.16 - Math.sin(T * 1.9) * .03; } }
     if (f.c.id === 'xanh' && f.mv === 'ult' && f.t > 15 && f.t < 98) { o.sx = 1.12 + Math.sin(T) * .04; o.sy = 1.12 - Math.sin(T) * .04; }
-    if (p === 'hurt' && f.fall) o.rot = -.55 + Math.min(.4, f.vy * .05); if (p === 'crouch' && f.y === 0 && f.c.id === 'xanh') o.sy = .86;
+    if (p === 'hurt' && f.fall) o.rot = -.55 + Math.min(.4, f.vy * .05); const opp = w.f[1 - i]; if (opp.c.id === 'wukong' && opp.mv === 'ultd' && opp.wkGrab === 1) o.rot = Math.sin(T * .6) * .42 - opp.face * .65; else if (opp.c.id === 'wukong' && opp.mv === 'ultd' && opp.wkGrab === 2) o.rot = opp.face * 2.55; if (p === 'crouch' && f.y === 0 && f.c.id === 'xanh') o.sy = .86;
     if (p === 'idle' && !f.wkFreeze) o.sy = 1 + Math.sin((T + i * 40) * .1) * .008; const frzShake = !calm && f.wkFreeze > 0 && f.wkFreeze < 22 ? (T % 2 ? 2.2 : -2.2) : 0; const fatTrem = fat && i === fat.vic && fat.t < 750 ? (T % 4 < 2 ? 2.5 : -2.5) : 0; const fatLev = fat && i === fat.who && fat.t >= 330 && fat.t < 750 ? -12 - Math.sin(T * .12) * 5 : fat && i === fat.vic && fat.t >= 490 && fat.t < 750 ? -18 - Math.sin(T * .2) * 6 : 0; const jx = (w.stop && (p === 'hurt' || p === 'block') ? (T % 4 < 2 ? 2 : -2) : 0) + fatTrem + frzShake;
     o.alt = alt(i); if (f.wkFreeze > 0) o.stone = 1 - f.wkFreeze / (f.wkFreezeMax || 96) + .05; if (f.c.id === 'chill' && f.mv === 'sp' && f.t > 2 && f.t < 21) o.a = .6; if (f.c.boss) o.s = 1.28; if (f.inv > 0 && !f.mv && f.hp > 0 && T % 6 < 3) o.a = .45; if (p === 'ball') o.rot = f.x * .02 * f.face; if (p === 'spin') o.sx = Math.cos(f.t * .75) || .1; if (p === 'mad') { o.sx = 1.12 + Math.sin(T * 1.6) * .07; o.sy = 1.2 - o.sx * .1; }
     // Áp Squash & Stretch bảo toàn thể tích (sx * sy ≈ 1) + Silhouette Hit-Flash từ vfxSt
@@ -2904,7 +2972,7 @@ function paint() {
       if (st.flash > 0) { o.flash = st.flash; o.fcol = st.fcol; }
     }
     if (f.c.id === 'hong' && f.mv === 'ult') haoQuang(f, f.x + ox, gy);
-    if (f.c.id === 'ca' && f.mv === 'ult') xoay(f, f.x + ox, gy, o); else if (f.c.id === 'vang' && f.mv === 'ult' && f.t >= 12) xeTai(f, f.x + ox, gy, o); else if (f.c.id === 'hcm' && f.mv === 'ultd' && f.t >= 14) tauCuuNuoc(f, f.x + ox, gy, o); else if (f.c.id === 'mao' && f.mv === 'ultd' && f.t >= 14) maoBoiTruongGiang(f, f.x + ox, gy, o); else if (f.c.id === 'qin' && f.mv === 'ultd' && f.t >= 14) qinChariotFg(f, f.x + ox, gy, o); else if (f.c.id === 'khongminh' && !fat && ((f.mv === 'ultd' && f.t >= 14) || f.sh > 0 || f.dash !== 0 || f.mv === 'sj' || p === 'win')) kmXeFg(f, f.x + ox + jx, gy, o, (f.mv === 'ultd' && f.t >= 14) || f.sh > 0); else if (f.c.id === 'wukong' && f.wkShrine) { DWK2.src ||= 'art/do-ngo-khong-2.webp'; dwk2(2, f.x + ox + jx, gy + f.y - 54, 134, Math.sin(T * .6) * .06, f.face, 1); } else spr(c, f.c.id, frame(f.c.id, fat && i === fat.who ? (fat.t >= 810 ? 'win' : 'ult') : fat && i === fat.vic && fat.t < (fat.id === 'qin' || fat.id === 'wukong' ? 810 : 750) ? 'hurt' : p, f.wkFreeze > 0 ? 0 : T + i * 20, f.wkFreeze > 0 ? 0 : f.walk), f.x + ox + jx, gy + 5 + f.y + fatLev, f.face, o);
+    if (f.c.id === 'ca' && f.mv === 'ult') xoay(f, f.x + ox, gy, o); else if (f.c.id === 'vang' && f.mv === 'ult' && f.t >= 12) xeTai(f, f.x + ox, gy, o); else if (f.c.id === 'hcm' && f.mv === 'ultd' && f.t >= 14) tauCuuNuoc(f, f.x + ox, gy, o); else if (f.c.id === 'mao' && f.mv === 'ultd' && f.t >= 14) maoBoiTruongGiang(f, f.x + ox, gy, o); else if (f.c.id === 'qin' && f.mv === 'ultd' && f.t >= 14) qinChariotFg(f, f.x + ox, gy, o); else if (f.c.id === 'khongminh' && !fat && ((f.mv === 'ultd' && f.t >= 14) || f.sh > 0 || f.dash !== 0 || f.mv === 'sj' || p === 'win')) kmXeFg(f, f.x + ox + jx, gy, o, (f.mv === 'ultd' && f.t >= 14) || f.sh > 0); else if (f.c.id === 'wukong' && (f.wkShrine === 1 || f.wkShrine === 2)) wkShrineDraw(f, f.x + ox + jx, gy + f.y); else spr(c, f.c.id, frame(f.c.id, fat && i === fat.who ? (fat.t >= 810 ? 'win' : 'ult') : fat && i === fat.vic && fat.t < (fat.id === 'qin' || fat.id === 'wukong' ? 810 : 750) ? 'hurt' : p, f.wkFreeze > 0 ? 0 : T + i * 20, f.wkFreeze > 0 ? 0 : f.walk), f.x + ox + jx, gy + 5 + f.y + fatLev, f.face, o);
     if (f.up && f.stun) dbt(1, f.x + ox - f.face * 12 + jx, gy + 5 + f.y - 112 + Math.sin(T * .5) * 2, 92, -f.face * .16 + Math.sin(T * .4) * .05); // thùng úp trên đầu
     if (f.c.id === 'tu' && f.mv === 'ult') uaTroi(f, f.x + ox, gy + 5 + f.y);
     if (f.c.id === 'ngua' && f.mv === 'ult') { const k = f === w.f[0] ? 0 : 1; suy(f, k, f.x + ox, gy + 5 + f.y, { x:w.f[1 - k].x + ox, ox }); } if (f.c.id === 'ngua' && f.mv === 'sp') hatToc(f, f.x + ox, gy + 5 + f.y);

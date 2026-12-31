@@ -52,7 +52,7 @@
   };
 
   const SPA_INFO = {
-    wukong: { name:'72 Biến: Miếu Thổ Địa (Đuôi Khỉ!)', dmg:'9.2 (13.5 Phá Định)', rng:'Nảy đất · +1 Tiên Lực', frm:'9/30f', note:'Biến thành cái Miếu Thổ Địa có đuôi khỉ rơi sầm đập nảy đất (Ground Bounce) +1 Tiên Lực! Đập trúng địch đang ĐỊNH THÂN sẽ nổ sóng vàng chí mạng & cho K nhảy theo!' },
+    wukong: { name:'72 Biến: Miếu Thổ Địa (Cắm Cột Cờ!)', dmg:'9.2 / 13 Phản Bẫy (13.5 Phá Đá)', rng:'Đập đất + Bẫy Phản Đòn · +1 Tiên Lực', frm:'8/74f', note:'Biến thành Miếu Thổ Địa cắm cột cờ ĐUÔI KHỈ rơi sầm đập đất (Phá Tượng Đá x1.5) rồi NGỒI GIẢ VỜ LÀM MIẾU THẬT dụ địch gõ cửa! Địch đánh vào miếu -> BÙM! Ngộ Không xổ ra táng hất tung +6 HP +16% Nộ +1 Tiên Lực! (Bấm J/U/K để chủ động bật ra sớm!)' },
     mao:    { name:'Phóng Vệ Tinh +99999% KPI', dmg:'8.5', rng:'Tên lửa chéo · Nảy đất', frm:'8/24f', note:'Phóng tên lửa lúa chỉ tiêu ảo rơi chéo xuống, đập nảy đất cực an toàn.' },
     jesus:  { name:'Hóa 5 Bánh Mì 2 Cá', dmg:'10.4 (4 món)', rng:'Mưa Buffet · Nảy đất', frm:'6/9/12/15 · 24f', note:'Lơ lửng phát quà bánh mì & cá nướng rơi chéo rải thảm, miếng cuối đập nảy đất (Ground Bounce)!' },
     hcm:    { name:'Mưa Cánh Sen Vàng', dmg:'10.9 (3 bông)', rng:'3 bông chéo · Nảy đất', frm:'7/10/13 · 24f', note:'Lơ lửng thả 3 bông sen vàng liên tiếp, bông cuối đập nảy đất (Ground Bounce)!' },
@@ -311,7 +311,7 @@
       : id === 'qin'
       ? { dmg:'~40 (ủi sàn)', rng:'Đổi nền Địa Cung Thủy Ngân', note:'Đánh chìm sân đấu xuống Lăng Mộ Ngầm có Sông Thủy Ngân bạc chảy cuồn cuộn dưới sàn, lái Chiến Xa Đồng + Binh Mã Dũng kẹp nát địch!' }
       : id === 'wukong'
-      ? { dmg:'~39 (+4 DMG khi MAX Hỏa Nhãn)', rng:'Bay trời Cân Đẩu Vân -> Rớt đất + Ngũ Hành Sơn', note:'Cưỡi Cân Đẩu Vân BAY VỌT LÊN TRỜI 108.000 dặm (bất tử không bị phá chiêu dưới đất!) -> lao rớt sầm xuống mặt đất húc địch -> gọi Ngũ Hành Sơn giáng trời đè bẹp kèm bùa "ÚM MA NI BÁT MÊ HỒNG!"' }
+      ? { dmg:'~38 (+6 DMG khi MAX Hỏa Nhãn)', rng:'Cân Đẩu Vân Vác Trời -> Quăng Cắm Đất -> Ngũ Hành Sơn', note:'Cưỡi Cân Đẩu Vân lướt mượt tóm cổ VÁC ĐỐI THỦ BAY VÚT LÊN TẦNG MÂY 108.000 dặm -> xoay vòng QUĂNG CẮM ĐẦU XUỐNG ĐẤT đập vỡ sàn -> thả Ngũ Hành Sơn đè nắp kèm bùa "ÚM MA NI BÁT MÊ HỒNG!"' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
 
     const dmText = `Hệ số DMG x${(ch.dm || 1).toFixed(2)}`;
