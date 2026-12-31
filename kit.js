@@ -33,7 +33,7 @@
 
   const SPU_INFO = {
     wukong: { name:'Định Thân Pháp ("ĐỊNH!")', dmg:'3.5 · Xuyên Đỡ · Tượng Đá 1.6s (2.2s MAX)', rng:'360–420px · CD 5s', frm:'7–14/26f', note:'Giơ tay hét "ĐỊNH!" phóng sóng phù chú XUYÊN ĐỠ hóa đối thủ thành TƯỢNG ĐÁ bất động nguyên tư thế (kể cả giữa trời)! Lúc đó ung dung ăn Đào Tiên (S+U), đập Miếu Thổ Địa (Air U) hoặc vung Gậy Phá Tượng x1.5 (địch chỉ có thể bấm O Nổ Tách để thoát!). Đang CD tự đổi Cân Đẩu Vân Phi Kích!' },
-    mao:    { name:'Gõ Xoong Đuổi Chim Sẻ → Bão Châu Chấu', dmg:'13.2 (X2 khi thấp máu)', rng:'112–136px + 1→2 Đợt Châu Chấu', frm:'7/14 + 16/22f', note:'Gõ xoong đồng KENG KENG hất tung + Chim Sẻ bay loạn + Châu Chấu cắn bồi. Ưu đãi thấp máu hơn: tầm rộng hơn & gọi liền 2 đợt Bão Châu Chấu liên hoàn!' },
+    mao:    { name:'Gõ Chiêng Rơi Chim Sẻ → Bầy Châu Chấu Toàn Màn', dmg:'Chiêng + Chim Sẻ rơi + Bão Châu Chấu (X2 thấp máu)', rng:'Toàn màn hình (1→2 đợt)', frm:'7/14 + 8–16f + 17/23f', note:'Gõ chiêng đồng KENG KENG làm đàn Chim Sẻ choáng rớt từ trên trời xuống gây sát thương thật -> mất thiên địch nên cả Bầy Châu Chấu lao quét XUYÊN TOÀN MÀN HÌNH! Thấp máu hơn (X2): rơi 5 Chim Sẻ + 2 đợt Bão Châu Chấu!' },
     jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ ăn sét trời kèm câu "MÀY THÌ BIẾT CÁI CHÚA GÌ?!" + Chúa hồi +8 HP & +20% Nộ!' },
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
     khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (20 nổ · x1→x5)', rng:'Hất tung cao + Chậm 3.5s', frm:'18/38f · Chậm', note:'Lưu MÃI trên sân! Địch chạm hoặc Quạt thổi sẽ PHÁT NỔ NGAY (20 DMG, HẤT TUNG CỰC CAO + LÀM CHẬM 3.5s), cộng dồn x1→x5 khi Quạt kích nổ nhiều đồ!' },
@@ -129,7 +129,7 @@
           name: 'Trừ Tứ Hại → Không Chiến Tên Lửa KPI Nảy Đất',
           tag: '6–9 HIT · X2 Khi Thấp Máu',
           keys: ['W/↑+U', 'K', 'Không+U'],
-          note: 'Gõ Xoong hất tung kèm Bão Châu Chấu -> K nhảy theo phóng Tên Lửa Bông Lúa KPI đập nảy sàn!',
+          note: 'Gõ Chiêng làm Chim Sẻ rớt trúng đầu + Bầy Châu Chấu quét toàn màn -> K nhảy theo phóng Tên Lửa Bông Lúa KPI đập nảy sàn!',
           seq: [[2, { u:1, s:1 }], [16, {}], [2, { k:1, F:1 }], [8, { F:1 }], [2, { s:1 }], [22, {}]],
         },
         {

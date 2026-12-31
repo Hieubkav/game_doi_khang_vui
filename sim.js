@@ -597,23 +597,33 @@ function act(w, A, D, e) {
         if (!A.did && dx > 16 && dx < 134 && D.y > -58) A.did = land(w, A, D, { dmg:1.5, stun:14, kb:1.8, sp:1, hy:-46 });
       }
       if (t === 19) A.vx = -A.face * 2.6;
-    } else if (mao) { // W+U Mao Trạch Đông: Gõ Xoong Đuổi Chim Sẻ (Trừ Tứ Hại 1958) -> Bão Châu Chấu! (Ưu đãi thấp máu hơn: tầm rộng hơn + 2 đợt bão châu chấu liên hoàn!)
+    } else if (mao) { // W+U Mao Trạch Đông: Gõ Chiêng Đuổi Chim Sẻ (Trừ Tứ Hại 1958) -> Chim Sẻ choáng rơi lả tả gây dame -> Báo ứng Bầy Châu Chấu quét TOÀN MÀN HÌNH!
       const low = maoLow(A, D);
-      if (t === 5) { A.vy = -8.4; A.y = -1; A.vx = A.face * 4.4; ev(w, 'mao_pan', { x:A.x, y:A.y - 68, low, who:idx(w, A) }); }
+      if (t === 5) { A.vy = -8.4; A.y = -1; A.vx = A.face * 4.4; ev(w, 'mao_pan', { x:A.x, y:A.y - 68, face:A.face, low, first:1, who:idx(w, A) }); }
       if (t > 5) A.vx *= .93;
       if ((t === 7 || t === 14) && dx > -24 && dx < (low ? 136 : 112) && Math.abs((A.y - 54) - (D.y - 54)) < 82) {
-        if (t === 14) ev(w, 'mao_pan', { x:A.x, y:A.y - 74, low, who:idx(w, A) });
-        const z = land(w, A, D, { dmg:3.4, stun:24, kb:1.6, lift:t === 14 ? 8.6 : 6.2, big:t === 14, sp:1, hy:-72 });
+        if (t === 14) ev(w, 'mao_pan', { x:A.x, y:A.y - 74, face:A.face, low, who:idx(w, A) });
+        const z = land(w, A, D, { dmg:3.2, stun:24, kb:1.6, lift:t === 14 ? 8.2 : 6.0, big:t === 14, sp:1, hy:-72 });
         if (z) A.did = z;
       }
-      if (t === 12) w.pr.push({ k:'chimse', o:A, x:A.x + A.face * 34, y:A.y - 78, vx:A.face * 8.6, vy:-1.8, g:.04, r:15, life:58, m:{ dmg:2.2, stun:22, kb:1.8, lift:4, sp:1 } });
-      if (t === (low ? 16 : 19)) {
-        ev(w, 'mao_locust', { x:A.x + A.face * 42, y:A.y - 68, low, who:idx(w, A) });
-        w.pr.push({ k:'chauchau', o:A, x:A.x + A.face * 30, y:A.y - 54, vx:A.face * 7.2, vy:0, g:0, r:21, life:82, m:{ dmg:4.2, stun:26, kb:3.2, lift:5.8, big:1, sp:1 } });
+      // Chim sẻ bị tiếng chiêng làm choáng rớt từ trên trời xuống — rơi trúng đầu đối thủ gây sát thương thật!
+      const spTicks = low ? [8, 10, 12, 14, 16] : [9, 12, 15];
+      const si = spTicks.indexOf(t);
+      if (si >= 0) {
+        const reach = low ? (64 + si * 66) : (78 + si * 88);
+        const sx = Math.max(46, Math.min(STAGE - 46, A.x + A.face * reach));
+        w.pr.push({ k:'chimse', o:A, x:sx, y:-228 - (si % 2) * 26, vx:A.face * (1.2 + (si % 3) * .45), vy:2.6 + (si % 2) * .6, g:.26, r:20, life:56, n:si, m:{ dmg:2.6, stun:22, kb:1.4, lift:4.6, sp:1 } });
       }
-      if (low && t === 22) { // Ưu đãi thấp máu: gọi thêm đợt Bão Châu Chấu thứ 2 ở tầng cao hơn!
-        ev(w, 'mao_locust', { x:A.x + A.face * 42, y:A.y - 84, low:1, wave2:1, who:idx(w, A) });
-        w.pr.push({ k:'chauchau', o:A, x:A.x + A.face * 26, y:A.y - 84, vx:A.face * 8.0, vy:.25, g:0, r:21, life:84, m:{ dmg:3.6, stun:24, kb:2.6, lift:4.8, big:1, sp:1 } });
+      // Báo ứng: mất chim sẻ thiên địch -> Bầy Châu Chấu lao từ rìa sau lưng Mao quét XUYÊN TOÀN MÀN HÌNH!
+      if (t === (low ? 17 : 19)) {
+        ev(w, 'mao_locust', { x:A.x, y:A.y - 68, face:A.face, low, who:idx(w, A) });
+        const sx = Math.max(-160, Math.min(STAGE + 160, A.x - A.face * 150));
+        w.pr.push({ k:'chauchau', o:A, x:sx, y:-62, vx:A.face * 11.4, vy:0, g:0, r:36, life:148, n:0, m:{ dmg:4.4, stun:26, kb:3.2, lift:5.6, big:1, sp:1 } });
+      }
+      if (low && t === 23) { // Ưu đãi thấp máu (X2): Bão Châu Chấu đợt 2 tầng cao quét tiếp toàn màn hình!
+        ev(w, 'mao_locust', { x:A.x, y:A.y - 96, face:A.face, low:1, wave2:1, who:idx(w, A) });
+        const sx = Math.max(-160, Math.min(STAGE + 160, A.x - A.face * 170));
+        w.pr.push({ k:'chauchau', o:A, x:sx, y:-106, vx:A.face * 12.2, vy:0, g:0, r:34, life:144, n:1, m:{ dmg:3.6, stun:24, kb:2.8, lift:4.8, big:1, sp:1 } });
       }
     } else if (js) { // Chìa Má Bên Kia: khung 3..18 đưa má ra hứng đòn -> sét trời đánh thẳng kẻ ra tay! Không ai đánh thì khung 19 nhảy hất tung nối không chiến!
       if (t === 2) ev(w, 'jesus_cheek', { x:A.x, y:A.y - 96, face:A.face });
@@ -1849,6 +1859,7 @@ function step(w, i0, i1) {
       }
       continue;
     }
+    if (p.k === 'chimse' && p.y > -10) { p.life = 0; ev(w, 'mao_sparrow_drop', { x:p.x, face:Math.sign(p.vx) || 1 }); continue; }
     if ((p.k === 'brick' || p.k === 'tien' || p.k === 'gao' || p.k === 'thung' || p.k === 'hoi' || p.k === 'gay_roi' || p.k === 'wk_peach' || p.k === 'wk_eye' || p.k === 'sach_roi' || p.k === 'tg_roi' || p.k === 'sen_roi' || p.k === 'kpi_roi' || p.k === 'nuocruou' || p.k === 'banhmi' || p.k === 'canuong' || p.k === 'qmerc' || p.k === 'qsword') && p.y > -8) { p.life = 0; ev(w, 'crack', { x:p.x, k:p.k }); continue; }
     if (!p.did && Math.abs(D.x - p.x) < p.r + 24 && p.y + p.r > D.y - bodyH(D) && p.y - p.r < D.y) {
       const wasFrz = p.k === 'wk_peach' && D.wkFreeze > 0;
@@ -1871,12 +1882,13 @@ function step(w, i0, i1) {
           if (p.low && p.n === 0 && p.o.hp > 0) { heal = Math.min(10, Math.round(p.o.c.hp - p.o.hp)); if (heal > 0) p.o.hp = Math.min(p.o.c.hp, p.o.hp + heal); }
           ev(w, 'mao_share', { x:D.x, y:D.y - 84, amt:Math.round(steal), heal });
         }
+        if (r === 1 && p.k === 'chimse') ev(w, 'mao_sparrow_bonk', { x:D.x, y:D.y - 84, face:Math.sign(p.vx) || 1 });
         if (r === 1 && p.k === 'thung' && D.hp > 0) { D.up = 1; ev(w, 'up', { x:D.x }); }
-        if (p.k !== 'man' && p.k !== 'dep' && p.k !== 'km_spread') p.life = 0;
+        if (p.k !== 'man' && p.k !== 'dep' && p.k !== 'km_spread' && p.k !== 'chauchau') p.life = 0;
       }
     }
   }
-  const sh = w.pr.filter(p => !MUA(p) && p.k !== 'km_spread' && p.life > 0); // hai chiêu chạm nhau thì triệt tiêu
+  const sh = w.pr.filter(p => !MUA(p) && p.k !== 'km_spread' && p.k !== 'chauchau' && p.life > 0); // hai chiêu chạm nhau thì triệt tiêu
   if (sh.length > 1 && sh[0].o !== sh[1].o && Math.abs(sh[0].x - sh[1].x) < 26 && Math.abs(sh[0].y - sh[1].y) < 40) { sh[0].life = sh[1].life = 0; ev(w, 'block', { x:sh[0].x, y:sh[0].y }); }
   w.pr = w.pr.filter(p => p.life > 0 && p.x > -260 && p.x < STAGE + 260);
   // Cập nhật đồ trận địa lưu vĩnh viễn trên sân (Cỏ Khô Dầu Lửa, Bụi Phục Binh, Đèn Trời Khổng Minh)!
