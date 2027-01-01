@@ -268,6 +268,12 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
     ev(w, 'ult_armor_hit', { x:D.x - dir * 14, y:Math.min(D.y - 30, o.y ?? A.y + (m.hy || -70)), who:idx(w, D) });
     return 1;
   }
+  if (m.noStun && D.hp > 0) {
+    // Đòn không gây choáng (như Gậy Như Ý gõ toàn màn): trừ đủ sát thương lớn nhưng không khóa stun/không hất tung đối thủ để giữ cân bằng!
+    w.stop = m.big ? 6 : 4;
+    ev(w, 'hit', { x:D.x - dir * 16, y:Math.min(D.y - 30, o.y ?? A.y + (m.hy || -70)), big:!!m.big || dmg > 8, who:idx(w, D), combo:D.combo, counter, broken, ult:!!o.ult });
+    return 1;
+  }
   D.up = 0; D.mv = null; D.ultArm = 0; D.dash = 0; D.sh = 0; D.gd = 0; D.stun = o.ult ? Math.max(m.stun, 46) : m.stun; D.vx = dir * m.kb;
   if (m.slam && (D.y < -10 || D.fall) && D.hp > 0) {
     D.fall = true; D.vy = 11.5; D.vx = dir * 2.2; if (!D.bounced) D.bounce = 1;
@@ -932,7 +938,7 @@ function act(w, A, D, e) {
       if (!A.did && t >= 10 && t <= 20 && dx > -14 && dx < reach && -68 > D.y - bodyH(D) - 46 && -68 < D.y + 28) {
         const wasFrz = D.wkFreeze > 0;
         if (wasFrz) D.wkFreeze = 0;
-        A.did = land(w, A, D, { dmg:wasFrz ? 13.5 : (eye ? 10.5 : 9), stun:wasFrz ? 32 : 26, kb:wasFrz ? 8.2 : 5.2, lift:wasFrz ? 7.8 : 5.4, big:1, sp:1, hy:-68 });
+        A.did = land(w, A, D, { dmg:wasFrz ? 20.25 : (eye ? 15.75 : 13.5), stun:0, kb:0, noStun:1, big:1, sp:1, hy:-68 });
         if (wasFrz && A.did === 1) {
           ev(w, 'wukong_shatter', { x:D.x, y:D.y - 68, who:idx(w, A) });
           addWkQi(w, A, 1);

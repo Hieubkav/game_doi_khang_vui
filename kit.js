@@ -23,7 +23,7 @@
     ham:    { dmg:'11 (5 hạt)', rng:'Liên thanh · CD 1.7s', frm:'13–29/34f', note:'Phun 5 hạt hướng dương liên thanh, sau đó nhét lại vô má (100f hồi chiêu).' },
     ngua:   { dmg:'8.5', rng:'126px · Quét đạn', frm:'10–15/34f', note:'Hất tóc quét rớt mọi đạn thường đang bay tới + đẩy lùi mạnh.' },
     tu:     { dmg:'7.5', rng:'Úp thùng choáng 38f', frm:'14/34f', note:'Quăng thùng giấy, trúng sẽ úp lên đầu gây choáng siêu lâu (38f) dễ nối combo!' },
-    wukong: { dmg:'9 (x1.5 Phá Định)', rng:'Vung gậy toàn màn 590px!', frm:'9–20/34f', note:'Phóng vung Gậy Như Ý TO TOÀN MÀN HÌNH phá sạch đạn! Trúng địch đang ĐỊNH THÂN -> PHÁ ĐỊNH CHÍ MẠNG x1.5 +1 Tiên Lực! Tầng 2+ gọi Phân Thân; MAX Hỏa Nhãn bắn thêm 2 tia lửa mắt vàng!' },
+    wukong: { dmg:'13.5 (x1.5 · 20.25 Phá Định · Không Choáng)', rng:'Vung gậy toàn màn 590px!', frm:'10–20/34f', note:'Phóng vung Gậy Như Ý TO TOÀN MÀN HÌNH phá sạch đạn, sát thương cực nặng x1.5 nhưng KHÔNG làm choáng đối thủ để giữ cân bằng! Đập địch đang ĐỊNH THÂN -> PHÁ ĐỊNH CHÍ MẠNG +1 Tiên Lực! Tầng 2+ gọi Phân Thân; MAX Hỏa Nhãn bắn thêm 2 tia lửa mắt vàng!' },
     mao:    { dmg:'7.6 (X2 khi thấp máu)', rng:'Tầm xa · Hút Nộ/HP · Nổ Lò', frm:'11/34f', note:'Ném Bát Cơm Sắt hút 12% Nộ (bắn trúng Lò Thép S+U sẽ KÍCH NỔ GANG NÓNG + ĐỐT!). Ưu đãi thấp máu hơn: ném ĐÚP 2 bát, hút 18% Nộ + hồi +10 HP!' },
     jesus:  { dmg:'8 + XỈN 2.5s', rng:'Nước → Rượu Vang', frm:'11/34f', note:'Ném ly nước lọc giữa đường hóa chai rượu vang đỏ: trúng địch làm XỈN (đảo ngược phím A↔D suốt 2.5 giây)!' },
     hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
