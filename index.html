@@ -586,8 +586,8 @@ const FATALITIES = { jesus: 'Lễ Rửa Tội & Tiễn Lên Thiên Đường', k
 const mePick = () => { const k = store.get('me', 0) | 0; return k >= 0 && k < CHARS.length ? k : 0; }; // meme chọn lần trước
 let cfg = { kind:'bot', side:0, c:[mePick(), mePick() ? 0 : 1], m:store.get('map', 0) % 5 | 0, map:0, names:['', ''] };
 const edge = [{}, {}], inp = [{}, {}], lat = [{}, {}], amb = [];
-const QUOTE = [['Mệt rồi đó, lần sau đừng rủ.', 'Gạch nhà còn cả đống, đánh tiếp không?', 'Khóc miếng thôi mà cũng thắng.'], ['Xin chào. Xin vĩnh biệt.', 'Cả làng gửi lời hỏi thăm nha.', 'Mặt vẫn tươi, đánh tiếp đê.'], ['Chói quá mở mắt không nổi hả?', 'Đấm nữa đi, mặt dày chấp hết.', 'Hả? Xong rồi đó hả?'], ['Bảy cú vào mỏ, đếm đủ chưa?', 'Về tập né đi rồi ra đây.', 'Mèo cam không đùa đâu nha.'], ['Chạy đâu cho thoát bàn tay này.', 'Cá tươi mới vớt, ăn ngon không?', 'Quay xong chóng mặt ghê á.'], ['Thôi xin đấy, tầm này ai đánh lại.', 'Tiền đè hơi nặng, thông cảm nha.', 'Từ chối nhận kèo thua.'], ['Ú chứ không có yếu đâu nha.', 'Làm miếng bánh cá cho đỡ quê.', 'Lăn xong mệt quá, nghỉ ăn cơm.'], ['YAHAAA! Chạy đâu cho thoát!', 'Xe tải mất phanh, không chịu trách nhiệm.', 'Unaaa! Làm kèo nữa đi!'], ['Ừ. Thắng rồi đó.', 'Mới chỉ tay sương sương thôi mà.', 'Đứng im nhìn hào quang nè.'], ['Gâu. Đứt phanh rồi né ra!', 'Nhìn hai hướng vẫn cắn trúng nha.', 'Mới đớp nhẹ một cái thôi á.'], ['Vả phát cho tỉnh ngủ.', 'Đánh thế này chán chả buồn khịa.', 'Còn mặt bên kia, đưa đây vả nốt.'], ['Dao bén ghê, thử miếng nữa không?', 'Chém gió thôi mà cũng xỉu.', 'Quạc. Ai kế tiếp?'], ['Áo rách chứ tay không rách.', 'Cho xin 5 nghìn đi xe ôm về.', 'Giả nghèo thôi, nhà mặt phố.'], ['Ủa đánh thật hả?', 'Cay không? Cay thì đánh tiếp.', 'LOL.'], ['Khóc xong vẫn thắng nha.', 'Nãy đấm mấy cái, đếm kịp không?', 'REEEEEEE!'], ['Ờ. Thắng hả?', 'Có gì đâu mà căng.', 'Thôi kệ đi.'], ['Peace!', 'Chụp tấm kỷ niệm nha.', 'Đi đây, bai.'], ['Anh đợi em từ nãy giờ.', 'Thôi, em về đi.', 'Tường còn hiểu anh hơn.'], ['Ủa rồi thắng hả?', 'Ủa sao nằm đó?', 'Trả cái thùng đây.'], ['Lão Tôn mới gõ nhẹ một gậy thôi đó nha.', 'Cân Đẩu Vân bay một vòng quay lại vẫn chưa thấy dậy.', 'Gọi cả Thiên Đình xuống đây đánh luôn một thể!'], ['Ánh mặt trời đỏ chói quá mở mắt không nổi hả?', 'Đọc kỹ Sách Đỏ rồi vô làm kèo lại nha.', 'Thiên thượng thái dương hồng, thắng nhẹ kèo này!'], ['Mày thì biết cái Chúa gì?! Tha thứ hết nha, làm kèo mới đê!', 'Đứng dưới hào quang thiên đường thấy sáng mắt chưa con?', 'Amen. Hiệp này con thắng nhẹ, về rửa tội đi nha!'], ['Không có gì quý hơn độc lập, tự do!', 'Đồng bào nghe tôi nói có rõ không? Hiệp này thắng đẹp nha!', 'Khiêm tốn, thật thà, dũng cảm — làm thêm ván nữa nào!'], ['Mưu sự tại nhân, thành sự tại thiên — tất cả đã nằm trong tính toán của Khổng Minh!', 'Ta chưa từng thấy kẻ nào mặt dày vô sỉ đến thế! Về đọc lại binh pháp đi!', 'Chỉ cần một chiếc quạt lông ngỗng, mười vạn đại quân cũng hóa tro tàn!'], ['Thiên hạ này làm gì có ai giết nổi Trẫm! Ha ha ha ha!', 'Sáu nước đó bắt buộc phải dẹp tiệm hết! Vạn tuế!', 'Đang lên đồ chuẩn bị đập Hàm Đan, ngày mai kinh đô là của Trẫm!'], ['Nhà thờ tổ xong rồi, tới công chuyện với mấy đứa liền!', 'Một mình tao chấp hết! Đừng thấy hiền mà ăn hiếp nha!', 'Cảm ơn anh Tài lúc nào cũng đứng sau hỗ trợ em!']];
-const LOSE_QUOTE = { khongminh: ['Trời không độ nhà Hán… Nhà Hán không cứu được nữa rồi…', 'Bảy ngọn đèn sao đã tắt… Mệnh trời khó cãi…', 'Bắc phạt chưa thành mà thân đã mỏi… Thẹn với Tiên Đế quá…', 'Cúc cung tận tụy, đến chết mới thôi…'], qin: ['Thuốc trường sinh của Trẫm đâu?! Từ Phúc đâu rồi?!', 'Không, tuyệt đối không! Thiên hạ là của Trẫm mà…', 'Cả đám các ngươi không một mống nào thèm nhào ra cản hắn hết!'], wukong: ['Ối giời ơi! Sư phụ ơi cứu con với!', 'Bát Giới đâu rồi?! Đưa cây cào qua đây cho lão Tôn!', 'Đừng niệm chú Kim Cô nữa đau đầu quá!!'], hoailinh: ['Chưa kịp xây xong nhà thờ tổ mà đã thua rồi trời ơi!', 'Thôi chạy trước nha bà con, mai mốt quay lại diễn tiếp!'] };
+const QUOTE = [['Mệt rồi đó, lần sau đừng rủ.', 'Gạch nhà còn cả đống, đánh tiếp không?', 'Khóc miếng thôi mà cũng thắng.'], ['Xin chào. Xin vĩnh biệt.', 'Cả làng gửi lời hỏi thăm nha.', 'Mặt vẫn tươi, đánh tiếp đê.'], ['Chói quá mở mắt không nổi hả?', 'Đấm nữa đi, mặt dày chấp hết.', 'Hả? Xong rồi đó hả?'], ['Bảy cú vào mỏ, đếm đủ chưa?', 'Về tập né đi rồi ra đây.', 'Mèo cam không đùa đâu nha.'], ['Chạy đâu cho thoát bàn tay này.', 'Cá tươi mới vớt, ăn ngon không?', 'Quay xong chóng mặt ghê á.'], ['Thôi xin đấy, tầm này ai đánh lại.', 'Tiền đè hơi nặng, thông cảm nha.', 'Từ chối nhận kèo thua.'], ['Ú chứ không có yếu đâu nha.', 'Làm miếng bánh cá cho đỡ quê.', 'Lăn xong mệt quá, nghỉ ăn cơm.'], ['YAHAAA! Chạy đâu cho thoát!', 'Xe tải mất phanh, không chịu trách nhiệm.', 'Unaaa! Làm kèo nữa đi!'], ['Ừ. Thắng rồi đó.', 'Mới chỉ tay sương sương thôi mà.', 'Đứng im nhìn hào quang nè.'], ['Gâu. Đứt phanh rồi né ra!', 'Nhìn hai hướng vẫn cắn trúng nha.', 'Mới đớp nhẹ một cái thôi á.'], ['Vả phát cho tỉnh ngủ.', 'Đánh thế này chán chả buồn khịa.', 'Còn mặt bên kia, đưa đây vả nốt.'], ['Dao bén ghê, thử miếng nữa không?', 'Chém gió thôi mà cũng xỉu.', 'Quạc. Ai kế tiếp?'], ['Áo rách chứ tay không rách.', 'Cho xin 5 nghìn đi xe ôm về.', 'Giả nghèo thôi, nhà mặt phố.'], ['Ủa đánh thật hả?', 'Cay không? Cay thì đánh tiếp.', 'LOL.'], ['Khóc xong vẫn thắng nha.', 'Nãy đấm mấy cái, đếm kịp không?', 'REEEEEEE!'], ['Ờ. Thắng hả?', 'Có gì đâu mà căng.', 'Thôi kệ đi.'], ['Peace!', 'Chụp tấm kỷ niệm nha.', 'Đi đây, bai.'], ['Anh đợi em từ nãy giờ.', 'Thôi, em về đi.', 'Tường còn hiểu anh hơn.'], ['Ủa rồi thắng hả?', 'Ủa sao nằm đó?', 'Trả cái thùng đây.'], ['Lão Tôn mới gõ nhẹ một gậy thôi đó nha.', 'Cân Đẩu Vân bay một vòng quay lại vẫn chưa thấy dậy.', 'Gọi cả Thiên Đình xuống đây đánh luôn một thể!'], ['Ánh mặt trời đỏ chói quá mở mắt không nổi hả?', 'Đọc kỹ Sách Đỏ rồi vô làm kèo lại nha.', 'Thiên thượng thái dương hồng, thắng nhẹ kèo này!'], ['Mày thì biết cái Chúa gì?! Tha thứ hết nha, làm kèo mới đê!', 'Đứng dưới hào quang thiên đường thấy sáng mắt chưa con?', 'Amen. Hiệp này con thắng nhẹ, về rửa tội đi nha!'], ['Không có gì quý hơn độc lập, tự do!', 'Đồng bào nghe tôi nói có rõ không? Hiệp này thắng đẹp nha!', 'Khiêm tốn, thật thà, dũng cảm — làm thêm ván nữa nào!'], ['Mưu sự tại nhân, thành sự tại thiên — tất cả đã nằm trong tính toán của Khổng Minh!', 'Ta chưa từng thấy kẻ nào mặt dày vô sỉ đến thế! Về đọc lại binh pháp đi!', 'Chỉ cần một chiếc quạt lông ngỗng, mười vạn đại quân cũng hóa tro tàn!'], ['Thiên hạ này làm gì có ai giết nổi Trẫm! Ha ha ha ha!', 'Sáu nước đó bắt buộc phải dẹp tiệm hết! Vạn tuế!', 'Đang lên đồ chuẩn bị đập Hàm Đan, ngày mai kinh đô là của Trẫm!'], ['Nhà thờ tổ xong rồi, tới công chuyện với mấy đứa liền!', 'Tao là Linh xe ôm, một mình tao chấp hết!', 'Cảm ơn anh Tài lúc nào cũng đứng sau hỗ trợ em!']];
+const LOSE_QUOTE = { khongminh: ['Trời không độ nhà Hán… Nhà Hán không cứu được nữa rồi…', 'Bảy ngọn đèn sao đã tắt… Mệnh trời khó cãi…', 'Bắc phạt chưa thành mà thân đã mỏi… Thẹn với Tiên Đế quá…', 'Cúc cung tận tụy, đến chết mới thôi…'], qin: ['Thuốc trường sinh của Trẫm đâu?! Từ Phúc đâu rồi?!', 'Không, tuyệt đối không! Thiên hạ là của Trẫm mà…', 'Cả đám các ngươi không một mống nào thèm nhào ra cản hắn hết!'], wukong: ['Ối giời ơi! Sư phụ ơi cứu con với!', 'Bát Giới đâu rồi?! Đưa cây cào qua đây cho lão Tôn!', 'Đừng niệm chú Kim Cô nữa đau đầu quá!!'], hoailinh: ['Không má, tao không quýnh mày, tao con mày đó!', 'Chưa kịp xây xong nhà thờ tổ mà đã thua rồi trời ơi!'] };
 const LIST = [
   ['Di chuyển & Chọn hướng chiêu (W/↑ KHÔNG nhảy nữa!)', ['W/↑', 'A/←', 'S/↓', 'D/→']],
   ['Nhảy & Nhảy Đôi (Double Jump — bấm 2 lần)', ['k', '/', 'k', '+', 'k']],
@@ -1342,6 +1342,8 @@ function after() {
     else if (CHARS[id]?.id === 'wukong') { playWk('monkey_taunt', .85); playWk('v_win', 1, true, 3); }
     else if (loserCh?.id === 'mao') { playMao('credit_alarm', .65); playMao('v_lose', 1, true, 3); }
     else if (CHARS[id]?.id === 'mao') { playMao('red_sun_bgm', .78); playMao('v_win', 1, true, 3); }
+    else if (loserCh?.id === 'hoailinh') { playHl('v_khongquynh', 1, true, 3); }
+    else if (CHARS[id]?.id === 'hoailinh') { playHl('xeom_bgm', .5); playHl('v_chaphet', 1, true, 3); }
     else [784, 784, 784, 1047, 932, 1047].forEach((f, n) => tone(f, f, .13, .1, n * .13));
   } else { round++; newRound(); }
 }
@@ -2717,29 +2719,28 @@ const DHL = new Image(), dhl = (k, x, y, z, a = 0, d = 1, o = 1) => { if (!DHL.n
 const DHL2 = new Image(), dhl2 = (k, x, y, z, a = 0, d = 1, o = 1) => { if (!DHL2.naturalWidth) return; c.save(); c.globalAlpha *= o; c.translate(x, y); c.scale(d, 1); c.rotate(a); c.drawImage(DHL2, k % 2 * 400, (k >> 1) * 400, 400, 400, -z / 2, -z / 2, z, z); c.restore(); };
 const DHL3 = new Image(), dhl3 = (k, x, y, z, a = 0, d = 1, o = 1) => { if (!DHL3.naturalWidth) return; c.save(); c.globalAlpha *= o; c.translate(x, y); c.scale(d, 1); c.rotate(a); c.drawImage(DHL3, k % 2 * 400, (k >> 1) * 400, 400, 400, -z / 2, -z / 2, z, z); c.restore(); };
 const DHLX = new Image(), dhlx = (k, x, y, z, a = 0, d = 1, o = 1) => { if (!DHLX.naturalWidth) return; c.save(); c.globalAlpha *= o; c.translate(x, y); c.scale(d, 1); c.rotate(a); c.drawImage(DHLX, k % 2 * 400, (k >> 1) * 400, 400, 400, -z / 2, -z / 2, z, z); c.restore(); };
-function hlTempleBg(f, x, gy, ox) { // 10 mốc xây Nhà Thờ Tổ (10% -> 100%) ngay hậu cảnh giữa sân đấu!
+function hlTempleBg(f, x, gy, ox) { // 10 mốc xây Nhà Thờ Tổ (10% -> 100%) cố định trên CAO ở bầu trời (full màn, KHÔNG chạy theo Hoài Linh hay rung camera!)
   const pct = Math.min(100, Math.floor(f.hlBuild || 0));
   if (pct < 10 && !f.hlMax) return;
   DHL.src ||= 'art/do-hoai-linh.webp'; DHLX.src ||= 'art/do-hoai-linh-xay.webp';
-  const tx = W * .5, ty = gy - 78, step = f.hlMax ? 10 : Math.floor(pct / 10);
+  const step = f.hlMax ? 10 : Math.floor(pct / 10);
+  const fullSz = Math.min(W * .94, H * .88);
+  const tx = W * .5, ty = H * .33;
   c.save();
-  if (f.hlMax) { // 100%: Nhà Thờ Tổ lên đèn rực rỡ!
-    c.fillStyle = `rgba(255,212,92,${calm ? .16 : .14 + Math.sin(T * .07) * .04})`;
-    c.beginPath(); c.arc(tx, ty - 8, 128, 0, 7); c.fill();
-    dhl(0, tx, ty + 4, 210, 0, 1, .86);
+  c.setTransform(R, 0, 0, R, 0, 0); // Khóa cứng theo khung màn hình, không trôi theo nhân vật / camera!
+  if (f.hlMax) { // 100%: Nhà Thờ Tổ nguy nga rực sáng trên trời!
+    c.fillStyle = `rgba(255,212,92,${calm ? .14 : .12 + Math.sin(T * .06) * .04})`;
+    c.beginPath(); c.arc(tx, ty + 10, fullSz * .46, 0, 7); c.fill();
+    dhl(0, tx, ty + 10, fullSz, 0, 1, .64);
   } else if (step <= 2) { // 10% - 29%: Nền đất & gạch cát
-    const sc = step === 1 ? 150 : 185;
-    dhlx(0, tx, ty + 28, sc, 0, 1, step === 1 ? .52 : .68);
+    dhlx(0, tx, ty + fullSz * .12, fullSz * (step === 1 ? .66 : .76), 0, 1, step === 1 ? .34 : .42);
   } else if (step <= 4) { // 30% - 49%: Bậc cấp, cột gỗ & giàn giáo
-    const sc = step === 3 ? 168 : 196;
-    dhlx(1, tx, ty + 14, sc, 0, 1, step === 3 ? .58 : .74);
+    dhlx(1, tx, ty + fullSz * .05, fullSz * (step === 3 ? .78 : .86), 0, 1, step === 3 ? .38 : .46);
   } else if (step <= 6) { // 50% - 69%: Kèo mái gỗ
-    const sc = step === 5 ? 178 : 202;
-    dhlx(2, tx, ty + 10, sc, 0, 1, step === 5 ? .66 : .78);
+    dhlx(2, tx, ty + fullSz * .03, fullSz * (step === 5 ? .86 : .92), 0, 1, step === 5 ? .42 : .50);
   } else { // 70% - 99%: Hoàn thiện ngói & cổng, chuẩn bị lên đèn!
-    const sc = step === 7 ? 186 : step === 8 ? 198 : 208;
-    if (step >= 9) { c.fillStyle = 'rgba(255,205,85,.12)'; c.beginPath(); c.arc(tx, ty, 108, 0, 7); c.fill(); }
-    dhlx(3, tx, ty + 8, sc, 0, 1, step === 7 ? .70 : step === 8 ? .78 : .84);
+    if (step >= 9) { c.fillStyle = 'rgba(255,205,85,.10)'; c.beginPath(); c.arc(tx, ty + 8, fullSz * .42, 0, 7); c.fill(); }
+    dhlx(3, tx, ty + 8, fullSz * (step === 7 ? .92 : step === 8 ? .96 : 1.0), 0, 1, step === 7 ? .46 : step === 8 ? .52 : .58);
   }
   c.restore();
 }
