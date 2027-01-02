@@ -2673,8 +2673,8 @@ function bot(lv, rnd = Math.random, show = false) {
 
       // 2. Phản ứng phòng thủ / Phản đòn / Né đạn & bẫy thông minh
       if (danger && rnd() < grd) {
-        if (id === 'brucelee' && lv >= 2 && A.rage >= 100 && !isUlt(D.mv) && d < 180 && rnd() < .55) setQ([[2, { d:1, x:1 }], [12, {}]], 'ultd');
-        else if (id === 'brucelee' && lv >= 2 && !isUlt(D.mv) && canRep('spd') && rnd() < .52) setQ([[2, { d:1, s:1 }], [18, {}], ...tap('p', 5), ...tap('p', 5), [2, { s:1 }], [14, {}]], 'spd');
+        if (id === 'brucelee' && A.rage >= 100 && !isUlt(D.mv) && d < 180 && rnd() < .52) setQ([[2, { d:1, x:1 }], [12, {}]], 'ultd');
+        else if (id === 'brucelee' && !isUlt(D.mv) && canRep('spd') && rnd() < .52) setQ([[2, { d:1, s:1 }], [18, {}], ...tap('p', 5), ...tap('p', 5), [2, { s:1 }], [14, {}]], 'spd');
         else if (isUlt(D.mv)) {
           if (d < 120 && A.shCd <= 0 && rnd() < .42) setQ([[2, { g:1, F:1 }], [10, {}]], 'shunpo');
           else setQ([[34, { B:1, ...(dmv?.lv === 'low' ? { d:1 } : {}) }]], 'guard');
@@ -2698,15 +2698,11 @@ function bot(lv, rnd = Math.random, show = false) {
         else setQ(canRep('spa') ? [[2, { k:1, F:1 }], [8, { F:1 }], [2, { k:1, F:1 }], [8, { F:1 }], [2, { s:1 }], [16, {}]] : [[2, { k:1, F:1 }], [8, { F:1 }], ...tap('p', 6, { F:1 }), [2, { d:1, p:1 }], [14, {}]], 'jumpover');
       }
       // 4. Đủ 100% Nộ -> Xoay vòng ĐỦ CẢ 3 TUYỆT CHIÊU (I / W+I / S+I) cực mãn nhãn!
-      else if (A.rage >= 100 && r < aggr * (show ? .78 : .64) && d < (id === 'brucelee' ? (lv >= 2 ? 155 : 210) : ['wukong', 'mao', 'jesus', 'hcm', 'qin', 'khongminh', 'hoailinh'].includes(id) ? 350 : 265)) {
+      else if (A.rage >= 100 && r < aggr * (show ? .78 : .64) && d < (id === 'brucelee' ? 155 : ['wukong', 'mao', 'jesus', 'hcm', 'qin', 'khongminh', 'hoailinh'].includes(id) ? 350 : 265)) {
         if (id === 'brucelee') {
-          if (lv >= 2) {
-            if (d < 104) setQ(rnd() < .62 ? [[2, { x:1 }], [12, {}]] : [[2, { u:1, x:1 }], [12, {}]], 'ult');
-            else if (d < 118) setQ([[2, { u:1, x:1 }], [12, {}]], 'ultu');
-            else if (A.shCd <= 0 && rnd() < .65) setQ([[2, { g:1, F:1 }], [7, {}], [2, { x:1 }], [12, {}]], 'ult');
-          } else {
-            setQ(nextUlt(), 'ult');
-          }
+          if (d < 104) setQ(rnd() < .62 ? [[2, { x:1 }], [12, {}]] : [[2, { u:1, x:1 }], [12, {}]], 'ult');
+          else if (d < 118) setQ([[2, { u:1, x:1 }], [12, {}]], 'ultu');
+          else if (A.shCd <= 0 && rnd() < .65) setQ([[2, { g:1, F:1 }], [7, {}], [2, { x:1 }], [12, {}]], 'ult');
         } else if (id === 'khongminh') {
           const myT = w.traps.filter(tr => tr.o === A && tr.alive && tr.k !== 'qwall' && tr.k !== 'qterra').length;
           if (myT < 2) setQ([[2, { u:1, x:1 }], [12, {}]], 'ultu'); // Chưa có đồ -> bật Không Thành Kế rải miễn phí 3 đồ!
@@ -2716,25 +2712,17 @@ function bot(lv, rnd = Math.random, show = false) {
         }
       }
       // 5. Lối chơi riêng siêu thông minh cho từng tướng đặc biệt (luân phiên đủ 4 chiêu U!)
-      else if (id === 'brucelee' && r < aggr * (show ? .86 : lv >= 2 ? .92 : .68)) { // AI Lý Tiểu Long: Lv.2+ biến ảo Be Water phá chiêu/né đạn; Lv.1 cơ bản dễ hụt!
-        if (lv >= 2 && (shot || (D.mv && !isUlt(D.mv) && d < 220)) && canRep('spd') && rnd() < .68) {
+      else if (id === 'brucelee' && r < aggr * (show ? .86 : .92)) { // AI Lý Tiểu Long: tận dụng trọn bộ Be Water phá chiêu/né đạn ở cả 3 mức AI!
+        if ((shot || (D.mv && !isUlt(D.mv) && d < 220)) && canRep('spd') && rnd() < .68) {
           setQ([[2, { d:1, s:1 }], [18, {}], ...tap('p', 5), [2, { s:1 }], [18, {}]], 'spd');
-        } else if (lv >= 2 && d < 120 && canRep('sp') && rnd() < .65) {
+        } else if (d < 120 && canRep('sp') && rnd() < .65) {
           setQ([[2, { s:1 }], [14, {}], [2, { g:1, F:1 }], [6, {}], ...tap('p', 5), ...tap('p', 5), [2, { u:1, s:1 }], [14, {}]], 'sp');
-        } else if (lv >= 2 && d > 110 && d < 245 && canRep('spa') && rnd() < .42) {
+        } else if (d > 110 && d < 245 && canRep('spa') && rnd() < .42) {
           setQ([[2, { k:1, F:1 }], [6, { F:1 }], [2, { s:1 }], [14, {}]], 'spa');
-        } else if (lv >= 2 && d < 105 && canRep('spu') && rnd() < .58) {
+        } else if (d < 105 && canRep('spu') && rnd() < .58) {
           setQ([[2, { u:1, s:1 }], [12, {}], [2, { k:1, F:1 }], [6, { F:1 }], ...tap('p', 5), ...tap('p', 5)], 'spu');
-        } else if (lv >= 2 && d > 120 && A.shCd <= 0 && rnd() < .62) {
+        } else if (d > 120 && A.shCd <= 0 && rnd() < .62) {
           setQ([[2, { g:1, F:1 }], [6, {}], ...tap('p', 5), ...tap('p', 5), [2, { s:1 }], [14, {}]], 'rush');
-        } else if (lv <= 1 && d > 100 && d < 230 && canRep('spd') && rnd() < .46) {
-          setQ([[2, { d:1, s:1 }], [18, {}], ...tap('p', 5)], 'spd');
-        } else if (lv <= 1 && d > 110 && canRep('spa') && rnd() < .36) {
-          setQ([[2, { k:1, F:1 }], [7, { F:1 }], [2, { s:1 }], [15, {}]], 'spa');
-        } else if (lv <= 1 && canRep('sp') && rnd() < .56) {
-          setQ([[2, { s:1 }], [16, {}]], 'sp');
-        } else if (lv <= 1 && d < 120 && canRep('spu') && rnd() < .46) {
-          setQ([[2, { u:1, s:1 }], [16, {}]], 'spu');
         }
       }
       else if (id === 'kim' && r < aggr * (show ? .72 : .60)) { // AI Kim: câu giờ bằng Dân Khóc Vỗ Tay, Nhìn Chằm Chằm, Ống Nhòm & Doạ Bấm Nút để sạc thanh nộ x3!
