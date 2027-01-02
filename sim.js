@@ -27,7 +27,7 @@ const CHARS = [
   { id:'hcm', name:'Bác Hồ Chí Minh', hp:278, spd:2.9, back:2.5, dm:.90, sp:'Nói 29 thứ tiếng', ult:'Tuyên Ngôn Độc Lập', ultu:'5 Điều Bác Hồ Dạy', ultd:'Ra Đi Tìm Đường Cứu Nước', q:{ f:1, rx:1.06, dmg:1.06 } },
   { id:'khongminh', name:'Gia Cát Lượng', hp:226, spd:2.35, back:2.0, dm:.83, sp:'Quạt Gió Đông', ult:'Bát Quái Trận Đồ', ultu:'Không Thành Kế', ultd:'Tứ Luân Xa · Đại Hỏa Công', q:{ f:-1, rx:.96, dmg:.36 } },
   { id:'qin', name:'Tần Thủy Hoàng', hp:262, spd:2.8, back:2.4, dm:.83, sp:'Tần Kiếm & Vệ Kiếm', ult:'Đốt Sách Chôn Nho', ultu:'Nhất Thống · Vạn Kiếm Quy Tông', ultd:'Lăng Mộ Thủy Ngân & Binh Mã Dũng', q:{ f:1, rx:1.06, dmg:1.04 } },
-  { id:'hoailinh', name:'Hoài Linh', hp:256, spd:2.8, back:2.4, dm:.42, sp:'Ngâm 14 Tỷ', ult:'Vua Giả Gái · Chọi Guốc!', ultu:'Linh Xe Ôm!', ultd:'Thắp Nhang · Chí Tài 27s', q:{ f:0, rx:.98, dmg:.92 } },
+  { id:'hoailinh', name:'Hoài Linh', hp:256, spd:2.8, back:2.4, dm:.42, sp:'Ngâm 14 Tỷ', ult:'Vua Giả Gái · Chọi Guốc!', ultu:'Linh Xe Ôm!', ultd:'Thắp Nhang · Chí Tài 15s', q:{ f:0, rx:.98, dmg:.92 } },
 ];
 // f: [đến khung, dáng]. on..off: khung gây sát thương. rx: tầm. hy: độ cao đòn. lv: low phải ngồi đỡ, high phải đứng đỡ.
 // next: phím nối đòn (chuẩn combo Bleach vs Naruto: J-J-J, W+J hất tung nhảy theo Air Combo, S+J quét hất, L Shunpo hủy đòn, U/W+U/S+U/Air U chiêu biến thể, O Thế thân).
@@ -98,10 +98,10 @@ function placeTrap(w, A, k, x, y = 0) { // Đồ trận địa của Gia Cát L�
     ev(w, 'mao_furnace', { x:cx, hot:tr.hot, who:idx(w, A) });
     return tr;
   }
-  if (k === 'chitai') { // Chí Tài đồng hành 27 giây (1610f) để hát trọn đoạn "Nhỏ Ơi" (26.8s): đáp từ trên trời mang đôi cánh thiên sứ + hào quang!
+  if (k === 'chitai') { // Chí Tài đồng hành 15 giây (912f) khớp đoạn điệp khúc "Nhỏ Ơi" (15.2s): đáp từ trên trời mang đôi cánh thiên sứ + hào quang!
     const same = w.traps.filter(tr => tr.o === A && tr.alive && tr.k === 'chitai');
     for (const old of same) old.alive = 0;
-    const tr = { id:++w.trapSeq, k, o:A, x:cx, y:-240, vx:0, vy:0, g:0, face:A.face, hp:99, life:1610, t:0, hitCd:44, strumT:0, alive:1 };
+    const tr = { id:++w.trapSeq, k, o:A, x:cx, y:-240, vx:0, vy:0, g:0, face:A.face, hp:99, life:912, t:0, hitCd:44, strumT:0, alive:1 };
     w.traps.push(tr);
     ev(w, 'hl_chitai_in', { x:cx, face:A.face, who:idx(w, A) });
     return tr;
@@ -2116,7 +2116,7 @@ function step(w, i0, i1) {
       if (tr.k === 'bush') { tr.vx *= .94; if (Math.abs(tr.vx) < .35) { tr.vx = 0; tr.blown = 0; } }
     }
     if (D.hp <= 0 || w.over) continue;
-    if (tr.k === 'chitai') { // Chí Tài thiên sứ đồng hành 27s: đáp từ trên trời mang cánh & hào quang, hát trọn lời 1 "Nhỏ Ơi" (26.8s), quạt sóng nhạc + hồi HP!
+    if (tr.k === 'chitai') { // Chí Tài thiên sứ đồng hành 15s: đáp từ trên trời mang cánh & hào quang, hát điệp khúc "Nhỏ Ơi" (15.2s), quạt sóng nhạc + hồi HP!
       if (--tr.life <= 0) { tr.alive = 0; ev(w, 'hl_chitai_bye', { x:tr.x, who:idx(w, tr.o) }); continue; }
       const O = tr.o;
       const targetX = Math.max(52, Math.min(STAGE - 52, O.x - O.face * 76));
@@ -2129,10 +2129,10 @@ function step(w, i0, i1) {
       if (tr.strumT > 0) tr.strumT--;
       if (tr.hitCd > 0) tr.hitCd--;
       else if (D.hp > 0 && tr.t >= 44 && tr.life > 46) {
-        tr.hitCd = O.hlMax ? 78 : 108;
+        tr.hitCd = O.hlMax ? 48 : 66;
         tr.strumT = 18;
         ev(w, 'hl_chitai_strum', { x:tr.x, y:tr.y, face:tr.face, who:idx(w, O) });
-        w.pr.push({ k:'hl_note', o:O, x:tr.x + tr.face * 36, y:-68, vx:tr.face * 11.0, vy:0, g:0, r:26, life:82, m:{ dmg:O.hlMax ? 4.8 : 4.5, stun:20, kb:2.6, lift:3.6, sp:1 } });
+        w.pr.push({ k:'hl_note', o:O, x:tr.x + tr.face * 36, y:-68, vx:tr.face * 11.0, vy:0, g:0, r:26, life:82, m:{ dmg:O.hlMax ? 5.8 : 5.4, stun:20, kb:2.8, lift:3.6, sp:1 } });
       }
       continue;
     }
