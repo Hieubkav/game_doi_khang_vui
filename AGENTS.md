@@ -65,6 +65,19 @@ Tài liệu này khóa các nguyên tắc kiến trúc và cảm giác đánh (g
 
 ---
 
-## 5. Quy Trình Bàn Giao & Git Push
+## 5. Cổng Kiểm Chứng Tự Động (`npm run lint` & `.githooks/pre-commit`)
+* Repository cài sẵn linter thuần Node siêu nhẹ (`scripts/lint.js`, 0 thư viện ngoài) gắn vào Git hook `.githooks/pre-commit` (`core.hooksPath=.githooks`).
+* Mỗi lần commit (hoặc chạy `npm run lint`), cổng tự động kiểm tra:
+  1. Cú pháp JS (`sim.js`, `kit.js`, `mang.js`, `local-server.js`, mọi `<script>` inline trong `index.html`).
+  2. Toàn bộ tướng trong `CHARS`: có đủ `SRC[id]` + file `art/*.webp` (>10KB), `FR[id]` đủ pose + chỉ số ô hợp lệ, chạy thử `sim.pose()` không ra pose thiếu, không trùng `id`, hero có `CHAR_MAT[id]`.
+  3. Toàn bộ ảnh `art/*.webp` và file âm thanh trong `*_SFX` đều tồn tại & không rỗng.
+  4. Cơ chế chống tàng hình: `need(id)` có `i.onerror` retry, `fetchPriority='high'`, kiểm tra `bm.width > 0`, trì hoãn tài nguyên phụ qua `needExtra()`, `newRound()` preload tướng, `spr()` có bóng chờ khi `!SH[id]`.
+  5. Mọi map trong `MAPS` có `MAP_LIT[id]` và đủ cặp `map-<id>.webp` / `map-<id>-net.webp`.
+  6. Tất định 100% trong `sim.js` (cấm `Math.random`, `Date.now`, `performance.now`, `document.`, `window.`) và cấm emoji màu trong `sim.js` / `kit.js`.
+* **Cấm** dùng `--no-verify` để bỏ qua lỗi lint.
+
+---
+
+## 6. Quy Trình Bàn Giao & Git Push
 * Sau khi hoàn tất chỉnh sửa và kiểm chứng không lỗi, **luôn chủ động** `git add`, `git commit` (mô tả ngắn gọn, rõ thay đổi) và **`git push origin master`** để đồng bộ ngay lên kho chính mà không cần chờ nhắc lại.
 

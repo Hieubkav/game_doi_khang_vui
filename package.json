@@ -4,7 +4,9 @@
   "private": true,
   "description": "Local static & LAN WebSocket server for Meme Doi Khang (personal offline play)",
   "scripts": {
-    "start": "node local-server.js"
+    "start": "node local-server.js",
+    "lint": "node scripts/lint.js",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "ws": "^8.18.0"
