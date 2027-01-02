@@ -29,7 +29,7 @@
     hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
     khongminh: { dmg:'2.5 · Nổ lan x1→x5!', rng:'Sóng âm 330px · Đẩy x2', frm:'16/42f · Chậm', note:'Quạt sóng âm đẩy lùi x2 (giữ lùi+U để hút ngược)! Thổi trúng đồ trên sân sẽ KÍCH NỔ LAN CẢ BẢN ĐỒ và NHÂN DAME TOÀN BỘ VỤ NỔ x1→x5 theo số đồ trên sân!' },
     qin:    { dmg:'9.5 (+5 Vệ Kiếm)', rng:'Đại Kiếm + Phóng Kiếm Đồng', frm:'11/34f', note:'Chém kiếm & phóng Kiếm Đồng xuyên sân (từ tầng 1 Kiếm Đồng bắn thêm Vệ Kiếm dễ trúng cả tầm xa)!' },
-    hoailinh: { dmg:'5.5 / 9.5 (x3 MAX)', rng:'Ôm túi -> Bị đánh vỡ', frm:'8–10/22f', note:'Bấm 1 ôm túi (+% Tổ); bị đánh = vỡ túi nổ đẩy lùi (+3%). Bấm 2 quẳng. 100%: ném Vali 14 Tỷ!' },
+    hoailinh: { dmg:'5.5 / 9.5 (x5 MAX)', rng:'Ôm túi -> Bị đánh vỡ', frm:'8–10/22f', note:'Bấm 1 ôm túi (+% Tổ); bị đánh = vỡ túi nổ đẩy lùi (+3%). Bấm 2 quẳng. 100%: ném Vali 14 Tỷ!' },
   };
 
   const SPU_INFO = {
@@ -39,7 +39,7 @@
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
     khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (20 nổ · x1→x5)', rng:'Hất tung cao + Chậm 3.5s', frm:'18/38f · Chậm', note:'Lưu MÃI trên sân! Địch chạm hoặc Quạt thổi sẽ PHÁT NỔ NGAY (20 DMG, HẤT TUNG CỰC CAO + LÀM CHẬM 3.5s), cộng dồn x1→x5 khi Quạt kích nổ nhiều đồ!' },
     qin:    { name:'Binh Mã Dũng Xuất Chinh', dmg:'10 + Lính 8.5–10.5', rng:'Triệu hồi quân + Hất tung', frm:'8/15 · 28f', note:'Hất tung nối K và triệu hồi Binh Mã Dũng đẩy địch mạnh về trước — đẩy đập Vạn Lý Trường Thành sẽ kích ÉP TƯỜNG (+8 DMG, +8 Nộ, +1 Thực Thể)!' },
-    hoailinh: { name:'Sáu Bảnh Đấm Hài', dmg:'7.7 / 11.5 (x3 MAX)', rng:'Hất tung · +3.5% Tổ', frm:'10/18 · 30f', note:'Đầu game chậm dễ ngắt. 100%: sóng quạt rộng hất cao nối K.' },
+    hoailinh: { name:'Sáu Bảnh Đấm Hài', dmg:'7.7 / 11.5 (x5 MAX)', rng:'Hất tung · +3.5% Tổ', frm:'10/18 · 30f', note:'Đầu game chậm dễ ngắt. 100%: sóng quạt rộng hất cao nối K.' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };
 
@@ -50,7 +50,7 @@
     hcm:    { name:'Hút Thuốc Lá Hồi Máu', dmg:'5 (hơi cuối)', rng:'Hồi +30 HP · CD 3.5s', frm:'12/26/40 · 48f', note:'Rít 3 hơi hồi tối đa +30 HP (bị đánh là ngắt chiêu!). Hơi thứ 3 nhả khói vỡ giáp gần.' },
     khongminh: { name:'Rải Bãi Cỏ Khô & Dầu Lửa', dmg:'1 (17 nổ · x1→x5)', rng:'ĐỐT 4s + Cháy lan', frm:'18/38f · Chậm', note:'Lưu MÃI trên sàn! Địch chạm hoặc Quạt thổi sẽ NỔ LỬA NGAY (17 DMG + hiệu ứng ĐỐT rút máu 4s), cộng dồn x1→x5 khi Quạt kích nổ nhiều đồ!' },
     qin:    { name:'Vạn Lý Trường Thành', dmg:'11 (Vỡ Giáp) + Ép Tường 8', rng:'Tường 8–9s (3–4 HP)', frm:'13/34f', note:'Dựng Tường phá giáp 100% (tự đặt sau lưng địch gần để dễ ép tường!), cản đạn địch. Địch bị hất/lính đẩy trúng tường sẽ nổ ÉP TƯỜNG +8 DMG & +1 Thực Thể!' },
-    hoailinh: { name:'Góp Gạch Xây Tổ', dmg:'6.5 / 9 (x3 MAX)', rng:'+5% Tổ · +12 HP MAX', frm:'18/36f', note:'Chậm & dễ ngắt, +5% xây Tổ. 100%: phá giáp 100% + hồi 12 HP.' },
+    hoailinh: { name:'Góp Gạch Xây Tổ', dmg:'6.5 / 9 (x5 MAX)', rng:'+5% Tổ · +12 HP MAX', frm:'18/36f', note:'Chậm & dễ ngắt, +5% xây Tổ. 100%: phá giáp 100% + hồi 12 HP.' },
     _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
   };
 
@@ -91,7 +91,7 @@
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
     khongminh: { dmg:'18 (+13/đồ) + Giật 5s', rng:'Mưa Sấm + Bát Quái 320px', note:'Gọi MƯA RÀO & SẤM CHỚP, hút địch vào Bát Quái kích nổ toàn bộ đồ hội đồng (+13/món) và gắn hiệu ứng ĐIỆN GIẬT 5 GIÂY (giật khựng liên tục)!' },
     qin:    { dmg:'~40 (+8 & Xuyên Đỡ MAX Rồng)', rng:'Đốt 3s · Biển Lửa Hàm Dương', note:'Biến sân thành Biển Lửa Đốt Sách Chôn Nho: 4 nhịp lửa rộng + vụ nổ lớn gắn ĐỐT 3 giây (tầng 4 Rồng Đen: +8 DMG & xuyên đỡ)!' },
-    hoailinh: { dmg:'~22 / ~34 (x3 MAX)', rng:'+6% Tổ · Guốc mộc cuối', note:'Cô Ba vẩy lụa 3 nhịp (100%: 5 nhịp) + phóng guốc mộc xuyên đỡ.' },
+    hoailinh: { dmg:'~22 / ~34 (x5 MAX)', rng:'+6% Tổ · Guốc mộc cuối', note:'Cô Ba vẩy lụa 3 nhịp (100%: 5 nhịp) + phóng guốc mộc xuyên đỡ.' },
   };
 
   function buildCombos(ch) {
@@ -195,7 +195,7 @@
       return [
         { name:'Ôm 14 Tỷ → Góp Gạch Xây Tổ', tag:'Tích % Tổ · 0% Nộ', keys:['U', 'S/↓+U'], note:'Ôm túi lấy % (bị đánh sẽ nổ đẩy lùi) rồi góp gạch xây Tổ.', seq:[[2, { s:1 }], [26, {}], [2, { d:1, s:1 }], [38, {}]] },
         { name:'Sáu Bảnh → Quăng Bao Bỏ Chạy', tag:'Giữ khoảng cách · +7% Tổ', keys:['W/↑+U', 'K', 'Không+U'], note:'Hất tung rồi nhảy quăng bao né đòn câu giờ xây Tổ.', seq:[[2, { u:1, s:1 }], [22, {}], [2, { k:1 }], [8, {}], [2, { s:1 }], [26, {}]] },
-        { name:'Linh Xe Ôm! ("Một mình tao chấp hết!")', tag:'Ủi xuyên sân · +6% Tổ', keys:['W/↑+I'], note:'Lao xe ôm ủi phá giáp (100%: 3 xe ôm, DMG x3!).', needRage:100, seq:[[2, { u:1, x:1 }], [16, {}]] },
+        { name:'Linh Xe Ôm! ("Một mình tao chấp hết!")', tag:'Ủi xuyên sân · +6% Tổ', keys:['W/↑+I'], note:'Lao xe ôm ủi phá giáp (100%: 3 xe ôm, DMG x5!).', needRage:100, seq:[[2, { u:1, x:1 }], [16, {}]] },
         { name:'Thắp Nhang Triệu Hồi Chí Tài 5s', tag:'Đàn phụ + Hồi HP', keys:['S/↓+I'], note:'Gọi anh Chí Tài đàn "Nhỏ Ơi" 5s, +15% DMG & hồi HP mỗi phát trúng.', needRage:100, seq:[[2, { d:1, x:1 }], [16, {}]] },
       ];
     }
@@ -345,7 +345,7 @@
       : id === 'qin'
       ? { dmg:'~44 (+8 & Xuyên Đỡ MAX Rồng)', rng:'Đổi nền Đại Điện + Phá Giáp cuối', note:'Đại Điện Hắc Kim 1998: 5 nhịp Kiếm Đồng bám địch + Ấn Ngọc Truyền Quốc giáng trời PHÁ GIÁP (tầng 4 Rồng Đen: +8 DMG & xuyên đỡ)!' }
       : id === 'hoailinh'
-      ? { dmg:'~29 / ~35 (x3 MAX)', rng:'1 xe ôm (100%: 3 xe) · +6% Tổ', note:'Hét "Một mình tao chấp hết!" (giọng gốc!) lao xe ôm phá giáp.' }
+      ? { dmg:'~29 / ~35 (x5 MAX)', rng:'1 xe ôm (100%: 3 xe) · +6% Tổ', note:'Hét "Một mình tao chấp hết!" (giọng gốc!) lao xe ôm phá giáp.' }
       : id === 'wukong'
       ? { dmg:'~41 + Cháy 4s + Bật MAX Hỏa Nhãn!', rng:'Lò 10 Tấn Xuyên Đỡ · 49 Ngày', note:'Giáng Lò Bát Quái 10 tấn đập nứt sàn (xuyên đỡ!) úp gọn đối thủ -> nấu áp suất nhảy tưng tưng 1→49 ngày lên 9.999°C -> bắn 2 tia Hỏa Nhãn đá tung nắp lò bay lên trời & BẬT THẲNG MAX HỎA NHÃN 12s!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
@@ -371,7 +371,7 @@
     const qText = ch.q ? `${dmText} · ${ch.q.f < 0 ? `Ra đòn chậm +${-ch.q.f}f` : `Ra đòn nhanh -${ch.q.f}f`} · Tầm x${ch.q.rx}` : `${dmText} · Khung đòn chuẩn`;
     const PASSIVES = {
       qin:    'NỘI TẠI · 4 THỰC THỂ HỘ GIÁ (Ult / Ép Tường, giữ 18s & rớt dần từng tầng): 1) Kiếm Đồng: U bắn thêm Vệ Kiếm · 2) Ấn Ngọc: Tường 4 HP & Quân nhanh/trâu hơn · 3) Thủy Ngân: Đan 0 HP & làm chậm địch · 4) Rồng Đen: cả 3 Tuyệt chiêu +8 DMG & xuyên đỡ phát cuối! Kèm giọng cười 1998 & Fatality 20s.',
-      hoailinh: 'NỘI TẠI · NHÀ THỜ TỔ 10 MỐC (0%→100%): Đầu game yếu & dễ bị ngắt. Tung chiêu trọn vẹn để xây Tổ. Đủ 100%: đổi áo vàng, DMG x3 & nâng toàn bộ 7 chiêu!',
+      hoailinh: 'NỘI TẠI · NHÀ THỜ TỔ 10 MỐC (0%→100%): Đầu game yếu & dễ bị ngắt. Tung chiêu trọn vẹn để xây Tổ. Đủ 100%: đổi áo vàng, DMG x5 & nâng toàn bộ 7 chiêu!',
       khongminh: 'NỘI TẠI · TỨ LUÂN XA & KỲ MÔN TRẬN ĐỊA: Lướt (L), chạy nhanh & S+J đều ngồi XE LĂN GỖ drift cực mượt (đòn J giảm ½ dame), bày tối đa 5 đạo cụ vĩnh viễn (Cỏ→Đốt, Phục Binh→Hất+Chậm, Đèn→Đốt+Hất). Bấm U sóng âm đẩy x2 & kích nổ lan cả map x1→x5!',
       jesus:  'NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
       rach:   'NỘI TẠI · NGHÈO RÁCH: Dưới 30% máu kích ruồi bay quanh đầu và tăng +15% toàn bộ sát thương!',

@@ -113,7 +113,7 @@ function placeTrap(w, A, k, x, y = 0) { // Đồ trận địa của Gia Cát L�
   ev(w, 'km_place', { k, x:cx, y, who:idx(w, A) });
   return tr;
 }
-function addHlBuild(w, A, amt) { // Hoài Linh: 10 mốc xây Nhà Thờ Tổ (0% -> 100%, tốc độ x2 chậm!). Đủ 100% -> Đổi áo vàng + DMG x3 + cường hóa toàn bộ chiêu!
+function addHlBuild(w, A, amt) { // Hoài Linh: 10 mốc xây Nhà Thờ Tổ (0% -> 100%, tốc độ x2 chậm!). Đủ 100% -> Đổi áo vàng + DMG x5 + cường hóa toàn bộ chiêu!
   if (A.c.id !== 'hoailinh' || A.hlMax || amt <= 0) return;
   const prevStep = Math.floor((A.hlBuild || 0) / 10);
   A.hlBuild = Math.min(100, (A.hlBuild || 0) + amt);
@@ -256,7 +256,7 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
     const redDmg = m.dmg * .45 * (A.c.dm || 1);
     D.hp = Math.max(1, D.hp - redDmg);
     if (!o.proj || Math.abs(A.x - D.x) < 165) {
-      A.hp = Math.max(0, A.hp - 6.5 * (D.hlMax ? 3 : 1) * (D.c.dm || 1));
+      A.hp = Math.max(0, A.hp - 6.5 * (D.hlMax ? 5 : 1) * (D.c.dm || 1));
       A.mv = null; A.dash = 0; A.sh = 0; A.ch = 0; A.fall = true; A.y = Math.min(A.y, -1); A.vy = -6.2; A.vx = kdir * 9.0; A.stun = 24;
     }
     w.stop = 8;
@@ -286,9 +286,9 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
   if (!ultArm) { D.combo++; if (D.fall) D.jug++; }
   const smul = o.ult ? 1 : (o.smul ?? A.spamMul ?? 1);
   const maoX2 = maoLow(A, D) ? 2 : 1; // Nội tại Chia Đều Tập Thể: máu % Mao thấp hơn địch -> X2 DAME cho tới khi kéo máu bằng nhau!
-  const hlX3 = A.c.id === 'hoailinh' && A.hlMax ? 3 : 1; // Nhà Thờ Tổ 100%: DMG x3 toàn bộ bộ chiêu!
+  const hlX5 = A.c.id === 'hoailinh' && A.hlMax ? 5 : 1; // Nhà Thờ Tổ 100%: DMG x5 toàn bộ bộ chiêu!
   const hlChi = A.c.id === 'hoailinh' && w.traps.some(tr => tr.alive && tr.o === A && tr.k === 'chitai') ? 1.15 : 1; // Chí Tài đang đồng hành +15% DMG!
-  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, Math.max(0, D.combo - 1))])) * smul * (counter ? 1.2 : 1) * (A.c.dm || 1) * maoX2 * hlX3 * hlChi * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1) * (ultArm ? .5 : 1); // dm: cân bằng dame từng tướng, pow: trùm đánh đau hơn, ultArm: giảm 50% sát thương & không ngắt chiêu cuối
+  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, Math.max(0, D.combo - 1))])) * smul * (counter ? 1.2 : 1) * (A.c.dm || 1) * maoX2 * hlX5 * hlChi * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1) * (ultArm ? .5 : 1); // dm: cân bằng dame từng tướng, pow: trùm đánh đau hơn, ultArm: giảm 50% sát thương & không ngắt chiêu cuối
   D.hp = Math.max(0, D.hp - dmg); if (!ultArm) D.cdmg += dmg;
   if (!o.ult && !o.proj && !m.sp && !SPAM_MV.has(A.mv) && A.spam > 0) {
     A.spam = Math.max(0, A.spam - 1);
@@ -2333,7 +2333,7 @@ function bot(lv, rnd = Math.random, show = false) {
         }
       }
       // 5. Lối chơi riêng siêu thông minh cho từng tướng đặc biệt (luân phiên đủ 4 chiêu U!)
-      else if (id === 'hoailinh' && r < aggr * (show ? .72 : .58)) { // AI Hoài Linh: tích góp xây Nhà Thờ Tổ (S+U / U / Air U), giữ khoảng cách chờ 100% biến hình DMG x3!
+      else if (id === 'hoailinh' && r < aggr * (show ? .72 : .58)) { // AI Hoài Linh: tích góp xây Nhà Thờ Tổ (S+U / U / Air U), giữ khoảng cách chờ 100% biến hình DMG x5!
         if (!A.hlMax && d > 125 && canRep('spd') && rnd() < .48) setQ([[2, { d:1, s:1 }], [22, {}]], 'spd');
         else if (!A.hlMax && !A.hlBag && d > 110 && canRep('sp') && rnd() < .52) setQ([[2, { s:1 }], [18, {}]], 'sp');
         else if (A.hlBag && d < 120 && rnd() < .45) setQ([[10, { B:1 }]], 'hold');
