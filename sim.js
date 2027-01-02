@@ -27,7 +27,7 @@ const CHARS = [
   { id:'hcm', name:'Bác Hồ Chí Minh', hp:278, spd:2.9, back:2.5, dm:.90, sp:'Nói 29 thứ tiếng', ult:'Tuyên Ngôn Độc Lập', ultu:'5 Điều Bác Hồ Dạy', ultd:'Ra Đi Tìm Đường Cứu Nước', q:{ f:1, rx:1.06, dmg:1.06 } },
   { id:'khongminh', name:'Gia Cát Lượng', hp:226, spd:2.35, back:2.0, dm:.83, sp:'Quạt Gió Đông', ult:'Bát Quái Trận Đồ', ultu:'Không Thành Kế', ultd:'Tứ Luân Xa · Đại Hỏa Công', q:{ f:-1, rx:.96, dmg:.36 } },
   { id:'qin', name:'Tần Thủy Hoàng', hp:262, spd:2.8, back:2.4, dm:.83, sp:'Tần Kiếm & Vệ Kiếm', ult:'Đốt Sách Chôn Nho', ultu:'Nhất Thống · Vạn Kiếm Quy Tông', ultd:'Lăng Mộ Thủy Ngân & Binh Mã Dũng', q:{ f:1, rx:1.06, dmg:1.04 } },
-  { id:'hoailinh', name:'Hoài Linh', hp:228, spd:2.8, back:2.4, dm:.42, sp:'Ngâm 14 Tỷ', ult:'Vua Giả Gái', ultu:'Linh Xe Ôm!', ultd:'Thắp Nhang · Chí Tài 5s', q:{ f:0, rx:.98, dmg:.92 } },
+  { id:'hoailinh', name:'Hoài Linh', hp:256, spd:2.8, back:2.4, dm:.42, sp:'Ngâm 14 Tỷ', ult:'Vua Giả Gái', ultu:'Linh Xe Ôm!', ultd:'Thắp Nhang · Chí Tài 5s', q:{ f:0, rx:.98, dmg:.92 } },
 ];
 // f: [đến khung, dáng]. on..off: khung gây sát thương. rx: tầm. hy: độ cao đòn. lv: low phải ngồi đỡ, high phải đứng đỡ.
 // next: phím nối đòn (chuẩn combo Bleach vs Naruto: J-J-J, W+J hất tung nhảy theo Air Combo, S+J quét hất, L Shunpo hủy đòn, U/W+U/S+U/Air U chiêu biến thể, O Thế thân).
