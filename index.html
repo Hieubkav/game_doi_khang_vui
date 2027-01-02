@@ -215,7 +215,7 @@ body[data-s=wait] #wait,body[data-s=select] #select{display:grid}body[data-s=fig
     <button class="go" id="bFind">Tìm kèo online</button>
     <button class="go" id="bBot">Solo với máy</button>
     <div class="two"><button id="bRoom">Rủ bạn solo</button><button id="bBoss">Đánh boss</button><button id="bTrain">Tập combo</button><button id="bTwo">2 người 1 phím</button><button id="bEve" style="grid-column:1/-1;background:var(--y);color:var(--ink)">Máy đấu Máy (EvE)</button></div>
-    <label id="me">Tên bạn <input id="nick" maxlength="14" autocomplete="off"></label>
+    <label id="me">Tên bạn <input id="nick" maxlength="50" autocomplete="off"></label>
     <div id="stat">Đang nối mạng…</div>
   </div>
 </section>
@@ -674,7 +674,7 @@ const LIST = [
 const KEY = { p:'J', k:'K', g:'L', s:'U', x:'I', w:'O', c:'Space' }, TK = { p:'Đấm', k:'Nhảy', g:'Lướt', s:'Chiêu', x:'Nộ', w:'Nổ tách', c:'Vận nộ' }, isT = () => document.body.classList.contains('touch');
 const go = s => { scr = s; document.body.dataset.s = s; if (s !== 'fight') document.activeElement?.blur(); document.querySelector('meta[name=viewport]').content = 'width=device-width,initial-scale=1,viewport-fit=cover' + (s === 'fight' ? ',maximum-scale=1,user-scalable=no' : ''); syncOrientUI(); };
 let tt = 0; const toast = s => { $('toast').textContent = s; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 4200); };
-const nick = () => ($('nick').value.trim() || 'Báo thủ').slice(0, 14);
+const nick = () => ($('nick').value.trim() || 'Báo thủ').slice(0, 50);
 
 /* ---------- Online ---------- */
 let slip = [0, 0], room, lob = null, rb = null, net = null, stall = 0, seq = 0, want = null, since = 0, wmode = '';
@@ -4030,7 +4030,7 @@ function hud() {
     // Khi xoay ngang trên điện thoại (tay cầm nổi 2 góc dưới), đưa thanh Nộ lên ngay dưới thanh máu để không bị ngón tay che!
     const rw = mobLand ? (Math.min(156, bw * .62) | 0) : (Math.min(182, W * .38) | 0);
     const rx = i ? W - m - rw : m, ry = mobLand ? 24 : H - 16;
-    txt(cfg.names[i], i ? W - m : m, mobLand ? 46 : 36, mobLand ? 11.5 : 13, '#fff', i ? 'right' : 'left');
+    txt(cfg.names[i], i ? W - m : m, mobLand ? 46 : 36, mobLand ? 11.5 : 13, '#fff', i ? 'right' : 'left', INK, Math.max(80, bw - (cfg.kind === 'train' ? 0 : 34)));
     if (boss) { if (!i) txt('Đã hạ ' + boss.n + ' trùm', m, mobLand ? 60 : 51, 12, '#ffd21f', 'left'); } else if (cfg.kind !== 'train') for (let k = 0; k < 2; k++) { const q = i ? x + 7 + k * 14 : x + bw - 7 - k * 14; c.fillStyle = INK; c.beginPath(); c.arc(q, 29, 5.2, 0, 7); c.fill(); c.fillStyle = wins[i] > k ? '#ffd21f' : '#6d5a50'; c.beginPath(); c.arc(q, 29, 3.4, 0, 7); c.fill(); }
     if (f.c.id === 'kim') { // Thanh Nộ x3: 3 khoang đỏ-vàng (1/3 -> 2/3 -> 3/3 BẤM NÚT!)
       const rw3 = Math.min(220, W * .44) | 0, rx3 = i ? W - m - rw3 : m;

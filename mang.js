@@ -44,7 +44,7 @@ function lobby(room, nick, on, ban = '') { // (sảnh 3) ban: mã bản luật c
   function matched(p) {
     const me = { id:meP(), t:l.t }, ot = { id:p.peer, t:L(p).t }, host = ord(me, ot) < 0; op = p.peer; lost = off = 0; sure = 0; put({ ...l, s:'play', to:op });
     const nm = 'tran-' + (host ? me.id : ot.id).toLowerCase().replace(/[^a-z0-9]/g, ''), mine = op;
-    room.join?.(nm).then(r => { if (op === mine) { chan = r; hear(r); } else r.leave(); }, () => {}); pend = { host, nick:String(L(p).n || '').slice(0, 14), at:Date.now() };
+    room.join?.(nm).then(r => { if (op === mine) { chan = r; hear(r); } else r.leave(); }, () => {}); pend = { host, nick:String(L(p).n || '').slice(0, 50), at:Date.now() };
   }
   const api = {
     get state() { return l?.s || 'idle'; }, get code() { return l?.rm; }, count:() => peers().length, opp:() => op,
