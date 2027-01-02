@@ -30,7 +30,7 @@
     khongminh: { dmg:'2.5 · Nổ lan x1→x5!', rng:'Sóng âm 330px · Đẩy x2', frm:'16/42f · Chậm', note:'Quạt sóng âm đẩy lùi x2 (giữ lùi+U để hút ngược)! Thổi trúng đồ trên sân sẽ KÍCH NỔ LAN CẢ BẢN ĐỒ và NHÂN DAME TOÀN BỘ VỤ NỔ x1→x5 theo số đồ trên sân!' },
     qin:    { dmg:'9.5 (+5 Vệ Kiếm)', rng:'Đại Kiếm + Phóng Kiếm Đồng', frm:'11/34f', note:'Chém kiếm & phóng Kiếm Đồng xuyên sân (từ tầng 1 Kiếm Đồng bắn thêm Vệ Kiếm dễ trúng cả tầm xa)!' },
     hoailinh: { dmg:'5.5 / 9.5 (x4 MAX)', rng:'Ôm túi -> Bị đánh vỡ', frm:'8–10/22f', note:'Bấm 1 ôm túi (+% Tổ); bị đánh = vỡ túi nổ đẩy lùi (+5%). Bấm 2 quẳng. 100%: ném Vali 14 Tỷ!' },
-    kim:      { dmg:'5.0 (Không choáng · Đỡ được)', rng:'Phía trước 280px · +11% Nộ', frm:'12/24f', note:'Vẫy tay gọi đám đông khóc ròng phun sóng nước mắt phía trước: đẩy lùi nhẹ, KHÔNG gây choáng, chậm 2s & nạp nộ!' },
+    kim:      { dmg:'5.0 (Không choáng · Đỡ được)', rng:'Phía trước 280px · +6% Nộ', frm:'12/24f', note:'Vẫy tay gọi đám đông khóc ròng phun sóng nước mắt phía trước: đẩy lùi nhẹ, KHÔNG gây choáng, chậm 2s & nạp nộ!' },
     brucelee: { dmg:'~14.8 (4 hit · Phá đạn)', rng:'118px · Hủy L/K', frm:'5–20 / 25f', note:'Quất côn nhị khúc 4 nhịp siêu nhanh: xóa sạch đạn thường phía trước, ngắt chiêu đối thủ & hủy sang L/K cực mượt!' },
   };
 
@@ -42,7 +42,7 @@
     khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (20 nổ · x1→x5)', rng:'Hất tung cao + Chậm 3.5s', frm:'18/38f · Chậm', note:'Lưu MÃI trên sân! Địch chạm hoặc Quạt thổi sẽ PHÁT NỔ NGAY (20 DMG, HẤT TUNG CỰC CAO + LÀM CHẬM 3.5s), cộng dồn x1→x5 khi Quạt kích nổ nhiều đồ!' },
     qin:    { name:'Binh Mã Dũng Xuất Chinh', dmg:'10 + Lính 8.5–10.5', rng:'Triệu hồi quân + Hất tung', frm:'8/15 · 28f', note:'Hất tung nối K và triệu hồi Binh Mã Dũng đẩy địch mạnh về trước — đẩy đập Vạn Lý Trường Thành sẽ kích ÉP TƯỜNG (+8 DMG, +8 Nộ, +1 Thực Thể)!' },
     hoailinh: { name:'Sáu Bảnh Đấm Hài', dmg:'7.7 / 11.5 (x4 MAX)', rng:'Hất tung · +5.5% Tổ', frm:'10/18 · 30f', note:'Đầu game chậm dễ ngắt. 100%: sóng quạt rộng hất cao nối K.' },
-    kim:      { name:'Nhìn Chằm Chằm · Flash', dmg:'10.5 (Không choáng)', rng:'Chặn 1 đòn · Chậm 2.3s', frm:'1–24 / 14f', note:'Khoanh tay nhìn, chặn 1 đòn phản Flash (+22% Nộ). CHỈ LÀM CHẬM 2.3s, không choáng (đỡ được)!' },
+    kim:      { name:'Nhìn Chằm Chằm · Flash', dmg:'10.5 (Không choáng)', rng:'Chặn 1 đòn · Chậm 2.3s', frm:'1–24 / 14f', note:'Khoanh tay nhìn, chặn 1 đòn phản Flash (+12% Nộ). CHỈ LÀM CHẬM 2.3s, không choáng (đỡ được)!' },
     brucelee: { name:'Long Thăng Đá', dmg:'~12.3 (2 hit)', rng:'Bật cao né đòn thấp · Anti-air', frm:'6/13 · 24f', note:'Bật vọt siêu cao né đòn quét/thấp, xóa đạn quanh thân và đá hất tung nối nhảy 3 trên không!' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };
@@ -55,7 +55,7 @@
     khongminh: { name:'Rải Bãi Cỏ Khô & Dầu Lửa', dmg:'1 (17 nổ · x1→x5)', rng:'ĐỐT 4s + Cháy lan', frm:'18/38f · Chậm', note:'Lưu MÃI trên sàn! Địch chạm hoặc Quạt thổi sẽ NỔ LỬA NGAY (17 DMG + hiệu ứng ĐỐT rút máu 4s), cộng dồn x1→x5 khi Quạt kích nổ nhiều đồ!' },
     qin:    { name:'Vạn Lý Trường Thành', dmg:'11 (Vỡ Giáp) + Ép Tường 8', rng:'Tường 8–9s (3–4 HP)', frm:'13/34f', note:'Dựng Tường phá giáp 100% (tự đặt sau lưng địch gần để dễ ép tường!), cản đạn địch. Địch bị hất/lính đẩy trúng tường sẽ nổ ÉP TƯỜNG +8 DMG & +1 Thực Thể!' },
     hoailinh: { name:'Góp Gạch Xây Tổ', dmg:'6.5 / 9 (x4 MAX)', rng:'+8% Tổ · +12 HP MAX', frm:'18/36f', note:'Chậm & dễ ngắt, +8% xây Tổ. 100%: phá giáp 100% + hồi 12 HP.' },
-    kim:      { name:'Doạ Bấm Nút Red Button', dmg:'5.0 (Sóng cảnh báo)', rng:'Tự nạp +8% Nộ / lần', frm:'10–42 / 46f', note:'Ngồi ghế da cạnh nút đỏ tự nạp nộ (+8%). Bị đánh trúng sẽ rớt vali, dính nhọ nồi & mất 5% nộ.' },
+    kim:      { name:'Doạ Bấm Nút Red Button', dmg:'5.0 (Sóng cảnh báo)', rng:'Tự nạp +6% Nộ / lần', frm:'10–42 / 46f', note:'Ngồi ghế da cạnh nút đỏ tự nạp nộ (+6%). Bị đánh trúng sẽ rớt vali, dính nhọ nồi & mất 5% nộ.' },
     brucelee: { name:'Như Nước (Be Water)', dmg:'4.9 (11.8 khi phá chiêu)', rng:'Lướt sau lưng · Bất tử 14f', frm:'1/7 · 22f', note:'Lướt biến sau lưng địch bất tử 14f, xóa sạch đạn thường! Chọt trúng lúc địch đang ra chiêu sẽ phá chiêu & +14% Nộ.' },
     _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
   };
@@ -66,9 +66,9 @@
     jesus:  { name:'Hóa 5 Bánh Mì 2 Cá', dmg:'10.4 (4 món)', rng:'Mưa Buffet · Nảy đất', frm:'6/9/12/15 · 24f', note:'Lơ lửng phát quà bánh mì & cá nướng rơi chéo rải thảm, miếng cuối đập nảy đất (Ground Bounce)!' },
     hcm:    { name:'Mưa Cánh Sen Vàng', dmg:'10.9 (3 bông)', rng:'3 bông chéo · Nảy đất', frm:'7/10/13 · 24f', note:'Lơ lửng thả 3 bông sen vàng liên tiếp, bông cuối đập nảy đất (Ground Bounce)!' },
     khongminh: { name:'Treo Đèn Trời Khổng Minh', dmg:'2 (13–15 nổ · x1→x5)', rng:'ĐỐT 3.5s + Hất tung', frm:'14/30f · Chậm', note:'Treo MÃI trên không! Địch chạm hoặc Quạt thổi rơi nổ 13–15 DMG (kèm ĐỐT 3.5s + HẤT TUNG), lan lửa cả bản đồ và nhân x1→x5 theo tổng số đồ!' },
-    qin:    { name:'Uống Tiên Đan Thủy Ngân', dmg:'9 (Tự mất 2 HP · 0 HP từ tầng 3)', rng:'+25 Nộ · Tốc +25% (4s)', frm:'9/28f · Nảy đất', note:'Tu Bầu Thủy Ngân đổi -2 HP lấy +25% Nộ & tăng tốc 4s! Đạt tầng 3 (Bầu Thủy Ngân) sẽ MIỄN TỰ MẤT MÁU & làm chậm địch trúng đạn!' },
+    qin:    { name:'Uống Tiên Đan Thủy Ngân', dmg:'9 (Tự mất 2 HP · 0 HP từ tầng 3)', rng:'+12 Nộ (CD 5s) · Tốc +25% (4s)', frm:'9/28f · Nảy đất', note:'Tu Bầu Thủy Ngân đổi -2 HP lấy +12% Nộ (CD 5s) & tăng tốc 4s! Đạt tầng 3 (Bầu Thủy Ngân) sẽ MIỄN TỰ MẤT MÁU & làm chậm địch trúng đạn!' },
     hoailinh: { name:'Quăng Bao Bỏ Chạy', dmg:'4 / 3.5 (3 bao MAX)', rng:'Bật lùi · +5.5% Tổ', frm:'7/26f · Nảy đất', note:'Quăng bao tiền xuống nảy đất & lộn lùi né đòn. 100%: thả 3 bao!' },
-    kim:      { name:'Ống Nhòm Ngắm Bắn Thử', dmg:'10.1 (Xịt: 4.8 +13% Nộ)', rng:'Không choáng · Đẩy lùi', frm:'4–13 / 26f', note:'Soi ống nhòm khóa địch thả tên lửa: KHÔNG choáng, chỉ đẩy lùi (đỡ được!). Quả 3 XỊT cắm đất +13% nộ!' },
+    kim:      { name:'Ống Nhòm Ngắm Bắn Thử', dmg:'10.1 (Xịt: 4.8 +7% Nộ)', rng:'Không choáng · Đẩy lùi', frm:'4–13 / 26f', note:'Soi ống nhòm khóa địch thả tên lửa: KHÔNG choáng, chỉ đẩy lùi (đỡ được!). Quả 3 XỊT cắm đất +7% nộ!' },
     brucelee: { name:'Cước Xoáy Vượt Đầu', dmg:'~12.0 (3 hit · Cross-up)', rng:'Lướt ngang thoát góc · Phá đạn', frm:'5–15 / 22f', note:'Lướt ngang trên không vượt đầu địch 3 cước xoáy, phá đạn thường & thoát góc cực gọn!' },
     _def:   { name:'Không Trung Bổ Nhào', dmg:'8', rng:'Lao chéo 96px · Nảy đất', frm:'6–20/24f', note:'Lao thân chéo xuống mặt đất đập địch nảy lên để bồi thêm chiêu dưới đất.' },
   };
@@ -215,7 +215,7 @@
         { name:'Dân Khóc Vỗ Tay → Soi Ống Nhòm', tag:'Auto khóa · Tích Nộ x3', keys:['U', 'K', 'Không+U'], note:'Phun sóng nước mắt đẩy lùi + chậm 2s rồi nhảy soi ống nhòm thả tên lửa (quả 3 xịt +12% nộ!).', seq:[[2, { s:1 }], [26, {}], [2, { k:1 }], [8, {}], [2, { s:1 }], [26, {}]] },
         { name:'Doạ Bấm Nút (Ghế Da)', tag:'+14% Nộ · Rớt khi bị đánh', keys:['S/↓+U'], note:'Ngồi ghế cạnh nút đỏ sạc nộ cực nhanh! Địch áp sát có thể đánh ngắt làm rớt vali.', seq:[[2, { d:1, s:1 }], [48, {}]] },
         { name:'Diễu Binh Quét Sân', tag:'~82 DMG (~1/3 máu · Đỡ được)', keys:['W/↑+I'], note:'Tàu hoả xanh & xe phóng tên lửa quét kín sân + pháo hoa nổ cuối gây ~1/3 cây máu!', needRage:100, seq:[[2, { u:1, x:1 }], [16, {}]] },
-        { name:'Thử Hạt Nhân (3→2→1)', tag:'~80 DMG (~1/3 máu · Toàn sân)', keys:['S/↓+I'], note:'Còi đỏ quay đếm ngược 3→2→1 rồi chấn động toàn mặt sàn + Xỉn/Chậm/Đốt!', needRage:100, seq:[[2, { d:1, x:1 }], [16, {}]] },
+        { name:'Thử Tên Lửa (Buộc Địch)', tag:'KHÔNG đếm ngược · Full hiệu ứng 15s', keys:['S/↓+I'], note:'Cột chặt đối thủ vào tên lửa rồi phóng thẳng lên trời, rơi nổ KHÔNG gọi quái và dính ĐỦ mọi hiệu ứng bất lợi 15 giây!', needRage:100, seq:[[2, { d:1, x:1 }], [16, {}]] },
       ];
     }
 
@@ -396,7 +396,7 @@
       : id === 'hoailinh'
       ? { dmg:'~64+ gốc (15s) + Hồi HP', rng:'Thiên sứ · Điệp khúc "Nhỏ Ơi"', note:'Chí Tài đáp từ trời (cánh thiên sứ + vòng hào quang), đàn đoạn điệp khúc "Nhỏ Ơi" (15.2s), bắn sóng nhạc nhịp nhàng (5.4–5.8 DMG), hồi +2–3 HP/hit & +15% DMG!' }
       : id === 'kim'
-      ? { dmg:'~98 + 2 Hố Độc + Quái Biến Dị', rng:'Mũi khoan · 5→1 · 5 cột phun', note:'4 mũi khoan địa chấn, đếm 5→1 → 5 cột khói nấm xanh phun liên hoàn, để lại 2 Hố Phóng Xạ 10s, Độc 10s & gọi Quái Biến Dị 3 mắt!' }
+      ? { dmg:'~63 + FULL HIỆU ỨNG 15s!', rng:'Cột vào tên lửa · KHÔNG quái', note:'Không đếm ngược, siêu giáp! Trói chặt địch lên tên lửa phóng vút lên trời, rơi nổ (KHÔNG gọi quái vật) gắn đủ Phóng Xạ, Đốt, Điện Giật, Chậm, Dầu & Xỉn trong 15 GIÂY!' }
       : id === 'brucelee'
       ? { dmg:'~88 (Phản đòn 12 hit)', rng:'Thủ Vịnh Xuân 0.9s · Xuyên đỡ', note:'Đứng thế Vịnh Xuân mắt vàng 0.9s (không tự đánh!). Địch đánh vào sẽ ăn phản công 12 hit xuyên đỡ cực gắt!' }
       : id === 'wukong'
