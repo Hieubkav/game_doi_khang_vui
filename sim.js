@@ -29,7 +29,7 @@ const CHARS = [
   { id:'qin', name:'Tần Thủy Hoàng', hp:262, spd:2.8, back:2.4, dm:.83, sp:'Tần Kiếm & Vệ Kiếm', ult:'Đốt Sách Chôn Nho', ultu:'Nhất Thống · Vạn Kiếm Quy Tông', ultd:'Lăng Mộ Thủy Ngân & Binh Mã Dũng', q:{ f:1, rx:1.06, dmg:1.04 } },
   { id:'hoailinh', name:'Hoài Linh', hp:256, spd:2.8, back:2.4, dm:.42, sp:'Ngâm 14 Tỷ', ult:'Vua Giả Gái · Chọi Guốc!', ultu:'Linh Xe Ôm!', ultd:'Thắp Nhang · Chí Tài 15s', q:{ f:0, rx:.98, dmg:.92 } },
   { id:'kim', name:'Kim Jong Un', hp:276, spd:2.4, back:2.05, dm:.88, rageMul:1/3, sp:'Dân Khóc Vỗ Tay', ult:'Bấm Nút: Hwasong!', ultu:'Diễu Binh Quét Sân!', ultd:'Thử Tên Lửa: Buộc Địch!', q:{ f:0, rx:1.02, dmg:.98 } },
-  { id:'brucelee', name:'Lý Tiểu Long', hp:228, spd:6.15, back:5.25, dm:.94, sp:'Côn Nhị Khúc Phá Chiêu', ult:'Nhất Thốn Quyền!', ultu:'Mãnh Long Quá Giang!', ultd:'Tử Vong Hí!', q:{ f:3, rx:1.0, dmg:.98 } },
+  { id:'brucelee', name:'Lý Tiểu Long', hp:194, spd:6.15, back:5.25, dm:.73, sp:'Côn Nhị Khúc Phá Chiêu', ult:'Nhất Thốn Quyền!', ultu:'Mãnh Long Quá Giang!', ultd:'Tử Vong Hí!', q:{ f:3, rx:1.0, dmg:.98 } },
 ];
 // f: [đến khung, dáng]. on..off: khung gây sát thương. rx: tầm. hy: độ cao đòn. lv: low phải ngồi đỡ, high phải đứng đỡ.
 // next: phím nối đòn (chuẩn combo Bleach vs Naruto: J-J-J, W+J hất tung nhảy theo Air Combo, S+J quét hất, L Shunpo hủy đòn, U/W+U/S+U/Air U chiêu biến thể, O Thế thân).
