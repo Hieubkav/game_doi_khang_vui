@@ -91,7 +91,7 @@
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
     khongminh: { dmg:'18 (+13/đồ) + Giật 5s', rng:'Mưa Sấm + Bát Quái 320px', note:'Gọi MƯA RÀO & SẤM CHỚP, hút địch vào Bát Quái kích nổ toàn bộ đồ hội đồng (+13/món) và gắn hiệu ứng ĐIỆN GIẬT 5 GIÂY (giật khựng liên tục)!' },
     qin:    { dmg:'~40 (+8 & Xuyên Đỡ MAX Rồng)', rng:'Đốt 3s · Biển Lửa Hàm Dương', note:'Biến sân thành Biển Lửa Đốt Sách Chôn Nho: 4 nhịp lửa rộng + vụ nổ lớn gắn ĐỐT 3 giây (tầng 4 Rồng Đen: +8 DMG & xuyên đỡ)!' },
-    hoailinh: { dmg:'~22 / ~34 (x4 MAX)', rng:'+9.5% Tổ · Guốc mộc cuối', note:'Cô Ba vẩy lụa 3 nhịp (100%: 5 nhịp) + phóng guốc mộc xuyên đỡ.' },
+    hoailinh: { dmg:'~25 / ~44 (x4 MAX)', rng:'Hút XỈN + Guốc mộc khổng lồ', note:'Cô Ba thả thính hút địch làm XỈN (A↔D), chọi 3–5 guốc mộc liên hoàn rồi tung SIÊU GUỐC MỘC khổng lồ!' },
   };
 
   function buildCombos(ch) {
@@ -196,7 +196,7 @@
         { name:'Ôm 14 Tỷ → Góp Gạch Xây Tổ', tag:'Tích % Tổ · 0% Nộ', keys:['U', 'S/↓+U'], note:'Ôm túi lấy % (bị đánh sẽ nổ đẩy lùi) rồi góp gạch xây Tổ.', seq:[[2, { s:1 }], [26, {}], [2, { d:1, s:1 }], [38, {}]] },
         { name:'Sáu Bảnh → Quăng Bao Bỏ Chạy', tag:'Giữ khoảng cách · +7% Tổ', keys:['W/↑+U', 'K', 'Không+U'], note:'Hất tung rồi nhảy quăng bao né đòn câu giờ xây Tổ.', seq:[[2, { u:1, s:1 }], [22, {}], [2, { k:1 }], [8, {}], [2, { s:1 }], [26, {}]] },
         { name:'Linh Xe Ôm! ("Một mình tao chấp hết!")', tag:'Ủi xuyên sân · +9.5% Tổ', keys:['W/↑+I'], note:'Lao xe ôm ủi phá giáp (100%: 3 xe ôm, DMG x4!).', needRage:100, seq:[[2, { u:1, x:1 }], [16, {}]] },
-        { name:'Thắp Nhang Triệu Hồi Chí Tài 5s', tag:'Đàn phụ + Hồi HP', keys:['S/↓+I'], note:'Gọi anh Chí Tài đàn "Nhỏ Ơi" 5s, +15% DMG & hồi HP mỗi phát trúng.', needRage:100, seq:[[2, { d:1, x:1 }], [16, {}]] },
+        { name:'Thắp Nhang Triệu Hồi Chí Tài 8s', tag:'Đàn "Nhỏ Ơi" · Cánh thiên sứ', keys:['S/↓+I'], note:'Anh Chí Tài từ trên trời đáp xuống (cánh & hào quang) hát trọn "Nhỏ Ơi" 8s, bắn sóng nhạc đau + hồi HP.', needRage:100, seq:[[2, { d:1, x:1 }], [16, {}]] },
       ];
     }
 
@@ -345,7 +345,7 @@
       : id === 'qin'
       ? { dmg:'~44 (+8 & Xuyên Đỡ MAX Rồng)', rng:'Đổi nền Đại Điện + Phá Giáp cuối', note:'Đại Điện Hắc Kim 1998: 5 nhịp Kiếm Đồng bám địch + Ấn Ngọc Truyền Quốc giáng trời PHÁ GIÁP (tầng 4 Rồng Đen: +8 DMG & xuyên đỡ)!' }
       : id === 'hoailinh'
-      ? { dmg:'~29 / ~35 (x4 MAX)', rng:'1 xe ôm (100%: 3 xe) · +9.5% Tổ', note:'Hét "Một mình tao chấp hết!" (giọng gốc!) lao xe ôm phá giáp.' }
+      ? { dmg:'~36–48 gốc (x4 MAX)', rng:'Tông kéo lê ép tường · +9.5% Tổ', note:'Hét "Một mình tao chấp hết!" (giọng gốc!), ủi kéo lê địch ép tường (Đụng Tường + Say Xe), nổ bô hất văng & choáng khói xăng (100%: 3 xe ôm + xuyên đỡ cuối)!' }
       : id === 'wukong'
       ? { dmg:'~41 + Cháy 4s + Bật MAX Hỏa Nhãn!', rng:'Lò 10 Tấn Xuyên Đỡ · 49 Ngày', note:'Giáng Lò Bát Quái 10 tấn đập nứt sàn (xuyên đỡ!) úp gọn đối thủ -> nấu áp suất nhảy tưng tưng 1→49 ngày lên 9.999°C -> bắn 2 tia Hỏa Nhãn đá tung nắp lò bay lên trời & BẬT THẲNG MAX HỎA NHÃN 12s!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
@@ -362,7 +362,7 @@
       : id === 'qin'
       ? { dmg:'~40 (+8 & Xuyên Đỡ MAX Rồng)', rng:'Lao vỡ giáp + Gọi Binh Mã Dũng', note:'Địa Cung Sông Thủy Ngân: cưỡi Chiến Xa Đồng lao VỠ GIÁP, sát thương ổn định + gọi kèm 1 Binh Mã Dũng giữ áp lực!' }
       : id === 'hoailinh'
-      ? { dmg:'Đàn phụ 5s + Hồi HP', rng:'Chí Tài đồng hành · +9.5% Tổ', note:'Thắp nhang gọi anh Chí Tài đàn "Nhỏ Ơi" 5s, +15% DMG & hồi HP.' }
+      ? { dmg:'~65+ gốc (8s) + Hồi HP', rng:'Thiên sứ · Hát trọn "Nhỏ Ơi"', note:'Chí Tài đáp từ trời (cánh thiên sứ + vòng hào quang), đàn trọn bài "Nhỏ Ơi" 8s, bắn sóng nhạc cực đau (6.5–8 DMG), hồi +3–4 HP/hit & +15% DMG!' }
       : id === 'wukong'
       ? { dmg:'~38 (+6 DMG khi MAX Hỏa Nhãn)', rng:'Cân Đẩu Vân Vác Trời -> Quăng Cắm Đất -> Ngũ Hành Sơn', note:'Cưỡi Cân Đẩu Vân lướt mượt tóm cổ VÁC ĐỐI THỦ BAY VÚT LÊN TẦNG MÂY 108.000 dặm -> xoay vòng QUĂNG CẮM ĐẦU XUỐNG ĐẤT đập vỡ sàn -> thả Ngũ Hành Sơn đè nắp kèm bùa "ÚM MA NI BÁT MÊ HỒNG!"' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
