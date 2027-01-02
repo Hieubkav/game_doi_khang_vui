@@ -30,7 +30,7 @@
     khongminh: { dmg:'2.5 · Nổ lan x1→x5!', rng:'Sóng âm 330px · Đẩy x2', frm:'16/42f · Chậm', note:'Quạt sóng âm đẩy lùi x2 (giữ lùi+U để hút ngược)! Thổi trúng đồ trên sân sẽ KÍCH NỔ LAN CẢ BẢN ĐỒ và NHÂN DAME TOÀN BỘ VỤ NỔ x1→x5 theo số đồ trên sân!' },
     qin:    { dmg:'9.5 (+5 Vệ Kiếm)', rng:'Đại Kiếm + Phóng Kiếm Đồng', frm:'11/34f', note:'Chém kiếm & phóng Kiếm Đồng xuyên sân (từ tầng 1 Kiếm Đồng bắn thêm Vệ Kiếm dễ trúng cả tầm xa)!' },
     hoailinh: { dmg:'5.5 / 9.5 (x4 MAX)', rng:'Ôm túi -> Bị đánh vỡ', frm:'8–10/22f', note:'Bấm 1 ôm túi (+% Tổ); bị đánh = vỡ túi nổ đẩy lùi (+5%). Bấm 2 quẳng. 100%: ném Vali 14 Tỷ!' },
-    kim:      { dmg:'11.5 (Auto khóa · Đỡ được)', rng:'Cả sân · +11% Nộ', frm:'12/24f', note:'Vẫy tay gọi đám đông khóc ròng phun sóng nước mắt đẩy lùi địch, gây chậm Vỗ Tay 2s & nạp nộ!' },
+    kim:      { dmg:'5.0 (Không choáng · Đỡ được)', rng:'Phía trước 280px · +11% Nộ', frm:'12/24f', note:'Vẫy tay gọi đám đông khóc ròng phun sóng nước mắt phía trước: đẩy lùi nhẹ, KHÔNG gây choáng, chậm 2s & nạp nộ!' },
   };
 
   const SPU_INFO = {

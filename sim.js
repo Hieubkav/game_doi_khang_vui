@@ -1046,11 +1046,11 @@ function act(w, A, D, e) {
         A.did = land(w, A, D, { dmg:6.5, stun:24, kb:3.8, lift:3.2, sp:1, hy:-68 });
       }
     }
-    else if (A.c.id === 'kim') { // U Kim: Dân Khóc Vỗ Tay — auto xuất hiện ngay cạnh D, phun sóng nước mắt đẩy lùi + bắt vỗ tay chậm + nạp nộ (vẫn đỡ được!)
-      if (t === 1) { A.ultX = Math.max(60, Math.min(STAGE - 60, D.x)); ev(w, 'kim_crowd', { x:A.ultX, ax:A.x, who:idx(w, A) }); }
-      if (t === 12 && D.hp > 0) {
-        const z = land(w, A, D, { dmg:11.5, stun:26, kb:8.0, lift:3.8, big:1, sp:1, hy:-64 });
-        if (z) A.did = z;
+    else if (A.c.id === 'kim') { // U Kim: Dân Khóc Vỗ Tay — sóng nước mắt phía trước đẩy lùi nhẹ, KHÔNG choáng, dame nhẹ (chủ yếu câu giờ + nạp nộ, đỡ được!)
+      if (t === 1) { A.ultX = Math.max(60, Math.min(STAGE - 60, A.x + A.face * 135)); ev(w, 'kim_crowd', { x:A.ultX, ax:A.x, who:idx(w, A) }); }
+      if (t === 12 && D.hp > 0 && dx > -24 && dx < 280) {
+        const z = land(w, A, D, { dmg:5.8, stun:0, kb:4.5, lift:0, big:0, sp:1, hy:-64 });
+        if (z) { A.did = z; D.x = Math.max(44, Math.min(STAGE - 44, D.x + A.face * (z === 1 ? 56 : 32))); }
         if (z === 1 && D.hp > 0) { D.kmSlow = Math.max(D.kmSlow || 0, 120); A.rage = Math.min(100, A.rage + 11); ev(w, 'kim_clap_hit', { x:D.x, y:D.y - 84, who:idx(w, D) }); }
         else if (z === 2) A.rage = Math.min(100, A.rage + 5.5);
       }
