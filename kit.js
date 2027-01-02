@@ -30,7 +30,7 @@
     qin:    { dmg:'9.5 (+5 Vệ Kiếm)', rng:'Đại Kiếm + Phóng Kiếm Đồng', frm:'11/34f', note:'Chém kiếm & phóng Kiếm Đồng xuyên sân (từ tầng 1 Kiếm Đồng bắn thêm Vệ Kiếm dễ trúng cả tầm xa)!' },
     hoailinh: { dmg:'5.5 / 9.5 (x4 MAX)', rng:'Ôm túi -> Bị đánh vỡ', frm:'8–10/22f', note:'Bấm 1 ôm túi (+% Tổ); bị đánh = vỡ túi nổ đẩy lùi (+5%). Bấm 2 quẳng. 100%: ném Vali 14 Tỷ!' },
     kim:      { dmg:'5.0 (Không choáng · Đỡ được)', rng:'Phía trước 280px · +6% Nộ', frm:'12/24f', note:'Vẫy tay gọi đám đông khóc ròng phun sóng nước mắt phía trước: đẩy lùi nhẹ, KHÔNG gây choáng, chậm 2s & nạp nộ!' },
-    brucelee: { dmg:'~11.5 (4 hit · Phá đạn)', rng:'118px · Hủy L/K', frm:'3–12 / 17f', note:'Quất côn nhị khúc 4 nhịp cực nhanh: xóa sạch đạn thường phía trước, ngắt chiêu đối thủ & hủy sang L/K cực mượt!' },
+    brucelee: { dmg:'~11.5 (4 hit · Phá đạn)', rng:'118px · Hủy L/K', frm:'5–20 / 25f', note:'Quất côn nhị khúc 4 nhịp: xóa sạch đạn thường phía trước, ngắt chiêu đối thủ & hủy sang L/K cực mượt!' },
   };
 
   const SPU_INFO = {
@@ -42,7 +42,7 @@
     hoailinh: { name:'Sáu Bảnh Đấm Hài', dmg:'7.7 / 11.5 (x4 MAX)', rng:'Hất tung · +5.5% Tổ', frm:'10/18 · 30f', note:'Đầu game chậm dễ ngắt. 100%: sóng quạt rộng hất cao nối K.' },
     kim:      { name:'Nhìn Chằm Chằm · Flash', dmg:'10.5 (Không choáng)', rng:'Chặn 1 đòn · Chậm 2.3s', frm:'1–24 / 14f', note:'Khoanh tay nhìn, chặn 1 đòn phản Flash (+12% Nộ). CHỈ LÀM CHẬM 2.3s, không choáng (đỡ được)!' },
     rach:     { name:'Lăn Ra Ăn Vạ · Gà Hoảng', dmg:'8.2 (Phản quê độ)', rng:'Giảm 60% DMG · +15% Nộ', frm:'2–18 / 28f', note:'Ngồi chìa bát ăn vạ: địch đánh vào bị quê độ khựng 32f (+15% Nộ). Không ai đánh thì ném Con Gà Hoảng hất tung nối K!' },
-    brucelee: { name:'Long Thăng Đá', dmg:'~9.5 (2 hit)', rng:'Bật cao né đòn thấp · Anti-air', frm:'4/9 · 18f', note:'Bật vọt siêu cao né đòn quét/thấp, xóa đạn quanh thân và đá hất tung nối nhảy 3 trên không!' },
+    brucelee: { name:'Long Thăng Đá', dmg:'~9.5 (2 hit)', rng:'Bật cao né đòn thấp · Anti-air', frm:'6/13 · 25f', note:'Bật vọt siêu cao né đòn quét/thấp, xóa đạn quanh thân và đá hất tung nối nhảy 3 trên không!' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };
 
@@ -55,7 +55,7 @@
     hoailinh: { name:'Góp Gạch Xây Tổ', dmg:'6.5 / 9 (x4 MAX)', rng:'+8% Tổ · +12 HP MAX', frm:'18/36f', note:'Chậm & dễ ngắt, +8% xây Tổ. 100%: phá giáp 100% + hồi 12 HP.' },
     kim:      { name:'Doạ Bấm Nút Red Button', dmg:'5.0 (Sóng cảnh báo)', rng:'Tự nạp +6% Nộ / lần', frm:'10–42 / 46f', note:'Ngồi ghế da cạnh nút đỏ tự nạp nộ (+6%). Bị đánh trúng sẽ rớt vali, dính nhọ nồi & mất 5% nộ.' },
     rach:     { name:'Hốt Ve Chai Đầu Hẻm', dmg:'7.2–10.5 (3 món)', rng:'Xoong → Nước Mắm → Quạt', frm:'10/28f', note:'Xoay vòng 3 món trong hẻm: Xoong Nồi (Vỡ giáp 100%) → Nước Mắm (Xỉn + Chậm 2.5s) → Quạt Bàn Cũ (Thổi văng + Phá đạn)!' },
-    brucelee: { name:'Như Nước (Be Water)', dmg:'3.8 (9.1 khi phá chiêu)', rng:'Lướt sau lưng · Bất tử 14f', frm:'1/4 · 16f', note:'Lướt biến sau lưng địch bất tử 14f, xóa sạch đạn thường! Chọt trúng lúc địch đang ra chiêu sẽ phá chiêu & +14% Nộ.' },
+    brucelee: { name:'Như Nước (Be Water)', dmg:'3.8 (9.1 khi phá chiêu)', rng:'Lướt sau lưng · Bất tử 14f', frm:'1/7 · 23f', note:'Lướt biến sau lưng địch bất tử 14f, xóa sạch đạn thường! Chọt trúng lúc địch đang ra chiêu sẽ phá chiêu & +14% Nộ.' },
     _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
   };
 
@@ -68,7 +68,7 @@
     hoailinh: { name:'Quăng Bao Bỏ Chạy', dmg:'4 / 3.5 (3 bao MAX)', rng:'Bật lùi · +5.5% Tổ', frm:'7/26f · Nảy đất', note:'Quăng bao tiền xuống nảy đất & lộn lùi né đòn. 100%: thả 3 bao!' },
     kim:      { name:'Ống Nhòm Ngắm Bắn Thử', dmg:'10.1 (Xịt: 4.8 +7% Nộ)', rng:'Không choáng · Đẩy lùi', frm:'4–13 / 26f', note:'Soi ống nhòm khóa địch thả tên lửa: KHÔNG choáng, chỉ đẩy lùi (đỡ được!). Quả 3 XỊT cắm đất +7% nộ!' },
     rach:     { name:'Phi Thân Giành Thùng Mì', dmg:'9.0 (Nảy đất)', rng:'Thùng mì · Bật lùi an toàn', frm:'6/24f', note:'Nhảy chéo ném Thùng Mì Tôm đập nảy đất (Ground Bounce) rồi lộn lùi né đòn!' },
-    brucelee: { name:'Cước Xoáy Vượt Đầu', dmg:'~9.3 (3 hit · Cross-up)', rng:'Lướt ngang thoát góc · Phá đạn', frm:'3–11 / 17f', note:'Lướt ngang trên không vượt đầu địch 3 cước xoáy, phá đạn thường & thoát góc cực gọn!' },
+    brucelee: { name:'Cước Xoáy Vượt Đầu', dmg:'~9.3 (3 hit · Cross-up)', rng:'Lướt ngang thoát góc · Phá đạn', frm:'5–15 / 24f', note:'Lướt ngang trên không vượt đầu địch 3 cước xoáy, phá đạn thường & thoát góc cực gọn!' },
     _def:   { name:'Không Trung Bổ Nhào', dmg:'8', rng:'Lao chéo 96px · Nảy đất', frm:'6–20/24f', note:'Lao thân chéo xuống mặt đất đập địch nảy lên để bồi thêm chiêu dưới đất.' },
   };
 
@@ -398,7 +398,7 @@
       qin:    'NỘI TẠI · 4 THỰC THỂ HỘ GIÁ (Ult / Ép Tường, giữ 18s & rớt dần từng tầng): 1) Kiếm Đồng: U bắn thêm Vệ Kiếm · 2) Ấn Ngọc: Tường 4 HP & Quân nhanh/trâu hơn · 3) Thủy Ngân: Đan 0 HP & làm chậm địch · 4) Rồng Đen: cả 3 Tuyệt chiêu +8 DMG & xuyên đỡ phát cuối! Kèm giọng cười 1998 & Fatality 20s.',
       hoailinh: 'NỘI TẠI · NHÀ THỜ TỔ 10 MỐC (0%→100%): Đầu game yếu & dễ bị ngắt. Tung chiêu trọn vẹn để xây Tổ. Đủ 100%: đổi áo vàng, DMG x4 & nâng toàn bộ 7 chiêu!',
       kim:      'NỘI TẠI · KHO NỘ x3 (0→300): Nạp chậm gấp 3 lần tướng khác (3 vạch 1/3·2/3·3/3). Đầy là bấm nút đỏ nổ ~1/3 cây máu! Mọi chiêu đều auto khóa địch (vẫn đỡ được!).',
-      brucelee: 'NỘI TẠI · MẠCH LIÊN HOÀN (BE WATER): Máu mỏng & dame gốc bé nhưng cơ động nhất game — Tốc độ x1.5 (Tiến 6.15 / Lùi 5.25), Nhảy 3 lần cực cao, Tốc biến (L) xé gió CD 6–8f (hủy chỉ tốn 5% Nộ, bất tử 11f), ra đòn -3f & siêu giáp khởi động chiêu cuối. Từ hit combo tay thứ 3 trở lên, sát thương tự tăng +19%/hit (tối đa x2.25)!',
+      brucelee: 'NỘI TẠI · MẠCH LIÊN HOÀN (BE WATER): Máu mỏng & dame gốc bé nhưng cơ động nhất game — Tốc độ x1.5 (Tiến 6.15 / Lùi 5.25), Nhảy 3 lần cực cao, Tốc biến (L) xé gió CD 6–8f (hủy chỉ tốn 5% Nộ, bất tử 11f), ra đòn -1f & siêu giáp khởi động chiêu cuối. Từ hit combo tay thứ 3 trở lên, sát thương tự tăng +19%/hit (tối đa x2.25)!',
       khongminh: 'NỘI TẠI · TỨ LUÂN XA & KỲ MÔN TRẬN ĐỊA: Lướt (L), chạy nhanh & S+J đều ngồi XE LĂN GỖ drift cực mượt (đòn J giảm ½ dame), bày tối đa 5 đạo cụ vĩnh viễn (Cỏ→Đốt, Phục Binh→Hất+Chậm, Đèn→Đốt+Hất). Bấm U sóng âm đẩy x2 & kích nổ lan cả map x1→x5!',
       jesus:  'NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
       rach:   'NỘI TẠI · CÀNG THẢM CÀNG ĐAU: Mất mỗi 25% máu tăng +8% DMG (tối đa +24%) & bay thêm ruồi! Ăn đòn tích nộ nhanh hơn (+20%). Dưới 50% máu ném liền 1 ĐÔI dép!',
