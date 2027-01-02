@@ -290,12 +290,46 @@ const sharp = m => { if (!m || m.big) return; m.big = new Image(); m.big.onload 
 /* ---------- Hình nhân vật ---------- */
 // Mỗi bộ hình 2048x2048 chiếm 16 MB khi mở ra, nên chỉ tải con nào sắp dùng. Mặt và hình ở trang chủ lấy từ ảnh nhỏ art/the.webp.
 const SRC = { xanh:['mat-xanh', '#ffb27a'], do:['anh-do', '#9db8ff'], meo:['meo-choi', '#ffc9a8'], cam:['meo-cam', '#a9c4ff'], ca:['meo-ca', '#ffc4d6'], ly:['hai-ly', '#b9a8ff'], u:['meo-u', '#a9d4ff'], vang:['tho-vang', '#a8f0c0'], hong:['tho-hong', '#a9c4ff'], cho:['cho', '#ffc4d6'], gau:['gau', '#ffd9a8'], vit:['vit', '#ffe08a'], rach:['cho-rach', '#a9c4ff'], que:['que', '#a9d4ff'], ech:['ech-xanh', '#ffc4a0'], chill:['chill', '#b4c0ff'], ham:['hamster', '#a9d4ff'], ngua:['ngua', '#a9c4ff'], tu:['meo-ba-tu', '#a9c4ff'], wukong:['ton-ngo-khong', '#a9d4ff'], mao:['mao-trach-dong', '#9ec4ff'], jesus:['chua-gie-su', '#a8d6ff'], hcm:['ho-chi-minh', '#a8d6ff'], khongminh:['gia-cat-luong', '#ffb9a0'], qin:['tan-thuy-hoang', '#9ec4ff'], hoailinh:['hoai-linh', '#ffe29e'] };
-const SH = {}, ALT = {}, WAIT = {}, THE = new Image(); THE.onload = () => thumbs(); THE.src = 'art/the.webp';
-function need(id) { // tải bộ hình của một nhân vật, giữ tối đa bốn bộ
-  if (!DWK.src) DWK.src = 'art/do-ngo-khong.webp'; if (id === 'wukong') { if (!DWK2.src) DWK2.src = 'art/do-ngo-khong-2.webp'; loadWkSfx(); } if (id === 'mao') { if (!DWM.src) DWM.src = 'art/do-mao.webp'; if (!DWM2.src) DWM2.src = 'art/do-mao-2.webp'; if (!DWM3.src) DWM3.src = 'art/do-mao-3.webp'; if (!DWM4.src) DWM4.src = 'art/do-mao-4.webp'; loadMaoSfx(); } if (id === 'jesus') { if (!DWJ.src) DWJ.src = 'art/do-gie-su.webp'; if (!DWJ2.src) DWJ2.src = 'art/do-gie-su-2.webp'; if (!DWJF.src) DWJF.src = 'art/do-gie-su-fat.webp'; if (!DWJT.src) DWJT.src = 'art/do-gie-su-tiec.webp'; loadJesusSfx(); } if (id === 'hcm' && !DWH.src) DWH.src = 'art/do-hcm.webp'; if (id === 'khongminh') { if (!DKM.src) DKM.src = 'art/do-khong-minh.webp'; if (!DKM2.src) DKM2.src = 'art/do-khong-minh-2.webp'; if (!DKMX.src) DKMX.src = 'art/do-khong-minh-xe.webp'; loadKmSfx(); } if (id === 'qin') { if (!DQ1.src) DQ1.src = 'art/do-tan-thuy-hoang.webp'; if (!DQ2.src) DQ2.src = 'art/do-tan-thuy-hoang-2.webp'; loadQinSfx(); } if (id === 'hoailinh') { DHL.src ||= 'art/do-hoai-linh.webp'; DHL2.src ||= 'art/do-hoai-linh-2.webp'; DHL3.src ||= 'art/do-hoai-linh-3.webp'; DHLX.src ||= 'art/do-hoai-linh-xay.webp'; HL_MAX.src ||= 'art/hoai-linh-max.webp'; loadHlSfx(); } if (id === 'que' && !DAU.src) DAU.src = 'art/que-dau.webp'; if (id === 'tu') DBT.src ||= 'art/do-ba-tu.webp'; if (id === 'ngua' && !DNG.src) DNG.src = 'art/do-ngua.webp'; if (id === 'ham' && !DHA.src) DHA.src = 'art/do-hamster.webp'; if (id === 'rach' && !DOX.src) DOX.src = 'art/do-xom.webp'; if (!DCH.src && ['xanh', 'do', 'ly', 'u', 'vang', 'vit'].includes(id)) DCH.src = 'art/do-chieu.webp';
-  if (SH[id] || WAIT[id]) return; const i = WAIT[id] = new Image();
-  i.onload = async () => { let b = i; try { b = await createImageBitmap(i); } catch {} SH[id] = b; delete WAIT[id]; const keep = cfg.c.map(k => CHARS[k]?.id); for (const k of Object.keys(SH)) if (Object.keys(SH).length > 4 && k !== id && !keep.includes(k)) { SH[k].close?.(); delete SH[k]; delete ALT[k]; } if (scr === 'select') cards(); };
-  i.src = `art/${SRC[id][0]}.webp`;
+const SH = {}, ALT = {}, WAIT = {}, WAIT_TRY = {}, THE = new Image(); THE.onload = () => thumbs(); THE.src = 'art/the.webp';
+function needExtra(id) {
+  if (!DWK.src) DWK.src = 'art/do-ngo-khong.webp';
+  if (id === 'wukong') { if (!DWK2.src) DWK2.src = 'art/do-ngo-khong-2.webp'; loadWkSfx(); }
+  else if (id === 'mao') { if (!DWM.src) DWM.src = 'art/do-mao.webp'; if (!DWM2.src) DWM2.src = 'art/do-mao-2.webp'; if (!DWM3.src) DWM3.src = 'art/do-mao-3.webp'; if (!DWM4.src) DWM4.src = 'art/do-mao-4.webp'; loadMaoSfx(); }
+  else if (id === 'jesus') { if (!DWJ.src) DWJ.src = 'art/do-gie-su.webp'; if (!DWJ2.src) DWJ2.src = 'art/do-gie-su-2.webp'; if (!DWJF.src) DWJF.src = 'art/do-gie-su-fat.webp'; if (!DWJT.src) DWJT.src = 'art/do-gie-su-tiec.webp'; loadJesusSfx(); }
+  else if (id === 'hcm' && !DWH.src) DWH.src = 'art/do-hcm.webp';
+  else if (id === 'khongminh') { if (!DKM.src) DKM.src = 'art/do-khong-minh.webp'; if (!DKM2.src) DKM2.src = 'art/do-khong-minh-2.webp'; if (!DKMX.src) DKMX.src = 'art/do-khong-minh-xe.webp'; loadKmSfx(); }
+  else if (id === 'qin') { if (!DQ1.src) DQ1.src = 'art/do-tan-thuy-hoang.webp'; if (!DQ2.src) DQ2.src = 'art/do-tan-thuy-hoang-2.webp'; loadQinSfx(); }
+  else if (id === 'hoailinh') { DHL.src ||= 'art/do-hoai-linh.webp'; DHL2.src ||= 'art/do-hoai-linh-2.webp'; DHL3.src ||= 'art/do-hoai-linh-3.webp'; DHLX.src ||= 'art/do-hoai-linh-xay.webp'; HL_MAX.src ||= 'art/hoai-linh-max.webp'; loadHlSfx(); }
+  else if (id === 'que' && !DAU.src) DAU.src = 'art/que-dau.webp';
+  else if (id === 'tu') DBT.src ||= 'art/do-ba-tu.webp';
+  else if (id === 'ngua' && !DNG.src) DNG.src = 'art/do-ngua.webp';
+  else if (id === 'ham' && !DHA.src) DHA.src = 'art/do-hamster.webp';
+  else if (id === 'rach' && !DOX.src) DOX.src = 'art/do-xom.webp';
+  if (!DCH.src && ['xanh', 'do', 'ly', 'u', 'vang', 'vit'].includes(id)) DCH.src = 'art/do-chieu.webp';
+}
+function need(id) { // tải bộ hình của một nhân vật, ưu tiên thân tướng trước + tự retry nếu lỗi mạng (tránh tàng hình!)
+  if (!id || !SRC[id]) return;
+  if (SH[id]) { needExtra(id); return; }
+  if (WAIT[id]) return;
+  const i = WAIT[id] = new Image();
+  try { i.fetchPriority = 'high'; } catch {}
+  i.onload = async () => {
+    if (!i.naturalWidth) { delete WAIT[id]; return; }
+    let b = i;
+    try { const bm = await createImageBitmap(i); if (bm && bm.width > 0) b = bm; } catch {}
+    SH[id] = b; delete WAIT[id]; delete WAIT_TRY[id];
+    const keep = cfg.c.map(k => CHARS[k]?.id);
+    for (const k of Object.keys(SH)) if (Object.keys(SH).length > 4 && k !== id && !keep.includes(k)) { SH[k].close?.(); delete SH[k]; delete ALT[k]; }
+    needExtra(id);
+    if (scr === 'select') cards();
+  };
+  i.onerror = () => {
+    const n = (WAIT_TRY[id] || 0) + 1; WAIT_TRY[id] = n;
+    if (n <= 4) setTimeout(() => { delete WAIT[id]; need(id); }, 400 * n);
+    else { delete WAIT[id]; needExtra(id); }
+  };
+  const r = WAIT_TRY[id] || 0;
+  i.src = `art/${SRC[id][0]}.webp${r ? `?r=${r}` : ''}`;
 }
 function altOf(id) { // bản đổi màu cho trận hai bên cùng nhân vật, chỉ tạo khi cần
   const i = SH[id]; if (!i || ALT[id]) return ALT[id] || i; const k = document.createElement('canvas'); k.width = i.width; k.height = i.height; const g = k.getContext('2d'); g.drawImage(i, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = SRC[id][1]; g.fillRect(0, 0, k.width, k.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(i, 0, 0); return ALT[id] = k;
@@ -332,7 +366,12 @@ const CELL = 156;
 function frame(id, p, t, walk) { const f = FR[id][p]; return Array.isArray(f) ? p === 'idle' ? f[t % 64 < 36 ? 0 : 1] : f[((Math.floor(walk) % f.length) + f.length) % f.length] : f; }
 const FL_CV = document.createElement('canvas'); FL_CV.width = FL_CV.height = 256; const FL_G = FL_CV.getContext('2d');
 function spr(g, id, n, x, y, face, o = {}) {
-  need(id); if (!SH[id]) return; const im = (id === 'hoailinh' && o.hlMax && HL_MAX.naturalWidth) ? HL_MAX : (o.alt ? altOf(id) : SH[id]), s = CELL * (o.s || 1);
+  need(id);
+  if (!SH[id]) { // Đang tải ảnh: hiện bóng dáng chờ tinh gọn thay vì tàng hình hoàn toàn!
+    if (!o.a) { g.save(); g.globalAlpha = .38; g.fillStyle = '#ffe9a8'; g.beginPath(); g.ellipse(x, y - 58, 22, 46, 0, 0, 7); g.fill(); g.beginPath(); g.arc(x, y - 108, 16, 0, 7); g.fill(); g.restore(); txt('ĐANG TẢI...', x, y - 134, 9.5, '#ffe39a', 'center', INK); }
+    return;
+  }
+  const im = (id === 'hoailinh' && o.hlMax && HL_MAX.naturalWidth) ? HL_MAX : (o.alt ? altOf(id) : SH[id]), s = CELL * (o.s || 1);
   g.save(); g.translate(x, y); g.scale(face * (o.sx || 1), o.sy || 1); if (o.rot) { g.translate(0, -55); g.rotate(o.rot); g.translate(0, 55); }
   if (o.a) g.globalAlpha = o.a;
   if (o.stone > 0) { // Hóa TƯỢNG ĐÁ nguyên khối bằng chính silhouette nhân vật (dùng lại FL_CV, 0 cấp phát mới!)
@@ -745,6 +784,7 @@ function randomEveMatch() {
 }
 function newRound() {
   const old = w && round > 1 ? (rb ? rb.end : w).f.map(f => f.rage) : null, C = cfg.c.map(i => CHARS[i]); if (boss) { cfg.c[1] = (boss.k0 + boss.n * 5) % CHARS.length; C[1] = trum(cfg.c[1], boss.n); bots[1] = bot(C[1].lv); cfg.names[1] = C[1].name; } // mỗi trùm là một meme khác, trâu và khôn dần
+  for (const ch of C) need(ch?.id);
   w = world(C[0], C[1], cfg.kind === 'net' ? net.view : W); if (old) w.f.forEach((f, i) => f.rage = old[i]); if (boss) { w.time = 120 * 60; w.f[1].rage = 0; if (boss.hp != null) w.f[0].hp = boss.hp; }
   if (cfg.kind === 'net') { if (rb) net.prev = { n:net.n, r:round - 1, h:rb.packet() }; net.ow ??= 95; net.dl = Math.max(2, Math.min(6, 2 + Math.floor((net.ow - 50) / 45))); slip = [0, 0]; rb = rollback(w, cfg.side, handle, net.dl); } // mạng càng trễ thì phím càng hoãn thêm vài khung, đổi lại ít bị tua lại
   fx = []; ghost = []; sm.p = null; koT = 0; ult = null; fat = null; revTestT = 0; cb = [null, null]; flash = slow = stall = 0; camx = 500; camy = 0; show = w.f.map(f => f.hp); hist = []; $('end').hidden = true; resetVfxPhys(); msg = { s:cfg.kind === 'train' ? 'Phòng tập' : boss ? 'Trùm ' + (boss.n + 1) : 'Hiệp ' + round, t:0 };
