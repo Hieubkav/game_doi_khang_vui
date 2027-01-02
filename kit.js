@@ -16,7 +16,7 @@
     cho:    { dmg:'8', rng:'Lướt tốc 8.6', frm:'8–25/34f', note:'Lao xe trượt tông thẳng áp sát siêu nhanh.' },
     gau:    { dmg:'11', rng:'104px · Cực đau', frm:'12–17/34f', note:'Bước tới vả bạt tai sát thương cao nhất nhóm chiêu thường.' },
     vit:    { dmg:'8', rng:'Sóng gió tầm trung', frm:'14/34f', note:'Chém luồng gió bay nhanh tầm trung, ép giữ khoảng cách.' },
-    rach:   { dmg:'6 + 4', rng:'Boomerang 2 lượt', frm:'14/34f', note:'Ném dép bay ra (6 DMG) rồi vòng ngược về (4 DMG). Nội tại <30% máu: +15% DMG!' },
+    rach:   { dmg:'6.5 + 4.2 (Đôi khi <50% HP)', rng:'Boomerang kéo địch', frm:'10/26f', note:'Dép tổ ong bay ra rồi vòng ngược kéo địch lại gần! Dưới 50% máu ném liền 1 ĐÔI (2 chiếc)!' },
     que:    { dmg:'8', rng:'Lượn sóng', frm:'14/34f', note:'Phun chữ LOL lượn hình sin, bay càng xa chữ càng to.' },
     ech:    { dmg:'15.4 (5 hit)', rng:'100px · Bất tử đầu', frm:'12–28/34f', note:'Bất tử khung 4–10, lấn tới đấm liên thanh 5 cú dồn sát thương cực cao!' },
     chill:  { dmg:'8', rng:'Xuyên đòn 80px', frm:'14–25/34f', note:'Bất tử đi xuyên qua đòn (khung 3–20) rồi hích vai đẩy lùi.' },
@@ -41,6 +41,7 @@
     qin:    { name:'Binh Mã Dũng Xuất Chinh', dmg:'10 + Lính 8.5–10.5', rng:'Triệu hồi quân + Hất tung', frm:'8/15 · 28f', note:'Hất tung nối K và triệu hồi Binh Mã Dũng đẩy địch mạnh về trước — đẩy đập Vạn Lý Trường Thành sẽ kích ÉP TƯỜNG (+8 DMG, +8 Nộ, +1 Thực Thể)!' },
     hoailinh: { name:'Sáu Bảnh Đấm Hài', dmg:'7.7 / 11.5 (x4 MAX)', rng:'Hất tung · +5.5% Tổ', frm:'10/18 · 30f', note:'Đầu game chậm dễ ngắt. 100%: sóng quạt rộng hất cao nối K.' },
     kim:      { name:'Nhìn Chằm Chằm · Flash', dmg:'10.5 (Không choáng)', rng:'Chặn 1 đòn · Chậm 2.3s', frm:'1–24 / 14f', note:'Khoanh tay nhìn, chặn 1 đòn phản Flash (+12% Nộ). CHỈ LÀM CHẬM 2.3s, không choáng (đỡ được)!' },
+    rach:     { name:'Lăn Ra Ăn Vạ · Gà Hoảng', dmg:'8.2 (Phản quê độ)', rng:'Giảm 60% DMG · +15% Nộ', frm:'2–18 / 28f', note:'Ngồi chìa bát ăn vạ: địch đánh vào bị quê độ khựng 32f (+15% Nộ). Không ai đánh thì ném Con Gà Hoảng hất tung nối K!' },
     brucelee: { name:'Long Thăng Đá', dmg:'~9.5 (2 hit)', rng:'Bật cao né đòn thấp · Anti-air', frm:'4/9 · 18f', note:'Bật vọt siêu cao né đòn quét/thấp, xóa đạn quanh thân và đá hất tung nối nhảy 3 trên không!' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };
@@ -53,6 +54,7 @@
     qin:    { name:'Vạn Lý Trường Thành', dmg:'11 (Vỡ Giáp) + Ép Tường 8', rng:'Tường 8–9s (3–4 HP)', frm:'13/34f', note:'Dựng Tường phá giáp 100% (tự đặt sau lưng địch gần để dễ ép tường!), cản đạn địch. Địch bị hất/lính đẩy trúng tường sẽ nổ ÉP TƯỜNG +8 DMG & +1 Thực Thể!' },
     hoailinh: { name:'Góp Gạch Xây Tổ', dmg:'6.5 / 9 (x4 MAX)', rng:'+8% Tổ · +12 HP MAX', frm:'18/36f', note:'Chậm & dễ ngắt, +8% xây Tổ. 100%: phá giáp 100% + hồi 12 HP.' },
     kim:      { name:'Doạ Bấm Nút Red Button', dmg:'5.0 (Sóng cảnh báo)', rng:'Tự nạp +6% Nộ / lần', frm:'10–42 / 46f', note:'Ngồi ghế da cạnh nút đỏ tự nạp nộ (+6%). Bị đánh trúng sẽ rớt vali, dính nhọ nồi & mất 5% nộ.' },
+    rach:     { name:'Hốt Ve Chai Đầu Hẻm', dmg:'7.2–10.5 (3 món)', rng:'Xoong → Nước Mắm → Quạt', frm:'10/28f', note:'Xoay vòng 3 món trong hẻm: Xoong Nồi (Vỡ giáp 100%) → Nước Mắm (Xỉn + Chậm 2.5s) → Quạt Bàn Cũ (Thổi văng + Phá đạn)!' },
     brucelee: { name:'Như Nước (Be Water)', dmg:'3.8 (9.1 khi phá chiêu)', rng:'Lướt sau lưng · Bất tử 14f', frm:'1/4 · 16f', note:'Lướt biến sau lưng địch bất tử 14f, xóa sạch đạn thường! Chọt trúng lúc địch đang ra chiêu sẽ phá chiêu & +14% Nộ.' },
     _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
   };
@@ -65,6 +67,7 @@
     qin:    { name:'Uống Tiên Đan Thủy Ngân', dmg:'9 (Tự mất 2 HP · 0 HP từ tầng 3)', rng:'+12 Nộ (CD 5s) · Tốc +25% (4s)', frm:'9/28f · Nảy đất', note:'Tu Bầu Thủy Ngân đổi -2 HP lấy +12% Nộ (CD 5s) & tăng tốc 4s! Đạt tầng 3 (Bầu Thủy Ngân) sẽ MIỄN TỰ MẤT MÁU & làm chậm địch trúng đạn!' },
     hoailinh: { name:'Quăng Bao Bỏ Chạy', dmg:'4 / 3.5 (3 bao MAX)', rng:'Bật lùi · +5.5% Tổ', frm:'7/26f · Nảy đất', note:'Quăng bao tiền xuống nảy đất & lộn lùi né đòn. 100%: thả 3 bao!' },
     kim:      { name:'Ống Nhòm Ngắm Bắn Thử', dmg:'10.1 (Xịt: 4.8 +7% Nộ)', rng:'Không choáng · Đẩy lùi', frm:'4–13 / 26f', note:'Soi ống nhòm khóa địch thả tên lửa: KHÔNG choáng, chỉ đẩy lùi (đỡ được!). Quả 3 XỊT cắm đất +7% nộ!' },
+    rach:     { name:'Phi Thân Giành Thùng Mì', dmg:'9.0 (Nảy đất)', rng:'Thùng mì · Bật lùi an toàn', frm:'6/24f', note:'Nhảy chéo ném Thùng Mì Tôm đập nảy đất (Ground Bounce) rồi lộn lùi né đòn!' },
     brucelee: { name:'Cước Xoáy Vượt Đầu', dmg:'~9.3 (3 hit · Cross-up)', rng:'Lướt ngang thoát góc · Phá đạn', frm:'3–11 / 17f', note:'Lướt ngang trên không vượt đầu địch 3 cước xoáy, phá đạn thường & thoát góc cực gọn!' },
     _def:   { name:'Không Trung Bổ Nhào', dmg:'8', rng:'Lao chéo 96px · Nảy đất', frm:'6–20/24f', note:'Lao thân chéo xuống mặt đất đập địch nảy lên để bồi thêm chiêu dưới đất.' },
   };
@@ -82,7 +85,7 @@
     cho:    { dmg:'~37.4 (9 hit)', rng:'Lao áp sát', note:'Hóa chó điên lao tới cắn liên hoàn không kịp thở.' },
     gau:    { dmg:'~37.4 (9 hit)', rng:'Lao áp sát', note:'Lao vào chuỗi bạt tai liên hoàn cực uy lực.' },
     vit:    { dmg:'~37.4 (9 hit)', rng:'Bất tử mài dao', note:'Ngồi mài dao bất tử đầu chiêu rồi lao chém liên hoàn.' },
-    rach:   { dmg:'~36 (10 món)', rng:'Mưa đồ gia dụng', note:'Chìa bát xin ăn, cả xóm quăng xoong nồi bao gạo rơi chéo.' },
+    rach:   { dmg:'~52 (10 món · Bao cuối xuyên đỡ)', rng:'Mưa đồ gia dụng', note:'Chìa bát xin ăn, cả xóm quăng xoong nồi thùng mì rơi chéo, Bao Gạo cuối đập nảy xuyên đỡ!' },
     que:    { dmg:'~36 (10 đợt)', rng:'Phun tầm xa', note:'Đầu phồng to phun liên hoàn chữ LOL khổng lồ.' },
     ech:    { dmg:'~34.9 (10 hit)', rng:'Sóng âm 290px', note:'Thét vỡ loa quét thẳng trước mặt (không nhảy qua được).' },
     chill:  { dmg:'~35 (6 hit)', rng:'Vòng lofi 230px', note:'Bật nhạc lofi làm chậm rồi tản bộ xuyên 2 bên đá từng phát.' },
@@ -362,6 +365,8 @@
       ? { dmg:'~98 + +26 HP + Giáp -28%', rng:'3 đợt Diễu Binh + Pháo hoa', note:'Tàu Bọc Thép → Kỵ Binh Ngựa Trắng → 2 Xe Tên Lửa + Pháo hoa hoàng gia! Hồi +26 HP, Giáp Đại Lễ -28% DMG (7s) & làm địch Xỉn/Chậm!' }
       : id === 'brucelee'
       ? { dmg:'~66 (Hụt là lướt qua!)', rng:'Lao 118px -> 8 liên hoàn cước', note:'Lao siêu tốc bắt địch: hụt là trượt lố qua đầu! Bắt trúng sẽ khóa 8 liên hoàn cước rồng vàng trên không.' }
+      : id === 'rach'
+      ? { dmg:'~38 + Hồi +26 HP!', rng:'Đèn rọi cứu trợ · Bao cuối xuyên đỡ', note:'Mạnh Thường Quân rọi đèn hồi +26 HP cho Chó Rách và thả Thùng Mì + Gà Hoảng + Bao Gạo khổng lồ đè địch!' }
       : id === 'wukong'
       ? { dmg:'~41 + Cháy 4s + Bật MAX Hỏa Nhãn!', rng:'Lò 10 Tấn Xuyên Đỡ · 49 Ngày', note:'Giáng Lò Bát Quái 10 tấn đập nứt sàn (xuyên đỡ!) úp gọn đối thủ -> nấu áp suất nhảy tưng tưng 1→49 ngày lên 9.999°C -> bắn 2 tia Hỏa Nhãn đá tung nắp lò bay lên trời & BẬT THẲNG MAX HỎA NHÃN 12s!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
@@ -381,6 +386,8 @@
       ? { dmg:'~63 + FULL HIỆU ỨNG 15s!', rng:'Cột vào tên lửa · KHÔNG quái', note:'Không đếm ngược, siêu giáp! Trói chặt địch lên tên lửa phóng vút lên trời, rơi nổ (KHÔNG gọi quái vật) gắn đủ Phóng Xạ, Đốt, Điện Giật, Chậm, Dầu & Xỉn trong 15 GIÂY!' }
       : id === 'brucelee'
       ? { dmg:'~68 (Phản đòn 12 hit)', rng:'Thủ Vịnh Xuân 0.9s · Xuyên đỡ', note:'Đứng thế Vịnh Xuân mắt vàng 0.9s (không tự đánh!). Địch đánh vào sẽ ăn phản công 12 hit xuyên đỡ cực gắt!' }
+      : id === 'rach'
+      ? { dmg:'~49+ (14 dép · Boomerang)', rng:'Quét kín cả màn hình · Phá đạn', note:'Bắn liên hoàn 14 chiếc dép tổ ong bay ra rồi vòng ngược kín cả sân (xóa sạch đạn thường)!' }
       : id === 'wukong'
       ? { dmg:'~38 (+6 DMG khi MAX Hỏa Nhãn)', rng:'Cân Đẩu Vân Vác Trời -> Quăng Cắm Đất -> Ngũ Hành Sơn', note:'Cưỡi Cân Đẩu Vân lướt mượt tóm cổ VÁC ĐỐI THỦ BAY VÚT LÊN TẦNG MÂY 108.000 dặm -> xoay vòng QUĂNG CẮM ĐẦU XUỐNG ĐẤT đập vỡ sàn -> thả Ngũ Hành Sơn đè nắp kèm bùa "ÚM MA NI BÁT MÊ HỒNG!"' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
@@ -394,7 +401,7 @@
       brucelee: 'NỘI TẠI · MẠCH LIÊN HOÀN (BE WATER): Máu mỏng & dame gốc bé nhưng cơ động nhất game — Tốc độ x1.5 (Tiến 6.15 / Lùi 5.25), Nhảy 3 lần cực cao, Tốc biến (L) xé gió CD 6–8f (hủy chỉ tốn 5% Nộ, bất tử 11f), ra đòn -3f & siêu giáp khởi động chiêu cuối. Từ hit combo tay thứ 3 trở lên, sát thương tự tăng +19%/hit (tối đa x2.25)!',
       khongminh: 'NỘI TẠI · TỨ LUÂN XA & KỲ MÔN TRẬN ĐỊA: Lướt (L), chạy nhanh & S+J đều ngồi XE LĂN GỖ drift cực mượt (đòn J giảm ½ dame), bày tối đa 5 đạo cụ vĩnh viễn (Cỏ→Đốt, Phục Binh→Hất+Chậm, Đèn→Đốt+Hất). Bấm U sóng âm đẩy x2 & kích nổ lan cả map x1→x5!',
       jesus:  'NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
-      rach:   'NỘI TẠI · NGHÈO RÁCH: Dưới 30% máu kích ruồi bay quanh đầu và tăng +15% toàn bộ sát thương!',
+      rach:   'NỘI TẠI · CÀNG THẢM CÀNG ĐAU: Mất mỗi 25% máu tăng +8% DMG (tối đa +24%) & bay thêm ruồi! Ăn đòn tích nộ nhanh hơn (+20%). Dưới 50% máu ném liền 1 ĐÔI dép!',
       meo:    'NỘI TẠI · MẶT DÀY PHẢN ĐÒN: Đòn thường ra nhanh -2f; bấm U giơ mặt hứng trọn đòn/đạn miễn sát thương, +22% Nộ rồi tát trả cực đau!',
       ly:     'NỘI TẠI · THÔI XIN ĐẤY: Bấm U xua tay dội ngược mọi đạn thường của đối thủ bay trả về nơi sản xuất!',
       mao:    'NỘI TẠI · CHIA ĐỀU TẬP THỂ (SỐ MÁU TƯƠNG ĐỐI): Khi % HP của Mao THẤP HƠN đối thủ ("Địa Chủ Giàu Máu"), Mao lập tức kích hoạt ƯU ĐÃI VÔ SẢN: X2 SÁT THƯƠNG toàn bộ đòn/chiêu cho tới khi kéo máu bằng nhau, đồng thời cường hóa mọi chiêu (U ném 2 bát + hồi HP, W+U bơi nhanh + hút Nộ, S+U Lò Thép đỏ rực bất tử đầu chiêu + Đốt, Air U bắn 2 Tên Lửa KPI, Ult I/S+I hút máu chia đều)! Kèm bộ âm thanh Loa Phát Thanh thật & Fatality 20s.',
