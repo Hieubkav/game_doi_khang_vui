@@ -2200,7 +2200,7 @@ function step(w, i0, i1) {
     if (!p.did && Math.abs(D.x - p.x) < p.r + 24 && p.y + p.r > D.y - bodyH(D) && p.y - p.r < D.y) {
       const wasFrz = p.k === 'wk_peach' && D.wkFreeze > 0;
       if (wasFrz) D.wkFreeze = 0;
-      const r = land(w, p.o, D, wasFrz ? { ...p.m, dmg:p.m.dmg + 3.5, lift:8.8 } : p.m, { proj:1, ult:MUA(p), dir:p.k === 'dep' ? p.d : Math.sign(p.vx), y:p.y, smul:MUA(p) ? 1 : (p.smul ?? 1) });
+      const r = land(w, p.o, D, wasFrz ? { ...p.m, dmg:p.m.dmg + 3.5, lift:8.8 } : p.m, { proj:1, ult:MUA(p) && p.k !== 'kim_rocket' && p.k !== 'kim_dud', dir:p.k === 'dep' ? p.d : Math.sign(p.vx), y:p.y, smul:MUA(p) ? 1 : (p.smul ?? 1) });
       if (r) {
         p.did = 1;
         if (wasFrz && r === 1) ev(w, 'wukong_shatter', { x:D.x, y:D.y - 68, who:idx(w, p.o) });
