@@ -144,7 +144,7 @@ for (const ch of CHARS) {
     if (bad.size) fail('LINT-CHAR-POSE', `Fighter '${id}' sim.pose() returned unmapped pose(s): ${[...bad].join(', ')}`);
   }
 
-  if (['wukong','mao','jesus','hcm','khongminh','qin','hoailinh','kim'].includes(id) && !CHAR_MAT?.[id]) {
+  if (['wukong','mao','jesus','hcm','khongminh','qin','hoailinh','kim','brucelee'].includes(id) && !CHAR_MAT?.[id]) {
     fail('LINT-CHAR-MAT', `Hero fighter '${id}' missing from CHAR_MAT in index.html`);
   }
 }
@@ -178,6 +178,7 @@ const sfxMap = {
   MAO_SFX: 'mao',
   HL_SFX: 'hoailinh',
   KIM_SFX: 'kim',
+  BL_SFX: 'brucelee',
 };
 for (const [varName, dir] of Object.entries(sfxMap)) {
   const m = html.match(new RegExp(`const\\s+${varName}\\s*=\\s*(\\[[\\s\\S]*?\\]);`));
