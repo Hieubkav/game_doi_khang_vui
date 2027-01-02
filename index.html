@@ -1101,13 +1101,18 @@ function handle(e) {
     case 'kim_parade_horse': kickCam((e.face || 1) * 7, 3); dust(e.x, 16); playKim('horse_gallop', .95); fx.push({ k:'hsay', s:'ĐỢT 2 · KỴ BINH NGỰA TRẮNG!', x:e.x, y:-164, t:0, life:34 }); break;
     case 'kim_parade_trucks': kickCam((e.face || 1) * 8, 5); dust(e.x, 20); playKim('rocket_launch', .9); fx.push({ k:'hsay', s:'ĐỢT 3 · DÀN TÊN LỬA PHÁO HOA!', x:e.x, y:-164, t:0, life:34 }); break;
     case 'kim_parade_hit': { const txts = [['XỊNH XỊCH!', 'RẦM!'], ['CẠP CẠP!', 'PHI MÃ!'], ['ĐÙNG ĐÙNG!', 'PHÁO HOA!']][e.phase || 0]; kickCam((e.face || 1) * 8, 4); dust(e.x, 14); fx.push({ k:'ring', x:e.x, y:-56, t:0, life:18, r:104, col:e.phase === 1 ? '#fff6b0' : e.phase === 2 ? '#ff7a4d' : '#ffd21f' }); fx.push({ k:'pop', s:txts[e.n % txts.length], x:e.x, y:-108 - (e.n % 2) * 18, t:0, life:26, col:'#ffd21f' }); noise(.15, 720, .5); } break;
+    case 'kim_fallout_in': fx.push({ k:'pop', s:'HỐ PHÓNG XẠ (10s)!', x:e.x, y:-88, t:0, life:34, col:'#7dff5e' }); break;
+    case 'kim_mutant_in': dust(e.x, 18); kickCam(0, 8); fx.push({ k:'ring', x:e.x, y:-42, t:0, life:26, r:118, col:'#7dff5e' }); fx.push({ k:'pop', s:'QUÁI BIẾN DỊ XUẤT HIỆN!', x:e.x, y:-126, t:0, life:46, col:'#7dff5e' }); tone(160, 320, .3, .12, 0, 'sawtooth'); break;
+    case 'kim_mutant_bite': fx.push({ k:'ring', x:e.x, y:e.y, t:0, life:16, r:68, col:'#7dff5e' }); fx.push({ k:'pop', s:'ĐỘT BIẾN CẮN!', x:e.x, y:e.y - 34, t:0, life:24, col:'#a4ff7d' }); noise(.14, 900, .46); break;
+    case 'kim_mutant_bye': fx.push({ k:'smoke', x:e.x, y:-48, t:0, life:28, col:'#7dff5e' }); break;
+    case 'kim_rad_tick': fx.push({ k:'pop', s:'PHÓNG XẠ -3', x:e.x, y:e.y - 24, t:0, life:20, col:'#7dff5e' }); fx.push({ k:'p', x:e.x + (Math.random() - .5) * 28, y:e.y, vx:(Math.random() - .5) * 2, vy:-2.2, g:-.04, noBounce:1, t:0, life:22, col:'#7dff5e' }); break;
     case 'kim_fireworks': {
       kickCam(0, 18); shake = Math.max(shake, 22); flash = 16; dust(e.x, 30);
       fx.push({ k:'kimfw', x:e.x, y:0, t:0, life:88 });
       fx.push({ k:'ring', x:e.x, y:-96, t:0, life:38, r:310, col:'#ffd21f' });
       fx.push({ k:'ring', x:e.x, y:-96, t:0, life:32, r:220, col:'#ff4b2e' });
       for (let i = 0; i < 20; i++) fx.push({ k:'mspk', x:e.x + (Math.random() - .5) * 140, y:-120 + (Math.random() - .5) * 60, vx:(Math.random() - .5) * 16, vy:-8 - Math.random() * 10, g:.26, t:0, life:42, col:['#ffd21f','#ff4b2e','#80e8ff','#ff8ad4','#a8f0c0'][i % 5] });
-      fx.push({ k:'hsay', s:'ĐẠI LỄ PHÁO HOA HOÀNG GIA!!', x:e.x, y:-186, t:0, life:74 });
+      fx.push({ k:'hsay', s:e.heal > 0 ? `ĐẠI LỄ! +${e.heal} HP & GIÁP -35%!` : 'ĐẠI LỄ PHÁO HOA HOÀNG GIA!!', x:e.x, y:-186, t:0, life:78 });
       playKim('soviet_fanfare', .98); playKim('nuke_boom', .78); playKim('crowd_cry', .86);
     } break;
     case 'kim_ultd': flash = 8; shake = Math.max(shake, 10); fx.push({ k:'pop', s:'THỬ HẠT NHÂN DƯỚI LÒNG ĐẤT!', x:e.x, y:-142, t:0, life:60, col:'#80e8ff' }); playKim('siren', .94, true, 3); break;
@@ -3231,6 +3236,43 @@ function drawTraps(ox, gy) { // Vẽ đồ trận địa Gia Cát Lượng & cô
       for (let i = 0; i < 3; i++) { const q = (T * .055 + i / 3 + tr.id * .2) % 1; c.beginPath(); c.arc(x + Math.sin(q * 6 + i) * 10, gy - 98 - q * 42, 9 + q * 13, 0, 7); c.fill(); }
       dwm2(1, x, gy - 54 * rise, tr.hot ? 132 : 118, wob, tr.face || 1, 1);
       if (tr.t < 90 || tr.hot) txt(tr.hot ? 'LÒ ĐỎ RỰC · BẮN U NỔ!' : 'BẮN U NỔ LÒ', x, gy - 122, 10.5, tr.hot ? '#ffd21f' : '#ff9d3b');
+    } else if (tr.k === 'kim_fallout') { // Hố phóng xạ xanh-vàng phát sáng & bong bóng độc bốc lên!
+      const fade = tr.life < 48 ? tr.life / 48 : 1;
+      c.save(); c.globalAlpha = fade;
+      c.fillStyle = '#14240b'; c.beginPath(); c.ellipse(x, gy + 5, 118, 13, 0, 0, 7); c.fill();
+      c.globalCompositeOperation = 'lighter';
+      c.fillStyle = `rgba(115,255,80,${calm ? .32 : .26 + Math.sin(T * .22) * .1})`;
+      c.beginPath(); c.ellipse(x, gy + 3, 102, 10, 0, 0, 7); c.fill();
+      for (let i = 0; i < 4; i++) {
+        const q = (T * .035 + i * .25 + tr.id * .17) % 1;
+        c.fillStyle = `rgba(145,255,95,${(1 - q) * .72})`;
+        c.beginPath(); c.arc(x - 62 + i * 42 + Math.sin(q * 6 + i) * 6, gy - 4 - q * 38, 6 + q * 8, 0, 7); c.fill();
+      }
+      c.restore();
+      if (tr.t < 150) txt('PHÓNG XẠ', x, gy - 28, 9.5, '#8aff66');
+    } else if (tr.k === 'kim_mutant') { // Sinh Vật Biến Dị Hạt Nhân (Godzilla-ếch 3 mắt xanh lá phát sáng, gai lưng, há miệng phun độc!)
+      const fade = tr.life < 40 ? tr.life / 40 : Math.min(1, tr.t / 12);
+      const bob = calm ? 0 : Math.abs(Math.sin(T * .28)) * 7;
+      const d = tr.face || 1, lunge = tr.biteT > 0 ? 12 : 0;
+      c.save(); c.translate(x + d * lunge, gy - 4 - bob); c.scale(d, 1); c.globalAlpha = fade;
+      c.fillStyle = 'rgba(120,255,75,.22)'; c.beginPath(); c.arc(0, -34, 48, 0, 7); c.fill();
+      c.fillStyle = '#38a832'; c.strokeStyle = INK; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(-22, -16); c.quadraticCurveTo(-50, -28 + (calm ? 0 : Math.sin(T * .35) * 8), -56, -46); c.quadraticCurveTo(-40, -10, -18, -4); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#d4ff3b';
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-20 + i * 8, -44 - (i % 2) * 5); c.lineTo(-14 + i * 8, -62 - (i % 2) * 6); c.lineTo(-6 + i * 8, -44); c.closePath(); c.fill(); c.stroke(); }
+      c.fillStyle = '#48c93e'; c.beginPath(); c.ellipse(0, -28, 30, 26, 0, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = '#c8ff82'; c.beginPath(); c.ellipse(8, -22, 16, 16, 0, 0, 7); c.fill();
+      for (const [ex, ey, er] of [[6, -44, 7], [20, -40, 7.5], [14, -56, 6]]) {
+        c.fillStyle = '#fffb9e'; c.beginPath(); c.arc(ex, ey, er, 0, 7); c.fill(); c.stroke();
+        c.fillStyle = '#ff2e1a'; c.beginPath(); c.arc(ex + 2, ey, 2.8, 0, 7); c.fill();
+      }
+      c.fillStyle = tr.biteT > 0 ? '#7dff5e' : '#261818';
+      c.beginPath(); c.ellipse(22, -26, tr.biteT > 0 ? 12 : 7, tr.biteT > 0 ? 9 : 4, 0, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = '#369e2f';
+      c.fillRect(-18, -8, 13, 12); c.strokeRect(-18, -8, 13, 12);
+      c.fillRect(6, -8, 13, 12); c.strokeRect(6, -8, 13, 12);
+      c.restore();
+      if (tr.t < 240) txt(`BIẾN DỊ · ${Math.ceil(tr.life / 60)}s`, x, gy - 84 - bob, 9.5, '#7dff5e');
     } else if (tr.k === 'chitai') { // Chí Tài thiên sứ đáp từ trên trời (15s): cột sáng vàng, đôi cánh thiên sứ & vòng hào quang trên đầu!
       DHL2.src ||= 'art/do-hoai-linh-2.webp';
       const fade = tr.life < 44 ? tr.life / 44 : Math.min(1, tr.t / 16);
@@ -3776,6 +3818,17 @@ function paint() {
     if (f.c.id === 'wukong' && f.wkEyeT > 0) wkFireEyesFg(f, f.x + ox, gy + f.y);
     if (f.c.id === 'wukong' && f.mv === 'spd' && f.t >= 3 && f.t < 18) { DWK2.src ||= 'art/do-ngo-khong-2.webp'; dwk2(0, f.x + ox + f.face * 28, gy + f.y - 62 + Math.sin(T * .8) * 3, 62, Math.sin(T * .5) * .18, f.face, 1); }
     if (f.kmSlow > 0 || f.oil > 0 || f.burn > 0 || f.shock > 0) kmDebuffFg(f, f.x + ox, gy + f.y);
+    if (f.kimRad > 0) { // Hào quang xanh độc phóng xạ quanh kẻ dính nổ hạt nhân!
+      c.save(); c.strokeStyle = '#7dff5e'; c.lineWidth = 2.6; c.globalAlpha = calm ? .65 : .55 + Math.sin(T * .35) * .25;
+      c.beginPath(); c.ellipse(f.x + ox, gy + f.y - 60, 40, 56, 0, 0, 7); c.stroke();
+      txt(`ĐỘC ${Math.ceil(f.kimRad / 60)}s`, f.x + ox, gy + f.y - 134, 9.5, '#7dff5e');
+      c.restore();
+    }
+    if (f.c.id === 'kim' && f.kimBuff > 0) { // Giáp Đại Lễ vàng-đỏ giảm 35% sát thương nhận vào!
+      c.save(); c.strokeStyle = '#ffd21f'; c.lineWidth = 3; c.globalAlpha = .7;
+      c.beginPath(); c.ellipse(f.x + ox, gy + f.y - 60, 46, 62, 0, 0, 7); c.stroke();
+      c.restore();
+    }
     if (f.qinSpdT > 0) { c.save(); c.strokeStyle = '#a8f0ff'; c.lineWidth = 2.5; c.globalAlpha = .72; c.beginPath(); c.ellipse(f.x + ox, gy + f.y - 54, 38 + Math.sin(T * .35) * 4, 12, 0, 0, 7); c.stroke(); c.restore(); }
     if (f.c.id === 'qin' && f.mv === 'spa' && f.t <= 18) { DQ1.src ||= 'art/do-tan-thuy-hoang.webp'; dq1(2, f.x + ox + f.face * 32, gy + f.y - 84, 72, -.45 * f.face, f.face, 1); }
     if (f.c.id === 'hoailinh' && f.hlBag > 0 && f.hp > 0) { DHL.src ||= 'art/do-hoai-linh.webp'; dhl(3, f.x + ox + f.face * 24, gy + f.y - 54 + Math.sin(T * .22) * 2, 56, 0, f.face, 1); txt('ÔM 14 TỶ', f.x + ox, gy + f.y - 128, 10, '#ffd21f'); }
@@ -3933,8 +3986,9 @@ function hud() {
       const cdTxt = f.kmCd > 0 ? ` · Hồi ${(f.kmCd / 60).toFixed(1)}s` : ' · Sẵn sàng';
       txt(`TRẬN ĐỊA: ${cnt}/5${cdTxt}`, i ? W - m : m, pY, 10.5, cnt > 0 ? '#ffd21f' : '#80e8ff', i ? 'right' : 'left', INK);
     } else if (f.c.id === 'kim') {
-      const kTxt = f.rage >= 100 ? 'BẤM NÚT ĐỎ SẴN SÀNG! (~1/3 MÁU)' : f.kimSoot > 0 ? 'DÍNH NHỌ NỒI!' : `KHO TÊN LỬA: ${Math.floor(f.rage * 3)}/300 (x3 CHẬM)`;
-      txt(kTxt, i ? W - m : m, pY, 10.5, f.rage >= 100 ? (T % 10 < 5 ? '#ff4b2e' : '#ffd21f') : '#ffe39a', i ? 'right' : 'left', INK);
+      const mut = (w.traps || []).find(tr => tr.alive && tr.o === f && tr.k === 'kim_mutant');
+      const kTxt = f.rage >= 100 ? 'BẤM NÚT ĐỎ SẴN SÀNG!' : f.kimBuff > 0 ? `GIÁP ĐẠI LỄ -35% (${Math.ceil(f.kimBuff / 60)}s)` : mut ? `QUÁI BIẾN DỊ (${Math.ceil(mut.life / 60)}s)` : f.kimSoot > 0 ? 'DÍNH NHỌ NỒI!' : `KHO TÊN LỬA: ${Math.floor(f.rage * 3)}/300 (x3 CHẬM)`;
+      txt(kTxt, i ? W - m : m, pY, 10.5, f.rage >= 100 ? (T % 10 < 5 ? '#ff4b2e' : '#ffd21f') : mut ? '#7dff5e' : f.kimBuff > 0 ? '#ffd21f' : '#ffe39a', i ? 'right' : 'left', INK);
     } else if (f.c.id === 'hoailinh') {
       const pct = Math.floor(f.hlBuild || 0), ct = (w.traps || []).find(tr => tr.alive && tr.o === f && tr.k === 'chitai');
       const hTxt = f.hlMax ? `TỔ 100% · DMG x4!${ct ? ` · TÀI ${Math.ceil(ct.life / 60)}s` : ''}` : `NHÀ THỜ TỔ: ${pct}% (${Math.floor(pct / 10)}/10)${f.hlBag ? ' · ÔM 14 TỶ' : ''}${ct ? ` · TÀI ${Math.ceil(ct.life / 60)}s` : ''}`;
