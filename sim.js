@@ -116,10 +116,10 @@ function placeTrap(w, A, k, x, y = 0) { // Đồ trận địa của Gia Cát L�
     ev(w, 'kim_fallout_in', { x:cx, who:idx(w, A) });
     return tr;
   }
-  if (k === 'kim_mutant') { // Sinh vật biến dị phóng xạ đồng hành (13s): bò rầm rập đuổi cắn & phun độc hạt nhân!
+  if (k === 'kim_mutant') { // Sinh vật biến dị phóng xạ đồng hành (11s): bò rầm rập đuổi cắn & phun độc hạt nhân!
     const same = w.traps.filter(tr => tr.o === A && tr.alive && tr.k === 'kim_mutant');
     for (const old of same) old.alive = 0;
-    const tr = { id:++w.trapSeq, k, o:A, x:cx, y:0, vx:0, vy:0, g:0, face:A.face, hp:99, life:780, t:0, hitCd:52, biteT:0, alive:1 };
+    const tr = { id:++w.trapSeq, k, o:A, x:cx, y:0, vx:0, vy:0, g:0, face:A.face, hp:99, life:660, t:0, hitCd:52, biteT:0, alive:1 };
     w.traps.push(tr);
     ev(w, 'kim_mutant_in', { x:cx, who:idx(w, A) });
     return tr;
@@ -322,8 +322,8 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
   const maoX2 = maoLow(A, D) ? 2 : 1; // Nội tại Chia Đều Tập Thể: máu % Mao thấp hơn địch -> X2 DAME cho tới khi kéo máu bằng nhau!
   const hlX4 = A.c.id === 'hoailinh' && A.hlMax ? 4 : 1; // Nhà Thờ Tổ 100%: DMG x4 toàn bộ bộ chiêu!
   const hlChi = A.c.id === 'hoailinh' && w.traps.some(tr => tr.alive && tr.o === A && tr.k === 'chitai') ? 1.15 : 1; // Chí Tài đang đồng hành +15% DMG!
-  const kimRadBonus = A.c.id === 'kim' && D.kimRad > 0 ? 1.2 : 1; // Nhiễm phóng xạ mềm xương: +20% DMG!
-  const kimDef = D.c.id === 'kim' && D.kimBuff > 0 ? .65 : 1; // Giáp Đại Lễ W+I: giảm 35% DMG nhận vào!
+  const kimRadBonus = A.c.id === 'kim' && D.kimRad > 0 ? 1.15 : 1; // Nhiễm phóng xạ mềm xương: +15% DMG!
+  const kimDef = D.c.id === 'kim' && D.kimBuff > 0 ? .72 : 1; // Giáp Đại Lễ W+I: giảm 28% DMG nhận vào!
   let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, Math.max(0, D.combo - 1))])) * smul * (counter ? 1.2 : 1) * (A.c.dm || 1) * maoX2 * hlX4 * hlChi * kimRadBonus * kimDef * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1) * (ultArm ? .5 : 1); // dm: cân bằng dame từng tướng, pow: trùm đánh đau hơn, ultArm: giảm 50% sát thương & không ngắt chiêu cuối
   D.hp = Math.max(0, D.hp - dmg); if (!ultArm) D.cdmg += dmg;
   if (!o.ult && !o.proj && !m.sp && !SPAM_MV.has(A.mv) && A.spam > 0) {
@@ -1293,15 +1293,15 @@ function act(w, A, D, e) {
       const hi = hits.indexOf(t);
       if (hi >= 0 && D.hp > 0) {
         ev(w, 'kim_parade_hit', { x:D.x, n:hi, face:A.face, phase:hi < 2 ? 0 : hi < 4 ? 1 : 2 });
-        const z = land(w, A, D, { dmg:12.5, stun:36, kb:5.2, lift:hi === 3 ? 6.5 : 2.6, big:1, sp:1 }, { ult:1, y:D.y - 58 });
+        const z = land(w, A, D, { dmg:10.8, stun:36, kb:5.2, lift:hi === 3 ? 6.5 : 2.6, big:1, sp:1 }, { ult:1, y:D.y - 58 });
         if (z) A.did = z;
       }
       if (t === 134 && D.hp > 0) {
-        const gain = Math.min(40, A.c.hp - A.hp); if (gain > 0) A.hp = Math.min(A.c.hp, A.hp + gain);
-        A.kimBuff = 600;
+        const gain = Math.min(26, A.c.hp - A.hp); if (gain > 0) A.hp = Math.min(A.c.hp, A.hp + gain);
+        A.kimBuff = 420;
         ev(w, 'kim_fireworks', { x:D.x, heal:Math.round(gain), who:idx(w, A) });
-        const z = land(w, A, D, { dmg:58, stun:46, kb:13.5, lift:12.0, big:1, sp:1 }, { ult:1, y:D.y - 68 });
-        if (z === 1 && D.hp > 0) { D.burn = Math.max(D.burn || 0, 180); D.kmSlow = Math.max(D.kmSlow || 0, 240); D.drunk = Math.max(D.drunk || 0, 210); }
+        const z = land(w, A, D, { dmg:52, stun:46, kb:13.5, lift:12.0, big:1, sp:1 }, { ult:1, y:D.y - 68 });
+        if (z === 1 && D.hp > 0) { D.burn = Math.max(D.burn || 0, 160); D.kmSlow = Math.max(D.kmSlow || 0, 200); D.drunk = Math.max(D.drunk || 0, 180); }
       }
     } else if (A.c.id === 'hoailinh') { // W+I Hoài Linh: LINH XE ÔM! Tông ủi kéo lê địch ép tường (đụng tường + choáng khói xăng), nổ bô hất văng cực mạnh!
       const mx = !!A.hlMax;
@@ -1544,8 +1544,8 @@ function act(w, A, D, e) {
         if (ci === 1 || ci === 3) placeTrap(w, A, 'kim_fallout', cx, 0);
         if (ci === 4) placeTrap(w, A, 'kim_mutant', Math.max(60, Math.min(STAGE - 60, D.x - A.face * 120)), 0);
         if (D.hp > 0) {
-          const z = land(w, A, D, { dmg:ci === 4 ? 52 : 18, stun:ci === 4 ? 50 : 34, kb:ci === 4 ? 12 : 2.5, lift:ci === 4 ? 14.5 : 8.5, big:1, sp:1 }, { ult:1, y:D.y - 52 });
-          if (z === 1 && ci === 4 && D.hp > 0) { D.kimRad = Math.max(D.kimRad || 0, 720); D.drunk = Math.max(D.drunk || 0, 220); D.kmSlow = Math.max(D.kmSlow || 0, 220); D.burn = Math.max(D.burn || 0, 180); }
+          const z = land(w, A, D, { dmg:ci === 4 ? 46 : 15, stun:ci === 4 ? 50 : 34, kb:ci === 4 ? 12 : 2.5, lift:ci === 4 ? 14.5 : 8.5, big:1, sp:1 }, { ult:1, y:D.y - 52 });
+          if (z === 1 && ci === 4 && D.hp > 0) { D.kimRad = Math.max(D.kimRad || 0, 600); D.drunk = Math.max(D.drunk || 0, 180); D.kmSlow = Math.max(D.kmSlow || 0, 180); D.burn = Math.max(D.burn || 0, 160); }
         }
       }
     } else if (A.c.id === 'hoailinh') { // S+I Hoài Linh: THẮP NHANG TRIỆU HỒI CHÍ TÀI 8 GIÂY (Nghe trọn bài "Nhỏ Ơi" · Cánh thiên sứ & hào quang!)
@@ -1824,8 +1824,8 @@ function act(w, A, D, e) {
         ev(w, 'kim_nuke', { x:A.ultX, big:1, mode:'hwasong' });
         placeTrap(w, A, 'kim_fallout', A.ultX, 0);
         placeTrap(w, A, 'kim_mutant', Math.max(60, Math.min(STAGE - 60, A.ultX - A.face * 130)), 0);
-        const z = land(w, A, D, { dmg:132, stun:52, kb:15, lift:14, big:1, sp:1 }, { ult:1, y:D.y - 68 });
-        if (z === 1 && D.hp > 0) { D.kimRad = Math.max(D.kimRad || 0, 720); D.burn = Math.max(D.burn || 0, 220); D.drunk = Math.max(D.drunk || 0, 180); D.kmSlow = Math.max(D.kmSlow || 0, 180); }
+        const z = land(w, A, D, { dmg:122, stun:52, kb:15, lift:14, big:1, sp:1 }, { ult:1, y:D.y - 68 });
+        if (z === 1 && D.hp > 0) { D.kimRad = Math.max(D.kimRad || 0, 600); D.burn = Math.max(D.burn || 0, 180); D.drunk = Math.max(D.drunk || 0, 160); D.kmSlow = Math.max(D.kmSlow || 0, 160); }
       }
     } else if (A.c.id === 'hoailinh') { // I Hoài Linh: VUA GIẢ GÁI · CÔ BA CHỌI GUỐC! Thả thính hút địch XỈN -> phang liên hoàn guốc mộc -> SIÊU GUỐC KHỔNG LỒ!
       const mx = !!A.hlMax;
@@ -2071,7 +2071,7 @@ function stepF(w, A, D, raw) {
   if (A.kimRad > 0) {
     A.kimRad--;
     if (A.kimRad % 45 === 0 && A.hp > 1 && !w.over) {
-      A.hp = Math.max(1, A.hp - 3.0);
+      A.hp = Math.max(1, A.hp - 2.4);
       ev(w, 'kim_rad_tick', { x:A.x, y:A.y - 64, who:idx(w, A) });
     }
   }
@@ -2297,8 +2297,8 @@ function step(w, i0, i1) {
       else if (Math.abs(dist) < 108 && D.y > -92 && D.hp > 0) {
         tr.hitCd = 78; tr.biteT = 18;
         ev(w, 'kim_mutant_bite', { x:D.x, y:D.y - 54, face:dir });
-        const z = land(w, tr.o, D, { dmg:10.5, stun:22, kb:4.8, lift:4.2, big:1, sp:1 }, { proj:1, y:D.y - 52 });
-        if (z === 1 && D.hp > 0) D.kimRad = Math.max(D.kimRad || 0, 480);
+        const z = land(w, tr.o, D, { dmg:9.2, stun:22, kb:4.8, lift:4.2, big:1, sp:1 }, { proj:1, y:D.y - 52 });
+        if (z === 1 && D.hp > 0) D.kimRad = Math.max(D.kimRad || 0, 360);
       }
       continue;
     }

@@ -96,7 +96,7 @@
     khongminh: { dmg:'18 (+13/đồ) + Giật 5s', rng:'Mưa Sấm + Bát Quái 320px', note:'Gọi MƯA RÀO & SẤM CHỚP, hút địch vào Bát Quái kích nổ toàn bộ đồ hội đồng (+13/món) và gắn hiệu ứng ĐIỆN GIẬT 5 GIÂY (giật khựng liên tục)!' },
     qin:    { dmg:'~40 (+8 & Xuyên Đỡ MAX Rồng)', rng:'Đốt 3s · Biển Lửa Hàm Dương', note:'Biến sân thành Biển Lửa Đốt Sách Chôn Nho: 4 nhịp lửa rộng + vụ nổ lớn gắn ĐỐT 3 giây (tầng 4 Rồng Đen: +8 DMG & xuyên đỡ)!' },
     hoailinh: { dmg:'~25 / ~44 (x4 MAX)', rng:'Hút XỈN + Guốc mộc khổng lồ', note:'Cô Ba thả thính hút địch làm XỈN (A↔D), chọi 3–5 guốc mộc liên hoàn rồi tung SIÊU GUỐC MỘC khổng lồ!' },
-    kim:      { dmg:'~116 + Độc 12s + Quái Biến Dị', rng:'Vali → Radar → Hố Phóng Xạ', note:'Bấm nút đỏ gọi ICBM 310px nổ khói nấm cực đại, để lại Hố Phóng Xạ 10s, Độc Phóng Xạ 12s (+20% DMG & chậm) và gọi Quái Biến Dị 3 mắt săn địch!' },
+    kim:      { dmg:'~107 + Độc 10s + Quái Biến Dị', rng:'Vali → Radar → Hố Phóng Xạ', note:'Bấm nút đỏ gọi ICBM 310px nổ khói nấm cực đại, để lại Hố Phóng Xạ 10s, Độc Phóng Xạ 10s (+15% DMG & chậm) và gọi Quái Biến Dị 3 mắt săn địch!' },
   };
 
   function buildCombos(ch) {
@@ -361,7 +361,7 @@
       : id === 'hoailinh'
       ? { dmg:'~36–48 gốc (x4 MAX)', rng:'Tông kéo lê ép tường · +9.5% Tổ', note:'Hét "Một mình tao chấp hết!" (giọng gốc!), ủi kéo lê địch ép tường (Đụng Tường + Say Xe), nổ bô hất văng & choáng khói xăng (100%: 3 xe ôm + xuyên đỡ cuối)!' }
       : id === 'kim'
-      ? { dmg:'~105 + +40 HP + Giáp -35%', rng:'3 đợt Diễu Binh + Pháo hoa', note:'Tàu Bọc Thép → Kỵ Binh Ngựa Trắng → 2 Xe Tên Lửa + Pháo hoa hoàng gia! Hồi +40 HP, Giáp Đại Lễ -35% DMG (10s) & làm địch Xỉn/Chậm!' }
+      ? { dmg:'~98 + +26 HP + Giáp -28%', rng:'3 đợt Diễu Binh + Pháo hoa', note:'Tàu Bọc Thép → Kỵ Binh Ngựa Trắng → 2 Xe Tên Lửa + Pháo hoa hoàng gia! Hồi +26 HP, Giáp Đại Lễ -28% DMG (7s) & làm địch Xỉn/Chậm!' }
       : id === 'wukong'
       ? { dmg:'~41 + Cháy 4s + Bật MAX Hỏa Nhãn!', rng:'Lò 10 Tấn Xuyên Đỡ · 49 Ngày', note:'Giáng Lò Bát Quái 10 tấn đập nứt sàn (xuyên đỡ!) úp gọn đối thủ -> nấu áp suất nhảy tưng tưng 1→49 ngày lên 9.999°C -> bắn 2 tia Hỏa Nhãn đá tung nắp lò bay lên trời & BẬT THẲNG MAX HỎA NHÃN 12s!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
@@ -380,7 +380,7 @@
       : id === 'hoailinh'
       ? { dmg:'~64+ gốc (15s) + Hồi HP', rng:'Thiên sứ · Điệp khúc "Nhỏ Ơi"', note:'Chí Tài đáp từ trời (cánh thiên sứ + vòng hào quang), đàn đoạn điệp khúc "Nhỏ Ơi" (15.2s), bắn sóng nhạc nhịp nhàng (5.4–5.8 DMG), hồi +2–3 HP/hit & +15% DMG!' }
       : id === 'kim'
-      ? { dmg:'~110 + 2 Hố Độc + Quái Biến Dị', rng:'Mũi khoan · 5→1 · 5 cột phun', note:'4 mũi khoan địa chấn, đếm 5→1 → 5 cột dung nham phun liên hoàn, để lại 2 Hố Phóng Xạ 10s, Độc 12s & gọi Quái Biến Dị 3 mắt!' }
+      ? { dmg:'~98 + 2 Hố Độc + Quái Biến Dị', rng:'Mũi khoan · 5→1 · 5 cột phun', note:'4 mũi khoan địa chấn, đếm 5→1 → 5 cột khói nấm xanh phun liên hoàn, để lại 2 Hố Phóng Xạ 10s, Độc 10s & gọi Quái Biến Dị 3 mắt!' }
       : id === 'wukong'
       ? { dmg:'~38 (+6 DMG khi MAX Hỏa Nhãn)', rng:'Cân Đẩu Vân Vác Trời -> Quăng Cắm Đất -> Ngũ Hành Sơn', note:'Cưỡi Cân Đẩu Vân lướt mượt tóm cổ VÁC ĐỐI THỦ BAY VÚT LÊN TẦNG MÂY 108.000 dặm -> xoay vòng QUĂNG CẮM ĐẦU XUỐNG ĐẤT đập vỡ sàn -> thả Ngũ Hành Sơn đè nắp kèm bùa "ÚM MA NI BÁT MÊ HỒNG!"' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
