@@ -28,7 +28,7 @@
     jesus:  { dmg:'8 + XỈN 2.5s', rng:'Nước → Rượu Vang', frm:'11/34f', note:'Ném ly nước lọc giữa đường hóa chai rượu vang đỏ: trúng địch làm XỈN (đảo ngược phím A↔D suốt 2.5 giây)!' },
     hcm:    { dmg:'9.8 (3 tia)', rng:'3 sóng chữ 29 tiếng', frm:'8–20/34f', note:'Bắn 3 luồng sóng chữ xoay vòng 29 thứ tiếng, có giọng đọc, nối combo rất mượt.' },
     khongminh: { dmg:'2.5 · Nổ lan x1→x5!', rng:'Sóng âm 330px · Đẩy x2', frm:'16/42f · Chậm', note:'Quạt sóng âm đẩy lùi x2 (giữ lùi+U để hút ngược)! Thổi trúng đồ trên sân sẽ KÍCH NỔ LAN CẢ BẢN ĐỒ và NHÂN DAME TOÀN BỘ VỤ NỔ x1→x5 theo số đồ trên sân!' },
-    qin:    { dmg:'8.5 (+4.5 Vệ Kiếm)', rng:'Đại Kiếm + Phóng Kiếm Đồng', frm:'11/34f · Đổi nền', note:'Vung kiếm rạch nền Đại Điện Hắc Kim 1998 và phóng Kiếm Đồng xuyên sân (khi đang có Thực Thể Bay Nền sẽ bắn thêm Vệ Kiếm từ bầu trời)!' },
+    qin:    { dmg:'9.5 (+5 Vệ Kiếm)', rng:'Đại Kiếm + Phóng Kiếm Đồng', frm:'11/34f', note:'Chém kiếm & phóng Kiếm Đồng xuyên sân (từ tầng 1 Kiếm Đồng bắn thêm Vệ Kiếm dễ trúng cả tầm xa)!' },
   };
 
   const SPU_INFO = {
@@ -37,7 +37,7 @@
     jesus:  { name:'Chìa Má Bên Kia', dmg:'11 (Phản sét) / 9', rng:'Parry 3–18f · Hất tung', frm:'3–18f / 20–25f', note:'Đưa má ra "Vả đê con!": địch đánh trúng sẽ ăn sét trời kèm câu "MÀY THÌ BIẾT CÁI CHÚA GÌ?!" + Chúa hồi +8 HP & +20% Nộ!' },
     hcm:    { name:'Hoa Sen Xung Thiên', dmg:'11 (3 hit)', rng:'114px · Hất cao', frm:'7/13/19 · 25f', note:'Đạp hoa sen bay lên 3 hit, bấm K nhảy đôi nối Mưa Cánh Sen cực đẹp.' },
     khongminh: { name:'Cài Bụi Phục Binh', dmg:'1.5 (20 nổ · x1→x5)', rng:'Hất tung cao + Chậm 3.5s', frm:'18/38f · Chậm', note:'Lưu MÃI trên sân! Địch chạm hoặc Quạt thổi sẽ PHÁT NỔ NGAY (20 DMG, HẤT TUNG CỰC CAO + LÀM CHẬM 3.5s), cộng dồn x1→x5 khi Quạt kích nổ nhiều đồ!' },
-    qin:    { name:'Binh Mã Dũng Xuất Chinh', dmg:'8.6 + Lính 7.5', rng:'Triệu hồi quân + Hất tung', frm:'8/15 · 28f · Đổi nền', note:'Đổi nền Địa Cung, hất tung nối K và triệu hồi Tượng Binh Mã Dũng cầm giáo hành quân đẩy lùi địch ép sát Trường Thành!' },
+    qin:    { name:'Binh Mã Dũng Xuất Chinh', dmg:'10 + Lính 8.5–10.5', rng:'Triệu hồi quân + Hất tung', frm:'8/15 · 28f', note:'Hất tung nối K và triệu hồi Binh Mã Dũng đẩy địch mạnh về trước — đẩy đập Vạn Lý Trường Thành sẽ kích ÉP TƯỜNG (+8 DMG, +8 Nộ, +1 Thực Thể)!' },
     _def:   { name:'Phi Không Kích', dmg:'7.4 (2 hit)', rng:'92px · Hất tung', frm:'7/13 · 25f', note:'Đánh hất lên trời 2 hit chống nhảy, bấm K nhảy đôi nối không chiến.' },
   };
 
@@ -47,7 +47,7 @@
     jesus:  { name:'Đi Bộ Trên Mặt Nước', dmg:'10', rng:'Lướt sóng 146px · Vỡ Giáp', frm:'11–19/30f', note:'Trượt sóng ung dung trên mặt nước làm cá nhảy tung tóe, phá vỡ 100% giáp và hất tung nối K nhảy theo!' },
     hcm:    { name:'Hút Thuốc Lá Hồi Máu', dmg:'5 (hơi cuối)', rng:'Hồi +30 HP · CD 3.5s', frm:'12/26/40 · 48f', note:'Rít 3 hơi hồi tối đa +30 HP (bị đánh là ngắt chiêu!). Hơi thứ 3 nhả khói vỡ giáp gần.' },
     khongminh: { name:'Rải Bãi Cỏ Khô & Dầu Lửa', dmg:'1 (17 nổ · x1→x5)', rng:'ĐỐT 4s + Cháy lan', frm:'18/38f · Chậm', note:'Lưu MÃI trên sàn! Địch chạm hoặc Quạt thổi sẽ NỔ LỬA NGAY (17 DMG + hiệu ứng ĐỐT rút máu 4s), cộng dồn x1→x5 khi Quạt kích nổ nhiều đồ!' },
-    qin:    { name:'Vạn Lý Trường Thành', dmg:'9.5 (Vỡ Giáp)', rng:'Dựng Tường 8s (3 HP)', frm:'13/34f · Đổi nền', note:'Đổi nền Phong Hỏa và dựng Tường Vạn Lý Trường Thành thật ngay trên sân: phá giáp 100%, chặn đường chạy & cản đạn đối thủ!' },
+    qin:    { name:'Vạn Lý Trường Thành', dmg:'11 (Vỡ Giáp) + Ép Tường 8', rng:'Tường 8–9s (3–4 HP)', frm:'13/34f', note:'Dựng Tường phá giáp 100% (tự đặt sau lưng địch gần để dễ ép tường!), cản đạn địch. Địch bị hất/lính đẩy trúng tường sẽ nổ ÉP TƯỜNG +8 DMG & +1 Thực Thể!' },
     _def:   { name:'Phá Giáp Trảm', dmg:'9', rng:'110px · Vỡ Giáp', frm:'12–18/30f', note:'Chuyên trị đối thủ ôm thủ: phá 100% thanh giáp + hất tung nối K nhảy theo!' },
   };
 
@@ -57,7 +57,7 @@
     jesus:  { name:'Hóa 5 Bánh Mì 2 Cá', dmg:'10.4 (4 món)', rng:'Mưa Buffet · Nảy đất', frm:'6/9/12/15 · 24f', note:'Lơ lửng phát quà bánh mì & cá nướng rơi chéo rải thảm, miếng cuối đập nảy đất (Ground Bounce)!' },
     hcm:    { name:'Mưa Cánh Sen Vàng', dmg:'10.9 (3 bông)', rng:'3 bông chéo · Nảy đất', frm:'7/10/13 · 24f', note:'Lơ lửng thả 3 bông sen vàng liên tiếp, bông cuối đập nảy đất (Ground Bounce)!' },
     khongminh: { name:'Treo Đèn Trời Khổng Minh', dmg:'2 (13–15 nổ · x1→x5)', rng:'ĐỐT 3.5s + Hất tung', frm:'14/30f · Chậm', note:'Treo MÃI trên không! Địch chạm hoặc Quạt thổi rơi nổ 13–15 DMG (kèm ĐỐT 3.5s + HẤT TUNG), lan lửa cả bản đồ và nhân x1→x5 theo tổng số đồ!' },
-    qin:    { name:'Uống Tiên Đan Thủy Ngân', dmg:'7.5 (Tự mất 5 HP)', rng:'+28 Nộ · Tốc +25% (4s)', frm:'9/28f · Nảy đất', note:'Tu Bầu Thủy Ngân cười điên 1998! Tự mất nhẹ 5 HP đổi ngay +28% Nộ (để xả Tuyệt chiêu tích Thực Thể nhanh hơn), tăng tốc 4s và vẩy thủy ngân đập nảy đất!' },
+    qin:    { name:'Uống Tiên Đan Thủy Ngân', dmg:'9 (Tự mất 2 HP · 0 HP từ tầng 3)', rng:'+25 Nộ · Tốc +25% (4s)', frm:'9/28f · Nảy đất', note:'Tu Bầu Thủy Ngân đổi -2 HP lấy +25% Nộ & tăng tốc 4s! Đạt tầng 3 (Bầu Thủy Ngân) sẽ MIỄN TỰ MẤT MÁU & làm chậm địch trúng đạn!' },
     _def:   { name:'Không Trung Bổ Nhào', dmg:'8', rng:'Lao chéo 96px · Nảy đất', frm:'6–20/24f', note:'Lao thân chéo xuống mặt đất đập địch nảy lên để bồi thêm chiêu dưới đất.' },
   };
 
@@ -86,7 +86,7 @@
     jesus:  { dmg:'~68 gốc (x2 DMG · 11 đinh!)', rng:'Thánh Giá Khổng Lồ 380px', note:'Giáng Thánh Giá siêu khổng lồ ghim địch, đóng liên hoàn 11 cây đinh vàng (thời gian x1.5, sát thương x2!) rồi nổ cột sáng cầu vồng AMEN!' },
     hcm:    { dmg:'~42.8 (10 hit)', rng:'Sóng loa 500px', note:'Đứng bục Ba Đình đọc Tuyên Ngôn Độc Lập quét sóng ngang nửa sân!' },
     khongminh: { dmg:'18 (+13/đồ) + Giật 5s', rng:'Mưa Sấm + Bát Quái 320px', note:'Gọi MƯA RÀO & SẤM CHỚP, hút địch vào Bát Quái kích nổ toàn bộ đồ hội đồng (+13/món) và gắn hiệu ứng ĐIỆN GIẬT 5 GIÂY (giật khựng liên tục)!' },
-    qin:    { dmg:'~36 (+6 khi MAX Rồng)', rng:'Đổi nền Biển Lửa Hàm Dương', note:'Biến toàn sân thành Biển Lửa Đốt Sách Chôn Nho: sách cổ bốc cháy bay xoáy kín nền trời, mở hố sụp rồi mưa sách lửa giáng liên hoàn!' },
+    qin:    { dmg:'~40 (+8 & Xuyên Đỡ MAX Rồng)', rng:'Đốt 3s · Biển Lửa Hàm Dương', note:'Biến sân thành Biển Lửa Đốt Sách Chôn Nho: 4 nhịp lửa rộng + vụ nổ lớn gắn ĐỐT 3 giây (tầng 4 Rồng Đen: +8 DMG & xuyên đỡ)!' },
   };
 
   function buildCombos(ch) {
@@ -329,7 +329,7 @@
       : id === 'khongminh'
       ? { dmg:'~13.2 (6 đợt đẩy lùi) + Chậm 4.5s', rng:'Lầu Thành Cao · Bày FULL 5 đồ!', note:'Leo lên Lầu Thành Cổ cao ngất gảy 6 đợt Cổ Cầm ĐẨY LÙI ĐỊCH RA XA (kể cả khi đỡ!), làm chậm 55% suốt 4.5s và tự rải miễn phí FULL 5 ĐỒ (2 Cỏ + 2 Phục Binh + 1 Đèn Trời) sẵn sàng kích nổ x5!' }
       : id === 'qin'
-      ? { dmg:'~38 (6 hit)', rng:'Đổi nền Đại Điện + Rồng Bay', note:'Đổi toàn nền sang Đại Điện Hắc Kim 1998 rực sấm chớp, Hắc Kim Chân Long bay vòng kín trời, phóng 12 Kiếm Đồng + Ấn Ngọc Truyền Quốc giáng trời!' }
+      ? { dmg:'~44 (+8 & Xuyên Đỡ MAX Rồng)', rng:'Đổi nền Đại Điện + Phá Giáp cuối', note:'Đại Điện Hắc Kim 1998: 5 nhịp Kiếm Đồng bám địch + Ấn Ngọc Truyền Quốc giáng trời PHÁ GIÁP (tầng 4 Rồng Đen: +8 DMG & xuyên đỡ)!' }
       : id === 'wukong'
       ? { dmg:'~41 + Cháy 4s + Bật MAX Hỏa Nhãn!', rng:'Lò 10 Tấn Xuyên Đỡ · 49 Ngày', note:'Giáng Lò Bát Quái 10 tấn đập nứt sàn (xuyên đỡ!) úp gọn đối thủ -> nấu áp suất nhảy tưng tưng 1→49 ngày lên 9.999°C -> bắn 2 tia Hỏa Nhãn đá tung nắp lò bay lên trời & BẬT THẲNG MAX HỎA NHÃN 12s!' }
       : { dmg:'~35 (6 hit)', rng:'Bay trời + Tâm ngắm', note:'Bay lên trời bất tử bắn 5 tia năng lượng rồi lao sầm xuống nổ tung!' };
@@ -344,7 +344,7 @@
       : id === 'khongminh'
       ? { dmg:'18 (+14/đồ) + 5 Đèn rơi + CHÁY 10s', rng:'Xe Lăn Turbo + Mưa 5 Đèn Trời', note:'Ngồi Xe Lăn Gỗ ĐỘ LỬA TURBO phóng drift xuyên sân kéo theo chiến thuyền lửa & gọi 5 ĐÈN TRỜI KHỔNG MINH rơi rợp trời nổ lửa, đốt nổ mọi đồ (+14/món) & để lại hiệu ứng CHÁY 10 GIÂY!' }
       : id === 'qin'
-      ? { dmg:'~40 (ủi sàn)', rng:'Đổi nền Địa Cung Thủy Ngân', note:'Đánh chìm sân đấu xuống Lăng Mộ Ngầm có Sông Thủy Ngân bạc chảy cuồn cuộn dưới sàn, lái Chiến Xa Đồng + Binh Mã Dũng kẹp nát địch!' }
+      ? { dmg:'~40 (+8 & Xuyên Đỡ MAX Rồng)', rng:'Lao vỡ giáp + Gọi Binh Mã Dũng', note:'Địa Cung Sông Thủy Ngân: cưỡi Chiến Xa Đồng lao VỠ GIÁP, sát thương ổn định + gọi kèm 1 Binh Mã Dũng giữ áp lực!' }
       : id === 'wukong'
       ? { dmg:'~38 (+6 DMG khi MAX Hỏa Nhãn)', rng:'Cân Đẩu Vân Vác Trời -> Quăng Cắm Đất -> Ngũ Hành Sơn', note:'Cưỡi Cân Đẩu Vân lướt mượt tóm cổ VÁC ĐỐI THỦ BAY VÚT LÊN TẦNG MÂY 108.000 dặm -> xoay vòng QUĂNG CẮM ĐẦU XUỐNG ĐẤT đập vỡ sàn -> thả Ngũ Hành Sơn đè nắp kèm bùa "ÚM MA NI BÁT MÊ HỒNG!"' }
       : { dmg:'~40.4 (7 cột)', rng:'Sóng dọc mặt đất', note:'Gọi 6 cột địa chấn nổ đuổi dọc sàn + cột nổ khổng lồ kết liễu!' };
@@ -352,7 +352,7 @@
     const dmText = `Hệ số DMG x${(ch.dm || 1).toFixed(2)}`;
     const qText = ch.q ? `${dmText} · ${ch.q.f < 0 ? `Ra đòn chậm +${-ch.q.f}f` : `Ra đòn nhanh -${ch.q.f}f`} · Tầm x${ch.q.rx}` : `${dmText} · Khung đòn chuẩn`;
     const PASSIVES = {
-      qin:    'NỘI TẠI · THIÊN MỆNH THỦY HOÀNG: Mỗi lần xả TUYỆT CHIÊU (I / W+I / S+I) tích +1 THỰC THỂ BAY VÒNG QUANH NỀN (tối đa 4: Kiếm Đồng → Ấn Ngọc → Bầu Thủy Ngân → Hắc Kim Chân Long), tồn tại tối đa 15 giây (xả thêm Ult sẽ làm mới 15s)! Khi có thực thể bay nền, chiêu U bắn thêm Vệ Kiếm từ trời & tầng 4 cường hóa Ult! Kèm giọng cười gốc phim 1998 & Fatality 20s.',
+      qin:    'NỘI TẠI · 4 THỰC THỂ HỘ GIÁ (Ult / Ép Tường, giữ 18s & rớt dần từng tầng): 1) Kiếm Đồng: U bắn thêm Vệ Kiếm · 2) Ấn Ngọc: Tường 4 HP & Quân nhanh/trâu hơn · 3) Thủy Ngân: Đan 0 HP & làm chậm địch · 4) Rồng Đen: cả 3 Tuyệt chiêu +8 DMG & xuyên đỡ phát cuối! Kèm giọng cười 1998 & Fatality 20s.',
       khongminh: 'NỘI TẠI · TỨ LUÂN XA & KỲ MÔN TRẬN ĐỊA: Lướt (L), chạy nhanh & S+J đều ngồi XE LĂN GỖ drift cực mượt (đòn J giảm ½ dame), bày tối đa 5 đạo cụ vĩnh viễn (Cỏ→Đốt, Phục Binh→Hất+Chậm, Đèn→Đốt+Hất). Bấm U sóng âm đẩy x2 & kích nổ lan cả map x1→x5!',
       jesus:  'NỘI TẠI · 3 NGÀY SAU (1 lần/hiệp): Hết máu sẽ hóa tảng đá hang mộ rồi nổ tung PHỤC SINH với 25% HP + 25% Nộ (đẩy văng địch xung quanh)! Kèm Fatality Rửa Tội 20s khi thắng trận.',
       rach:   'NỘI TẠI · NGHÈO RÁCH: Dưới 30% máu kích ruồi bay quanh đầu và tăng +15% toàn bộ sát thương!',
