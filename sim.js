@@ -27,7 +27,7 @@ const CHARS = [
   { id:'hcm', name:'Bác Hồ Chí Minh', hp:278, spd:2.9, back:2.5, dm:.90, sp:'Nói 29 thứ tiếng', ult:'Tuyên Ngôn Độc Lập', ultu:'5 Điều Bác Hồ Dạy', ultd:'Ra Đi Tìm Đường Cứu Nước', q:{ f:1, rx:1.06, dmg:1.06 } },
   { id:'khongminh', name:'Gia Cát Lượng', hp:226, spd:2.35, back:2.0, dm:.83, sp:'Quạt Gió Đông', ult:'Bát Quái Trận Đồ', ultu:'Không Thành Kế', ultd:'Tứ Luân Xa · Đại Hỏa Công', q:{ f:-1, rx:.96, dmg:.36 } },
   { id:'qin', name:'Tần Thủy Hoàng', hp:262, spd:2.8, back:2.4, dm:.83, sp:'Tần Kiếm & Vệ Kiếm', ult:'Đốt Sách Chôn Nho', ultu:'Nhất Thống · Vạn Kiếm Quy Tông', ultd:'Lăng Mộ Thủy Ngân & Binh Mã Dũng', q:{ f:1, rx:1.06, dmg:1.04 } },
-  { id:'hoailinh', name:'Hoài Linh', hp:236, spd:2.8, back:2.4, dm:.46, sp:'Ngâm 14 Tỷ', ult:'Vua Giả Gái', ultu:'Linh Xe Ôm!', ultd:'Thắp Nhang · Chí Tài 5s', q:{ f:0, rx:.98, dmg:.92 } },
+  { id:'hoailinh', name:'Hoài Linh', hp:228, spd:2.8, back:2.4, dm:.42, sp:'Ngâm 14 Tỷ', ult:'Vua Giả Gái', ultu:'Linh Xe Ôm!', ultd:'Thắp Nhang · Chí Tài 5s', q:{ f:0, rx:.98, dmg:.92 } },
 ];
 // f: [đến khung, dáng]. on..off: khung gây sát thương. rx: tầm. hy: độ cao đòn. lv: low phải ngồi đỡ, high phải đứng đỡ.
 // next: phím nối đòn (chuẩn combo Bleach vs Naruto: J-J-J, W+J hất tung nhảy theo Air Combo, S+J quét hất, L Shunpo hủy đòn, U/W+U/S+U/Air U chiêu biến thể, O Thế thân).
@@ -113,7 +113,7 @@ function placeTrap(w, A, k, x, y = 0) { // Đồ trận địa của Gia Cát L�
   ev(w, 'km_place', { k, x:cx, y, who:idx(w, A) });
   return tr;
 }
-function addHlBuild(w, A, amt) { // Hoài Linh: 10 mốc xây Nhà Thờ Tổ (0% -> 100%, tốc độ x2 chậm!). Đủ 100% -> Đổi áo vàng + DMG x5 + cường hóa toàn bộ chiêu!
+function addHlBuild(w, A, amt) { // Hoài Linh: 10 mốc xây Nhà Thờ Tổ (0% -> 100%). Đủ 100% -> Đổi áo vàng + DMG x4 + cường hóa toàn bộ chiêu!
   if (A.c.id !== 'hoailinh' || A.hlMax || amt <= 0) return;
   const prevStep = Math.floor((A.hlBuild || 0) / 10);
   A.hlBuild = Math.min(100, (A.hlBuild || 0) + amt);
@@ -248,15 +248,15 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
     ev(w, 'wukong_shrine_trap', { x:D.x, y:-48, ax:A.x, who:idx(w, D) });
     return 2;
   }
-  if (D.c.id === 'hoailinh' && D.hlBag > 0 && !o.ult) { // Đang ôm túi 14 Tỷ mà bị đánh trúng = "BỊ PHÁT HIỆN!" -> túi vỡ bung đẩy lùi địch + +3% xây Tổ!
+  if (D.c.id === 'hoailinh' && D.hlBag > 0 && !o.ult) { // Đang ôm túi 14 Tỷ mà bị đánh trúng = "BỊ PHÁT HIỆN!" -> túi vỡ bung đẩy lùi địch + +5% xây Tổ!
     D.hlBag = 0; D.hlBagT = 0;
-    addHlBuild(w, D, 3);
+    addHlBuild(w, D, 5);
     D.inv = Math.max(D.inv, 14);
     const kdir = Math.sign(A.x - D.x) || -D.face;
     const redDmg = m.dmg * .25 * (A.c.dm || 1);
     D.hp = Math.max(1, D.hp - redDmg);
     if (!o.proj || Math.abs(A.x - D.x) < 165) {
-      A.hp = Math.max(0, A.hp - 6.5 * (D.hlMax ? 5 : 1) * (D.c.dm || 1));
+      A.hp = Math.max(0, A.hp - 6.5 * (D.hlMax ? 4 : 1) * (D.c.dm || 1));
       A.mv = null; A.dash = 0; A.sh = 0; A.ch = 0; A.fall = true; A.y = Math.min(A.y, -1); A.vy = -6.2; A.vx = kdir * 9.0; A.stun = 24;
     }
     w.stop = 8;
@@ -286,9 +286,9 @@ function land(w, A, D, m, o = {}) { // đòn chạm đối thủ
   if (!ultArm) { D.combo++; if (D.fall) D.jug++; }
   const smul = o.ult ? 1 : (o.smul ?? A.spamMul ?? 1);
   const maoX2 = maoLow(A, D) ? 2 : 1; // Nội tại Chia Đều Tập Thể: máu % Mao thấp hơn địch -> X2 DAME cho tới khi kéo máu bằng nhau!
-  const hlX5 = A.c.id === 'hoailinh' && A.hlMax ? 5 : 1; // Nhà Thờ Tổ 100%: DMG x5 toàn bộ bộ chiêu!
+  const hlX4 = A.c.id === 'hoailinh' && A.hlMax ? 4 : 1; // Nhà Thờ Tổ 100%: DMG x4 toàn bộ bộ chiêu!
   const hlChi = A.c.id === 'hoailinh' && w.traps.some(tr => tr.alive && tr.o === A && tr.k === 'chitai') ? 1.15 : 1; // Chí Tài đang đồng hành +15% DMG!
-  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, Math.max(0, D.combo - 1))])) * smul * (counter ? 1.2 : 1) * (A.c.dm || 1) * maoX2 * hlX5 * hlChi * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1) * (ultArm ? .5 : 1); // dm: cân bằng dame từng tướng, pow: trùm đánh đau hơn, ultArm: giảm 50% sát thương & không ngắt chiêu cuối
+  let dmg = m.dmg * (o.ult ? 1 : Math.max(.34, SCALE[Math.min(15, Math.max(0, D.combo - 1))])) * smul * (counter ? 1.2 : 1) * (A.c.dm || 1) * maoX2 * hlX4 * hlChi * (A.c.pow || 1) * (ngheo(A) ? 1.15 : 1) * (ultArm ? .5 : 1); // dm: cân bằng dame từng tướng, pow: trùm đánh đau hơn, ultArm: giảm 50% sát thương & không ngắt chiêu cuối
   D.hp = Math.max(0, D.hp - dmg); if (!ultArm) D.cdmg += dmg;
   if (!o.ult && !o.proj && !m.sp && !SPAM_MV.has(A.mv) && A.spam > 0) {
     A.spam = Math.max(0, A.spam - 1);
@@ -678,7 +678,7 @@ function act(w, A, D, e) {
         const z = land(w, A, D, { dmg:last ? (mx ? 6.5 : 4.5) : (mx ? 5 : 3.2), stun:24, kb:2.4, lift:last ? (mx ? 9.6 : 7.0) : 5.4, big:last, sp:1, hy:-70 });
         if (z) A.did = z;
       }
-      if (t === 19) addHlBuild(w, A, 3.5);
+      if (t === 19) addHlBuild(w, A, 5.5);
     } else if (js) { // Chìa Má Bên Kia: khung 3..18 đưa má ra hứng đòn -> sét trời đánh thẳng kẻ ra tay! Không ai đánh thì khung 19 nhảy hất tung nối không chiến!
       if (t === 2) ev(w, 'jesus_cheek', { x:A.x, y:A.y - 96, face:A.face });
       if (A.did === 2) { A.vx *= .8; }
@@ -788,7 +788,7 @@ function act(w, A, D, e) {
       const mx = !!A.hlMax;
       if (t === 5) ev(w, 'hl_brick_wind', { x:A.x, who:idx(w, A) });
       if (t === (mx ? 13 : 18)) {
-        addHlBuild(w, A, 5);
+        addHlBuild(w, A, 8);
         if (mx) { const gain = Math.min(12, A.c.hp - A.hp); if (gain > 0) A.hp = Math.min(A.c.hp, A.hp + gain); }
         ev(w, 'hl_brick_slam', { x:A.x + A.face * 58, mx, who:idx(w, A) });
         if (!A.did && dx > -10 && dx < (mx ? 148 : 118) && D.y > -80) {
@@ -861,12 +861,12 @@ function act(w, A, D, e) {
       if (t === 7) {
         A.vx = -A.face * 5.6; A.vy = -4.2;
         ev(w, 'hl_run', { x:A.x, y:A.y - 54, who:idx(w, A) });
-        w.pr.push({ k:'hl_sack', o:A, n:0, x:A.x + A.face * 24, y:A.y - 38, vx:A.face * 5.6, vy:5.8, g:.16, r:21, life:52, m:{ dmg:mx ? 6.5 : 5.5, stun:24, kb:2.6, slam:1, lift:5.8, big:1, sp:1 } });
-        addHlBuild(w, A, 3.5);
+        w.pr.push({ k:'hl_sack', o:A, n:0, x:A.x + A.face * 24, y:A.y - 38, vx:A.face * 5.6, vy:5.8, g:.16, r:21, life:52, m:{ dmg:mx ? 4.0 : 4.0, stun:24, kb:2.6, slam:1, lift:5.8, big:1, sp:1 } });
+        addHlBuild(w, A, 5.5);
       }
       if (mx && (t === 11 || t === 15)) {
         const n = t === 11 ? 1 : 2;
-        w.pr.push({ k:'hl_sack', o:A, n, x:A.x + A.face * (28 + n * 10), y:A.y - 42, vx:A.face * (6.8 + n * 1.1), vy:6.2, g:.16, r:21, life:52, m:{ dmg:5.5, stun:24, kb:2.6, slam:1, lift:5.8, big:1, sp:1 } });
+        w.pr.push({ k:'hl_sack', o:A, n, x:A.x + A.face * (28 + n * 10), y:A.y - 42, vx:A.face * (6.8 + n * 1.1), vy:6.2, g:.16, r:21, life:52, m:{ dmg:3.5, stun:24, kb:2.6, slam:1, lift:5.8, big:1, sp:1 } });
       }
     } else if (js) { // Hóa 5 Bánh Mì 2 Con Cá (Mưa Buffet): thả 4 bánh mì & cá nướng chéo xuống mặt đất, miếng cuối nảy đất!
       if (t <= 16) { A.vy = Math.min(A.vy, .2); A.vx *= .82; }
@@ -991,7 +991,7 @@ function act(w, A, D, e) {
       } else {
         if (t === 10) {
           A.hlBag = 0; A.hlBagT = 0;
-          addHlBuild(w, A, 2.5);
+          addHlBuild(w, A, 4);
           ev(w, 'hl_toss14', { x:A.x + A.face * 42, y:-68, who:idx(w, A) });
           w.pr.push({ k:'hl_sack', o:A, n:0, x:A.x + A.face * 42, y:-68, vx:A.face * 6.8, vy:-1.4, g:.12, r:20, life:80, m:{ dmg:5.5, stun:22, kb:3.2, lift:2.8, sp:1 } });
         }
@@ -1200,7 +1200,7 @@ function act(w, A, D, e) {
         }
       }
       if (t === 82) {
-        addHlBuild(w, A, 6);
+        addHlBuild(w, A, 9.5);
         ev(w, 'hl_xeom_boom', { x:A.x + A.face * 48, mx, who:idx(w, A) });
         if (dx > -40 && dx < (mx ? 220 : 165)) {
           land(w, A, D, { dmg:mx ? 14 : 11, stun:38, kb:12, lift:10, big:1, sp:1, ub:mx ? 1 : 0 }, { ult:1, y:D.y - 60 });
@@ -1396,7 +1396,7 @@ function act(w, A, D, e) {
       if (t === 1) A.ht = 0;
       if (t === 8) ev(w, 'hl_ultd', { x:A.x, face:A.face, mx:!!A.hlMax, who:idx(w, A) });
       if (t === 22) {
-        addHlBuild(w, A, 6);
+        addHlBuild(w, A, 9.5);
         placeTrap(w, A, 'chitai', A.x - A.face * 72, 0);
         if (dx < 165 && D.hp > 0) land(w, A, D, { dmg:A.hlMax ? 8 : 6, stun:28, kb:4.8, lift:6.2, big:1, sp:1 }, { ult:1, y:D.y - 60 });
       }
@@ -1672,7 +1672,7 @@ function act(w, A, D, e) {
         }
       }
       if (t === 74) {
-        addHlBuild(w, A, 6);
+        addHlBuild(w, A, 9.5);
         ev(w, 'hl_clog_throw', { x:A.x + A.face * 48, mx });
         w.pr.push({ k:'hl_clog', o:A, x:A.x + A.face * 48, y:-72, vx:A.face * 12.2, vy:0, g:0, r:26, life:76, m:{ dmg:mx ? 12 : 9, stun:mx ? 46 : 36, kb:11, lift:9.5, big:1, sp:1, gb:mx ? 1 : 0, ub:mx ? 1 : 0 } });
       }
@@ -1891,7 +1891,7 @@ function stepF(w, A, D, raw) {
   }
   if (A.qinSpdT > 0) A.qinSpdT--; if (A.qinBgT > 0 && --A.qinBgT === 0) A.qinBg = 0; if (A.qinAuraT > 0 && !isUlt(A.mv) && --A.qinAuraT === 0) { A.qinAura = Math.max(0, (A.qinAura || 0) - 1); if (A.qinAura > 0) A.qinAuraT = 720; ev(w, 'qin_aura_end', { x:A.x, lv:A.qinAura, who:idx(w, A) }); }
   if (A.c.id === 'hoailinh' && A.hlBag > 0 && A.hp > 0 && !w.over) {
-    addHlBuild(w, A, .025); // Ôm túi 14 Tỷ: mỗi giây tích ~1.5% Nhà Thờ Tổ!
+    addHlBuild(w, A, .04); // Ôm túi 14 Tỷ: mỗi giây tích ~2.4% Nhà Thờ Tổ!
     if (--A.hlBagT <= 0) { A.hlBag = 0; ev(w, 'hl_bag_timeout', { x:A.x, who:idx(w, A) }); }
   }
   if (A.wkFreezeCd > 0) A.wkFreezeCd--; if (A.wkPeachCd > 0) A.wkPeachCd--;
@@ -2333,7 +2333,7 @@ function bot(lv, rnd = Math.random, show = false) {
         }
       }
       // 5. Lối chơi riêng siêu thông minh cho từng tướng đặc biệt (luân phiên đủ 4 chiêu U!)
-      else if (id === 'hoailinh' && r < aggr * (show ? .72 : .58)) { // AI Hoài Linh: tích góp xây Nhà Thờ Tổ (S+U / U / Air U), giữ khoảng cách chờ 100% biến hình DMG x5!
+      else if (id === 'hoailinh' && r < aggr * (show ? .72 : .58)) { // AI Hoài Linh: tích góp xây Nhà Thờ Tổ (S+U / U / Air U), giữ khoảng cách chờ 100% biến hình DMG x4!
         if (!A.hlMax && d > 125 && canRep('spd') && rnd() < .48) setQ([[2, { d:1, s:1 }], [22, {}]], 'spd');
         else if (!A.hlMax && !A.hlBag && d > 110 && canRep('sp') && rnd() < .52) setQ([[2, { s:1 }], [18, {}]], 'sp');
         else if (A.hlBag && d < 120 && rnd() < .45) setQ([[10, { B:1 }]], 'hold');
