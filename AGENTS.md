@@ -7,7 +7,7 @@ Tài liệu này khóa các nguyên tắc kiến trúc và cảm giác đánh (g
 ## 1. Triết Lý Cốt Lõi
 * **Ưu tiên hài & siêu nhẹ**: Thuần HTML5 **2D Canvas 60 FPS**, không build-step, không nhét engine 3D/WASM nặng (như Filament WASM hay Three.js) vào luồng chiến đấu chính.
 * **Tách rõ 2 nhóm nhân vật**:
-  * Nhóm nhân vật lịch sử / thần thoại / tôn giáo (`jesus`, `khongminh`, `mao`, `wukong`, `hcm`, `qin` và các tướng cùng hệ sau này) **KHÔNG phải nhân vật meme**.
+  * Nhóm nhân vật lịch sử / thần thoại / tôn giáo (`jesus`, `khongminh`, `mao`, `wukong`, `qin`, `hoailinh`, `kim`, `brucelee` và các tướng cùng hệ sau này) **KHÔNG phải nhân vật meme**.
   * Chất hài của nhóm này đến từ **tương phản**: hình ảnh, ánh sáng sân khấu và trọng lượng vật lý nghiêm túc như điện ảnh × tình huống/chiêu thức mặn chát.
 * **Ứng dụng vật lý theo tư duy (Filament PBR/Lighting Mindset)**: Mượn tư duy ánh sáng, bóng đổ, chất liệu bề mặt và động lượng từ các engine PBR như Google Filament rồi giả lập siêu nhẹ ngay trên 2D Canvas.
 * **Cấm nhét emoji màu vô tri (`🔥`, `🐒`, `⭐`, `💥`, `🛡️`, `🤖`...) vào UI/HUD/Canvas**: Toàn bộ chữ hiển thị trong trận đấu, pop-up chiêu thức, HUD nội tại, nút bấm và bảng chiêu phải dùng chữ thuần sắc nét hoặc đồ họa Canvas/SVG tự vẽ — tuyệt đối không dán icon emoji vô tri.
@@ -44,7 +44,7 @@ Tài liệu này khóa các nguyên tắc kiến trúc và cảm giác đánh (g
 ### 3.4. Phân Loại Chất Liệu Tướng (`CHAR_MAT`) & Specular Glint
 * **Khi thêm tướng mới**, luôn đăng ký vào `CHAR_MAT` trong `index.html`:
   * `metal` (Ngộ Không, Tần Thủy Hoàng, tướng dùng vũ khí kim loại/giáp): tự sinh **tia lửa kim loại dài nảy sàn (`mspk`)** khi đánh trúng hoặc đỡ đòn; các chiêu vũ khí gọi thêm `glint(x, y, r, a, col)` để lóe ánh kim.
-  * `cloth` (Chúa Giê-su, Gia Cát Lượng, Bác Hồ, tướng hệ khí/vải/thần quang): hạt nhẹ (`jfeather`, lá, cánh hoa…) phải có **lực cản không khí** (`vx *= 0.93`, giới hạn tốc độ rơi chậm).
+  * `cloth` (Chúa Giê-su, Gia Cát Lượng, Hoài Linh, tướng hệ khí/vải/thần quang): hạt nhẹ (`jfeather`, lá, cánh hoa…) phải có **lực cản không khí** (`vx *= 0.93`, giới hạn tốc độ rơi chậm).
   * `heavy` (Mao Trạch Đông, tướng công nghiệp/nặng đô): mảnh vỡ có trọng lực cao hơn (`g = 0.52`) để tạo cảm giác nặng trịch.
   * `toon`: mặc định cho nhóm nhân vật còn lại.
 

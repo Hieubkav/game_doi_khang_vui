@@ -144,7 +144,7 @@ for (const ch of CHARS) {
     if (bad.size) fail('LINT-CHAR-POSE', `Fighter '${id}' sim.pose() returned unmapped pose(s): ${[...bad].join(', ')}`);
   }
 
-  if (['wukong','mao','jesus','hcm','khongminh','qin','hoailinh','kim','brucelee'].includes(id) && !CHAR_MAT?.[id]) {
+  if (['wukong','mao','jesus','khongminh','qin','hoailinh','kim','brucelee'].includes(id) && !CHAR_MAT?.[id]) {
     fail('LINT-CHAR-MAT', `Hero fighter '${id}' missing from CHAR_MAT in index.html`);
   }
 }
